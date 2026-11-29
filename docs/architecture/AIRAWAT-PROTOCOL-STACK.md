@@ -106,6 +106,10 @@ Proposed top-to-bottom runtime layering for the reference implementation:
 > defines the **four planes** (Trust · Knowledge · Governance · Exchange). The runtime layering above is a
 > *different axis* (infra→kernel→OS→network→experience) and must be reconciled with — not substituted for —
 > those models. See [Open questions](#open-questions).
+>
+> **Reconciled (2026-11-30):** `docs/ontology.md` §1.1 now gives the canonical architecture view (seven layers, the
+> Network and Components bands, the foundations and the use cases) and maps this runtime view, the semantic layers,
+> the repo stack, the runtime rings and the ADR-0119 planes onto it.
 
 ### 6. The kernel stays domain-blind
 
