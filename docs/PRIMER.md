@@ -67,14 +67,14 @@ Think of Airawat as a building with five floors, two lifts that run through ever
 
 ```text
                     SERVE · WORK · DECIDE · COORDINATE
-   +--------------------------------------------------------+  +--------+  +-----------+
+   +---------------------------------------------------------+  +--------+  +-----------+
    | 5  DOORS         websites, the assistant, apps, phones  |  | SHARED |  | BUILDING  |
    | 4  THINKING      see what's happening, predict, find    |  | SPACES |  | BLOCKS    |
    |    AND ACTING    problems, recommend, decide, act       |  | with   |  | from a    |
    | 3  MACHINERY     logins, permissions, workflows, tasks  |  | other  |  | shared    |
    | 2  RECORDS       every entry signed, dated, never erased|  |agencies|  | catalogue |
    | 1  SERVERS       computers, databases, the key vault    |  |        |  |           |
-   +--------------------------------------------------------+  +--------+  +-----------+
+   +---------------------------------------------------------+  +--------+  +-----------+
            FOUNDATION: trust nobody by default · AI for everyone, no code
 ```
 
