@@ -1,7 +1,7 @@
 # ADR-0141 — The commons network: operators, domain owners, component publishers and tenants
 
 **Status:** Proposed
-**Date:** 2026-11-23
+**Date:** 2026-11-23 (amended 2026-11-29: registering an organisation from the home page)
 **Related:** ADR-0038 (the network as standards body), ADR-0094 (component stewardship), ADR-0106 (development and
 production governance), ADR-0116 (participants and membership), ADR-0129 (organisations run networks), ADR-0137
 (participants without AirawatOS), ADR-0138 (network roles and capabilities).
@@ -85,3 +85,48 @@ three questions have no clear owner:
 2. **Moving a tenant between operators** — the export, transfer and re-keying process.
 3. **Operator certification** — the exact suite, how often it re-runs, and who may audit.
 4. **Disputed domains** — two bodies claiming the same domain.
+
+## Amendment (2026-11-29): registering an organisation from the home page
+
+**The problem.** On staging there was no working self-service way to create an organisation:
+
+- The home page's *Bring your organisation* opened the join form for the first network in the list (a book club with
+  no member types), so the form could not be completed.
+- Joining the commons as a *Tenant* from that form created only a login in a shared participant portal — no
+  organisation, no website, no apps.
+- The older join API that did create an organisation had no form any more, and created its administrator login
+  **without a password**.
+- The contact email's verification was enforced only by the page, not by the network.
+- A temporary password marked "change at first sign-in" was never actually forced to change.
+
+**Decisions.**
+
+11. **Becoming a tenant of the commons creates the organisation.** The commons' *Tenant* application asks for the
+    organisation's name, a short id (`/t/<id>`), the administrator's username and a contact email confirmed by a
+    code. When a commons steward approves it, one step creates the organisation (signed record, its own key, on the
+    applicant's chosen operator), its commons membership and participation credential (ADR-0144), and its
+    administrator login.
+12. **No organisation starts without a password.** The administrator login is created with a temporary password
+    that must be changed at first sign-in; the new password is chosen by the administrator and known only to them.
+    The same rule applies to every temporary password the platform issues (participant portals included).
+13. **The network checks what the page checks.** A web-form application is accepted only with a contact email
+    verified within the last 30 minutes; the short id must be free and well-formed.
+14. **The home page leads to the commons.** *Bring your organisation* opens the commons' join form; joining any other
+    network remains a separate step an existing organisation takes from its Networks app.
+15. **Approval is a steward's decision**, made by a named person in Networks → Membership and recorded with who and
+    when (decision 7). The approver sees the temporary password once, to pass on; in production it is sent to the
+    verified contact email instead.
+
+| Before | After |
+|---|---|
+| *Bring your organisation* → a form that cannot be completed | → the commons' Tenant form |
+| Approving a Tenant creates a portal login | Creates the organisation, its membership and its administrator |
+| Administrator login without a password | Temporary password, changed at first sign-in |
+| Email verification only in the page | Checked by the network |
+| "Must change" ignored | Enforced at sign-in |
+
+**Acceptance tests.**
+- From the home page, an applicant files a Tenant application with a verified email; without verification it is refused.
+- A steward approves it; `/t/<id>` exists, the organisation is a commons member, and its administrator can sign in
+  only after replacing the temporary password.
+- A taken or malformed short id is refused at application.
