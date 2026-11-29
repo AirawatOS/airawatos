@@ -49,7 +49,7 @@ This is the **go-forward decision record**. It lives alongside the reference imp
 | 0154 | [Data stores by workload: Postgres for records of record, the right tool for each other kind of data](ADR-0154-data-stores-by-workload.md) | Proposed |
 | 0155 | [The website assistant: help people find, understand and apply for an organisation's services](ADR-0155-website-assistant.md) | Proposed |
 | 0156 | [Declared public data, enforced by the kernel](ADR-0156-declared-public-data.md) | Proposed |
-| 0157 | [The city loop: from data, to a gap, to a funded project, to an asset, to a service, to an outcome](ADR-0157-the-city-loop.md) | Proposed |
+| 0157 | [The city loop: from checked data, to predicted hotspots, to decisions, to assets that act, to measured outcomes](ADR-0157-the-city-loop.md) | Proposed |
 
 ## Migration backlog — legacy AirOS ADRs to rewrite for AirawatOS
 

@@ -1,144 +1,175 @@
-# ADR-0157 — The city loop: from data, to a gap, to a funded project, to an asset, to a service, to an outcome
+# ADR-0157 — The city loop: from checked data, to predicted hotspots, to decisions, to assets that act, to measured outcomes
 
 **Status:** Proposed
-**Date:** 2026-11-30
-**Related:** ADR-0029 (the decision spine: AI recommends, a person decides), ADR-0050 (the decision service), ADR-0071
-(recommendation → proposal → funded project), ADR-0072 (federated programme funding), ADR-0091 V3 (the lifecycle
-engine), ADR-0142 (cell panel, indices, investment impact), ADR-0147 amendment (a case step under the officer's
-authority), ADR-0150 (components and solutions), ADR-0151 and ADR-0152 (roles; work allocation), ADR-0154 (data stores:
-time series, spatial).
+**Date:** 2026-11-30 (revised the same day: the analytics stages, the operational loop, movable assets)
+**Related:** ADR-0029 (the decision spine: AI recommends, a person decides), ADR-0041 (provenance and confidence on
+records), ADR-0050 (the decision service), ADR-0060 (cell layers; the trust layer), ADR-0063 (flood advise), ADR-0070
+(uncertainty and publishability), ADR-0071 (recommendation → proposal → funded project), ADR-0072 (federated
+programme funding), ADR-0073 (the PM2.5 model), ADR-0091 V3 (the lifecycle engine), ADR-0142 (cell panel, indices,
+investment impact), ADR-0147 amendment (a case step under the officer's authority), ADR-0150 (components and
+solutions), ADR-0151 and ADR-0152 (roles; work allocation), ADR-0154 (data stores: time series, spatial).
 
-## The problem
+## The loop
 
-AirawatOS can be described as one loop. Data about the city (natural infrastructure, built infrastructure, environment,
-people) builds a digital twin. The twin shows gaps in the short, medium and long term. Gaps become decisions. Decisions
-become tasks and projects, which are funded and carried out. The work becomes assets. Assets deliver services through
-channels people can reach. Quality of life improves, and is measured again from the same data.
+AirawatOS can be read as one loop, run at two speeds:
 
-Most stages are built, as installable components:
+| # | Stage | What happens |
+|---|---|---|
+| 1 | **Sense and check** | Data about the city — natural infrastructure, built infrastructure, environment, people, services — arrives, and each record's quality is checked: **provenance** (where it came from), **confidence** (how sure), **freshness** (how old, against how often it should arrive) |
+| 2 | **Interpolate** | Fill in what was not observed: between sensors, across cells, across missing hours — with the uncertainty that adds |
+| 3 | **Predict** | Spatio-temporal predictions: what each place will look like in the next hours, days or years (rain and waterlogging, heat, air, crowds, demand, growth) |
+| 4 | **Find hotspots** | Current and predicted hotspots and gaps, by horizon: operational (hours to days), the annual plan, the master plan |
+| 5 | **Infer and recommend** | Why it is happening and what to do — including "find out more" — with the confidence carried through; a person decides (ADR-0029) |
+| 6 | **Plan and fund** | For work that needs it: a proposal, a project, a budget, a source of funds |
+| 7 | **Execute** | Tasks, works, dispatches, under officers' own roles |
+| 8 | **Build, improve or move assets** | Build a drain, repair a road — or move what can be moved: pumps, tankers, vehicles, crews |
+| 9 | **Serve** | The asset does its job — the pump drains the water, the tanker supplies a ward — and people are served through channels they can reach |
+| 10 | **Measure** | Did it work: the outcome (waterlogged hours, quality of life), and how good the predictions and recommendations were |
+
+**Two speeds, one loop.** The *operational* loop runs in hours: rain forecast → predicted waterlogging hotspots →
+recommend moving four pumps → the duty officer approves → the pumps are moved → the water is drained → waterlogged
+hours and the prediction's error are measured. It skips *plan and fund* (it works within standing budgets and
+resources). The *capital* loop runs in months and years: a hotspot that keeps returning → a storm-drain project →
+funded, tendered and built → a new asset → fewer waterlogged hours after the monsoon. Both read the same data and twin.
+
+## What exists, and what is missing
+
+Every stage has installable components:
 
 | Stage | Built (examples) |
 |---|---|
-| Sense | ~50 data drivers (roads, drains, water, buildings, terrain, land cover, population, weather, heat, air, fire, utilities, property, complaints); `geo.*`, `infra.*`, `env.*` types |
-| Understand | City Explorer (layer catalogue), Lucknow 3D, City Scan and city-intelligence, ward H3 map |
-| Find gaps | flood-risk, heat-hotspot, PM2.5 models, water hotspots, tax-gap, welfare-gap and deprivation engines; quality of life (ADR-0142); City Plan and Cost consoles for the long term |
-| Decide | the decision service, decision router and assurance; AI flags decided by people |
-| Plan | Proposal Console and proposal drafter (ADR-0071); Project Console and project engine (outcome → output → milestones → deliverables → outlay; approval as a decision that commits the budget) |
-| Fund | Finance Console and finance engine (accounts, budgets, double-entry journal, availability check, reports); fund-flow engine (approved → … → expended; advances); Funder Console and funding engine (ADR-0072); Resource Tracking |
-| Execute | public-expenditure works (`works.sanction`, tender, agreement, bill of quantities, measurement bill, quality test, completion, payment); payroll apportioned to projects; Tasks; field reports |
-| Serve | each organisation's website, assistant and Service Studio services |
-| Measure | effectiveness engine, results ledger and Results Console, Public Expenditure Dashboard, Service Intelligence |
+| Sense and check | ~50 data drivers (roads, drains, water, buildings, terrain, land cover, population, weather, heat, air, fire, utilities, property, complaints); `prov` and confidence on records (ADR-0041); coverage-qa, the trust-layer engine (ADR-0060) |
+| Interpolate | station-interpolation; cell-indexer (cells from points); ward H3 map |
+| Predict | flood-risk; weather-forecast per cell; the PM2.5 model (ADR-0073); crowd-flow and crush-risk |
+| Find hotspots | hotspot-detection, heat-hotspot, water-hotspots, tax-gap and welfare-gap engines, quality of life (ADR-0142); City Plan and Cost consoles for the long term |
+| Infer and recommend | flood-advisor (ADR-0063), air-diagnosis and PM2.5 apportionment, city-intelligence, evidence-gap recommender ("find out more"), flood-crowd and crowd-flow coordinators, welfare prioritisation; decision service, router and assurance |
+| Plan and fund | Proposal Console and drafter (ADR-0071); Project Console and engine; Finance Console and engine; fund-flow engine; Funder Console and funding engine (ADR-0072); Resource Tracking |
+| Execute | public-expenditure works (sanction, tender, agreement, bill of quantities, measurement bill, quality test, completion, payment); Tasks; field reports; waste collector; transit actuator (a machine actor) |
+| Assets | works linked to `geo.road` and `geo.road_segment` only |
+| Serve | each organisation's website, assistant and services; water and waste consoles |
+| Measure | effectiveness engine, results ledger and Results Console, Public Expenditure Dashboard, Service Intelligence, the PM2.5 model's evaluation |
 
-What is missing is the chain between them:
+Missing:
 
-1. **A gap cannot start a proposal.** Proposals start from welfare priorities only; a flood hotspot, a ward deficit or a
-   quality-of-life gap cannot be cited as the evidence for a proposal.
-2. **Projects and works are separate models.** `project.project` (planning, budget, results) and `works.work_order`
-   (sanction, tender, contract, bills) do not refer to each other, so a project cannot show its tenders and bills, and
-   a bill cannot charge the project's budget.
-3. **There is no register of physical assets.** A completed work does not create or update a road segment, drain or
-   building as an asset with a condition, an owner and a maintenance schedule; the twin does not change when work is
-   finished.
-4. **Service requests do not land on assets.** A pothole or blocked-drain complaint is not tied to the asset, so its
-   history does not feed maintenance or the next round of gap finding.
-5. **Outcomes are not checked against the gap.** Effectiveness and results are measured, but not against the gap that
-   justified the project.
-6. **Built for one place.** Works, funding and plan components were built for single pilots (Janaagraha, HUDD and
-   MoHUA, Lucknow) and before the current rules (officer authority per step, organisation roles, Tasks, organisation
-   keys); several are administrator-only.
+1. **Quality is not uniform.** Provenance and confidence are carried by many records but not all; freshness is checked
+   by a few drivers, not as a rule; downstream stages do not refuse or flag stale or low-confidence inputs.
+2. **Uncertainty does not travel.** Interpolations and predictions do not all carry their uncertainty into hotspots
+   and recommendations, so a recommendation cannot say how sure it is.
+3. **Predictions are not checked against what happened.** Only the PM2.5 model is evaluated; flood and heat
+   predictions are not scored after the event.
+4. **A hotspot cannot start a proposal**; proposals start from welfare priorities only.
+5. **Projects and works are separate models** (`project.project` and `works.work_order` do not refer to each other).
+6. **No register of assets, fixed or movable.** Nothing records a drain's condition, or where the ward's pumps are now.
+7. **Recommendations cannot become dispatches.** "Move four pumps to ward 12" has no path to a task for the crew that
+   moves them, or to the pumps' new location.
+8. **Service requests do not land on assets**, and outcomes are not checked against the hotspot that started the work.
+9. **Built for one place, before the current rules.** Works, funding, plan and flood components were built for single
+   pilots (Janaagraha, HUDD and MoHUA, Lucknow, Nashik) and before officer authority per step, organisation roles,
+   Tasks and organisation keys; several are administrator-only.
 
 ## Decision
 
-1. **The loop is a chain of governed references between existing types,** not a new system. Every link is a field on a
-   record, written by the step that creates it, so each project, payment and asset can be traced back to the gap and
-   decision that justified it, and forward to its outcome.
+1. **Quality is part of every record, and checked at every stage.** Every sensed or derived record carries `prov`
+   (source, method, inputs), `confidence`, and freshness (`observed_at`, and the source's expected interval). Each
+   stage declares the quality it needs; inputs below it are flagged on the output, not silently used. The data
+   catalogue shows, per source, how fresh and how complete it is.
 
-   ```
-   gap (evidence) ──cited by──▶ proposal ──approved (decision)──▶ project ──owns──▶ works (sanction, tender,
-   contract, bills) ──charge──▶ budget (ledger) ; works ──completion──▶ asset ──serves──▶ service requests
-   asset ──updates──▶ twin layer ; project ──measured by──▶ outcome ──checked against──▶ gap
-   ```
+2. **Derived layers carry uncertainty.** Interpolations and predictions are records with the method, the inputs, a
+   valid time and horizon, and an uncertainty (an interval or a spread, as ADR-0070 sets out). Hotspots and
+   recommendations carry it forward, so every recommendation states how sure it is and what it rests on.
 
-2. **A gap is a record.** `planning.gap`: what is lacking, where (ward, cell or asset), horizon (*short*: operations,
-   days to weeks; *medium*: the annual plan; *long*: the master plan), severity, the indicator and its value, the evidence
-   records and the engine that found it (with `prov` and confidence, ADR-0041). Gap-finding engines write gaps as
-   recommendations; a person accepts, merges or dismisses them (ADR-0029). The horizon decides where a gap goes next:
-   short → a task or service request; medium → a proposal in the annual plan; long → the master plan (City Plan Console).
+3. **Predictions are scored.** When the predicted time passes, the platform compares prediction with observation and
+   records the skill per model, place and horizon. Recommendations from a model with poor skill say so.
 
-3. **Proposals cite gaps.** `project.proposal` gains `addresses: [planning.gap]` and the expected change in the gap's
-   indicator. The proposal drafter can start from any accepted gap, not only from welfare priorities.
+4. **A hotspot is a record.** `planning.hotspot`: what, where (cell, ward or asset), *current* or *predicted* (with its
+   valid time), horizon (*operational*, *annual plan*, *master plan*), severity, the indicator and its value, the
+   evidence and the engine that found it. Engines write hotspots as recommendations; a person accepts, merges or
+   dismisses them. The horizon decides the path: operational → a dispatch or task; annual plan → a proposal; master
+   plan → City Plan.
 
-4. **A project owns its works.** `works.sanction` and `works.work_order` gain `project`; every measurement bill and
-   payment charges the project's budget through the finance engine (`finance.post`), so plan against actual, fund flow
-   and the works register are one set of figures. Tender and contract stay as they are (procurement and works domains).
+5. **Recommendations become decisions, and decisions become work.** A recommendation names the hotspot, the action, the
+   expected effect and its confidence. A person decides through the decision service. An approved operational
+   recommendation becomes a **dispatch**: tasks for the crews, and the movement of the resources it names. An approved
+   capital recommendation becomes a proposal that cites the hotspot (ADR-0071).
 
-5. **Physical assets, with condition and maintenance.** A new `asset` domain for physical assets (distinct from today's
-   `asset.*` model files, which are renamed `model.*`):
-   - `asset.item`: a road segment, drain, culvert, streetlight, building, park, water main; its class, location and
-     geometry, owner unit, the twin feature it corresponds to (`geo.road_segment`, `geo.hydro_feature` …), value,
-     design life, and the works that built or last changed it;
-   - `asset.condition`: an inspection (rating, defects, photos, inspector);
-   - `asset.maintenance_plan` and `asset.maintenance`: what is due, when, and what was done (a task, or a works order
-     for larger repairs).
-   A work's completion (`works.completion`, after its quality tests) creates or updates the asset and refreshes the twin
-   layer that shows it.
+6. **A project owns its works.** `works.sanction` and `works.work_order` gain `project`; every bill and payment charges
+   the project's budget through the finance engine (`finance.post`), so plan against actual, fund flow and the works
+   register are one set of figures.
 
-6. **Service requests land on assets.** A service (Service Studio) may declare an *asset question* ("which drain?"),
-   answered from the map or the assistant. The request is linked to the asset; repeated requests raise its maintenance
-   priority and can become a gap.
+7. **Assets, fixed and movable.** A new `asset` domain (today's `asset.*` model files are renamed `model.*`):
+   - `asset.item`: fixed assets (road segment, drain, culvert, streetlight, building, park, water main) and movable
+     ones (pump, tanker, vehicle, generator, barrier), with class, owner unit, capacity, value, design life, and the
+     twin feature it corresponds to;
+   - `asset.location`: where a movable asset is, over time (a time series, ADR-0154), and its status (available,
+     deployed, under repair);
+   - `asset.condition`, `asset.maintenance_plan` and `asset.maintenance`: inspections, what is due, what was done.
+   Completing a work creates or updates the fixed asset; completing a dispatch records the movable asset's new place.
+   Both refresh the twin.
 
-7. **Outcomes close the loop.** On evaluation, a project records the measured change in each gap it addressed, read from
-   the same indicator; the gap is marked *closed*, *reduced* or *unchanged*. The effectiveness engine and Results
-   Console report against gaps.
+8. **Serving is what the asset does.** An asset's operation is recorded against the hotspot it was sent to (the pump
+   ran 6 hours at ward 12; the water level fell). A service (Service Studio) may ask "which drain?", so a request
+   lands on the asset; repeated requests raise its maintenance priority and can become a hotspot.
 
-8. **One installable solution, generic, on the current rules.** The planning, works, finance and asset components are
-   assembled into **City Works and Finance**, a certified solution any organisation installs from the Marketplace. No
-   city, agency or portal is built in (config only, as the procurement driver already is); its steps run under
-   officers' own roles (urban roles such as junior engineer, assistant engineer, accounts officer, commissioner), as
-   Tasks with pick up; consequential acts (sanction, award, payment, completion) are signed by the acting officer; and
-   no screen is administrator-only except configuration. **Org Foundation: Basic ERP** remains the organisation's own
-   finance, HR and payroll; City Works and Finance uses the same ledger.
+9. **Measure closes both loops.** Each dispatch and project records the change in its hotspot's indicator (*closed*,
+   *reduced*, *unchanged*), and the prediction behind it is scored (decision 3). The effectiveness engine and the
+   Results Console report against hotspots.
 
-9. **AI proposes along the whole loop; people decide.** Engines find gaps, draft proposals, flag tenders and bills, and
-   predict maintenance; every transition (accept a gap, approve a proposal, award, pay, complete) is a person's recorded
-   decision.
+10. **Generic, installable, on the current rules.** The components are assembled into certified solutions any
+    organisation installs from the Marketplace without code: **City Intelligence** (stages 1–5: quality checks,
+    interpolation, prediction, hotspots, recommendations, for a chosen set of hazards and indicators), **City
+    Operations** (dispatch, movable assets, crews — the operational loop) and **City Works and Finance** (proposal,
+    project, works, ledger, fixed assets — the capital loop). No city, agency or portal is built in (configuration
+    only); steps run under officers' own roles, as Tasks with pick up; consequential acts (approving a dispatch,
+    sanction, award, payment, completion) are signed by the acting officer; nothing but configuration is
+    administrator-only. **Org Foundation: Basic ERP** stays the organisation's own finance, HR and payroll, on the
+    same ledger.
 
-10. **Across organisations.** A gap, proposal or project may be shared up the jurisdiction (ward → city → state →
-    ministry) for funding, as ADR-0072 sets out; a funder sees the project, its works and its outcome against the gap,
-    not the organisation's other records.
+11. **AI proposes along the whole loop; people decide.** Engines check, fill in, predict, find hotspots and recommend;
+    every transition that commits people, money or assets is a person's recorded decision.
+
+12. **Across organisations.** Hotspots, recommendations and projects may be shared up the jurisdiction for funding
+    (ADR-0072), and resources across neighbouring organisations (a city borrowing a district's pumps) under a mandate
+    (ADR-0147); a partner sees the hotspot, the request and the outcome, not the organisation's other records.
 
 ## Build
 
 | Stage | What |
 |---|---|
-| 1 | `planning.gap` type; two gap engines (flood-risk, quality of life) write gaps; a Gaps view (map and list) to accept or dismiss them; proposal drafter starts from a gap |
-| 2 | `project` ↔ `works` links; bills and payments post to the project's budget; plan vs actual from one ledger |
-| 3 | `asset` domain; completion creates or updates the asset; a twin layer of assets with condition |
-| 4 | asset questions in Service Studio; requests on assets; maintenance plans and tasks |
-| 5 | outcome against gap on evaluation; Results Console by gap |
-| 6 | City Works and Finance as one certified solution, generic, officer roles, Tasks; installed and run in a new organisation with no code |
+| 1 | Quality rule: freshness on every source; stages flag stale or low-confidence inputs; the catalogue's quality view |
+| 2 | `planning.hotspot` from flood-risk and quality of life, current and predicted, with uncertainty; a Hotspots view (map and list) to accept or dismiss |
+| 3 | The operational loop: movable assets and their locations; a recommendation approved as a dispatch → Tasks → new locations; outcome recorded; prediction scored |
+| 4 | The capital loop: proposal from a hotspot; `project` ↔ `works`; bills on the project budget; fixed assets on completion |
+| 5 | Requests on assets; maintenance plans; outcome against hotspot on evaluation |
+| 6 | The three solutions, generic, officer roles, Tasks; installed and run in a new organisation with no code |
 
-## Worked example (the acceptance path)
+## Worked examples (the acceptance paths)
 
-A flood-risk engine finds that ward 12 floods after 40 mm of rain (a *medium* gap). The engineer accepts it and the
-drafter proposes a 600 m storm drain, citing the gap and the expected cut in flooded hours. The commissioner approves
-it; the budget is committed. A tender, contract and bills follow, each charging the project. On completion and quality
-tests, the drain becomes an asset, the flood layer is recomputed, and residents can report the drain by picking it on
-the map. After the next monsoon the evaluation records flooded hours against the gap: *reduced*.
+**Operational (hours).** At 2 pm the forecast gives 60 mm tonight. Rain-gauge gaps are filled by interpolation; the
+flood model predicts waterlogging in three cells of ward 12 by 10 pm (confidence 0.7). A hotspot is raised; the
+advisor recommends moving four pumps from the depot, which the map shows are available. The duty officer approves;
+crews pick up the tasks; by 7 pm the pumps are recorded at their new places. Overnight they run; waterlogging lasts
+2 hours instead of the 6 predicted without them; the prediction's error is recorded.
+
+**Capital (years).** The same cells are hotspots after most heavy rain. The engineer accepts the hotspot for the
+annual plan; the drafter proposes a 600 m storm drain, citing it; the commissioner approves; tender, contract and
+bills follow, each charging the project. On completion and quality tests the drain becomes an asset and the flood
+model's inputs change; after the next monsoon the evaluation records the hotspot as *reduced*.
 
 ## Acceptance tests
 
-- An accepted gap starts a proposal that cites it; the approved project shows the gap.
-- A measurement bill on a project's works reduces the project's available budget and appears in plan vs actual.
-- Completing a work creates the asset with its location and the works that built it; the twin shows it.
-- A blocked-drain request names the asset; three requests in a month raise its maintenance priority.
-- The evaluation records the change in the gap's indicator, and the gap's status follows.
-- A new organisation installs City Works and Finance and runs the worked example without code, with each step done by
-  a posted officer.
+- A stale rain-gauge feed is flagged on the flood prediction that used it.
+- A prediction carries its uncertainty; the recommendation built on it states its confidence.
+- After the predicted time, the prediction is scored against observation.
+- An approved dispatch creates crew tasks; completing them records the pumps' new locations on the map.
+- An accepted hotspot starts a proposal that cites it; a bill on its project reduces the project's available budget.
+- Completing a work creates the asset; a request names the asset; three in a month raise its maintenance priority.
+- Each dispatch and project records the change in its hotspot; the hotspot's status follows.
+- A new organisation installs the solutions and runs both worked examples without code, each step by a posted officer.
 
 ## Open questions
 
-1. Valuation and depreciation of assets (accounting standards for local bodies) and their place in the ledger.
-2. Which asset classes come first (roads and drains, then lights, buildings, parks, water and sewer).
-3. Contractors as network participants (signed bills, their own wallets for payment receipts).
-4. How long-term gaps are kept consistent with the statutory master plan.
+1. Valuation and depreciation of fixed assets (accounting standards for local bodies) and their place in the ledger.
+2. Live tracking of movable assets (GPS devices, or crews reporting) and its privacy for the crews.
+3. Standing rules for the operational loop: which dispatches may be approved in advance, within what limits.
+4. Contractors as network participants (signed bills, payment receipts).
+5. Keeping master-plan hotspots consistent with the statutory master plan.
