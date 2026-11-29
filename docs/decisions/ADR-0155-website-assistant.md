@@ -1,7 +1,7 @@
 # ADR-0155 — The website assistant: help people find, understand and apply for an organisation's services
 
 **Status:** Proposed
-**Date:** 2026-11-29
+**Date:** 2026-11-29 (stage 3 scope noted the same day)
 **Related:** ADR-0029 (the AI proposes, a person confirms), ADR-0067 (service offerings), ADR-0079 (metering),
 ADR-0111 L4 (the converse engine and the website "Ask" widget — the channel-agnostic public assistant),
 ADR-0139 amendment (services belong to their organisation; applying on its own site), ADR-0151 / ADR-0152 (roles,
@@ -68,7 +68,7 @@ material and cites it. For applying to a service it falls short:
 |---|---|
 | 1 | Converse engine 0.2.0: per-service questions, documents, steps, time and fee rules; the right apply link; conversation memory; the rules above. Host: richer material, the site link, limits, on/off. Widget: memory, English/हिन्दी, an honest note. Settings: *Website assistant*. |
 | 2 | Form help for signed-in members: draft filling into the organisation's apply form, checks before submit, voice. |
-| 3 | Application status for members; enquiries to a role's Task Inbox; a staff view of what the assistant answered. |
+| 3 | Application status for members; enquiries to a role's Task Inbox (the role holding the application's current step, else the organisation's administrators), written under the organisation's intake permission. A staff view of what the assistant answered waits for open question 2 (how long conversations are kept and who may see them): until then no conversation is stored. |
 
 ## What changes on the current build
 
