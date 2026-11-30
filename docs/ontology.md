@@ -82,6 +82,67 @@ Governance    changes institutional reality
 Interaction   connects institutions to participants
 ```
 
+## 1.1 The architecture layers (how the platform is built and explained)
+
+The five layers above describe **semantic ownership**: which layer owns which kind of meaning. A second view describes
+**how the platform is built and how it is explained to an organisation**: seven layers, two bands that cross them,
+two foundations under everything, and four use cases on top. It is the canonical architecture view; the other models
+in the repository (the repo stack in `README.md`, the runtime view in `docs/architecture/AIRAWAT-PROTOCOL-STACK.md`
+§5, the runtime rings, ADR-0119's planes) are specialist views of parts of it.
+
+```text
+                 USE CASES   Serve · Work · Decide · Coordinate
+ ┌───────────────────────────────────────────────────────────────┐ ┌───────────┐ ┌──────────────┐
+ │ 7 Access        websites · assistant · voice · desktop · Tasks│ │           │ │              │
+ │                 · embed SDK · APIs                            │ │           │ │              │
+ │ 4 Intelligence  sense+check → interpolate → predict →         │ │ NETWORK   │ │ COMPONENTS   │
+ │   and action    hotspots → recommend → decide → plan, fund →  │ │ band      │ │ AND          │
+ │                 execute → assets → serve → measure            │ │           │ │ MARKETPLACE  │
+ │ 3 Platform      kernel checks · identity · broker · app host ·│ │ meaning,  │ │ band         │
+ │                 scheduler · model gateway · events · cases    │ │ trust,    │ │              │
+ │ 2 Data          governed records · history · provenance,      │ │ exchange  │ │ what fills   │
+ │                 confidence, freshness · stores by workload    │ │ between   │ │ the layers,  │
+ │ 1 Infrastructure compute · Postgres · Vault · networking      │ │ orgs      │ │ from whom    │
+ └───────────────────────────────────────────────────────────────┘ └───────────┘ └──────────────┘
+                 FOUNDATIONS   Zero Trust · AI for every organisation, without code
+```
+
+| # | Layer | Holds | Semantic layer(s) |
+|---|---|---|---|
+| 1 | **Infrastructure** | Compute, storage and the stores for each kind of data (ADR-0154), Vault, networking; run by an operator | — (beneath L2) |
+| 2 | **Data** | Governed records in the registry — append-only, bitemporal, attributed; `prov`, confidence and freshness on every sensed or derived record (ADR-0041, ADR-0157); time series, spatial data, documents; the data an organisation declares public (ADR-0156) | L2 (the registry), meaning from L1 |
+| 3 | **Platform** | The kernel's authentication, scoping and validation; identity; the broker; the app host, scheduler, model gateway and event relay; cases, workflows and Tasks | L2 |
+| 4 | **Intelligence and action** | The city loop (ADR-0157): sense and check, interpolate, predict, find hotspots, recommend (L3) → decide (L4) → plan and fund, execute, build, improve or move assets, serve → measure; operational (hours) and capital (years) speeds | L3, L4, and work |
+| 5 | **Network** *(band)* | Interoperability between organisations: the commons, the governed vocabulary of record types and roles, the directory and keys, participants and network roles, participation credentials, listings, mandates, custodians and wallets (ADR-0138 to ADR-0149) | L1 (meaning and trust), L5 (exchange) |
+| 6 | **Components and Marketplace** *(band)* | Drivers, engines, models, apps, skills and solutions; the studios that build them without code; publishers, certifiers and marketplaces (ADR-0150) | the README's *Ecosystem* |
+| 7 | **Access** | Each organisation's website and member sign-up, the assistant and voice (ADR-0155), the desktop and apps, Tasks, the embed SDK and APIs; later WhatsApp and assisted counters | L5 |
+
+**Why two layers are drawn as bands.** The *Network* is beneath the data (the vocabulary gives records their meaning)
+and beside access (participation and exchange with other organisations) at once; it is what makes every layer work
+*across* organisations. *Components and Marketplace* fill several layers — drivers feed data, engines run the loop,
+apps are access — and say where each piece comes from and who vouches for it.
+
+**Foundations, under every layer.** *Zero Trust*: every person and component is identified; every request is
+authenticated and scoped to its organisation; no shared logins; consequential acts are signed and recorded; keys stay
+in a vault. *AI for every organisation, without code*: templates, plain-language studios, the website assistant, form
+help and analysis, on models hosted by the platform; the AI proposes and people decide.
+
+**Use cases, on top.** *Serve* (unified service delivery), *Work* (the unified execution workbench), *Decide*
+(decision intelligence) and *Coordinate* (trusted ecosystems). Each uses every layer: Serve leans on Access and the
+loop's *serve*; Work on Platform (Tasks) and the loop's *execute*; Decide on the loop's first half; Coordinate on the
+Network band.
+
+**How the other views map.**
+
+| View | Its terms | In this view |
+|---|---|---|
+| Semantic layers (§1) | L1 Network · L2 Platform · L3 Intelligence · L4 Governance · L5 Interaction | as the right-hand column above |
+| Repo stack (`README.md`) | Standard · Kernel · Network · Seam · Ecosystem · Distributions | Standard and Kernel = layers 2–3; Network = the band; Seam and Ecosystem = the components band; a distribution = a set of solutions |
+| Runtime view (protocol-stack note §5) | Infrastructure · Kernel · AirawatOS · Network/Domain · Experience | layers 1, 2–3, 3–4, the band, 7 |
+| Runtime rings | Kernel · Trust ring · Runtimes · Components | layers 2–3 (kernel, runtimes), the network band (trust ring), the components band |
+| ADR-0119 planes | Trust · Knowledge · Governance · Exchange | the network band's four concerns |
+
+
 ---
 
 # 2. The Two Constitutional Guarantees

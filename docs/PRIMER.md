@@ -1,8 +1,9 @@
 # Airawat in plain words
 
-**A shared, trusted space where public agencies work together — and residents are served as one.**
+**A shared, trusted space where public agencies serve, work, decide and coordinate as one — safe by design, and with AI
+any office can use, with no programmers needed.**
 
-*Draft v0.4 · November 2026 · For officials, partners, policymakers and anyone new to Airawat.
+*Draft v0.5 · 30 November 2026 · For officials, partners, policymakers and anyone new to Airawat.
 Engineers: see [Airawat for engineers](AIRAWAT-FOR-ENGINEERS.md).*
 
 ---
@@ -35,6 +36,55 @@ Today, agencies coordinate by phone calls and spreadsheets, and residents carry 
 
 Airawat creates **shared, trusted spaces** where agencies can work together — without any agency giving up
 its own systems or control of its own data.
+
+---
+
+## What Airawat helps with
+
+Airawat helps public institutions **serve, work, decide and coordinate as one**:
+
+| | For | In plain words |
+|---|---|---|
+| **Serve** | residents and businesses | One front door to every office's services. Apply, track your application, get your certificate — with an assistant that explains each service and helps fill the form, in your language, by voice. |
+| **Work** | officers and staff | One place for all of an officer's work, whichever office it came from. Each application goes to the right person; every action is taken in that officer's own name. |
+| **Decide** | leaders | The full picture, from the work itself and from data about the city: where things are delayed, where problems are building up, what is working. AI suggests; a named person decides, and the reasons are kept. |
+| **Coordinate** | many organisations together | Departments, companies and NGOs working in a shared space under agreed rules — each keeping its own systems and data. |
+
+Two things hold all of this up:
+
+- **Trust nobody by default.** Every person and every piece of software has to prove who it is, every time, and can
+  only do what it has been allowed to do. No shared logins. Every important action is signed and kept on record.
+  Personal data never goes to an outside AI service.
+- **AI for every organisation, with no programmers needed.** A small town office or an NGO with no IT staff can set
+  up an online service from a ready-made template, give its website an assistant that answers residents' questions,
+  and get an analysis of how its services are doing — by filling in forms in plain language.
+
+---
+
+## How it fits together
+
+Think of Airawat as a building with five floors, two lifts that run through every floor, and a strong foundation.
+
+```text
+                    SERVE · WORK · DECIDE · COORDINATE
+   +---------------------------------------------------------+  +--------+  +-----------+
+   | 5  DOORS         websites, the assistant, apps, phones  |  | SHARED |  | BUILDING  |
+   | 4  THINKING      see what's happening, predict, find    |  | SPACES |  | BLOCKS    |
+   |    AND ACTING    problems, recommend, decide, act       |  | with   |  | from a    |
+   | 3  MACHINERY     logins, permissions, workflows, tasks  |  | other  |  | shared    |
+   | 2  RECORDS       every entry signed, dated, never erased|  |agencies|  | catalogue |
+   | 1  SERVERS       computers, databases, the key vault    |  |        |  |           |
+   +---------------------------------------------------------+  +--------+  +-----------+
+           FOUNDATION: trust nobody by default · AI for everyone, no code
+```
+
+- The **records** floor is the shared register described below.
+- The **thinking and acting** floor turns data into decisions and decisions into action — the monsoon story below
+  walks through it.
+- The **doors** are how people reach it: each office's own website, the assistant, apps and phones.
+- **Shared spaces** connect agencies with each other, on every floor.
+- **Building blocks** — ready-made tools, maps, models and services — come from a shared catalogue, like an app
+  store. Each one says who made it and who checked it, and an office can install one without programmers.
 
 ---
 
@@ -202,6 +252,31 @@ The same arrangement works in a heatwave: the health department combines tempera
 heat-illness numbers to flag wards at risk; the city opens cooling centres; the water board adds supply.
 Different hazard, same shared space, same rules.
 
+**What the story shows.** The same ten steps run underneath every use of Airawat — from data about the city to a
+better life in it:
+
+```text
+   SENSE and CHECK -> FILL IN GAPS -> PREDICT -> FIND HOTSPOTS -> RECOMMEND, DECIDE
+         ^                                                              |
+         |                                                              v
+      MEASURE  <-  SERVE  <-  BUILD, REPAIR or MOVE  <-  DO THE WORK  <-  PLAN and FUND
+```
+
+- **Sense and check:** rain gauges, drain levels and pump status come in — each reading checked for where it came
+  from, how reliable it is, and how recent.
+- **Fill in gaps:** where there is no gauge, the rain is estimated from the ones nearby.
+- **Predict and find hotspots:** which wards will flood tonight.
+- **Recommend and decide:** move four pumps to ward 12; the duty officer agrees.
+- **Do the work, move what can be moved:** crews move the pumps.
+- **Serve:** the pumps drain the water.
+- **Measure:** the water was gone in two hours, not six — and the prediction is checked against what really
+  happened, so the next one is better.
+
+That is the **fast loop**, in hours. There is also a **slow loop**, in years: the same streets flood every
+monsoon, so a new storm drain is planned, funded, built and handed over — and the next monsoon shows fewer flooded
+hours. Both loops use the same data.
+
+
 ---
 
 ## Meera moves to a new city
@@ -252,6 +327,11 @@ AI models can help, under clear rules:
 - **Agencies choose approved AI providers** — for example, ones hosted in India.
 - **A good tool can travel.** One city's flood early-warning kit can be checked and offered to other cities,
   so good work spreads.
+- **Data is checked before it is trusted.** Every reading says where it came from, how reliable it is and how old;
+  old or doubtful data is flagged, not silently used.
+- **Predictions are checked afterwards** against what really happened, so everyone can see how good a model is.
+- **No programmers needed.** Offices set up services, websites and assistants by filling in forms in plain
+  language; the AI runs on the platform, so nothing has to be bought or connected.
 
 ---
 
@@ -277,11 +357,18 @@ This describes where Airawat is heading. Honestly, today:
 - **Working:** the shared register, with full history and signatures; bringing data in from sensors and
   systems; risk maps and dashboards; shared spaces for agencies with written permissions (on the development
   system); a test suite that checks the system against its own rules.
+- **Working on the development system (since November 2026):** an organisation can register itself from the home
+  page; offices build online services in plain language and list them on their own website; residents sign up and
+  apply, with an assistant that answers questions and helps fill the form; each application goes step by step to
+  the right officer, who picks it up and approves it in their own name; a dashboard shows how each service is doing,
+  with AI analysis; tools are installed from a shared catalogue.
 - **Partly working:** services across agencies; certificates and document lockers; residents' permissions
   (designed, not yet applied everywhere); the connection kit for organisations with their own systems.
 - **Designed, not yet built:** members joining a shared space from their own copy of Airawat; resident
   accounts with their own addresses; records that follow residents between cities; budget tracking for
-  relief and subsidies; erasure of personal data.
+  relief and subsidies; erasure of personal data; joining up the ten steps into one loop — so a predicted
+  hotspot becomes a decision, a dispatch or a funded project, and a finished drain or a moved pump shows up on
+  the map (ADR-0157); a register of the city's assets, fixed and movable.
 - **The live system** runs an older version; the improved version will be released in careful stages.
 
 ---
@@ -291,5 +378,5 @@ This describes where Airawat is heading. Honestly, today:
 | If you want… | Read |
 |---|---|
 | What a word means | [Glossary](specs/GLOSSARY.md) |
-| How it's built | [Airawat for engineers](AIRAWAT-FOR-ENGINEERS.md) |
+| How it's built | [Airawat for engineers](AIRAWAT-FOR-ENGINEERS.md) · [Introducing AirawatOS](introduction-to-airawat.md) · [the architecture layers](ontology.md) (§1.1) |
 | The exact rules | [Specifications](specs/README.md) |
