@@ -50,6 +50,7 @@ This is the **go-forward decision record**. It lives alongside the reference imp
 | 0155 | [The website assistant: help people find, understand and apply for an organisation's services](ADR-0155-website-assistant.md) | Proposed |
 | 0156 | [Declared public data, enforced by the kernel](ADR-0156-declared-public-data.md) | Proposed |
 | 0157 | [The city loop: from checked data, to predicted hotspots, to decisions, to assets that act, to measured outcomes](ADR-0157-the-city-loop.md) | Proposed |
+| 0158 | [Environments and promotion: development → staging → production](ADR-0158-environments-and-promotion.md) | Proposed |
 
 ## Migration backlog — legacy AirOS ADRs to rewrite for AirawatOS
 

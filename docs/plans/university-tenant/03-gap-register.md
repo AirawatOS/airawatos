@@ -50,12 +50,14 @@ noted. **Test evidence:** filled in when the enhancement ships.
 | G-28 | PC | Model usage, latency, cost; per-case trace → stdout only | Durable `metering.usage` from the gateway/runtime (ADR-0079 slice 1) linked to case/run; case trace view | All AI processes; observability §17 | All tenants | 3 |
 | G-29 | PC | Retention policy for audit, receipts, run logs | Configurable retention per record class (tenant profile) with legal-hold | Governance (policy: data retention) | All tenants | 8 |
 
+| G-30 | PC | Development → staging → production → only `development` vs `production` exist; an approved listing is installable by every production tenant at once; no staging evidence or promotion | ADR-0158: `staging` environment with production rules; linked environments per organisation; candidate listings; `platform.test_report`; promotion as a signed decision in the production organisation; kernel install gate | All 60 (every release) | Every organisation with a release process | 1 (E1–E2), 3c (E3), with G-27 (E4) |
+
 ## Tenant configuration and data (not platform gaps)
 
 | ID | Type | Item | When |
 |---|---|---|---|
-| T-01 | TC | `education` domain + owner (standards body), then ~25–35 education record types via schema requests | 1–2 |
-| T-02 | TC | 13 org units, 23 roles (organisation roles, `acts_as` shared roles where they exist), ~25 users, postings | 1 |
+| T-01 | TC | `education` domain (owner: standards body) + shared `education.*` roles, then ~25–35 education record types via schema requests — identical in all three environments | 1–2 |
+| T-02 | TC | 13 org units, 23 org roles acting as `education.*` shared roles, ~25 users, postings — in `university-dev`, `university-staging`, `university`; Settings → AI = Gemma in each | 1 |
 | T-03 | TC | 14 institutional policy sets as `org.policy` / `policy_rule` / rulesets | 2–3 |
 | T-04 | DD | Synthetic records (students, staff, courses, budgets, POs, invoices …) for the ten simulated systems | 2 |
 | T-05 | DD | Ten knowledge collections of synthetic documents (some bilingual), invoice and credential document sets with expected outputs | 2 |
