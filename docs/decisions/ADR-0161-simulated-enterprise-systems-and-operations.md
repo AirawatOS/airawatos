@@ -1,6 +1,6 @@
 # ADR-0161 — Simulated enterprise systems and governed operations
 
-**Status:** Accepted (owner, 2026-12-03). S1 done 2026-12-03: `sim-systems` on staging with the Student Information System (airawatos `feat/sim-systems`). S2 done 2026-12-04: `record-sync` 0.1.0 copies the SIS into `education.*` records in university-staging (PQ-210); reads limited by role (G-37 closed, K-ra + patch 123). Next: S3.
+**Status:** Accepted (owner, 2026-12-03). S1 done 2026-12-03: `sim-systems` on staging with the Student Information System (airawatos `feat/sim-systems`). S2 done 2026-12-04: `record-sync` 0.1.0 copies the SIS into `education.*` records in university-staging (PQ-210); reads limited by role (G-37 closed, K-ra + patch 123). S3 done 2026-12-04: broker K-op + secrets S-op, `integration.operation_request`, `operation-runner` 0.1.0; verified in university-staging (PQ-213, PQ-214). Next: S4.
 **Related:** university gaps G-09, G-10, G-11, G-12 (`docs/plans/university-tenant/03-gap-register.md`); ADR-0108 (verb
 naming), data-connectors (`data.read@0.1.0`, warm connectors, `rest-connector`), broker `/v1/fetch` (egress, Vault).
 
@@ -49,7 +49,7 @@ business operations with replaceable adapters (G-12), and **systems to talk to**
 | Seed | ~300 synthetic students across the university's faculties (from its organisation units), English + Arabic names, courses and a semester of grades/attendance; includes the 3 synthetic student members |
 | Faults (default off) | latency 50–300 ms; configurable error rate, timeouts, partial pages, duplicate events |
 
-## S3 design (proposed 2026-12-04, for owner approval)
+## S3 design (approved by the owner 2026-12-04; built and verified)
 
 **What the code showed.** The broker's egress (`/v1/fetch` → secrets service) builds the outbound request itself:
 only User-Agent, Content-Type and the injected key are sent, so a component's `Idempotency-Key` never reaches the
