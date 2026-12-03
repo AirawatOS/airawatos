@@ -32,12 +32,13 @@ manual; finance staff see the procurement manual; auditors see everything; visit
 2. **Audience.** A collection's `audience` is a list of:
    - `public`: anyone, including visitors of the organisation's site;
    - `members:<member role>`: the organisation's members holding that member role (for example `members:student`);
+   - `staff`: every staff account of the organisation;
    - a role: an organisation role (`university.registrar`) or a shared role (`education.faculty-member`), held through
      the reader's effective roles (identity roles, scoped role grants, and the shared role each organisation role
      acts as).
 
-   An **empty audience means all staff of the organisation**, which is today's behaviour, so existing
-   organisations see no change.
+   An **empty audience means `staff`**, which is today's behaviour, so existing organisations see no change.
+   Audiences combine: `["members:student", "staff"]` is students and every staff member.
 
 3. **The kernel enforces it.** For record types marked `x-access: collection` (the three knowledge types), a read
    returns a record only if the reader's effective roles meet its collection's audience. The kernel computes
