@@ -72,7 +72,7 @@ roles yet (finance has only `finance.programme-manager`), so every shared role b
 | 14 | Finance Approver | `university.finance-approver` | `finance.approver` | `FIN` (limits: G-20) |
 | 15 | Procurement Officer | `university.procurement-officer` | `procurement.officer` | `PROC` |
 | 16 | Procurement Committee Member | `university.procurement-committee-member` | `procurement.committee-member` | tenders (committee) |
-| 17 | HR Officer | `university.hr-officer` | `hr.officer` | `HR` |
+| 17 | HR Officer | `university.hr-officer` | `org.hr-officer` (was `hr.officer`; `hr` is owned by labour, option A 2026-12-03) | `HR` |
 | 18 | Facilities Manager | `university.facilities-manager` | `infra.facilities-manager` | `CAMP` |
 | 19 | IT Administrator | `university.it-administrator` | `infra.it-administrator` | `IT` |
 | 20 | Library Officer | `university.library-officer` | `education.library-officer` | `LIB` |
@@ -85,7 +85,7 @@ roles yet (finance has only `finance.programme-manager`), so every shared role b
   academic-administrator, faculty-member, student, student-services-officer, scholarship-officer,
   research-administrator, research-ethics-member, library-officer.
 - **Other domains (9):** `finance.finance-officer`, `finance.approver`, `procurement.officer`,
-  `procurement.committee-member`, `hr.officer`, `infra.facilities-manager`, `infra.it-administrator`,
+  `procurement.committee-member`, `org.hr-officer` (was `hr.officer`), `infra.facilities-manager`, `infra.it-administrator`,
   `governance.compliance-officer`, `governance.internal-auditor`.
 - The domain owner decides each one. No owner is set for these domains, so the standards body decides (you, as
   steward), in the Task Inbox / Networks → commons.
