@@ -111,6 +111,26 @@ re-estimates everything.
 
 Total ≈ **42–47 working days**. A credible early demo (tenant + Lighthouses 1–3) is reachable at ~day 14.
 
+### 4b. Phase 1 status (2026-12-03): complete
+
+Done in one day, through the full development → staging → production path:
+- **Security first:** S-1 to S-4 fixed (PQ-168, 169, 171).
+- **Environments (ADR-0158):** staging with production rules, development drafts first, linked pipelines, configuration
+  packages sealed by the network and private to the pipeline (rule 3a), certifiers and mandates (ADR-0150 slice 1),
+  certification of configuration packages, an interim certified-only promotion gate (PQ-170, 172–174, 179–180, 183–184).
+- **Tenants:** `university-dev`, `university-staging`, `university`; organisation profile (en/ar, UTC+3, Sun–Thu);
+  Arabic + right-to-left shell; per-language names on organisation records (PQ-175–177).
+- **Organisation:** 22 governed shared roles (`education.*` and others; HR as `org.hr-officer`), 56 units, 22
+  organisation roles, a student member role; 25 staff per environment with scoped authority; 3 synthetic students in
+  staging; 9/9 access checks in staging and production (PQ-181–184).
+- **Kernel/platform fixes found on the way:** validators per schema version (K-sv), administrator roles mappable
+  (patch 104), withdraw a role request (N31).
+
+Carried forward: G-14 (read-only role permissions; interim university-wide scope for audit/compliance), G-31 (labour
+owns all of `hr`), G-32 (member role ↔ `education.student`), G-02 (phone format, brand name), G-03 (member pages and
+app catalogues in Arabic), E3 (promotion as a Task Inbox decision + kernel gate), student isolation from the staff
+desktop (untested), component-solution contributions P1–P2.
+
 ### 4a. Revised after Phase 0 (2026-12-03)
 
 Phase 0 found more generic work than assumed (29 platform/component gaps, two isolation defects). Two changes of
