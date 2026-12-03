@@ -1,6 +1,6 @@
 # ADR-0160 — Runs use the installed version, not the latest certified one
 
-**Status:** Proposed (2026-12-03)
+**Status:** Accepted (owner, 2026-12-03). V0 done (report: docs/plans/university-tenant/06-adr-0160-v0-report.md); V1 in progress.
 **Date:** 2026-12-03
 **Related:** ADR-0051 (point-of-use verification), ADR-0085 (universal delivery), ADR-0090 (certification), ADR-0150
 (components as listings), ADR-0158 (environments and promotion: rule 8, "production installs only what was promoted").

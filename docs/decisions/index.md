@@ -52,7 +52,7 @@ This is the **go-forward decision record**. It lives alongside the reference imp
 | 0157 | [The city loop: from checked data, to predicted hotspots, to decisions, to assets that act, to measured outcomes](ADR-0157-the-city-loop.md) | Proposed |
 | 0158 | [Environments and promotion: development → staging → production](ADR-0158-environments-and-promotion.md) | Accepted |
 | 0159 | [Knowledge collections and audiences: who may read which knowledge](ADR-0159-knowledge-collections-and-audiences.md) | Accepted |
-| 0160 | [Runs use the installed version, not the latest certified one](ADR-0160-runs-use-the-installed-version.md) | Proposed |
+| 0160 | [Runs use the installed version, not the latest certified one](ADR-0160-runs-use-the-installed-version.md) | Accepted |
 
 ## Migration backlog — legacy AirOS ADRs to rewrite for AirawatOS
 
