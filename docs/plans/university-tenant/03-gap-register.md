@@ -77,3 +77,9 @@ noted. **Test evidence:** filled in when the enhancement ships.
 | N-01 | NS | Validated predictive models (retention risk UNI-016) — no real outcome data; synthetic, clearly labelled illustrative only |
 | N-02 | NS | Production enterprise integrations — all ten systems simulated |
 | N-03 | NS | Arabic OCR quality — unverified until G-07 is tested |
+
+### G-37 — Record reads are not limited by role within an organisation
+
+**Found:** 2026-12-04 (ADR-0161 S2). The kernel keeps records inside their organisation, but any staff member can read every record of a type; the `sensitive` label does not restrict reads. Role-limited reads exist only for knowledge documents (ADR-0159 audiences). Student grades, attendance and standing are readable by every university staff member.
+**Fix (proposed, needs owner approval — kernel):** a governed per-organisation access record per record type listing the roles that may read it (e.g. grades: `education.registrar`, `education.academic-advisor`); the kernel filters query/read results by the reader's effective roles (with acts-as), as it already does for knowledge collections. Generic, not education-specific.
+**Status:** open.
