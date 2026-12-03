@@ -1,6 +1,6 @@
 # ADR-0158 — Environments and promotion: development → staging → production
 
-**Status:** Proposed
+**Status:** Accepted (owner, 2026-12-03)
 **Date:** 2026-12-03
 **Related:** ADR-0090 (conformance and certification), ADR-0092 (component configuration), ADR-0104 (lifecycle
 hooks), ADR-0109 (service specification), ADR-0134 (Model Lab), ADR-0139 (services belong to their organisation),
