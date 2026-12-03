@@ -49,6 +49,42 @@ business operations with replaceable adapters (G-12), and **systems to talk to**
 | Seed | ~300 synthetic students across the university's faculties (from its organisation units), English + Arabic names, courses and a semester of grades/attendance; includes the 3 synthetic student members |
 | Faults (default off) | latency 50–300 ms; configurable error rate, timeouts, partial pages, duplicate events |
 
+## S3 design (proposed 2026-12-04, for owner approval)
+
+**What the code showed.** The broker's egress (`/v1/fetch` → secrets service) builds the outbound request itself:
+only User-Agent, Content-Type and the injected key are sent, so a component's `Idempotency-Key` never reaches the
+system (G-10); only rate-limit response headers come back, so `Idempotent-Replayed` / `ETag` / `Location` are lost.
+A component's declared capabilities travel manifest → certificate → store listing → install as a fixed set of
+fields (egress, secrets, config, scopes); a new `operations:` declaration would need certification, network store
+and kernel install changes together — that belongs with the catalogue (S4), not here.
+
+**S3 decision (smallest change that makes writes governed and retry-safe):**
+
+1. **Broker header allow-list (kernel `/v1/fetch` + secrets `/fetch`).** A component may pass `headers`; only
+   `Idempotency-Key`, `If-Match` and `Content-Type` are forwarded (anything else refused). Responses also return
+   `idempotent-replayed`, `etag`, `location`. **Rule enforced at the broker:** a write method (POST/PUT/PATCH/
+   DELETE) to a host the component declares with `writes: true` in its egress must carry an `Idempotency-Key` —
+   otherwise 428, audited. The audit record (`prov.egress`) gains the method and whether a key was sent (never the
+   key's value). GET behaviour is unchanged.
+2. **A governed request queue.** New type `integration.operation_request` — {system, operation, params, body,
+   idempotency_key (= the request id), status: pending → sent → done | failed | rejected, attempts, last_error,
+   response, requested_by, requested_at}. Apps, services and workflows ask for a write by creating a request; they
+   never call the system directly. Access to the type follows G-37 rules (K-ra).
+3. **An `operation-runner` driver** (generic; the SIS's operations as built-in configuration like record-sync's
+   mappings, or MAPPING_JSON): each operation states method + path template, side effect, whether it is idempotent,
+   the retry policy and an error map (409 → rejected "not allowed in the current state", 422 → rejected "invalid
+   request", 428 → failed "missing key", 503/504/timeout → retry). On its schedule it sends pending requests with
+   the request id as the `Idempotency-Key`; it retries only keyed or idempotent operations, up to the policy, and a
+   retry after a timeout cannot apply the change twice (the system replays the first answer). After a successful
+   write it records the system's response on the request; the next record-sync picks up the changed record.
+4. **Tests against the simulator's fault profile:** forced 503 and timeout → retried and applied exactly once
+   (`Idempotent-Replayed` seen); 409 (suspended → graduated) → rejected with the reason; missing key → refused by
+   the broker; duplicate attendance mark → one mark.
+
+**Out of S3:** per-organisation bindings and the operation catalogue (S4); an approval step before a write (a
+service workflow creating the request, per the platform's workflow → case → Task Inbox pattern) is the first
+process to use this, not part of the mechanism.
+
 ## Rollout
 
 | Slice | Work | Est. (days) |
