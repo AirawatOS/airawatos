@@ -112,6 +112,13 @@ class SIS(unittest.TestCase):
         finally:
             del os.environ["SIM_KEY_SIS"]
 
+    def test_10_flat_lists(self):                                      # for a sync: page through each table
+        for path, ent in (("/sis/enrolments", "enrolment"), ("/sis/attendance", "attendance"), ("/sis/grades", "grade"), ("/sis/standings", "standing")):
+            c, b, _ = call("GET", path + "?limit=200")
+            self.assertEqual((c, len(b["items"]) > 0, b["total"]), (200, True, len(app.SYSTEMS["sis"].db[ent])))
+        c, b, _ = call("GET", "/sis/grades?student_id=DU260001&limit=200")
+        self.assertTrue(b["total"] >= 4 and all(x["student_id"] == "DU260001" for x in b["items"]))
+
     def test_09_deterministic_seed(self):
         a = app._seed(app.SYSTEMS["sis"].defn); b = app._seed(app.SYSTEMS["sis"].defn)
         self.assertEqual(a["student"][:5], b["student"][:5])
