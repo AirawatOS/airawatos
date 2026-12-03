@@ -1,0 +1,18 @@
+# sim-systems — simulated enterprise systems (ADR-0161). DEVELOPMENT / STAGING ONLY: synthetic data, never production.
+# Stdlib service on a stock python image with the source bind-mounted (the ref-overrides pattern). In-network as
+# http://sim-systems:8120. Keys come from an env file kept outside the repo (mode 600):
+#   SIM_ADMIN_KEY=…   (fault settings / reset)      SIM_KEY_SIS=…   (the SIS API key; the connector's secret in Vault)
+  sim-systems:
+    image: python:3.12-slim
+    container_name: airawat-sim-systems
+    restart: unless-stopped
+    working_dir: /app
+    command: ["python","/app/app.py"]
+    environment:
+      PORT: "8120"
+      DATA_DIR: "/data"
+    env_file: [/home/ec2-user/airawatos/.secrets/sim-systems.env]
+    volumes:
+      - /home/ec2-user/airawatos/services/sim-systems/app.py:/app/app.py:ro
+      - /home/ec2-user/airawatos/services/sim-systems/systems:/app/systems:ro
+      - sim-systems-data:/data

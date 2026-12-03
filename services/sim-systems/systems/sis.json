@@ -1,0 +1,88 @@
+{
+  "system": "sis",
+  "title": "Student Information System (simulated)",
+  "description": "Students, programmes, courses, sections, enrolments, attendance, grades and academic standing for a synthetic university (ADR-0161). Synthetic data only.",
+  "faults": {"latency_ms": [50, 300], "error_rate": 0, "timeout_rate": 0, "partial_page_rate": 0, "duplicate_rate": 0},
+  "entities": {
+    "programme": {"key": "programme_id", "fields": {"programme_id": "string", "name": "string", "faculty": "string", "level": "string", "years": "integer"}},
+    "course": {"key": "course_id", "fields": {"course_id": "string", "programme_id": "string", "title": "string", "credits": "integer"}},
+    "section": {"key": "section_id", "fields": {"section_id": "string", "course_id": "string", "programme_id": "string", "term": "string", "instructor": "string"}},
+    "student": {"key": "student_id", "fields": {"student_id": "string", "name_en": "string", "name_ar": "string", "gender": "string", "programme_id": "string", "year": "integer", "status": "string", "gpa": "number", "admitted": "string"}},
+    "enrolment": {"key": "enrolment_id", "fields": {"enrolment_id": "string", "student_id": "string", "section_id": "string", "term": "string", "state": "string"}},
+    "attendance": {"key": "attendance_id", "fields": {"attendance_id": "string", "student_id": "string", "section_id": "string", "sessions_held": "integer", "attendance_pct": "number", "sessions_attended": "integer", "status": "string"}},
+    "grade": {"key": "grade_id", "fields": {"grade_id": "string", "student_id": "string", "section_id": "string", "mark": "integer", "letter": "string", "published": "string"}},
+    "standing": {"key": "student_id", "fields": {"student_id": "string", "cumulative_gpa": "number", "standing": "string", "merit_scholarship_eligible": "string"}},
+    "attendance_mark": {"key": "mark_id", "prefix": "ATT", "required": ["section_id", "session_date", "student_id", "present"],
+                        "fields": {"mark_id": "string", "section_id": "string", "session_date": "string", "student_id": "string", "present": "boolean"}},
+    "grade_change_request": {"key": "request_id", "prefix": "GCR", "required": ["student_id", "section_id", "requested_mark", "reason"],
+                             "fields": {"request_id": "string", "student_id": "string", "section_id": "string", "requested_mark": "integer", "reason": "string", "status": "string"}}
+  },
+  "operations": [
+    {"name": "GetStudent", "method": "GET", "path": "/students/{student_id}", "kind": "get", "entity": "student", "side_effect": "none"},
+    {"name": "SearchStudents", "method": "GET", "path": "/students", "kind": "list", "entity": "student", "side_effect": "none",
+     "filters": ["programme_id", "status", "year", "gender", "name"], "text_filters": ["name"]},
+    {"name": "GetEnrolments", "method": "GET", "path": "/students/{student_id}/enrolments", "kind": "list", "entity": "enrolment", "match": {"student_id": "student_id"}, "filters": ["term"], "side_effect": "none"},
+    {"name": "GetAttendance", "method": "GET", "path": "/students/{student_id}/attendance", "kind": "list", "entity": "attendance", "match": {"student_id": "student_id"}, "filters": ["section_id", "status"], "side_effect": "none"},
+    {"name": "GetGrades", "method": "GET", "path": "/students/{student_id}/grades", "kind": "list", "entity": "grade", "match": {"student_id": "student_id"}, "filters": ["section_id"], "side_effect": "none"},
+    {"name": "GetAcademicStanding", "method": "GET", "path": "/students/{student_id}/standing", "kind": "get", "entity": "standing", "side_effect": "none"},
+    {"name": "ListProgrammes", "method": "GET", "path": "/programmes", "kind": "list", "entity": "programme", "filters": ["faculty", "level"], "side_effect": "none"},
+    {"name": "ListSections", "method": "GET", "path": "/sections", "kind": "list", "entity": "section", "filters": ["programme_id", "course_id", "term"], "side_effect": "none"},
+    {"name": "RecordAttendance", "method": "POST", "path": "/attendance-marks", "kind": "create", "entity": "attendance_mark",
+     "side_effect": "creates", "idempotent": true, "natural_key": ["section_id", "session_date", "student_id"]},
+    {"name": "RequestGradeChange", "method": "POST", "path": "/grade-change-requests", "kind": "create", "entity": "grade_change_request",
+     "side_effect": "creates", "requires_idempotency_key": true, "defaults": {"status": "submitted"}},
+    {"name": "UpdateStudentStatus", "method": "PATCH", "path": "/students/{student_id}", "kind": "update", "entity": "student",
+     "side_effect": "updates", "requires_idempotency_key": true, "fields": ["status"],
+     "transitions": {"status": {"active": ["suspended", "withdrawn", "graduated"], "suspended": ["active", "withdrawn"], "withdrawn": [], "graduated": []}}}
+  ],
+  "seed": {
+    "random_seed": 2026,
+    "people": {
+      "first_F": [["Fatima", "فاطمة"], ["Mariam", "مريم"], ["Noura", "نورة"], ["Aisha", "عائشة"], ["Layla", "ليلى"], ["Huda", "هدى"], ["Sara", "سارة"], ["Reem", "ريم"], ["Hessa", "حصة"], ["Amal", "أمل"]],
+      "first_M": [["Ahmed", "أحمد"], ["Omar", "عمر"], ["Khalid", "خالد"], ["Youssef", "يوسف"], ["Ali", "علي"], ["Hassan", "حسن"], ["Ibrahim", "إبراهيم"], ["Saeed", "سعيد"], ["Hamad", "حمد"], ["Tariq", "طارق"]],
+      "last": [["Al-Mansouri", "المنصوري"], ["Al-Hashimi", "الهاشمي"], ["Al-Zahrani", "الزهراني"], ["Haddad", "حداد"], ["Al-Farsi", "الفارسي"], ["Nasser", "ناصر"], ["Al-Qasimi", "القاسمي"], ["Saleh", "صالح"], ["Karim", "كريم"], ["Al-Amri", "العمري"], ["Al-Rashid", "الراشد"], ["Mahmoud", "محمود"]]
+    },
+    "steps": [
+      {"entity": "programme", "rows": [
+        {"programme_id": "BENG-CIV", "name": "BEng Civil Engineering", "faculty": "Engineering", "level": "undergraduate", "years": 4},
+        {"programme_id": "BENG-ELE", "name": "BEng Electrical Engineering", "faculty": "Engineering", "level": "undergraduate", "years": 4},
+        {"programme_id": "BSC-CS", "name": "BSc Computer Science", "faculty": "Science", "level": "undergraduate", "years": 4},
+        {"programme_id": "BSC-MATH", "name": "BSc Mathematics", "faculty": "Science", "level": "undergraduate", "years": 4},
+        {"programme_id": "BBA", "name": "Bachelor of Business Administration", "faculty": "Business", "level": "undergraduate", "years": 4},
+        {"programme_id": "BA-ENG", "name": "BA English Language and Literature", "faculty": "Humanities", "level": "undergraduate", "years": 4},
+        {"programme_id": "BA-ARB", "name": "BA Arabic Language and Literature", "faculty": "Humanities", "level": "undergraduate", "years": 4},
+        {"programme_id": "MBA", "name": "Master of Business Administration", "faculty": "Business", "level": "postgraduate", "years": 2},
+        {"programme_id": "MENG", "name": "MEng Engineering Management", "faculty": "Engineering", "level": "postgraduate", "years": 2}]},
+      {"entity": "course", "for_each": "programme", "per": [4, 6], "fields": {
+        "course_id": {"seq": "C{n:03d}"}, "programme_id": {"parent": "programme_id"},
+        "title": {"choice": ["Foundations", "Methods", "Design Studio", "Applied Analysis", "Research Skills", "Ethics and Practice", "Communication", "Capstone Seminar"]},
+        "credits": {"choice": [3, 3, 4]}}},
+      {"entity": "section", "for_each": "course", "count": 1, "fields": {
+        "section_id": {"seq": "SEC-{n:03d}"}, "course_id": {"parent": "course_id"}, "programme_id": {"parent": "programme_id"},
+        "term": "2026-autumn", "instructor": {"choice": ["Dr. Haddad", "Dr. Al-Amri", "Dr. Karim", "Dr. Saleh", "Dr. Nasser", "Dr. Al-Rashid"]}}},
+      {"entity": "student", "count": 300, "fields": {
+        "student_id": {"seq": "DU26{n:04d}"}, "gender": {"choice": ["F", "M"]}, "name": {"person": {"gender_field": "gender"}},
+        "programme_id": {"weighted": {"BENG-CIV": 1.2, "BENG-ELE": 1.1, "BSC-CS": 1.6, "BSC-MATH": 0.7, "BBA": 1.6, "BA-ENG": 0.8, "BA-ARB": 0.7, "MBA": 0.6, "MENG": 0.4}},
+        "year": {"int": [1, 4]}, "status": {"weighted": {"active": 0.93, "suspended": 0.03, "withdrawn": 0.02, "graduated": 0.02}},
+        "gpa": {"float": [1.6, 4.0, 2]}, "admitted": {"choice": ["2023-09", "2024-09", "2025-09", "2026-09"]}}},
+      {"entity": "enrolment", "for_each": "student", "per": [4, 6], "fields": {
+        "enrolment_id": {"seq": "ENR-{n:05d}"}, "student_id": {"parent": "student_id"},
+        "section_id": {"ref": {"entity": "section", "field": "section_id", "where": {"programme_id": "$parent.programme_id"}}},
+        "term": "2026-autumn", "state": {"weighted": {"enrolled": 0.95, "withdrawn": 0.05}}}},
+      {"entity": "attendance", "for_each": "enrolment", "count": 1, "fields": {
+        "attendance_id": {"seq": "ATS-{n:05d}"}, "student_id": {"parent": "student_id"}, "section_id": {"parent": "section_id"},
+        "sessions_held": {"int": [24, 30]}, "attendance_pct": {"float": [55, 100, 1]},
+        "sessions_attended": {"pct_of": ["$row.sessions_held", "$row.attendance_pct"]},
+        "status": {"classify": {"field": "$row.attendance_pct", "bands": [[75, "meets minimum"], [0, "below 75%"]]}}}},
+      {"entity": "grade", "for_each": "enrolment", "count": 1, "fields": {
+        "grade_id": {"seq": "GRD-{n:05d}"}, "student_id": {"parent": "student_id"}, "section_id": {"parent": "section_id"},
+        "mark": {"int": [40, 98]},
+        "letter": {"classify": {"field": "$row.mark", "bands": [[90, "A"], [80, "B"], [70, "C"], [60, "D"], [0, "F"]]}},
+        "published": {"date_in": ["2026-12-20", "2026-12-30"]}}},
+      {"entity": "standing", "for_each": "student", "count": 1, "fields": {
+        "student_id": {"parent": "student_id"}, "cumulative_gpa": {"parent": "gpa"},
+        "standing": {"classify": {"field": "$parent.gpa", "bands": [[3.5, "dean's list"], [2.0, "good standing"], [0, "academic probation"]]}},
+        "merit_scholarship_eligible": {"classify": {"field": "$parent.gpa", "bands": [[3.5, "yes"], [0, "no"]]}}}}
+    ]
+  }
+}
