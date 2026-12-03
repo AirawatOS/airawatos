@@ -1,6 +1,6 @@
 # ADR-0161 — Simulated enterprise systems and governed operations
 
-**Status:** Proposed (2026-12-03)
+**Status:** Accepted (owner, 2026-12-03). S1 in progress.
 **Related:** university gaps G-09, G-10, G-11, G-12 (`docs/plans/university-tenant/03-gap-register.md`); ADR-0108 (verb
 naming), data-connectors (`data.read@0.1.0`, warm connectors, `rest-connector`), broker `/v1/fetch` (egress, Vault).
 
