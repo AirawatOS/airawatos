@@ -1,6 +1,6 @@
 # ADR-0158 — Environments and promotion: development → staging → production
 
-**Status:** Accepted (owner, 2026-12-03; amended the same day: rule 4 development drafts first; rules 6–7 certifiers attest staging evidence, production release policy)
+**Status:** Accepted (owner, 2026-12-03; amended the same day: rule 4 development drafts first; rules 6–7 certifiers attest staging evidence, production release policy; rule 3a organisation configuration package)
 **Date:** 2026-12-03
 **Related:** ADR-0090 (conformance and certification), ADR-0147 (mandates), ADR-0150 (publishers, certifiers, marketplaces), ADR-0092 (component configuration), ADR-0104 (lifecycle
 hooks), ADR-0109 (service specification), ADR-0134 (Model Lab), ADR-0139 (services belong to their organisation),
@@ -41,6 +41,31 @@ listing, **every** production tenant can install that version at once, whether o
    Each environment keeps its own data (seeded by the solution's `setup:` runs) and its own secrets and settings,
    including Settings → AI (`intelligence.model_choice`). Settings are environment-specific, so nothing points
    production at a staging system by accident.
+
+   **3a. The organisation configuration package** (amended 2026-12-03, owner-approved; found while packaging the
+   university). The existing solution "contributions" path cannot carry an organisation's configuration through its
+   pipeline: compose writes the contributions under a hard-coded developer tenant (P1); install reads them with a
+   demo developer's sign-in that no longer works (P2); contributions sit beside the package, overwritten under a
+   fixed id, so what staging tested and what production installs can differ (P3); and a listing can only be hidden
+   from the storefront, not restricted at install (P4). So an organisation's configuration moves as its own kind
+   of package:
+   - **Capture.** In the development tenant, the organisation's own configuration records of chosen types (first:
+     organisation units, organisation roles with `acts_as`, the organisation profile; later: offerings, lifecycles,
+     rules, subscriptions, schedules, workspaces) are captured. Tenant-specific parts become the `$tenant`
+     placeholder: record ids `ds:<dev>:…`, organisation role names `<dev>.<name>`, references such as `parent`.
+     Environment-specific settings (Settings → AI, secrets, data) are never captured.
+   - **Seal.** The captured records are published to the network as a **configuration package**
+     `{organisation, version, digest, records}`. The network computes the digest over the canonical records,
+     countersigns the package, and keeps it immutable: a version cannot be republished with different content.
+     Only an administrator of the organisation's development tenant may publish.
+   - **Private to the pipeline.** The network hands a package's records only to tenants in that organisation's
+     pipeline (development, staging, production). No other organisation can resolve or install it.
+   - **Install.** An administrator of the staging or production tenant installs a version. The records are taken
+     from the sealed package (digest checked), `$tenant` becomes the installing tenant, and each record is written
+     with that administrator's own token. The tenant keeps an install record `{package, version, digest, written,
+     failed}`, which the staging certifications (rule 6) and the promotion decision (rule 7) point to.
+   - The component-solution contributions path is unchanged by this. P1 and P2 for component solutions are
+     recorded as debt and fixed separately.
 
 4. **Shared vocabulary is the same in every environment, and development drafts it first** (owner, 2026-12-03:
    *the dev team defines and builds schemas and components before proposing them to the domain owner*).
@@ -118,6 +143,7 @@ listing, **every** production tenant can install that version at once, whether o
   | E2 | pipeline link fields; candidate listing state; staging may install candidates | 1 |
   | E3 | `platform.promotion` through case → Task Inbox → signed decision; kernel install gate | 2 |
   | E4 | `platform.test_report` written by the scenario runner and Model Lab (with gap G-27) | with G-27 |
+  | P1 | Rule 3a: configuration packages — capture in development, seal (digest, countersigned, immutable), resolve only within the pipeline, install with an install record | 2–3 |
   | C1 | ADR-0150 first slice: commons participant type *certifier*; mandates (grant / list / revoke, by level); certifications (issue / list / revoke, network-countersigned); the steward recorded as the first platform-conformance certifier | 2 |
 
 - Until E3 ships, promotion for the university is a manual, recorded step: install in staging, run the tests, then
