@@ -10,10 +10,11 @@ noted. **Test evidence:** filled in when the enhancement ships.
 
 ## Security and isolation — fix before onboarding
 
-| ID | Type | Defect | Generic fix | Affects | When |
-|---|---|---|---|---|---|
-| S-1 | PC | `_provision_login` (`app_host:5277`) creates users without `create_only`; usernames are global, so creating `registrar` in one organisation can overwrite and move another organisation's user | Pass `create_only`, return 409 "name taken" to the admin; later: per-realm usernames | All tenants; university users (Phase 1) | Pre |
-| S-2 | PC | Automation `_matches` (`automation.py:94`) ignores tenant; all tenants' subscriptions are loaded, so a subscription can fire for another organisation's events | Match only events whose tenant equals the subscription's tenant (platform subscriptions explicitly marked cross-tenant excepted) | All tenants; every event-triggered university process | Pre |
+| ID | Type | Defect | Generic fix | Affects | When | Status / evidence |
+|---|---|---|---|---|---|---|
+| S-1 | PC | `_provision_login` (`app_host:5277`) creates users without `create_only`; usernames are global, so creating `registrar` in one organisation can overwrite and move another organisation's user | Pass `create_only`, return 409 "name taken" to the admin; later: per-realm usernames | All tenants; university users (Phase 1) | Pre | **Fixed 2026-12-03** (PQ-168: identity I3 refuses any cross-organisation move centrally; app-host 99 + network N26 send `create_only`). Live probe: move → 409, same-org re-provision 200; no moved accounts found among 227 |
+| S-2 | PC | Automation `_matches` (`automation.py:94`) ignores tenant; all tenants' subscriptions are loaded, so a subscription can fire for another organisation's events | Match only events whose tenant equals the subscription's tenant (platform subscriptions explicitly marked cross-tenant excepted) | All tenants; every event-triggered university process | Pre | **Fixed 2026-12-03** (PQ-168, automation A1: subscription org = subject-id org, fail closed). Live: kmc's framer + router no longer fire on Janaagraha recommendations; kmc's own still do |
+| S-3 | PC | The identity provisioner secret (`IDENTITY_INTERNAL`) is not set on staging, so the default written in the source is in use — anything on the internal network can create users | Set a real secret (Vault) in identity, app-host, network and operator scripts; fail to start without one in production | All tenants | Pre | **Open — owner decision** (found 2026-12-03 while verifying S-1) |
 
 ## Platform capabilities and reusable components
 
