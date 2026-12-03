@@ -51,7 +51,7 @@ This is the **go-forward decision record**. It lives alongside the reference imp
 | 0156 | [Declared public data, enforced by the kernel](ADR-0156-declared-public-data.md) | Proposed |
 | 0157 | [The city loop: from checked data, to predicted hotspots, to decisions, to assets that act, to measured outcomes](ADR-0157-the-city-loop.md) | Proposed |
 | 0158 | [Environments and promotion: development → staging → production](ADR-0158-environments-and-promotion.md) | Accepted |
-| 0159 | [Knowledge collections and audiences: who may read which knowledge](ADR-0159-knowledge-collections-and-audiences.md) | Proposed |
+| 0159 | [Knowledge collections and audiences: who may read which knowledge](ADR-0159-knowledge-collections-and-audiences.md) | Accepted |
 
 ## Migration backlog — legacy AirOS ADRs to rewrite for AirawatOS
 

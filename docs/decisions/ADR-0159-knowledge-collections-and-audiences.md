@@ -1,6 +1,6 @@
 # ADR-0159 — Knowledge collections and audiences: who may read which knowledge
 
-**Status:** Proposed
+**Status:** Accepted (owner, 2026-12-03, with the university collections)
 **Date:** 2026-12-03
 **Related:** ADR-0136 (organisation members), ADR-0151 (organisation roles, `acts_as`), ADR-0155 (website assistant),
 ADR-0158 (environments; configuration packages), the knowledge pipeline (`doc-acquire` → `doc-chunk-version` →
