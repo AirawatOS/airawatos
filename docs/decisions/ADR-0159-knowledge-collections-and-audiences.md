@@ -29,6 +29,13 @@ manual; finance staff see the procurement manual; auditors see everything; visit
    `knowledge.embedding@0.2.0` carry `collection`, copied by the pipeline from their document. Collections are
    organisation configuration and move in its configuration package (ADR-0158 rule 3a); documents are data.
 
+   **Managing the list** (owner, 2026-12-03): collections are created, renamed, re-audienced and retired **only in
+   the development tenant**, by the organisation's administrators or a **knowledge steward** (shared role
+   `knowledge.steward`, which an organisation role acts as). In staging and production they are read-only: they
+   arrive only through a certified, promoted configuration package, and the kernel refuses direct edits there.
+   Documents are uploaded in each environment, into an existing collection; uploading never changes who can see a
+   document.
+
 2. **Audience.** A collection's `audience` is a list of:
    - `public`: anyone, including visitors of the organisation's site;
    - `members:<member role>`: the organisation's members holding that member role (for example `members:student`);
