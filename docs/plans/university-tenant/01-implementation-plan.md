@@ -131,6 +131,21 @@ owns all of `hr`), G-32 (member role ↔ `education.student`), G-02 (phone forma
 app catalogues in Arabic), E3 (promotion as a Task Inbox decision + kernel gate), student isolation from the staff
 desktop (untested), component-solution contributions P1–P2.
 
+### 4c. Phase 2 status (2026-12-03): G-06 knowledge — staging complete, production held
+
+- **Collections and audiences (ADR-0159):** 10 collections, kernel-enforced audiences; audience matrix verified in
+  staging (visitor 2 documents, student 9, forged member assertion refused, registrar 11, finance 12, faculty 12,
+  provost 13, auditor / knowledge steward / administrator 14). Evidence: gap register G-06.
+- **Pipeline in staging and development:** doc-ingest 0.2.1, doc-chunk-version 0.1.3, embed-chunks 0.1.3,
+  knowledge-engine 0.1.3; schedules every 5 minutes as configuration (package 0.4.0); 14 synthetic documents
+  (8 English, 6 Arabic) sectioned by clause and embedded with bge-m3. Knowledge app: Reprocess (patch 108), retired
+  documents (patch 109). Two misnamed early Arabic documents are retired.
+- **university@0.4.0:** certified partial (`crt-15d4f9a6016cb662`); **not promoted** (owner decision): production has
+  no pipeline and must not get components before ADR-0160 (gap G-34, blocker). Production stays on 0.2.1.
+- **Open:** in-app checks (staff Knowledge assistant in English and Arabic; student on the site); G-34 / ADR-0160
+  before any component reaches production; security follow-ups (K-rt stage 2; the model gateway's Vault token on its
+  command line); G-07 OCR, G-08 knowledge gaps, G-06b retrieval at scale.
+
 ### 4a. Revised after Phase 0 (2026-12-03)
 
 Phase 0 found more generic work than assumed (29 platform/component gaps, two isolation defects). Two changes of
