@@ -54,6 +54,8 @@ noted. **Test evidence:** filled in when the enhancement ships.
 
 | G-31 | PC (governance) | Domain ownership too broad → `labour` owns all of `hr` (set 2026-11-25 for the Avsar demo), so the Ministry of Labour decides every organisation's internal HR vocabulary (leave, attendance, compensation, the HR officer role); only `hr.job_*` are labour-market types | Move labour-market types (job posting, application, offer) to an `employment` domain owned by labour; return `hr` to the standards body. Touches Avsar and the Jobs listings (ADR-0140): needs its own decision and a migration | University HR roles (worked around: `org.hr-officer`, option A, 2026-12-03) | Every organisation's HR | later (owner decision) |
 
+| G-32 | PC | Member roles cannot say which shared role they represent → `platform.member_role` has no `acts_as`, so a `student` member is not `education.student` and services whose audience is a shared role cannot match members | `acts_as` on member roles (member_role@0.2.0) honoured where services check their audience | Every student-facing process (L1, L3 …) | Any organisation with members | 3 (with Lighthouse 1) |
+
 ## Tenant configuration and data (not platform gaps)
 
 | ID | Type | Item | When |
