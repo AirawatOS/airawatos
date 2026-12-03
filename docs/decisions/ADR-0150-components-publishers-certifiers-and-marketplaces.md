@@ -1,6 +1,6 @@
 # ADR-0150 — Components and solutions: publishers list, certifiers attest, marketplaces present
 
-**Status:** Proposed
+**Status:** Accepted (owner, 2026-12-03). First build on staging done: PQ-172 (certifier type, mandates, certifications), PQ-173 (certificates re-expressed, install checks status)
 **Date:** 2026-11-27
 **Related:** ADR-0140 (listings: the poster owns, the network caches, search providers present), ADR-0141 (the commons),
 ADR-0143 (the Networks app: Marketplace), ADR-0144 (status lists; keys), ADR-0147 (mandates; the authority directory),
