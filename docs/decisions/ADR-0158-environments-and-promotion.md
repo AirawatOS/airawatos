@@ -1,6 +1,6 @@
 # ADR-0158 — Environments and promotion: development → staging → production
 
-**Status:** Accepted (owner, 2026-12-03)
+**Status:** Accepted (owner, 2026-12-03; rule 4 extended the same day: development drafts first)
 **Date:** 2026-12-03
 **Related:** ADR-0090 (conformance and certification), ADR-0092 (component configuration), ADR-0104 (lifecycle
 hooks), ADR-0109 (service specification), ADR-0134 (Model Lab), ADR-0139 (services belong to their organisation),
@@ -42,10 +42,21 @@ listing, **every** production tenant can install that version at once, whether o
    including Settings → AI (`intelligence.model_choice`). Settings are environment-specific, so nothing points
    production at a staging system by accident.
 
-4. **Shared vocabulary is the same in every environment.** Record types and roles shared across organisations (for
-   example `education.*`) are governed once, by the domain's owner, and are identical in all three environments.
-   Development may draft new types in its quarantined vocabulary. They must be governed before a staging install,
-   which refuses quarantined types (rule 1).
+4. **Shared vocabulary is the same in every environment, and development drafts it first** (owner, 2026-12-03:
+   *the dev team defines and builds schemas and components before proposing them to the domain owner*).
+   Record types and roles shared across organisations (for example `education.*`) are governed once, by the
+   domain's owner, and are identical in all three environments. A development tenant:
+   - **drafts** record types *and roles* in its sandbox vocabulary, approved automatically. A draft may use a
+     domain that is not governed yet: only the naming rule is checked for the domain. Every other lint (kind,
+     measure, collision, house rules) runs exactly as in production, so a draft that passes will pass review;
+   - **builds and certifies** components against its drafts (development certification counts the tenant's draft
+     types and roles), runs them in the sandbox, and composes solutions;
+   - **proposes** when ready: the same request with `propose: true` files a real pending request, attributed to
+     the developer and their tenant, for the domain owner (or the standards body) to decide in the Task Inbox. A
+     new domain is still created by the standards body.
+
+   The sandbox vocabulary is durable (it survives restarts). It is visible only inside its own tenant. Staging
+   refuses draft types and roles (rule 1), so only governed vocabulary leaves development.
 
 5. **Candidate, then released.** Publishing from development certifies a version as today. The steward's listing
    approval now makes it a **candidate**. Staging tenants may install candidates; production tenants may not.
@@ -81,7 +92,7 @@ listing, **every** production tenant can install that version at once, whether o
 
   | Slice | Work | Est. (days) |
   |---|---|---|
-  | E1 | `staging` value; banner; hidden from public directories; quarantined types refused | 1 |
+  | E1 | `staging` value; banner; hidden from public directories; quarantined types refused; development drafts (durable sandbox types + roles, drafts in a not-yet-governed domain, certification counts drafts, `propose: true`) | 2 |
   | E2 | pipeline link fields; candidate listing state; staging may install candidates | 1 |
   | E3 | `platform.promotion` through case → Task Inbox → signed decision; kernel install gate | 2 |
   | E4 | `platform.test_report` written by the scenario runner and Model Lab (with gap G-27) | with G-27 |
