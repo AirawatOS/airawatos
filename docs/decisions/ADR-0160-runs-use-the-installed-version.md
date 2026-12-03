@@ -1,6 +1,6 @@
 # ADR-0160 — Runs use the installed version, not the latest certified one
 
-**Status:** Accepted (owner, 2026-12-03). V0 done (report: docs/plans/university-tenant/06-adr-0160-v0-report.md). V1 done 2026-12-03: platform.component_asset@0.2.0 (optional `version`, `evidence_digest`); every publish writes `…/<name>-source--<version>` (app-host patch 121); 434 records backfilled for 167 components (owners signed in: steward, devrick), each digest equal to the listing's recorded digest. Next: V2 shadow.
+**Status:** Accepted (owner, 2026-12-03). V0 done (report: docs/plans/university-tenant/06-adr-0160-v0-report.md). V1 done 2026-12-03: platform.component_asset@0.2.0 (optional `version`, `evidence_digest`); every publish writes `…/<name>-source--<version>` (app-host patch 121); 434 records backfilled for 167 components (owners signed in: steward, devrick), each digest equal to the listing's recorded digest. V2 shadow (scheduler SC3) then V2 for scheduled runs live 2026-12-03 17:39 (scheduler SC4, runtime-manager RM1, launcher L2: the installed version's source, verified against its digest in the listing history). Remaining: host-run engines (per-version engine cache, refreshed on Update), then V3.
 **Date:** 2026-12-03
 **Related:** ADR-0051 (point-of-use verification), ADR-0085 (universal delivery), ADR-0090 (certification), ADR-0150
 (components as listings), ADR-0158 (environments and promotion: rule 8, "production installs only what was promoted").
