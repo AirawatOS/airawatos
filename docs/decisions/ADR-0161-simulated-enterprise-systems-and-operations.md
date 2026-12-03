@@ -85,6 +85,36 @@ and kernel install changes together — that belongs with the catalogue (S4), no
 service workflow creating the request, per the platform's workflow → case → Task Inbox pattern) is the first
 process to use this, not part of the mechanism.
 
+## S4 design (proposed 2026-12-04, for owner approval)
+
+**What the code showed.** The network's governed interfaces are a fixed set of canonical plane verbs (ADR-0108:
+`lifecycle.request`, `lifecycle.update`, `registry.write`, …); a domain action such as "record attendance" is not
+a new verb. Interface *bindings* are one endpoint per deployment, not per organisation. So the catalogue is a
+layer of business operations defined in terms of those verbs, with each organisation's own bindings.
+
+1. **The catalogue (shared, standards-body managed).** Governed type `integration.operation`; records under the
+   platform steward (`ds:airawat:integration/operation/<name>`), readable by every organisation. Each names one
+   business operation — e.g. `education.record_attendance` — and states: the canonical verb it is
+   (`registry.write`), the record type it acts on, what it changes, the request fields (required / optional), and a
+   plain description. First five: `education.record_attendance`, `education.request_grade_change`,
+   `education.update_student_status` (writes) and `education.get_student`, `education.list_enrolments` (reads,
+   satisfied today by record-sync's `education.*` records).
+2. **Each organisation's bindings.** Governed type `integration.binding`, one per operation the organisation
+   offers: {operation, system, component (e.g. operation-runner), system_operation (e.g. RecordAttendance),
+   status}. Managed like access rules: written in development, carried to staging/production by the
+   configuration package; the kernel refuses anyone else (one more type on the K-ra write gate — a kernel change).
+   Pointing an operation at the real system later = changing its binding (+ that system's key), nothing in any
+   process.
+3. **Operation Runner 0.2.0.** A request may name a catalogue operation only (`education.record_attendance`, no
+   system); the runner finds the organisation's active binding for it, checks the request against the catalogue's
+   required fields (rejected with the missing field otherwise), and sends it with the bound system operation.
+   Requests naming a system operation directly (S3 style) keep working. No binding → rejected "this organisation
+   has not connected this operation to a system".
+4. **The university's bindings** (package 0.7.0): the three write operations → `sis` via operation-runner.
+
+**Out of S4:** reads by operation (record-sync stays per system; the catalogue documents which type answers
+which read), the other nine systems (S5).
+
 ## Rollout
 
 | Slice | Work | Est. (days) |
