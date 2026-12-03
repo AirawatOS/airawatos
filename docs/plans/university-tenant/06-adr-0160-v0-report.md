@@ -77,5 +77,5 @@ historical source record (536 archives, all fetched and digested with the launch
   its matching archive.
 - "In step" but not recoverable (6): the listing records a digest for that version that no archive matches (the listed
   version was republished with different content). They need an upgrade to the current listed version.
-- Method and data: `operator/legacy-staging` V0 scripts (to be added with V1); raw rows kept on the staging host in
-  `/tmp/v0/` for the session.
+- Method: `operator/legacy-staging/adr-0160/v0_digest.py` and `v0_report.py` (platform-spec, branch
+  `chore/legacy-staging-demo-ops`); raw inputs on the staging host in `/tmp/v0/` for this session. Re-run before V2.
