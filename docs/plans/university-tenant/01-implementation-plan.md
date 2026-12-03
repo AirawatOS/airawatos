@@ -1,7 +1,9 @@
 # University Tenant — Implementation Plan
 
 Responds to [`00-implementation-instructions.md`](00-implementation-instructions.md) (the brief). Drafted 2026-12-03.
-Status: **proposed — awaiting owner decisions in §9 before Phase 1.**
+Status: **Phase 0 complete (2026-12-03)** — see [`02-capability-assessment.md`](02-capability-assessment.md),
+[`03-gap-register.md`](03-gap-register.md) and the revised sequence in §4a. Owner decisions so far: staging (`airos`),
+**production** tenant, **Arabic now**; decisions 5 (model) and 6 (roles vocabulary) still open.
 
 This plan is grounded in what the platform demonstrably does today (much of it exercised end to end on staging between
 2026-11-29 and 2026-12-02: Studio publish/compose, sandbox installs, Knowledge → rule extraction → approval,
@@ -109,6 +111,28 @@ re-estimates everything.
 | **8 · Hardening** | Regression (existing tenants), security/governance tests, resilience tests, metrics, docs, reset & demo runbook | Definition of Done (brief §22) checked item by item | 4 |
 
 Total ≈ **42–47 working days**. A credible early demo (tenant + Lighthouses 1–3) is reachable at ~day 14.
+
+### 4a. Revised after Phase 0 (2026-12-03)
+
+Phase 0 found more generic work than assumed (29 platform/component gaps, two isolation defects). Two changes of
+approach: (1) the **process descriptor is `platform.service_spec`** (ADR-0109), extended — not a new format; (2) generic
+work is **pulled forward only as each lighthouse needs it**, so a working slice exists early.
+
+| Step | Work (gap IDs from the register) | Exit | Est. |
+|---|---|---|---|
+| **Pre** | Fix S-1 (identity overwrite) and S-2 (cross-tenant subscription matching); regression on existing tenants | Both fixed + tested; logged in PORT-QUEUE | 1 |
+| **1** | G-01 bootstrap manifest, G-02 tenant profile, G-03 Arabic+RTL core (shell, desktop, shared kit, Home stub); T-01 `education` domain (standards body), T-02 org/roles/users | `university` created and re-creatable; users isolated; Arabic switch works in the shell | 5 |
+| **2** | G-11 `sim-system`, G-09/10 operation interface + idempotency, G-12 operation catalogue, G-06 knowledge collections/ACL, G-07 OCR; T-03/04/05 policies, records, documents | Ten simulated systems callable with fault modes; collections searchable with access control | 9 |
+| **3a → L1, L2** | G-08 knowledge-gap signal, G-13 extract/classify, G-27 scenario runner + AI scorers (first cut), G-19 routing parity | UNI-009 and UNI-035 validated end to end (English + Arabic for 009) | 6 |
+| **3b → L3, L4** | G-23 scheduler/SLA/escalation, G-05 notifications, G-25 automation reliability, G-16 match-reconcile, G-26 service_spec sections + catalogue | UNI-014 and UNI-036 validated | 7 |
+| **3c → L5, L6** | G-20 decide-time PDP (SoD, delegation, authority matrix, quorum), G-21 signed decisions in workflows, G-22 autonomy policy, G-24 compensation/wait-event, G-15 effective dating, G-28 usage records | UNI-013 and UNI-046 validated, incl. failure/retry scenarios | 9 |
+| **5** | Templates from the lighthouses; 3 processes added by configuration only (measured) | Configuration-only evidence | 3 |
+| **6** | Remaining 54 by template; G-17/G-18 solver, anomaly, forecast as their processes come up; G-14 role permissions | All 60 at least Executed; target ≥ 45 Validated | 14–18 |
+| **7** | G-04 workspaces (Home + 10 roles + operations view), Arabic catalogues for used apps | Persona journeys pass in English and Arabic | 5 |
+| **8** | G-29 retention, regression, security/governance/resilience suites, metrics, docs, reset & demo runbook | Definition of Done checked item by item | 4 |
+
+Revised total ≈ **63–67 working days** (was 42–47). Early demo (tenant + L1–L2, Arabic assistant) ≈ day 21;
+L1–L4 ≈ day 28. The increase is almost entirely generic platform work that every tenant benefits from.
 
 ---
 
