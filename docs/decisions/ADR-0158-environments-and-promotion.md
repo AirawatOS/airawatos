@@ -1,8 +1,8 @@
 # ADR-0158 — Environments and promotion: development → staging → production
 
-**Status:** Accepted (owner, 2026-12-03; rule 4 extended the same day: development drafts first)
+**Status:** Accepted (owner, 2026-12-03; amended the same day: rule 4 development drafts first; rules 6–7 certifiers attest staging evidence, production release policy)
 **Date:** 2026-12-03
-**Related:** ADR-0090 (conformance and certification), ADR-0092 (component configuration), ADR-0104 (lifecycle
+**Related:** ADR-0090 (conformance and certification), ADR-0147 (mandates), ADR-0150 (publishers, certifiers, marketplaces), ADR-0092 (component configuration), ADR-0104 (lifecycle
 hooks), ADR-0109 (service specification), ADR-0134 (Model Lab), ADR-0139 (services belong to their organisation),
 ADR-0150 (components and solutions as listings), ADR-0151 (roles), the university tenant programme
 (`docs/plans/university-tenant/`).
@@ -61,16 +61,38 @@ listing, **every** production tenant can install that version at once, whether o
 5. **Candidate, then released.** Publishing from development certifies a version as today. The steward's listing
    approval now makes it a **candidate**. Staging tenants may install candidates; production tenants may not.
 
-6. **Staging produces evidence.** Tests run in staging against that version: the solution's scenarios (positive,
-   negative and exception, from its `platform.service_spec` acceptance items), AI evaluations (Model Lab,
-   ADR-0134), and conformance. Each run writes a `platform.test_report` naming the solution, the version, the
-   certificate digest, the staging tenant, the results and the run's receipts.
+6. **Staging produces evidence; certifiers attest it** (amended 2026-12-03, with ADR-0150). Tests run in staging
+   against that version: the solution's scenarios (positive, negative and exception, from its
+   `platform.service_spec` acceptance items), AI evaluations (Model Lab, ADR-0134), and conformance. Each run writes a
+   `platform.test_report` naming the solution, the version, the certificate digest, the staging tenant, the results
+   and the run's receipts. **A certifier then attests the reports.** Certifiers are commons participants of type
+   *certifier* (ADR-0150 decision 2). Each certifies only under a **mandate** granted by whoever owns what is
+   being certified:
 
-7. **Promotion is a decision by the production organisation.** Promoting a version opens a case in the production
-   tenant. A **release approver** sees the test reports in the Task Inbox and approves or rejects. Release approver
-   is an organisation role that acts as the shared `platform.release-approver`. Approval is a signed
-   `governance.decision`, recorded as `platform.promotion {solution, version, certificate digest, from: staging
-   tenant, test reports, decision}`. No parallel approval page is built (the reuse-platform-mechanisms rule).
+   | Certification | Mandate granted by | Typical certifier |
+   |---|---|---|
+   | Platform conformance | the standards body | the steward (the first, bootstrapped), accredited labs |
+   | Domain conformance (e.g. `education.*`) | the domain owner (the standards body while the domain has none) | an agency the domain owner accredits |
+   | Fitness for the organisation's purpose | the production organisation | the organisation's own QA team, or an agency it engages |
+   | Regulatory, security | a regulator / the standards body | later |
+
+   A certification states the subject (component or solution, version, package digest), the level, the mandate it
+   relies on, the method, the clauses, the result (pass, partial, fail), the evidence (the test reports) and its
+   validity. Certifications have a status (active, suspended, revoked). In the first build the network countersigns
+   each one and records the certifier and mandate. Each certifier signing with its own key comes with ADR-0150's later
+   slices.
+
+   **Staging is not itself a certifier.** Staging is the organisation's environment: its configuration, data and
+   settings. A certifier works in it, may work for many organisations, and holds its own mandate.
+
+7. **Promotion is a decision by the production organisation, under its own policy.** The production tenant declares a
+   **release policy**: which certifications a version must carry (for example *platform conformance + fitness for
+   purpose*, or also *domain conformance* for `education.*`). Promoting a version opens a case in the production
+   tenant. A **release approver** sees the certifications and their test reports in the Task Inbox and approves or
+   rejects. Release approver is an organisation role that acts as the shared `platform.release-approver`. Approval is
+   refused while the policy is not met. It is a signed `governance.decision`, recorded as `platform.promotion
+   {solution, version, digest, from: staging tenant, certifications, decision}`. No parallel approval page is built
+   (the reuse-platform-mechanisms rule).
 
 8. **Production installs only what was promoted.** For a tenant with a pipeline, the kernel's install path refuses
    any version without a valid `platform.promotion` for that exact version and certificate digest. Tenants without
@@ -96,6 +118,7 @@ listing, **every** production tenant can install that version at once, whether o
   | E2 | pipeline link fields; candidate listing state; staging may install candidates | 1 |
   | E3 | `platform.promotion` through case → Task Inbox → signed decision; kernel install gate | 2 |
   | E4 | `platform.test_report` written by the scenario runner and Model Lab (with gap G-27) | with G-27 |
+  | C1 | ADR-0150 first slice: commons participant type *certifier*; mandates (grant / list / revoke, by level); certifications (issue / list / revoke, network-countersigned); the steward recorded as the first platform-conformance certifier | 2 |
 
 - Until E3 ships, promotion for the university is a manual, recorded step: install in staging, run the tests, then
   install in production. It is not enforced.
