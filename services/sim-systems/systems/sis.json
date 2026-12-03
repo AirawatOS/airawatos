@@ -225,6 +225,17 @@
       "side_effect": "none"
     },
     {
+      "name": "ListCourses",
+      "method": "GET",
+      "path": "/courses",
+      "kind": "list",
+      "entity": "course",
+      "filters": [
+        "programme_id"
+      ],
+      "side_effect": "none"
+    },
+    {
       "name": "ListSections",
       "method": "GET",
       "path": "/sections",
