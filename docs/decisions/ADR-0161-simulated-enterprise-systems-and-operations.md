@@ -133,9 +133,24 @@ answer goes back through the network as usual (custodian, receipts). Processes t
 whether the request came from inside the organisation or across the network. Built with the first such exchange;
 every new network request type that needs a back-office system is reviewed against this rule.
 
-**Change 1 (agreed).** Catalogue entries are governed vocabulary like record types: each belongs to the **owner of
-its domain** (`education.*` → the education domain owner; the standards body while a domain has no owner — true of
-`education` today), not to the platform.
+**Change 1 (agreed, refined 2026-12-04).** Three layers, three owners:
+
+| Layer | What it says | Owned by | Example |
+|---|---|---|---|
+| **Shared operation** | what a business action *means*: its fields and rules | the **domain owner** (the standards body while the domain has none) | `education.record_attendance`: student, class session, date, present/absent |
+| **Organisation-only operation** | an action only this organisation has | the **organisation**, in its own namespace; never usable in a network message | an internal step specific to Demo University |
+| **Binding + translation** | which of *its* systems does it, and how to say it in that system's format | the **organisation** (configuration, carried by its package) | → Banner SIS `PostAttendance`; `student_id → StudentNo`, `true → "P"` |
+
+A shared operation needs an owner because others build against it once — apps and components used by many
+organisations, and other organisations' network messages (rule 2). Binding and translation never involve the
+domain owner. Organisation-only operations exist so that an internal, one-organisation action does not need anyone
+else's approval.
+
+**Translation (gap found 2026-12-04).** Operation Runner 0.2.0 sends a request's fields to the system unchanged;
+this works only because the simulated SIS uses the catalogue's field names. A real system with a different API needs
+a **request/response translation per system operation** in the organisation's mapping (field renames, value and date
+formats, nesting, codes — like record-sync's read mapping). Planned as Operation Runner 0.3.0, the first part of S5;
+the nine further simulated systems will deliberately use different formats to prove it.
 
 ## Rollout
 
