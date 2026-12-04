@@ -93,3 +93,9 @@ noted. **Test evidence:** filled in when the enhancement ships.
 **Found:** 2026-12-04 (UNI-009, building the first university service). A service offering (`network.service_offering@0.1.0`) has a single `title`, and its form labels, help texts, choice lists and step names are single-language; Service Studio has no language settings. G-03 made the platform's screens, documents and the Ask bilingual, but not services: an Arabic-speaking student sees an English service title and form.
 **Fix (proposed):** offerings carry per-language texts the same way record types do (`titles {locale: text}`, and per-field `labels`, `help`, choice `labels`, step `titles`), optional and additive; Service Studio shows a language switcher for the organisation's locales (tenant profile) with the default language required and others optional; the site, the Ask, My applications and the Task Inbox show the person's language with fallback to the default. Generic — every organisation with more than one language.
 **Status:** open. Interim: the university's first service (*Unanswered question*) is published with its English title.
+
+### G-39 — Service Studio assumes a city
+
+**Found:** 2026-12-04 (UNI-009). A service saved by Service Studio carries `"domain": "urban"` and `"audience": "civic.resident"` whatever the organisation is — not shown on any screen; the university's first service (*Unanswered question*) has both. Also: "Who can apply" offers *Anyone with a verified identity* as the default; a step's outcomes are fixed to approve / send back / reject.
+**Fix (proposed):** the domain and audience come from the organisation (its governed domain, its member roles) and are shown and editable; outcomes per step configurable (labels + whether a note is required). Generic.
+**Status:** open; harmless for the first service, needed before student-facing services.
