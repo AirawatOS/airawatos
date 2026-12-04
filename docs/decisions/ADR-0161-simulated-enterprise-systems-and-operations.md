@@ -115,6 +115,28 @@ layer of business operations defined in terms of those verbs, with each organisa
 **Out of S4:** reads by operation (record-sync stays per system; the catalogue documents which type answers
 which read), the other nine systems (S5).
 
+### Rule: network exchanges and the operation catalogue (owner decision 2026-12-04)
+
+The network (ADR-0138…0150) and the operation catalogue serve different purposes and are not substitutes:
+
+- **The network** carries exchanges **between organisations** — listings, requests, responses, offers — between
+  participants that hold identities, participation credentials and keys, under network roles and rules, with signed
+  receipts and consent.
+- **The catalogue + bindings** connect **one organisation to its own systems of record** (an SIS, a finance
+  system): those systems are not participants (an API and a key, no identity, nothing to sign) and no second party
+  is involved.
+
+**Rule 2.** One vocabulary serves both. Any network request type that an organisation must fulfil from one of its
+own systems **names the catalogue operation it needs** (e.g. a "verify enrolment" request from a scholarship body
+→ `education.list_enrolments`); the receiving organisation's **bindings** decide which system answers it, and the
+answer goes back through the network as usual (custodian, receipts). Processes therefore never name a system,
+whether the request came from inside the organisation or across the network. Built with the first such exchange;
+every new network request type that needs a back-office system is reviewed against this rule.
+
+**Change 1 (agreed).** Catalogue entries are governed vocabulary like record types: each belongs to the **owner of
+its domain** (`education.*` → the education domain owner; the standards body while a domain has no owner — true of
+`education` today), not to the platform.
+
 ## Rollout
 
 | Slice | Work | Est. (days) |
