@@ -1,6 +1,6 @@
 # ADR-0161 — Simulated enterprise systems and governed operations
 
-**Status:** Accepted (owner, 2026-12-03). S1 done 2026-12-03: `sim-systems` on staging with the Student Information System (airawatos `feat/sim-systems`). S2 done 2026-12-04: `record-sync` 0.1.0 copies the SIS into `education.*` records in university-staging (PQ-210); reads limited by role (G-37 closed, K-ra + patch 123). S3 done 2026-12-04: broker K-op + secrets S-op, `integration.operation_request`, `operation-runner` 0.1.0; verified in university-staging (PQ-213, PQ-214). Next: S4.
+**Status:** Accepted (owner, 2026-12-03). S1 done 2026-12-03: `sim-systems` on staging with the Student Information System (airawatos `feat/sim-systems`). S2 done 2026-12-04: `record-sync` 0.1.0 copies the SIS into `education.*` records in university-staging (PQ-210); reads limited by role (G-37 closed, K-ra + patch 123). S3 done 2026-12-04: broker K-op + secrets S-op, `integration.operation_request`, `operation-runner` 0.1.0; verified in university-staging (PQ-213, PQ-214). S4 done 2026-12-04: catalogue + bindings + runner 0.2.0, kernel K-ib/K-ib2, verified (PQ-215, PQ-216); change 1 (catalogue owned by the domain owner, network-governed) pending. Next: change 1, then S5.
 **Related:** university gaps G-09, G-10, G-11, G-12 (`docs/plans/university-tenant/03-gap-register.md`); ADR-0108 (verb
 naming), data-connectors (`data.read@0.1.0`, warm connectors, `rest-connector`), broker `/v1/fetch` (egress, Vault).
 
@@ -85,7 +85,7 @@ and kernel install changes together — that belongs with the catalogue (S4), no
 service workflow creating the request, per the platform's workflow → case → Task Inbox pattern) is the first
 process to use this, not part of the mechanism.
 
-## S4 design (proposed 2026-12-04, for owner approval)
+## S4 design (approved by the owner 2026-12-04; built and verified)
 
 **What the code showed.** The network's governed interfaces are a fixed set of canonical plane verbs (ADR-0108:
 `lifecycle.request`, `lifecycle.update`, `registry.write`, …); a domain action such as "record attendance" is not
