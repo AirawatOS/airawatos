@@ -99,3 +99,17 @@ noted. **Test evidence:** filled in when the enhancement ships.
 **Found:** 2026-12-04 (UNI-009). A service saved by Service Studio carries `"domain": "urban"` and `"audience": "civic.resident"` whatever the organisation is — not shown on any screen; the university's first service (*Unanswered question*) has both. Also: "Who can apply" offers *Anyone with a verified identity* as the default; a step's outcomes are fixed to approve / send back / reject.
 **Fix (proposed):** the domain and audience come from the organisation (its governed domain, its member roles) and are shown and editable; outcomes per step configurable (labels + whether a note is required). Generic.
 **Status:** open; harmless for the first service, needed before student-facing services.
+
+### G-40 — Configuration packages have no screens
+
+**Found:** 2026-12-04 (owner, carrying a Service Studio change to staging). ADR-0158 rule 3a's pipeline — capture in
+development, seal as a configuration package in the network, install in staging, promote to production after
+certification — exists in the network (N32) and is used only by the operator's tenant bootstrap. An organisation's
+administrators cannot publish a version from development, see what it contains or how it differs, install it in
+staging, or promote it — they depend on an operator running a script.
+**Fix (proposed):** a generic **Settings → Releases** page, the same in every environment, showing the pipeline:
+development — *Publish a new version* (what it will contain by record type, what changed since the last version, a
+note), staging — *Install version X* (the install record: written / failed), production — *Promote* (needs an active
+certification; the decision goes through a case → Task Inbox → signed decision, ADR-0158 E3). Uses the existing
+network and kernel calls; the bootstrap stays an operator tool for creating organisations.
+**Status:** open.
