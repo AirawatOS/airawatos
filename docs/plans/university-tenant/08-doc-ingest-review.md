@@ -12,6 +12,7 @@ embed-chunks → knowledge-engine; rule-extract for governance rules). Two revie
 |---|---|---|
 | 0.2.4 | permanent vs temporary failures; stuck `extracting` reclaimed; real version; update keeps other fields; HTML structure; paged reads; `ALLOWED_HOSTS`; non-UTF-8 decoding; 13 tests | components `0a051fa` |
 | **0.2.5** | identity semantics (below); idempotent recovery; per-page extraction artifact + `extraction_quality`; size / expansion / text / parse-time limits; https + each redirect checked before it is followed; filtered queries; tenant-scope check; version from the platform; explicit run context; 33 tests | components (this change) |
+| (deployed) | doc-ingest 0.2.5 Test passed, published, updated in university-staging + university-dev; first scheduled runs `ok` (2026-12-05 03:55 UTC) | Studio / staging |
 | rule-extract **0.1.1** | holds a document whose extraction is partial until a person approves it | components (this change) |
 | `knowledge.document` **0.5.0** | `content_hash`, `source_hash`, `pages_blob`, `extraction_quality` (additive) | `manifests/platform-di025.json` |
 
@@ -130,7 +131,7 @@ should replace it), **Open**, **To verify**.
 | DI-24 | Provenance named the wrong version | High | Fixed (platform-supplied) | `AIROS_COMPONENT_VERSION`; later `ctx.component` (P1) | doc-ingest | `Identity.test_hashes_recorded`, `Platform.test_version_from_platform` |
 | DI-25 | Global state, broad `except` | Low | Fixed (driver) | explicit `Ctx`; specific exceptions; the one remaining broad catch classifies "temporary" deliberately | doc-ingest | code review |
 | DI-26 | Quality checks are heuristics (scan share, reversed Arabic) | Medium | Accepted (signals) | OCR for scans (G-07); reversed-Arabic check stays a refusal with a clear reason | doc-ingest + documents runtime | scanned PDF → OCR text with `method: ocr` in `text_derivation` |
-| DI-27 | ~60 old requests stuck `pending`/`extracting` in university-staging | Low | Open | list them; the owner decides which to retire (test leftovers) and which to process | owner + coordinator | no request older than a day in `pending`/`extracting` |
+| DI-27 | ~~~60 old requests stuck `pending`/`extracting` in university-staging~~ — **withdrawn 2026-12-05**: the count included every historical version of each request; the latest versions are 16 requests, all `indexed` | — | Closed (not a finding) | — | — | first 0.2.5 runs (03:55 UTC) in university-staging and university-dev finished `ok` with nothing to reclaim |
 | DI-28 | HTML parsed with regular expressions | Low | Open | `aos.extract` with a real HTML parser (P12) | SDK | HTML fixtures (tables, nested lists) extract as lines |
 
 **Deployment order for 0.2.5:** (1) owner runs `bootstrap.sh manifests/platform-di025.json` (`knowledge.document`
