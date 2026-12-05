@@ -56,6 +56,7 @@ This is the **go-forward decision record**. It lives alongside the reference imp
 | 0161 | [Simulated enterprise systems and governed operations](ADR-0161-simulated-enterprise-systems-and-operations.md) | Accepted |
 | 0162 | [Component Engineering Standard](ADR-0162-component-engineering-standard.md) | Proposed |
 | 0163 | [Each organisation keeps its own copy; development is local; promotion copies packages](ADR-0163-each-organisation-keeps-its-own-copy.md) | Proposed |
+| 0164 | [Layers, specifications and pipelines](ADR-0164-layers-specifications-and-pipelines.md) | Proposed |
 
 ## Migration backlog — legacy AirOS ADRs to rewrite for AirawatOS
 
