@@ -113,3 +113,16 @@ note), staging — *Install version X* (the install record: written / failed), p
 certification; the decision goes through a case → Task Inbox → signed decision, ADR-0158 E3). Uses the existing
 network and kernel calls; the bootstrap stays an operator tool for creating organisations.
 **Status:** open.
+
+### G-41 — Knowledge documents cannot be edited or retired from the app
+
+**Found:** 2026-12-05 (UNI-009 R3, owner: "where is the FAQ document? how can I see it? edit it?"). The Knowledge app
+lists a collection's documents, shows their content, original file, version history and processing stages, and can
+reprocess them — but it cannot **edit** a document's text, upload a **new version** of an existing document, or
+**retire** one (retiring exists only in the operator's bootstrap). For short, staff-written documents such as FAQ
+entries this is the everyday task. The Files and Docs apps are personal/workspace files, not the knowledge library.
+**Fix (proposed):** in the Knowledge app, for people allowed by the collection's `steward_role`: *New version*
+(upload, or for a text document edit the text in place) — the pipeline re-sections and re-embeds it and the old
+version is superseded (version history kept); *Retire* with a reason (status only, never deleted). An "FAQ" view of a
+collection: question and answer, edited as two fields. Generic.
+**Status:** open.
