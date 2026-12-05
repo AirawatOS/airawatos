@@ -114,15 +114,21 @@ certification; the decision goes through a case → Task Inbox → signed decisi
 network and kernel calls; the bootstrap stays an operator tool for creating organisations.
 **Status:** open.
 
-### G-41 — Knowledge documents cannot be edited or retired from the app
+### G-41 — Knowledge documents cannot be edited; Docs and the Knowledge library are not connected
 
-**Found:** 2026-12-05 (UNI-009 R3, owner: "where is the FAQ document? how can I see it? edit it?"). The Knowledge app
-lists a collection's documents, shows their content, original file, version history and processing stages, and can
-reprocess them — but it cannot **edit** a document's text, upload a **new version** of an existing document, or
-**retire** one (retiring exists only in the operator's bootstrap). For short, staff-written documents such as FAQ
-entries this is the everyday task. The Files and Docs apps are personal/workspace files, not the knowledge library.
-**Fix (proposed):** in the Knowledge app, for people allowed by the collection's `steward_role`: *New version*
-(upload, or for a text document edit the text in place) — the pipeline re-sections and re-embeds it and the old
-version is superseded (version history kept); *Retire* with a reason (status only, never deleted). An "FAQ" view of a
-collection: question and answer, edited as two fields. Generic.
+**Found:** 2026-12-05 (UNI-009 R3). The Knowledge app lists a collection's documents, their content, original file,
+version history and stages, and can reprocess — but cannot edit a document, add a new version of one, or retire one
+(retiring exists only in the operator's bootstrap). The Docs app (`doc.document`) edits documents but has no way to
+send one to the library.
+**Owner decision (2026-12-05):** people edit in the **Docs app** and publish into the **Knowledge library** — one
+editor for everything, the library stays the governed, searchable set.
+**Fix (proposed, generic):**
+- Docs → **Publish to the Knowledge library**: pick a collection (allowed by its `steward_role`, or administrators /
+  knowledge stewards), language, document type; files a `knowledge.ingest_request` with the document's text and a
+  link back to the doc (`source_doc`). Publishing the **same doc again** makes a **new version** of the same knowledge
+  document (re-sectioned, re-embedded; history kept), never a second document.
+- Knowledge app: for a document published from Docs, **Edit in Docs**; for any document, **Retire** with a reason
+  (status only, never deleted) — both for the collection's stewards.
+- R3 (add to FAQ) creates the FAQ entry **as a Docs document** published to the FAQ collection, so staff correct it
+  in Docs later like anything else.
 **Status:** open.
