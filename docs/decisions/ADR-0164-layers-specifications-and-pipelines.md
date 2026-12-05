@@ -80,6 +80,48 @@ The **component** and **configuration** pipelines meet in the configuration pack
 versions (by digest) it was built and tested with; promotion copies those versions into the next environment's
 store (ADR-0163).
 
+### 6. The platform is a domain (amendment, owner direction 2026-12-05)
+
+The platform needs no special participant types: **it is a domain like any other** (`platform.*`, `network.*`), and
+the existing mechanisms — domain owners, component developers, certifiers with mandates (ADR-0150), participant types
+as network configuration (ADR-0116) — apply to it unchanged.
+
+| Need | Mechanism | Participant |
+|---|---|---|
+| Who writes the platform specifications — kernel API, platform services and the app-host bridge, the runtime spec, the configuration package format, the `platform.*` and `network.*` record types and interfaces (e.g. `platform.runtime_invoke`) | the **domain owner** of the `platform` (and `network`) domains — the same participant type as a ministry owning `hr` | **`airawatstandards`** — *new*; owns and versions the specs and their conformance suites; builds and publishes nothing |
+| Who builds to them | **component developers** — a runtime, a platform service release or a platform app is a component that *implements a platform spec* (runtimes already declare `implements: platform.runtime_invoke@…`) | **`airawatplatform`** — *new*; the first platform provider; others may follow on equal terms |
+| How platform software is trusted | **certification against platform-domain conformance**, by certifiers mandated by the platform's domain owner (ADR-0150) — as for any domain | certifiers holding a platform mandate |
+| Who runs the network | the **steward** — membership, the catalogue, the certification process | `airawat` — owns **no** specifications and publishes **no** software (ADR-0094 already refuses authority-published software) |
+
+What separates `airawatplatform` from `airawatdeveloper` is **which domain's specifications their components
+implement**, and so who certifies them — not a special developer category.
+
+**Optional, generic: restricted implementation.** Any domain owner may mark a spec as *implementable only by approved
+providers* (e.g. `airawatstandards` for `platform.runtime_invoke`, so only approved providers may publish runtimes; a
+health domain could do the same for clinical engines). Enforced at `/v1/certify` and `/v1/store/publish`: a component
+declaring `implements` of a restricted spec is refused unless its publisher is on that spec's approved list. A setting
+on the spec, not a platform special case.
+
+**Why:** found 2026-12-05 — `runtime/documents` was published by `user://airawat/steward`; runtimes live under
+`ds:airawatdeveloper:`; the launcher hard-codes that namespace; and the steward is listed as providing record types
+(it owns the `network`/`platform` vocabulary today). The specification must not follow one implementation: with a
+separate owner, a second platform provider can implement the same specs and pass the same conformance suites
+(architecture note §9).
+
+**Migration:**
+1. `airawatstandards` joins the commons network as **domain owner** of `platform` and `network`; ownership of those
+   record types and interfaces moves to it from the steward (the steward's `provide` loses `network.record_type` and
+   `network.certified_component`).
+2. `airawatplatform` joins as **component developer**, with a **named** publisher account (no shared or passwordless
+   login).
+3. `airawatstandards` publishes the runtime spec (ADR-0164 §1) as a platform-domain specification with its conformance
+   suite; optionally marks `platform.runtime_invoke` as restricted to approved providers (approving `airawatplatform`).
+4. Network patch: certify/publish check `implements` against restricted specs (only if step 3 restricts).
+5. Launcher: resolve runtimes under the provider's namespace — `ds:airawatplatform:runtime/<profile>` (old
+   `ds:airawatdeveloper:` accepted until each runtime is re-homed).
+6. `runtime/standard` certified and published as `ds:airawatplatform:runtime/standard`; existing runtimes re-homed
+   (`documents` first); platform apps later.
+
 ## Consequences
 
 - An organisation's choice of versions (ADR-0163) becomes safe: the shared layers are bound to keep serving what it
