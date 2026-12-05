@@ -55,6 +55,7 @@ This is the **go-forward decision record**. It lives alongside the reference imp
 | 0160 | [Runs use the installed version, not the latest certified one](ADR-0160-runs-use-the-installed-version.md) | Accepted |
 | 0161 | [Simulated enterprise systems and governed operations](ADR-0161-simulated-enterprise-systems-and-operations.md) | Accepted |
 | 0162 | [Component Engineering Standard](ADR-0162-component-engineering-standard.md) | Proposed |
+| 0163 | [Each organisation keeps its own copy; development is local; promotion copies packages](ADR-0163-each-organisation-keeps-its-own-copy.md) | Proposed |
 
 ## Migration backlog — legacy AirOS ADRs to rewrite for AirawatOS
 
