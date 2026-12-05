@@ -131,4 +131,23 @@ editor for everything, the library stays the governed, searchable set.
   (status only, never deleted) — both for the collection's stewards.
 - R3 (add to FAQ) creates the FAQ entry **as a Docs document** published to the FAQ collection, so staff correct it
   in Docs later like anything else.
-**Status:** open.
+**Status:** built and deployed on staging 2026-12-05 (types collection 0.2.0 / document 0.4.0 / ingest_request 0.3.0;
+app-host patch 130, apps 130b; university 0.11.0; PQ-231) — owner tests pending.
+
+### G-42 — The knowledge pipeline is not production-grade; components re-implement platform concerns
+
+**Found:** 2026-12-05 — two code reviews of `doc-ingest` (one external: 4.8/10, "proof of concept") and verification
+on staging. Text could be lost silently (failed PDF pages), document ids could collide, recovery could reset
+downstream state, partial text could feed rule extraction; and the runtime gives scheduled runs **no** memory/CPU
+limits, root, and open network access (`confinement_min` is not enforced).
+**Done:** doc-ingest 0.2.5 + rule-extract 0.1.1 + `knowledge.document` 0.5.0 (identity, idempotent recovery,
+per-page extraction quality, limits, redirect checks; 33 tests) and platform-guarantee tests against the live
+scheduler and launcher (6 hold, 5 known gaps). Details, identity rules and the 28-item register (DI-01…DI-28):
+`08-doc-ingest-review.md`.
+**Platform fix (proposed):** ADR-0162 *Component Engineering Standard* — components state domain policy; the SDK
+and platform own transport, claiming, idempotency, paging, egress, limits, confinement, provenance, logs and run
+reports; conformance checked in Studio Test and at certification. doc-ingest's own limits and reclaim are interim
+until then.
+**Status:** open — DI-03 (approval of partial extractions), DI-11/12 (runtime confinement) and DI-13 (filestore
+exposure, to verify) first.
+
