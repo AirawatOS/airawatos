@@ -42,7 +42,7 @@ This is the **go-forward decision record**. It lives alongside the reference imp
 | 0147 | [Institutional mandates and the authority directory: who is authorised to do what, and who said so](ADR-0147-institutional-mandates-and-the-authority-directory.md) | Proposed |
 | 0148 | [Delegation and authorisation: proof that a person authorised what was done in their name](ADR-0148-delegation-and-authorisation.md) | Proposed |
 | 0149 | [The interaction lifecycle and evidence: generic primitives, acknowledgements, and a receipt policy](ADR-0149-interaction-lifecycle-and-evidence.md) | Proposed |
-| 0150 | [Components and solutions: publishers list, certifiers attest, marketplaces present](ADR-0150-components-publishers-certifiers-and-marketplaces.md) | Proposed |
+| 0150 | [Components and solutions: publishers list, certifiers attest, marketplaces present](ADR-0150-components-publishers-certifiers-and-marketplaces.md) | Accepted |
 | 0151 | [Organisation roles and shared roles: who defines a role, and who decides](ADR-0151-organisation-roles-and-shared-roles.md) | Proposed |
 | 0152 | [Work allocation, absence and delegation: who does a role's work, and who stands in](ADR-0152-work-allocation-absence-and-delegation.md) | Proposed |
 | 0153 | [Organisation and Settings: two administration apps, one place for people and roles](ADR-0153-organisation-and-settings-two-administration-apps.md) | Proposed |
@@ -50,6 +50,13 @@ This is the **go-forward decision record**. It lives alongside the reference imp
 | 0155 | [The website assistant: help people find, understand and apply for an organisation's services](ADR-0155-website-assistant.md) | Proposed |
 | 0156 | [Declared public data, enforced by the kernel](ADR-0156-declared-public-data.md) | Proposed |
 | 0157 | [The city loop: from checked data, to predicted hotspots, to decisions, to assets that act, to measured outcomes](ADR-0157-the-city-loop.md) | Proposed |
+| 0158 | [Environments and promotion: development → staging → production](ADR-0158-environments-and-promotion.md) | Accepted |
+| 0159 | [Knowledge collections and audiences: who may read which knowledge](ADR-0159-knowledge-collections-and-audiences.md) | Accepted |
+| 0160 | [Runs use the installed version, not the latest certified one](ADR-0160-runs-use-the-installed-version.md) | Accepted |
+| 0161 | [Simulated enterprise systems and governed operations](ADR-0161-simulated-enterprise-systems-and-operations.md) | Accepted |
+| 0162 | [Component Engineering Standard](ADR-0162-component-engineering-standard.md) | Proposed |
+| 0163 | [Each organisation keeps its own copy; development is local; promotion copies packages](ADR-0163-each-organisation-keeps-its-own-copy.md) | Proposed |
+| 0164 | [Layers, specifications and pipelines](ADR-0164-layers-specifications-and-pipelines.md) | Proposed |
 
 ## Migration backlog — legacy AirOS ADRs to rewrite for AirawatOS
 

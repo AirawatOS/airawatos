@@ -160,6 +160,48 @@ it is an implementation detail.
 
 ---
 
+## 10. Trust alignment — the five dimensions of verifiable trust
+
+*Assessment as of 2026-12-05 (design = ADRs; built = verified on the staging deployment). Lens: "Architecting
+Trust at Scale: From Zero Trust to Verifiable Digital Transactions" — trust as a property of each digital
+transaction, established through evidence on five dimensions: **trusted actors, trusted data, trusted execution,
+trusted rules, verifiable outcomes**, applied proportionately to the transaction's risk.*
+
+**Summary.** The *design* aligns closely — the ADRs cover all five dimensions, often in the same terms ("who said
+so", "receipts, not contents", "the network is not the intermediary") — but most trust ADRs are still *Proposed*,
+and the *running system* is only partly aligned, with the largest gaps in **trusted execution** and **verifiable
+outcomes**.
+
+| Dimension | In the design | Built and verified | Main gaps |
+|---|---|---|---|
+| **Trusted actors** — identity *and* authority | ADR-0068 identity providers + assurance tiers; ADR-0138 network roles; ADR-0144 participation credentials, verified locally; **ADR-0147 authority directory** (who is authorised to do what, and who said so); **ADR-0148 delegation**; ADR-0151/0152 organisation roles, acting-as, stand-ins | password sign-in verified by the kernel; record access by role (K-ra); organisation and shared roles; intake grants with officer authority | platform **services sign in without a password** as named accounts (`devrick`, `steward`, `<org>-admin`); **no per-run identity** (the run token belongs to the install); **no AI-agent identity or delegated authority**; most of these ADRs Proposed |
+| **Trusted data** — provenance, integrity, validity | MDK SPEC-0003 provenance; governed, versioned record types; identifiers (ADR-0063); ADR-0145 portable credentials and wallets; ADR-0159 collection audiences | provenance on records (`produced_by`, sources); steward approval of types; audiences enforced by the assistant; content hashes and **extraction quality** on knowledge documents (doc-ingest 0.2.5) | no **revocation / status** for records (only for participation credentials); no standard **data-quality** measure; authoritative sources still simulated (ADR-0161) |
+| **Trusted execution** — software provenance and assurance | ADR-0150 certifiers attest components; certified, digest-locked images; ADR-0160 runs use the installed version; ADR-0162 component standard; ADR-0163 per-organisation copies; ADR-0164 specifications and pipelines | certificate + digest checked before an app or component runs; runs use the installed version (verified: doc-ingest 0.2.5) | **confinement not enforced** (component runs: root, open network, no resource limits — `docs/plans/university-tenant/08-doc-ingest-review.md` §5); **no SBOM / build provenance**; **in-place operator patches** change running code outside certification; dependencies recorded against builds, not specifications |
+| **Trusted rules** — legitimate, applicable, versioned | ADR-0066 national guidelines and rules as shared network assets; `governance.rule` with **legal force** and its source document/section; rule-extract: AI proposes, a person approves; documents with effective dates and `supersedes` | rules cited to their documents; partial extractions held from rule extraction; approval of rules; collections with stewards and second-person review (G-41) | policy documents are not **signed notifications** of the issuing authority; decisions do not record **which rule version** they applied; no check that software implements a rule correctly |
+| **Verifiable outcomes** — traceable, explainable, contestable | ADR-0146 receipts; **ADR-0149 interaction lifecycle and evidence** (receipt policy); ADR-0157 measured outcomes; decision-assurance engine | case history; **decision notes and reasons required** on reject/return, shown to the applicant; AI drafts recorded as such | **decisions are not signed** and carry no evidence manifest (gap G-21); no **tamper-evident log**; no general **appeal** step in services; evidence does not yet bind *actor + authority + data versions + rule version + software version + outcome* |
+
+**Proportionate trust.** Partly aligned: collections have audiences, record types have sensitivity levels, and
+confinement and certification levels exist — but confinement levels are not enforced at run time, and there is no
+**risk tier per transaction type** that sets the identity assurance, certification level and evidence required.
+
+**AI agents.** Early: AI is routed to the organisation's chosen model (in-house for sensitive data), AI drafts and
+proposes while a person decides, and AI drafts are labelled. Missing: **agent identity, delegation, scope of
+autonomy, and a record of an agent's actions** — ADR-0148 delegation is the natural basis.
+
+**What closes the gap fastest.**
+
+1. **Execution:** enforce confinement (ADR-0162 P7/P8); replace in-place patching with released builds
+   (ADR-0164 §5); add build provenance and an SBOM at certification (ADR-0150).
+2. **Outcomes:** a signed **decision record** for every consequential decision — actor and authority, data relied
+   on (by version), rule version, software version, outcome and reason (G-21). It exercises all five dimensions in
+   one artefact, as in the property-tax example.
+3. **Actors:** own credentials for every platform service and an identity per run (ADR-0164, PQ-092); extend
+   delegation (ADR-0148) to AI agents.
+4. **Proportionate trust:** a **risk tier** on each service and decision type that selects the required assurance
+   — connecting mechanisms that already exist but are not linked.
+
+---
+
 ## Open terminology questions
 
 Short list of proposed-vs-existing term conflicts to resolve **before** any of this is adopted normatively.
