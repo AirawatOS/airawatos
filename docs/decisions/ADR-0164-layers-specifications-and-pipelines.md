@@ -80,6 +80,34 @@ The **component** and **configuration** pipelines meet in the configuration pack
 versions (by digest) it was built and tested with; promotion copies those versions into the next environment's
 store (ADR-0163).
 
+### 6. Who publishes each layer — platform developer vs component developer (amendment, owner direction 2026-12-05)
+
+Three parties, each a **participant type** in the commons network (ADR-0116: types are network configuration, not
+code), and the network **enforces** which type may publish which kind:
+
+| Participant type | Publishes (provides) | Kinds | Example participants | May not |
+|---|---|---|---|---|
+| **Steward** (network authority) | nothing — it **governs**: approves types, certifies, runs the catalogue | — | `airawat` | publish software (already enforced: ADR-0094 "authority may not certify its own software") — its `provide` loses `network.certified_component` |
+| **Platform developer** — *new* | `network.certified_platform_artifact` — *new type* | `runtime`; platform service and kernel releases; the SDK; platform apps (Task Inbox, Studio, Settings, Knowledge …) | **`airawatplatform`** — *new participant* | publish domain components |
+| **Component developer** (today's `component_publisher`, relabelled) | `network.certified_component` | `app`, `driver`, `engine`, `skill`, `solution`, `pipeline` | `airawatdeveloper`, a university's own developers, third parties | publish runtimes or platform software |
+
+**Enforcement:** `/v1/certify` and `/v1/store/publish` check, besides the namespace rule (only an id's own
+publisher), that the publisher holds the participant type whose `provide` covers the subject's kind — a component
+developer asking to certify a `runtime` is refused with the reason, as is a platform developer publishing a driver.
+
+**Why:** a runtime (and the platform software) decides what every component runs inside; it must not be published
+by a component developer, nor by the authority that certifies it. Found 2026-12-05: `runtime/documents` was
+published by `user://airawat/steward`; runtimes live under `ds:airawatdeveloper:` (a component developer); the
+launcher hard-codes that namespace (`ds:airawatdeveloper:runtime/<profile>`).
+
+**Migration:** (1) new type `network.certified_platform_artifact` (steward approves) and the commons network's
+participant types updated (platform developer added; component developer relabelled; steward stops providing
+software); (2) participant `airawatplatform` joins as platform developer, with a **named** publisher account (no
+shared or passwordless login); (3) network enforcement patch; (4) launcher resolves runtimes under the platform
+namespace (`ds:airawatplatform:runtime/<profile>`, old namespace accepted until re-homed); (5) `runtime/standard`
+certified as `ds:airawatplatform:runtime/standard`; existing runtimes re-homed one by one; (6) platform apps re-homed
+later.
+
 ## Consequences
 
 - An organisation's choice of versions (ADR-0163) becomes safe: the shared layers are bound to keep serving what it
