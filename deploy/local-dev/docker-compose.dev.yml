@@ -139,7 +139,7 @@ services:
   index-builder:                       # kernel #9: builds record types' declared indexes (x-indexes) — DDL, so as `migrator`
     logging: *logging
     init: true
-    image: manishsv/airawatos-kernel:1m   # KEEP EQUAL to the kernel's image (it runs the kernel's tools/db_migrate)
+    image: manishsv/airawatos-kernel:1n   # KEEP EQUAL to the kernel's image (it runs the kernel's tools/db_migrate)
     container_name: airawat-ld-index-builder
     env_file:
       - path: ./vault/approle/index-builder.env   # its OWN AppRole: may read only the migrator password (svc-index-builder)
