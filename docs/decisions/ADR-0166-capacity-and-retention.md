@@ -34,7 +34,7 @@ The installer ships, and `make verify` checks, limits for everything that can gr
 | What | Limit (default; per deployment overridable) |
 |---|---|
 | System journal | `SystemMaxUse=500M`, `SystemKeepFree=2G`, `MaxRetentionSec=1month` |
-| Container logs | `json-file`, `max-size 10m`, `max-file 3` (exists — now verified) |
+| Container logs | `json-file`, `max-size 10m`, `max-file 5` (exists — now verified) |
 | Postgres per query | `temp_file_limit` (e.g. 2 GB), `statement_timeout` for service roles (e.g. 60 s), `idle_in_transaction_session_timeout` |
 | Postgres WAL | `max_wal_size` sized to the volume; archiving off unless configured |
 | Runtime containers | memory / CPU / process limits and a size-capped `/tmp` (patch 138, L2) |
@@ -76,7 +76,8 @@ A query that would exceed its limit **fails fast with a clear error** instead of
 
   What they give:
   - **Plain indexes.** "This type, for this organisation" becomes an ordinary equality lookup that also returns rows
-    in id order. Today it needs an id-prefix index in pattern order (REG-INDEX-006, 2026-12-06), because under the
+    in id order. Today it needs a byte-order index on (type, `id COLLATE "C"`) plus byte-order sorting in the kernel
+    (REG-INDEX-006, 2026-12-06), because under the
     database's `en_US` ordering an id prefix cannot bound a scan. Without it, an existence check for an organisation
     with none of a type walked every row of the type: over 100 s on staging.
   - **Organisation isolation enforced by the database as well.** A row-level security policy (`organisation =` the
@@ -149,8 +150,8 @@ The collector holds no Vault token and no database credential. Its proxy allow-l
 the network walls.
 
 **Operators who still want a Docker console** may run one as their own tool, bound to `127.0.0.1` and reached over an
-SSH tunnel, never published. The deployment guide says so, and `deploy/host/baseline.sh --check` warns when one
-is published.
+SSH tunnel, never published. The deployment guide says so, and the host baseline script (`deploy/host/baseline.sh`,
+airawatos #34) gains a check that warns when one is published.
 
 ## Consequences
 
