@@ -19,7 +19,7 @@ AirawatOS has **two egress doors** today: two places where something inside the 
 | Rate limit | per component and host (`_egress_allow`) | per app and host (`_app_egress_allow`) |
 | User-Agent | the declared one (`_egress_ua`) | the declared one, built separately |
 | Secrets / login | the secrets service injects them; the component never sees them | none |
-| Cache | none | a tile cache on the app host's disk |
+| Cache | none | a cache on the app host's disk for successful image responses (map tiles, mostly) |
 | **Audit** | **the broker writes it itself**, as part of the call (`_audit_egress`) | **the app host writes it with the signed-in user's own token** (patch 140; platform-spec #24) |
 
 The app path is a second copy of the egress policy, and its audit is in the wrong hands:
@@ -27,8 +27,10 @@ The app path is a second copy of the egress policy, and its audit is in the wron
 - **The user writes their own audit.** If a user has no write right on `prov.egress`, every audit for their egress is
   lost silently. If they do have it, they could change or delete their own audit records. Signed-out use is only a
   log line.
-- **Two copies of the policy drift.** The User-Agent is one example: Visualize's manifest sends an operator's personal
-  email address in its User-Agent, set separately from the broker's rule.
+- **Two copies of the policy.** Allow lists, rate limits and the User-Agent are implemented twice. Neither copy has a
+  rule about what a declared User-Agent may contain: both pass the declared value through. An operator's personal email
+  address is declared in the User-Agent of many manifests, drivers that go through the broker (e.g. air-sensors,
+  firms-fire, geocode-ledger) and apps (Visualize, admin, city-setup, waste-collector) alike.
 - **A third path bypasses both.** The `3d` CSP profile lets the browser load an app's declared hosts **directly** (for
   map SDKs that use public client keys). Those requests are neither proxied, rate-limited, nor audited.
 
@@ -89,7 +91,8 @@ component that did the work.
    other than the app host refused.
 2. **App host:** `/bridge/fetch` forwards to the broker; the tile cache is written only from allowed responses, with
    hit counters; `_audit_app_egress` and `_app_egress_allow` are removed.
-3. **Certification:** refuse a personal email address in a declared User-Agent; review `direct: true` egress.
+3. **Certification:** refuse a personal email address in a declared User-Agent, for components and apps alike; sweep
+   the existing manifests to a service contact; review `direct: true` egress.
    Visualize's manifest gets a service contact (this also closes the open privacy finding about it).
 4. **Staging:** a patch for each of the kernel and app host, deployed together (the app host restart signs users out).
 
@@ -98,8 +101,8 @@ component that did the work.
 **Better**
 - One egress policy and one audit writer for everything that leaves the platform.
 - Audits can't be lost or edited by the user they describe.
-- The User-Agent rule, rate limits and secret injection are the same for apps and components; the personal email
-  address leaves Visualize's requests.
+- Rate limits, secret injection and one User-Agent rule are the same for apps and components; with the certification
+  rule below and a sweep of existing manifests, the personal address leaves every outgoing request.
 - Browser-direct egress becomes a declared, reviewed and recorded exception instead of a side effect of a CSP profile.
 
 **Costs**
@@ -112,8 +115,7 @@ component that did the work.
 ## Alternatives considered
 
 - **App host writes audits as its own service identity** (a narrow grant to append `prov.egress`). Fixes who writes the
-  audit, but keeps two egress doors and two copies of the policy, so the drift that put a personal address in a
-  User-Agent stays possible. Rejected as the end state; acceptable as a stopgap if the broker route slips.
+  audit, but keeps two egress doors and two copies of the policy, so every rule must be kept in step twice. Rejected as the end state; acceptable as a stopgap if the broker route slips.
 - **Keep the user's token** (today). Rejected: the user can lose or edit their own audit.
 - **Let apps call vendors directly from the browser.** Rejected: no policy, no rate limit, no audit, and keys in the
   browser.
