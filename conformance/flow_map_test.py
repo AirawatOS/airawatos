@@ -41,10 +41,13 @@ DECLARED = {
     "airawat-ld-event-relay":     {"aos-svc", "aos-data-secrets"},
     "airawat-ld-scheduler":       {"aos-svc", "aos-data-secrets"},
     "airawat-ld-runtime-manager": {"aos-svc", "aos-data-secrets"},
+    "airawat-ld-index-builder":   {"aos-data-facts", "aos-data-secrets"},   # kernel #9: migrator-role builder; serves nothing
     "airawat-ld-postgres":        {"aos-data-facts"},
     "airawat-ld-vault":           {"aos-data-secrets"},
 }
 EGRESS_NETS = {"aos-public", "aos-egress"}          # the ONLY networks with a route out
+NO_PORT = {"airawat-ld-index-builder"}              # declared containers that listen on no port (never a destination);
+                                                    # any other declared container missing from PORT still fails loudly
 PORT = {"airawat-ld-nginx": 80, "airawat-ld-app-host": 8099, "airawat-ld-network": 8090, "airawat-ld-identity": 8093,
         "airawat-ld-kernel": 8080, "airawat-ld-secrets": 8102, "airawat-ld-filestore": 8095,
         "airawat-ld-model-gateway": 8104, "airawat-ld-notify": 8094, "airawat-ld-workflow": 8097,
@@ -144,7 +147,7 @@ def main():
             continue
         targets, meta = [], []
         for dst, dnet in actual.items():
-            if dst == src or dnet is None:
+            if dst == src or dnet is None or dst in NO_PORT:     # serves nothing: nothing to connect TO (still probed as a source)
                 continue
             for net, ip in dnet.items():
                 if ip:
@@ -178,7 +181,8 @@ def main():
     ok &= rec("ARC-1", "the platform's required edges are reachable", not miss, str(miss) if miss else "all reachable")
     # rule-specific views of the same evidence
     pg_from = sorted(s.replace("airawat-ld-", "") for s, d in reached if d == "airawat-ld-postgres")
-    ok &= rec("ARC-3", "the fact store is reachable only from kernel / network / identity", set(pg_from) <= {"kernel", "network", "identity"}, f"postgres reached from {pg_from}")
+    ok &= rec("ARC-3", "the fact store is reachable only from kernel / network / identity / index-builder",
+              set(pg_from) <= {"kernel", "network", "identity", "index-builder"}, f"postgres reached from {pg_from}")
     vault_ok = {c.replace("airawat-ld-", "") for c, n in DECLARED.items() if "aos-data-secrets" in n} - {"vault"}
     v_from = sorted(s.replace("airawat-ld-", "") for s, d in reached if d == "airawat-ld-vault")
     ok &= rec("ARC-7", "Vault is reachable only from its declared clients", set(v_from) <= vault_ok, f"vault reached from {v_from}")

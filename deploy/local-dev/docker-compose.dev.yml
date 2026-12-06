@@ -136,6 +136,31 @@ services:
       network: { condition: service_healthy }
     restart: unless-stopped
 
+  index-builder:                       # kernel #9: builds record types' declared indexes (x-indexes) — DDL, so as `migrator`
+    logging: *logging
+    init: true
+    image: manishsv/airawatos-kernel:1n   # KEEP EQUAL to the kernel's image (it runs the kernel's tools/db_migrate)
+    container_name: airawat-ld-index-builder
+    env_file:
+      - path: ./vault/approle/index-builder.env   # its OWN AppRole: may read only the migrator password (svc-index-builder)
+        required: false                           # pre-install: no AppRole yet → each pass logs "failed" and retries
+    networks: [aos-data-facts, aos-data-secrets]  # postgres + vault only: no service net, no egress, serves nothing
+    # One CONCURRENT build per pass (never blocks writes), every 15 min, under an advisory lock shared with any other
+    # builder. The kernel (non-owner kernel_app) records the declarations; this builds them.
+    # Guard: an older kernel image ignores --declared-indexes and would run (and re-run, on restart) the full migration.
+    command: ["sh","-c","grep -q -- '--declared-indexes' tools/db_migrate.py && exec python -m tools.db_migrate --declared-indexes --watch 900 || { echo '[index-builder] this kernel image has no --declared-indexes (needs AirawatOS/kernel#9): idle'; exec sleep infinity; }"]
+    healthcheck: { test: ["CMD","python3","/opt/airawat/svc_health.py"], interval: 30s, timeout: 8s, retries: 3, start_period: 30s }   # Vault token alive
+    environment:
+      <<: *devenv
+      DB_HOST: postgres
+      DB_USER: migrator
+      DB_PASSWORD_VAULT_PATH: secret/data/localdev/migrator/password
+      VAULT_ADDR: http://vault:8200
+    depends_on:
+      postgres: { condition: service_healthy }
+      vault: { condition: service_healthy }
+    restart: unless-stopped
+
   network:
     logging: *logging
     init: true                        # slice-1i B128: controlled restart on a dead Vault token

@@ -141,7 +141,7 @@ _setup_vault_approle() {
   # policy name : service(s) that use it : role name(s)
   # (automation/event-relay/scheduler share the svc-scheduler policy but each gets its OWN role → own creds)
   # slice-1j (DEBT-B138): + svc-base — the only self-service paths a token needs, in place of Vault's built-in `default`
-  for pol in svc-base svc-kernel svc-network svc-identity svc-secrets svc-model-gateway svc-scheduler svc-app-host svc-decision svc-workflow svc-notify svc-runtime-manager; do
+  for pol in svc-base svc-kernel svc-network svc-identity svc-secrets svc-model-gateway svc-scheduler svc-app-host svc-decision svc-workflow svc-notify svc-runtime-manager svc-index-builder; do
     VROOT "VAULT_TOKEN=$VAULT_TOKEN vault policy write $pol -" < "$LOCALDEV/vault/policies/$pol.hcl" >/dev/null \
       || { echo "✗ vault policy write $pol failed"; exit 1; }
   done
@@ -149,7 +149,8 @@ _setup_vault_approle() {
   for pair in kernel:svc-kernel network:svc-network identity:svc-identity secrets:svc-secrets \
               model-gateway:svc-model-gateway app-host:svc-app-host \
               automation:svc-scheduler event-relay:svc-scheduler scheduler:svc-scheduler \
-              decision:svc-decision workflow:svc-workflow notify:svc-notify runtime-manager:svc-runtime-manager; do
+              decision:svc-decision workflow:svc-workflow notify:svc-notify runtime-manager:svc-runtime-manager \
+              index-builder:svc-index-builder; do
     role="${pair%%:*}"; pol="${pair##*:}"
     # slice-1j (DEBT-B138): token policies are EXACTLY <svc policy> + svc-base — never Vault's built-in `default` (cubbyhole,
     # wrapping, hashing, lease and identity reads); conformance/vault_scope_test.py requires the live tokens to match exactly.
@@ -162,7 +163,7 @@ _setup_vault_approle() {
     [ -n "$rid" ] && [ -n "$sid" ] || { echo "✗ vault approle creds for $role empty"; exit 1; }
     printf 'VAULT_ROLE_ID=%s\nVAULT_SECRET_ID=%s\n' "$rid" "$sid" > "$LOCALDEV/vault/approle/$role.env"
   done
-  echo "  ✓ 12 AppRoles provisioned; per-service env_files written (secret-ids not printed)"
+  echo "  ✓ 13 AppRoles provisioned; per-service env_files written (secret-ids not printed)"
 }
 
 # ARC-5 (slice-1a): the Kernel door is internal-only — the edge no longer proxies /kernel/. Readiness is checked
@@ -183,10 +184,11 @@ _verify_arc_networks() {
   for bad in airawat-ld-postgres airawat-ld-vault airawat-ld-kernel airawat-ld-secrets; do
     _net_members aos-edge | grep -qw "$bad" && { echo "  ✗ WALL: $bad is on aos-edge (edge must be isolated)"; ok=0; }
   done
-  # Wall 2 (ARC-3): the fact store net carries ONLY postgres + the 3 DB-role holders (kernel/network/identity).
+  # Wall 2 (ARC-3): the fact store net carries ONLY postgres + the DB-role holders (kernel/network/identity, and the
+  # declared-index builder, which holds the migrator role and serves nothing).
   for m in $(_net_members aos-data-facts); do
-    case "$m" in airawat-ld-postgres|airawat-ld-kernel|airawat-ld-network|airawat-ld-identity) ;;
-      *) echo "  ✗ WALL: unexpected member $m on aos-data-facts (facts = kernel/network/identity only)"; ok=0;; esac
+    case "$m" in airawat-ld-postgres|airawat-ld-kernel|airawat-ld-network|airawat-ld-identity|airawat-ld-index-builder) ;;
+      *) echo "  ✗ WALL: unexpected member $m on aos-data-facts (facts = kernel/network/identity/index-builder only)"; ok=0;; esac
   done
   # Wall 3 (ARC-7): the fact store is NOT on the secrets net, and nginx reaches neither data store.
   _net_members aos-data-secrets | grep -qw airawat-ld-postgres && { echo "  ✗ WALL: postgres on aos-data-secrets"; ok=0; }
