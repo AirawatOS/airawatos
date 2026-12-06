@@ -106,7 +106,8 @@ component that did the work.
 - One more hop for app egress: app host → kernel → secrets service → vendor. The cache absorbs most map-tile traffic;
   uncached calls gain a few milliseconds.
 - The kernel carries app egress load. Its rate limits and ADR-0166 capacity controls apply.
-- Apps without a signed-in user (public pages) produce audits attributed to the app and deployment, with no person.
+- Apps without a signed-in user (public pages) can reach only hosts marked `public: true`; their audits are attributed to the
+  app and deployment, with no person.
 
 ## Alternatives considered
 
@@ -117,8 +118,10 @@ component that did the work.
 - **Let apps call vendors directly from the browser.** Rejected: no policy, no rate limit, no audit, and keys in the
   browser.
 
-## Open questions
+## Decided (owner, 2026-12-06)
 
-1. Should signed-out egress (public pages) be allowed at all, or only for hosts an app marks `public: true`?
-2. Cache-hit counter interval (proposal: hourly per app, host and organisation).
-3. Who reviews `direct: true` egress in certification: the platform steward or the certifier?
+1. **Signed-out egress** (public pages) is allowed only for hosts the app marks `public: true` in its declared egress;
+   any other host needs a signed-in user. Audits for public egress are attributed to the app and deployment.
+2. **Cache hits** are counted hourly per app, host and organisation, as one record per interval.
+3. **Browser-direct egress** (`direct: true`) is reviewed by the **certifier**, as part of certifying the app
+   (ADR-0150); the platform steward can revoke it like any certification.
