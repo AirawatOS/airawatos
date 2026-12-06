@@ -262,6 +262,7 @@ root token is used only during install, then kept off every running service (ste
 | app-host | `svc-app-host` | `localdev-operator/*`, `localdev-network/component-publisher/*`, `localdev-developer/*` | modest — scoped to the 3 principal-bearing tenants, not exact principal names |
 | decision / workflow | `svc-decision` / `svc-workflow` | their own principal pw (slice-1c-ii: mint svc:notify) | no |
 | notify | `svc-notify` | `secret/data/localdev-operator/notify/*` — its own principal pw only (notify decision: it writes inbox items as itself through the kernel's notify lane) | no |
+| index-builder | `svc-index-builder` | `secret/data/localdev/migrator/*` — the migrator DB password only (it builds record types' declared indexes, DDL; kernel #9). On aos-data-facts + aos-data-secrets; serves nothing | no |
 | filestore | *(none)* | — it uses no Vault door | n/a |
 | stub-provider (DEV-ONLY) | *(none)* | — no Vault, no egress; on `aos-svc` only, reachable by the model gateway | n/a |
 

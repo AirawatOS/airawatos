@@ -41,6 +41,7 @@ DECLARED = {
     "airawat-ld-event-relay":     {"aos-svc", "aos-data-secrets"},
     "airawat-ld-scheduler":       {"aos-svc", "aos-data-secrets"},
     "airawat-ld-runtime-manager": {"aos-svc", "aos-data-secrets"},
+    "airawat-ld-index-builder":   {"aos-data-facts", "aos-data-secrets"},   # kernel #9: migrator-role builder; serves nothing
     "airawat-ld-postgres":        {"aos-data-facts"},
     "airawat-ld-vault":           {"aos-data-secrets"},
 }
@@ -144,7 +145,7 @@ def main():
             continue
         targets, meta = [], []
         for dst, dnet in actual.items():
-            if dst == src or dnet is None:
+            if dst == src or dnet is None or dst not in PORT:   # no listening port (index-builder): nothing to reach
                 continue
             for net, ip in dnet.items():
                 if ip:

@@ -43,6 +43,7 @@
   "svc-base",
   "svc-decision",
   "svc-identity",
+  "svc-index-builder",
   "svc-kernel",
   "svc-model-gateway",
   "svc-network",
@@ -143,6 +144,13 @@
     "svc-notify"
    ],
    "token_no_default_policy": true
+  },
+  "index-builder": {
+   "token_policies": [
+    "svc-base",
+    "svc-index-builder"
+   ],
+   "token_no_default_policy": true
   }
  },
  "service_roles": {
@@ -158,6 +166,7 @@
   "decision": "decision",
   "workflow": "workflow",
   "runtime-manager": "runtime-manager",
-  "notify": "notify"
+  "notify": "notify",
+  "index-builder": "index-builder"
  }
 }
