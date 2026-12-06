@@ -60,6 +60,12 @@ for r in roles:
     cur.execute(f"ALTER ROLE {r} WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD %s", (pw[r],))
     cur.execute(f"GRANT USAGE ON SCHEMA public TO {r}")
 cur.execute("GRANT CREATE ON SCHEMA public TO migrator")   # sole DDL author (PG15+ needs this)
+# ADR-0166: the server caps every session's temporary files (temp_file_limit=512MB, compose) so a runaway query cannot
+# fill the disk. Index builds legitimately sort more than that on a large registry, and temp_file_limit can only be
+# raised by a superuser — so the superuser sets it HERE, for the migrator (the only DDL author) alone. Bounded, not
+# unlimited; plus more sort memory so builds spill less. Every other role keeps the server cap.
+cur.execute("ALTER ROLE migrator SET temp_file_limit = '8GB'")
+cur.execute("ALTER ROLE migrator SET maintenance_work_mem = '512MB'")
 
 # kv split tables — ensure present (migrator makes these too; harmless if already there).
 cur.execute("CREATE TABLE IF NOT EXISTS kernel_kv  (store TEXT, key TEXT, value JSONB, PRIMARY KEY(store,key))")
