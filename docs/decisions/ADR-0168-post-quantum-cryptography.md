@@ -11,10 +11,11 @@ database credentials), `kernel/services/receipts/crypto.py` (signature suites).
 
 | Use | Algorithm | Where |
 |---|---|---|
-| Platform signatures: service and user tokens, records, receipts, certificates, network keys, participation credentials | Ed25519 (JWS `EdDSA`, JWK `OKP`) | Vault transit keys created as `ed25519` (`deploy/installer/_keys.py`); kernel, network, components |
+| Identity tokens and the network authority | Ed25519 (JWS `EdDSA`, JWK `OKP`) | Vault transit keys `airawat-identity` and `airawat-authority`, created as `ed25519` (`deploy/installer/_keys.py`) |
+| Receipts, and the kernel's federation participant and authority keys | Ed25519 | **generated in memory at every kernel start** (`api/app.py`, `services/receipts/crypto.py`), never stored: a restart changes the key |
 | Tokens from external identity providers | RS256 | `kernel/services/authn.py`, network |
 | Encryption between parties | none (X25519 envelopes are a later ADR-0024 track) | — |
-| HTTPS | **none in the shipped stack** (plain HTTP edge). Staging: `airos.airawat.org` → a separate host terminates TLS → the staging host's nginx over plain HTTP on **port 80**, across the public internet | — |
+| HTTPS | **none in the shipped stack** (plain HTTP edge). Staging: `airos.airawat.org` → a separate host terminates TLS → the staging host's nginx over plain HTTP on **port 80**, between two public addresses (13.61.56.103 → 13.205.13.220) | — |
 
 A cryptographically relevant quantum computer would break all of these: it could forge Ed25519 and RSA signatures
 and recover keys agreed with X25519. Two different threats follow, with different deadlines.
@@ -33,8 +34,11 @@ What helps:
   (`mdk-sig-ed25519-jcs-2025`), tokens carry `alg`, keys carry `kty`, and SPEC-0003 key records carry `algorithm`.
 
 What does not:
-- The **verifiers are hard-coded to Ed25519**: `receipts/crypto.verify()` and the token verifiers. So adding an
-  algorithm today means code changes everywhere.
+- **Receipt verification is hard-coded to Ed25519** (`receipts/crypto.verify()`). Token verifiers already accept an
+  allow-list (EdDSA and RS256, chosen by key type), but only those two. Adding an algorithm means code changes in each.
+- **Receipt and federation keys are not in the secrets store at all**: a new key is generated in memory at every kernel
+  start, so a signature cannot be checked against a stable, published key over time. Long-lived receipts need a
+  managed key before any algorithm question matters.
 - ML-DSA signatures are large (ML-DSA-65: about 3.3 KB signature and 2 KB public key, against 64 B and 32 B for
   Ed25519). Tokens in headers, receipts on every record version, and the registry's 66 GB table will all feel that.
 
@@ -73,7 +77,7 @@ crosses the public internet, so sessions, tokens and records on it are readable 
 
 ### 2. Algorithm agility: every signature says what made it; verifiers accept a configured set
 
-- Every signed artifact names its **suite**: a receipt's `suite`, a JWS's `alg`, a credential's proof type, a key
+- Every signed artifact names its **suite**: a receipt's `signature_suite`, a JWS's `alg`, a credential's proof type, a key
   record's `algorithm`. A signature without one is rejected. (Most formats comply already; the remainder is an
   inventory task in step 1 of the rollout.)
 - Signing and verifying go through **one shared crypto module** per language (Python: generalise
@@ -129,14 +133,15 @@ in its paid Enterprise edition. **OpenBao** (the Linux Foundation fork of Vault,
 - OpenBao keeps Vault's API, AppRole, KV v2, Transit and the database secrets engine (ADR-0167 depends on it), so service
   code and policies are largely unchanged.
 - The hybrid suite uses two Transit keys per signer (`ed25519` and `mldsa-65`), and the shared crypto module asks for both
-  signatures. Private keys never leave the store.
+  signatures. Private keys never leave the store. This includes the receipt and federation keys, which move **into**
+  the store as part of this work (today they are generated in memory at each start).
 
 The migration is its own piece of work (rollout step 3):
 - **Storage does not carry over.** OpenBao forked from Vault 1.14 and the platform pins Vault 2.2.1 on main (staging
   runs 1.15), so the stack is **re-provisioned** into OpenBao rather than upgraded in place. The installer already
   creates every policy, AppRole, mount and key idempotently. Stored secrets (KV) are exported and re-imported.
-- **Signing keys are re-generated, not moved.** Transit signing keys are created non-exportable, which is correct, so
-  they cannot be moved. Each one is **rotated** through the existing key-rotation path (ADR-0144 key snapshots publish
+- **Signing keys are re-generated, not moved.** The transit keys (`airawat-identity`, `airawat-authority`) are created
+  non-exportable, which is correct, so they cannot be moved. Each one is **rotated** through the existing key-rotation path (ADR-0144 key snapshots publish
   the new key; old signatures stay verifiable against the old public key).
 - `vault/declared.json` changes: it lists Vault 2.x built-ins (`agent-registry/`, the `default-ceiling` policy) that
   OpenBao does not have. The Vault scope conformance test, the renewer and the healthcheck are re-pointed and re-run.
