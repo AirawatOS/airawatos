@@ -213,7 +213,13 @@ with tempfile.TemporaryDirectory(prefix="aos-brst-") as td:
             os.remove(pf)
         if pause:
             e.update(AOS_RESTORE_TEST_PAUSE=pause, AOS_RESTORE_TEST_PAUSE_FILE=pf)
-        pr = subprocess.Popen([RESTORE, c], env=e, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        # Output goes to a FILE, not a pipe, and restore.sh runs in its own process group. A signal below goes to
+        # restore.sh only (the crash being simulated); its leftovers — the pause's `sleep 600`, an interrupted docker or
+        # tar — used to hold the output pipe open and stall each SIGKILL case for up to 10 minutes (make verify
+        # 2026-12-06: ~80 min idle). Now: wait for restore.sh itself, then kill whatever is left of its group.
+        logf = tempfile.TemporaryFile(mode="w+")
+        pr = subprocess.Popen([RESTORE, c], env=e, stdout=logf, stderr=subprocess.STDOUT, text=True,
+                              start_new_session=True)
         reached = None
         if pause:
             t0 = time.time()
@@ -223,9 +229,14 @@ with tempfile.TemporaryDirectory(prefix="aos-brst-") as td:
             if reached and sig:
                 pr.send_signal(sig)
         try:
-            out, _ = pr.communicate(timeout=timeout)
+            pr.wait(timeout=timeout)          # restore.sh's own handling (a SIGTERM rollback) runs to completion
         except subprocess.TimeoutExpired:
-            pr.kill(); out, _ = pr.communicate()
+            pr.kill(); pr.wait()
+        try:
+            os.killpg(pr.pid, signal.SIGKILL)  # leftovers of the killed restore (none after a normal exit)
+        except (ProcessLookupError, PermissionError):
+            pass
+        logf.seek(0); out = logf.read(); logf.close()
         return pr.returncode, out, reached
 
     def identity_case(name, mutate=None, env=None, pause=None, sig=None):
