@@ -1,4 +1,4 @@
-# ADR-0166 — Capacity and retention: bounded by default, governed retention, early warning
+# ADR-0166 — Capacity and retention: bounded by default, governed retention, early warning, operator status
 
 **Status:** Proposed (2026-12-06) — owner direction 2026-12-06; for approval.
 **Related:** ADR-0164 (layers, specifications, pipelines), ADR-0165 (assurance — performance evidence), ADR-0163
@@ -81,6 +81,56 @@ A query that would exceed its limit **fails fast with a clear error** instead of
 - A schedule that fails repeatedly is **paused automatically** after N consecutive failures and its owner told
   (today two camera steps had failed every minute all day while their pipeline kept writing).
 
+### 6. An operator status page and operator actions, inside the platform
+
+Operators need to see the platform's state and act on it without a general-purpose Docker console. On staging today
+that need is met by **Portainer**: a web UI on the Docker socket, which gives root-equivalent control of the host,
+bypasses every Vault scope, database split and network wall, and leaves no platform record of what was done. **A Docker
+console is not part of AirawatOS**, and the platform provides what operators use it for.
+
+**Status page (read-only), a platform app for the platform operator's organisation.** One screen, one row per service:
+- health and readiness; running version vs the release manifest (image digest); uptime and restarts in the last 24 h;
+- the service's Vault token health (the renewer's status, as the healthcheck already reads it);
+- **capacity, from §5:** disk use and days until full, temporary-file use, the top growing record types and
+  organisations, the heaviest queries;
+- **upkeep:** declared indexes built / missing / invalid (`/v1/registry/schemas/declared-indexes`), the age of the
+  last good backup, TLS certificate expiry (ADR-0168), schedules paused by §5 and why;
+- recent errors per service (count, plus the last few lines on demand).
+
+**Recent logs, per service, operator-only.** The last N lines or minutes, with secrets redacted by the same rules the
+services already apply. They are read through the collector below, never by opening a shell.
+
+**Operator actions: a short, closed list.** Each action is a platform verb, not a Docker command:
+- restart one AirawatOS service;
+- pause or resume a schedule (and mark it `essential`);
+- re-run `make verify`'s host checks;
+- start an index build or a retention run now;
+- acknowledge a §5 warning.
+
+Every action:
+- is authorised by the **one decision function** (`services/authz/decide.py`) against a recorded operator grant, never
+  a token claim;
+- is **recorded** like every decision (allow and deny, with reason and basis) and shows on the status page's history;
+- if disruptive (restarting the kernel, network, identity or Postgres), needs a **second operator's approval**
+  through the normal service workflow, as a case, in the Task Inbox. No separate approval mechanism.
+
+There is deliberately **no** shell, no arbitrary command, no image or environment editing and no file browser. Changes
+to what runs go through the installer and a release, as today.
+
+**How it reaches Docker without the socket in a service.** A small **host collector** is the only component that
+talks to Docker:
+- through a **read-only socket proxy** allowing just the endpoints it needs: list, inspect, stats, logs;
+- plus one narrow write: restart of a container that carries the AirawatOS project label;
+- on its own internal network, reachable only by the kernel;
+- it serves the status page's data and carries out an action only with a decision id the kernel issued for it.
+
+The collector holds no Vault token and no database credential. Its proxy allow-list is checked by conformance, like
+the network walls.
+
+**Operators who still want a Docker console** may run one as their own tool, bound to `127.0.0.1` and reached over an
+SSH tunnel, never published. The deployment guide says so, and `deploy/host/baseline.sh --check` warns when one
+is published.
+
 ## Consequences
 
 - A full disk becomes a warning days ahead instead of an outage.
@@ -89,6 +139,8 @@ A query that would exceed its limit **fails fast with a clear error** instead of
 - Organisations gain a visible, governed retention choice per record type; domain owners gain the duty to set
   minimums.
 - Moving events and status out of the versioned registry is a data-model change to plan (ADR-0164 §2 spec first).
+- Operators get one place to see health, capacity and upkeep, and a short list of recorded actions. A Docker console
+  stops being necessary, and the platform stops depending on the security group to keep one off the internet.
 
 ## Migration
 
@@ -100,6 +152,9 @@ A query that would exceed its limit **fails fast with a clear error** instead of
 5. **Retention rules as governed configuration + the nightly job** (layer 3), starting with `platform.schedule`,
    `media.frame`, `device.stream_health`.
 6. **Event stream and partitioned registry** (layer 4) — a spec change first (ADR-0164 §2).
+7. **Operator status page** (§6): first the read-only page and logs through the host collector; then the actions,
+   with the decision function and second-operator approval. On staging, once the page covers what Portainer is used
+   for, Portainer is bound to `127.0.0.1` or removed.
 
 ## Open questions for the owner
 
@@ -107,10 +162,14 @@ A query that would exceed its limit **fails fast with a clear error** instead of
 2. Which schedules are **essential** by default (proposal: none — organisations opt in).
 3. Whether the 95 % back-pressure may also **refuse new non-essential writes** (stronger) or only pause schedules.
 4. Disk alert recipients in production: platform operator only, or also each affected organisation's administrator.
+5. Which operator actions count as disruptive and need a second operator (proposal: restarting the kernel, network,
+   identity or Postgres; everything else single-operator), and whether a single-operator deployment may waive it.
 
 ## Alternatives considered
 
 - **Grow the disk and add cron cleanups.** Rejected as the only measure: today's main cause (unbounded queries)
   fills any size of disk; cron scripts drift and are invisible to organisations.
+- **Adopt Portainer (or another Docker console) as the operator tool.** Rejected: root-equivalent through the Docker
+  socket, outside every scope and wall the platform enforces, and its actions leave no platform record.
 - **Delete old registry versions by hand.** Rejected: history is data; what may be removed is a governed decision
   per type, and row-by-row deletion on a full disk needs space it does not have.
