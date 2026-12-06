@@ -23,9 +23,8 @@ services:
     container_name: airawat-postgres
     environment: { POSTGRES_DB: kernel, POSTGRES_USER: kernel, POSTGRES_PASSWORD: kernel }
     volumes: [ kernel_pg:/var/lib/postgresql/data ]
-    # ADR-0166: a runaway query fails fast instead of filling the disk (2026-12-06 staging incident). The kernel exempts
-    # its own index-building sessions (SET statement_timeout = 0) — AirawatOS/kernel#8 must be deployed first.
-    command: ["postgres", "-c", "temp_file_limit=512MB", "-c", "statement_timeout=60s"]
+    # ADR-0166 query limits are NOT set here: this quickstart runs an older kernel image (0.2.8) whose index builds and
+    # admin jobs do not lift a statement limit. They come with the kernel image that has AirawatOS/kernel#8–#10.
     healthcheck: { test: ["CMD-SHELL","pg_isready -U kernel"], interval: 5s, timeout: 5s, retries: 10 }
     restart: unless-stopped
 
