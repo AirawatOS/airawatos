@@ -1,0 +1,76 @@
+{
+  "system": "research",
+  "title": "Research Management System (simulated)",
+  "description": "Grants, research projects, publications and ethics applications. Vendor style: snake_case with *_ref ids, cursor paging {items, next_page_token} with ?page_size=&page_token=, errors as RFC 7807 problem details {type, title, status, detail}.",
+  "format": {
+    "paging": {"style": "cursor", "cursor_param": "page_token", "limit_param": "page_size"},
+    "list": {"items": "items", "total": "total_size", "next": "next_page_token"},
+    "error": {"status": {"422": 400}, "body": {"type": "about:blank", "title": "$code", "status": "$status", "detail": "$message"}, "details": "invalid_params"}
+  },
+  "faults": {"latency_ms": [60, 300], "error_rate": 0, "timeout_rate": 0, "partial_page_rate": 0, "duplicate_rate": 0},
+  "entities": {
+    "grant": {"key": "grant_ref", "fields": {"grant_ref": "string", "title": "string", "funder": "string", "pi_worker_ref": "string", "award_amount": "number", "cost_centre": "string", "start_date": "string", "end_date": "string", "status": "string"}},
+    "project": {"key": "project_ref", "fields": {"project_ref": "string", "grant_ref": "string", "title": "string", "lead_worker_ref": "string", "phase": "string"}},
+    "publication": {"key": "publication_ref", "fields": {"publication_ref": "string", "project_ref": "string", "author_worker_ref": "string", "title": "string", "venue": "string", "year": "integer", "doi": "string"}},
+    "grant_application": {"key": "application_ref", "prefix": "GA", "required": ["title", "funder", "pi_worker_ref", "requested_amount"],
+      "fields": {"application_ref": "string", "title": "string", "funder": "string", "pi_worker_ref": "string", "requested_amount": "number", "deadline": "string", "status": "string"}},
+    "ethics_application": {"key": "ethics_ref", "prefix": "ETH", "required": ["project_ref", "risk_level", "involves_human_participants"],
+      "fields": {"ethics_ref": "string", "project_ref": "string", "risk_level": "string", "involves_human_participants": "boolean", "status": "string", "submitted_on": "string"}}
+  },
+  "operations": [
+    {"name": "GetGrant", "method": "GET", "path": "/grants/{grant_ref}", "kind": "get", "entity": "grant", "side_effect": "none"},
+    {"name": "ListGrants", "method": "GET", "path": "/grants", "kind": "list", "entity": "grant", "filters": ["status", "pi_worker_ref", "funder"], "side_effect": "none"},
+    {"name": "GetResearchProject", "method": "GET", "path": "/projects/{project_ref}", "kind": "get", "entity": "project", "side_effect": "none"},
+    {"name": "GetPublicationRecords", "method": "GET", "path": "/publications", "kind": "list", "entity": "publication", "filters": ["author_worker_ref", "project_ref", "year"], "side_effect": "none"},
+    {"name": "GetEthicsApplication", "method": "GET", "path": "/ethics/{ethics_ref}", "kind": "get", "entity": "ethics_application", "side_effect": "none"},
+    {"name": "CreateGrantApplication", "method": "POST", "path": "/grant-applications", "kind": "create", "entity": "grant_application", "side_effect": "creates",
+      "requires_idempotency_key": true, "defaults": {"status": "draft"},
+      "checks": [
+        {"rule": {"compare": ["$body.requested_amount", ">", 0]}, "code": "invalid-amount", "message": "requested_amount must be greater than zero"},
+        {"rule": {"compare": ["$body.requested_amount", "<=", 5000000]}, "code": "amount-over-limit", "message": "requested_amount is above the institutional limit of 5,000,000"}
+      ]},
+    {"name": "SubmitEthicsApplication", "method": "POST", "path": "/ethics", "kind": "create", "entity": "ethics_application", "side_effect": "creates",
+      "requires_idempotency_key": true, "defaults": {"status": "submitted"},
+      "lookups": {"proj": {"entity": "project", "where": {"project_ref": "$body.project_ref"}, "code": "project-not-found", "message": "research project not found"}},
+      "checks": [
+        {"rule": {"in": ["$body.risk_level", ["minimal", "low", "high"]]}, "code": "invalid-risk-level", "message": "risk_level must be minimal, low or high"},
+        {"rule": {"none": {"entity": "ethics_application", "where": {"project_ref": "$body.project_ref", "status": "submitted"}}}, "status": 409, "code": "already-under-review", "message": "this project already has an ethics application under review"}
+      ]}
+  ],
+  "seed": {
+    "random_seed": 3106,
+    "steps": [
+      {"entity": "grant", "count": 40, "fields": {
+        "grant_ref": {"seq": "GR-{n:04d}"},
+        "title": {"template": "{a} {b}", "args": {"a": {"choice": ["Machine learning for", "Sustainable", "Arabic language models for", "Smart sensing in", "Water resilience in", "Materials for", "Early literacy and"]}, "b": {"choice": ["arid regions", "urban mobility", "public health", "education", "renewable energy", "heritage conservation", "desalination"]}}},
+        "funder": {"weighted": {"National Research Fund": 0.4, "Industry Partner": 0.25, "University Seed Fund": 0.25, "International Foundation": 0.1}},
+        "pi_worker_ref": {"ref": {"system": "hrms", "entity": "worker", "field": "workerId"}},
+        "award_amount": {"choice": [50000, 120000, 250000, 400000, 750000, 1500000]},
+        "cost_centre": "CC-3200",
+        "start_date": {"date_in": ["2024-01-01", "2026-09-01"]},
+        "end_date": {"date_in": ["2026-12-31", "2029-12-31"]},
+        "status": {"weighted": {"active": 0.7, "closing": 0.15, "closed": 0.15}}}},
+      {"entity": "project", "for_each": "grant", "per": [1, 2], "fields": {
+        "project_ref": {"seq": "RP-{n:04d}"},
+        "grant_ref": {"parent": "grant_ref"},
+        "title": {"parent": "title"},
+        "lead_worker_ref": {"parent": "pi_worker_ref"},
+        "phase": {"weighted": {"planning": 0.2, "fieldwork": 0.4, "analysis": 0.3, "dissemination": 0.1}}}},
+      {"entity": "publication", "for_each": "project", "per": [0, 3], "fields": {
+        "publication_ref": {"seq": "PUB-{n:05d}"},
+        "project_ref": {"parent": "project_ref"},
+        "author_worker_ref": {"parent": "lead_worker_ref"},
+        "title": {"template": "{t}: findings {n}", "args": {"t": "$parent.title"}},
+        "venue": {"choice": ["Journal of Applied Sciences", "Regional Studies Review", "IEEE Access", "Education Research Quarterly", "Conference on Arabic NLP"]},
+        "year": {"choice": [2024, 2025, 2026]},
+        "doi": {"seq": "10.5555/du.{n:05d}"}}},
+      {"entity": "ethics_application", "for_each": "project", "sample": 0.6, "fields": {
+        "ethics_ref": {"seq": "ETH-{n:04d}"},
+        "project_ref": {"parent": "project_ref"},
+        "risk_level": {"weighted": {"minimal": 0.4, "low": 0.45, "high": 0.15}},
+        "involves_human_participants": {"weighted": {"true": 0.6, "false": 0.4}},
+        "status": {"weighted": {"approved": 0.7, "submitted": 0.2, "changes_requested": 0.1}},
+        "submitted_on": {"date_in": ["2025-01-01", "2026-11-30"]}}}
+    ]
+  }
+}

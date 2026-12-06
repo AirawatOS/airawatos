@@ -1,0 +1,692 @@
+{
+ "system": "facilities",
+ "title": "Facilities and IT Management System (simulated)",
+ "description": "Rooms, assets, inventory, maintenance and IT service tickets, room bookings, IT accounts. Vendor style (service-management platform): snake_case, sys_id keys plus human numbers (INC0001234), ticket state as NUMERIC CODES (1 new, 2 in progress, 3 on hold, 6 resolved, 7 closed), offset paging {result} with ?sysparm_offset=&sysparm_limit=, errors {error: {message, detail}, status: failure}. IT accounts are provisioned LATER (202, then active or failed).",
+ "format": {
+  "paging": {
+   "style": "offset",
+   "offset_param": "sysparm_offset",
+   "limit_param": "sysparm_limit"
+  },
+  "list": {
+   "items": "result",
+   "next": "next_offset"
+  },
+  "item": "result",
+  "error": {
+   "status": {
+    "422": 400
+   },
+   "body": {
+    "error.message": "$message",
+    "error.detail": "$code",
+    "status": "failure"
+   },
+   "details": "error.fields"
+  }
+ },
+ "faults": {
+  "latency_ms": [
+   100,
+   500
+  ],
+  "error_rate": 0,
+  "timeout_rate": 0,
+  "partial_page_rate": 0,
+  "duplicate_rate": 0
+ },
+ "entities": {
+  "room": {
+   "key": "room_id",
+   "fields": {
+    "room_id": "string",
+    "building": "string",
+    "name": "string",
+    "room_type": "string",
+    "capacity": "integer",
+    "bookable": "boolean"
+   }
+  },
+  "asset": {
+   "key": "asset_tag",
+   "fields": {
+    "asset_tag": "string",
+    "sys_id": "string",
+    "model": "string",
+    "category": "string",
+    "assigned_to": "string",
+    "location": "string",
+    "install_status": "integer"
+   }
+  },
+  "inventory": {
+   "key": "item_code",
+   "fields": {
+    "item_code": "string",
+    "description": "string",
+    "store": "string",
+    "on_hand": "integer",
+    "reorder_level": "integer"
+   }
+  },
+  "ticket": {
+   "key": "number",
+   "prefix": "INC",
+   "required": [
+    "short_description",
+    "category",
+    "caller_ref"
+   ],
+   "fields": {
+    "number": "string",
+    "ticket_type": "string",
+    "short_description": "string",
+    "description": "string",
+    "category": "string",
+    "location": "string",
+    "caller_ref": "string",
+    "assignment_group": "string",
+    "priority": "integer",
+    "state": "integer",
+    "opened_at": "string",
+    "resolved_at": "string"
+   }
+  },
+  "booking": {
+   "key": "booking_id",
+   "prefix": "BKG",
+   "required": [
+    "room_id",
+    "start",
+    "end",
+    "booked_for"
+   ],
+   "fields": {
+    "booking_id": "string",
+    "room_id": "string",
+    "start": "string",
+    "end": "string",
+    "booked_for": "string",
+    "purpose": "string"
+   }
+  },
+  "it_account": {
+   "key": "request_number",
+   "prefix": "RITM",
+   "required": [
+    "person_ref",
+    "first_name",
+    "last_name",
+    "account_type"
+   ],
+   "fields": {
+    "request_number": "string",
+    "person_ref": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "account_type": "string",
+    "groups": "string",
+    "user_name": "string",
+    "stage": "string",
+    "failure_reason": "string"
+   }
+  }
+ },
+ "operations": [
+  {
+   "name": "GetAsset",
+   "method": "GET",
+   "path": "/assets/{asset_tag}",
+   "kind": "get",
+   "entity": "asset",
+   "side_effect": "none"
+  },
+  {
+   "name": "ListAssets",
+   "method": "GET",
+   "path": "/assets",
+   "kind": "list",
+   "entity": "asset",
+   "filters": [
+    "category",
+    "assigned_to",
+    "location",
+    "install_status"
+   ],
+   "side_effect": "none"
+  },
+  {
+   "name": "ListRooms",
+   "method": "GET",
+   "path": "/rooms",
+   "kind": "list",
+   "entity": "room",
+   "filters": [
+    "building",
+    "room_type",
+    "bookable"
+   ],
+   "side_effect": "none"
+  },
+  {
+   "name": "CheckRoomAvailability",
+   "method": "GET",
+   "path": "/rooms/{room_id}/bookings",
+   "kind": "list",
+   "entity": "booking",
+   "match": {
+    "room_id": "room_id"
+   },
+   "range_filters": {
+    "start": [
+     "from",
+     "to"
+    ]
+   },
+   "side_effect": "none"
+  },
+  {
+   "name": "GetTicket",
+   "method": "GET",
+   "path": "/tickets/{number}",
+   "kind": "get",
+   "entity": "ticket",
+   "side_effect": "none"
+  },
+  {
+   "name": "GetITAccountRequest",
+   "method": "GET",
+   "path": "/it-accounts/{request_number}",
+   "kind": "get",
+   "entity": "it_account",
+   "side_effect": "none"
+  },
+  {
+   "name": "CreateMaintenanceRequest",
+   "method": "POST",
+   "path": "/tickets/maintenance",
+   "kind": "create",
+   "entity": "ticket",
+   "side_effect": "creates",
+   "requires_idempotency_key": true,
+   "defaults": {
+    "ticket_type": "maintenance",
+    "state": 1,
+    "assignment_group": "Maintenance",
+    "priority": 3
+   },
+   "checks": [
+    {
+     "rule": {
+      "in": [
+       "$body.category",
+       [
+        "electrical",
+        "plumbing",
+        "hvac",
+        "cleaning",
+        "furniture",
+        "structural",
+        "other"
+       ]
+      ]
+     },
+     "code": "invalid_category",
+     "message": "category is not a maintenance category"
+    }
+   ]
+  },
+  {
+   "name": "CreateITServiceRequest",
+   "method": "POST",
+   "path": "/tickets/it",
+   "kind": "create",
+   "entity": "ticket",
+   "side_effect": "creates",
+   "requires_idempotency_key": true,
+   "defaults": {
+    "ticket_type": "it",
+    "state": 1,
+    "assignment_group": "IT Service Desk",
+    "priority": 3
+   },
+   "checks": [
+    {
+     "rule": {
+      "in": [
+       "$body.category",
+       [
+        "access",
+        "hardware",
+        "software",
+        "network",
+        "email",
+        "other"
+       ]
+      ]
+     },
+     "code": "invalid_category",
+     "message": "category is not an IT category"
+    }
+   ]
+  },
+  {
+   "name": "BookRoom",
+   "method": "POST",
+   "path": "/rooms/{room_id}/bookings",
+   "kind": "create",
+   "entity": "booking",
+   "side_effect": "creates",
+   "requires_idempotency_key": true,
+   "from_path": {
+    "room_id": "room_id"
+   },
+   "lookups": {
+    "room": {
+     "entity": "room",
+     "where": {
+      "room_id": "$params.room_id"
+     },
+     "code": "room_not_found",
+     "message": "room not found"
+    }
+   },
+   "checks": [
+    {
+     "rule": {
+      "compare": [
+       "$room.bookable",
+       "==",
+       true
+      ]
+     },
+     "status": 409,
+     "code": "not_bookable",
+     "message": "this room cannot be booked"
+    },
+    {
+     "rule": {
+      "compare": [
+       "$body.start",
+       "<",
+       "$body.end"
+      ]
+     },
+     "code": "invalid_time",
+     "message": "start must be before end"
+    },
+    {
+     "rule": {
+      "none": {
+       "entity": "booking",
+       "where": {
+        "room_id": "$params.room_id"
+       },
+       "overlap": [
+        "start",
+        "end",
+        "$body.start",
+        "$body.end"
+       ]
+      }
+     },
+     "status": 409,
+     "code": "booking_conflict",
+     "message": "the room is already booked for part of this time"
+    }
+   ]
+  },
+  {
+   "name": "ProvisionITAccount",
+   "method": "POST",
+   "path": "/it-accounts",
+   "kind": "create",
+   "entity": "it_account",
+   "side_effect": "creates",
+   "requires_idempotency_key": true,
+   "natural_key": [
+    "person_ref",
+    "account_type"
+   ],
+   "checks": [
+    {
+     "rule": {
+      "in": [
+       "$body.account_type",
+       [
+        "staff",
+        "student",
+        "contractor"
+       ]
+      ]
+     },
+     "code": "invalid_account_type",
+     "message": "account_type must be staff, student or contractor"
+    }
+   ],
+   "completes_later": {
+    "field": "stage",
+    "pending": "requested",
+    "done": "active",
+    "failed": "failed",
+    "after_s": [
+     60,
+     300
+    ],
+    "failure_rate": 0.1,
+    "failure_reason": "directory sync failed: duplicate user name",
+    "reason_field": "failure_reason"
+   }
+  }
+ ],
+ "seed": {
+  "random_seed": 3108,
+  "steps": [
+   {
+    "entity": "room",
+    "count": 60,
+    "fields": {
+     "building": {
+      "choice": [
+       "Engineering",
+       "Science",
+       "Business",
+       "Humanities",
+       "Library",
+       "Admin",
+       "Student Centre"
+      ]
+     },
+     "room_id": {
+      "template": "{b}-{n:03d}",
+      "args": {
+       "b": {
+        "map": [
+         "$row.building",
+         {
+          "Engineering": "ENG",
+          "Science": "SCI",
+          "Business": "BUS",
+          "Humanities": "HUM",
+          "Library": "LIB",
+          "Admin": "ADM",
+          "Student Centre": "STC"
+         }
+        ]
+       }
+      }
+     },
+     "name": {
+      "template": "Room {n:03d}",
+      "args": {}
+     },
+     "room_type": {
+      "weighted": {
+       "classroom": 0.4,
+       "lab": 0.15,
+       "meeting": 0.2,
+       "office": 0.15,
+       "hall": 0.05,
+       "prayer": 0.05
+      }
+     },
+     "capacity": {
+      "choice": [
+       6,
+       12,
+       20,
+       40,
+       60,
+       120
+      ]
+     },
+     "bookable": {
+      "weighted": {
+       "true": 0.75,
+       "false": 0.25
+      }
+     }
+    }
+   },
+   {
+    "entity": "booking",
+    "for_each": "room",
+    "where": {
+     "bookable": true
+    },
+    "per": [
+     0,
+     3
+    ],
+    "fields": {
+     "booking_id": {
+      "seq": "BKG-{n:06d}"
+     },
+     "room_id": {
+      "parent": "room_id"
+     },
+     "start": {
+      "choice": [
+       "2026-12-08T08:00",
+       "2026-12-08T10:00",
+       "2026-12-09T13:00",
+       "2026-12-10T09:00",
+       "2026-12-14T11:00"
+      ]
+     },
+     "end": {
+      "add_time": [
+       "$row.start",
+       {
+        "minutes": {
+         "choice": [
+          60,
+          90,
+          120
+         ]
+        }
+       }
+      ]
+     },
+     "booked_for": {
+      "choice": [
+       "acad-adm",
+       "reg-exm",
+       "sa-svc",
+       "res"
+      ]
+     },
+     "purpose": {
+      "choice": [
+       "Lecture",
+       "Exam",
+       "Committee meeting",
+       "Workshop"
+      ]
+     }
+    }
+   },
+   {
+    "entity": "asset",
+    "count": 150,
+    "fields": {
+     "asset_tag": {
+      "seq": "AST{n:06d}"
+     },
+     "sys_id": {
+      "seq": "a1b2c3{n:026d}"
+     },
+     "category": {
+      "weighted": {
+       "laptop": 0.4,
+       "desktop": 0.2,
+       "projector": 0.15,
+       "printer": 0.1,
+       "lab equipment": 0.15
+      }
+     },
+     "model": {
+      "choice": [
+       "ThinkBook 14",
+       "OptiPlex 7010",
+       "EB-L630",
+       "LaserJet M507",
+       "Spectro 200"
+      ]
+     },
+     "assigned_to": {
+      "ref": {
+       "system": "hrms",
+       "entity": "worker",
+       "field": "workerId"
+      }
+     },
+     "location": {
+      "choice": [
+       "Engineering",
+       "Science",
+       "Business",
+       "Humanities",
+       "Library",
+       "Admin"
+      ]
+     },
+     "install_status": {
+      "weighted": {
+       "1": 0.85,
+       "3": 0.05,
+       "6": 0.05,
+       "7": 0.05
+      }
+     }
+    }
+   },
+   {
+    "entity": "inventory",
+    "count": 25,
+    "fields": {
+     "item_code": {
+      "seq": "INV-{n:04d}"
+     },
+     "description": {
+      "choice": [
+       "A4 paper (box)",
+       "Whiteboard markers",
+       "Toner cartridge",
+       "Ethernet cable 3m",
+       "Lab gloves (box)",
+       "Light tube",
+       "Air filter",
+       "Chair castor set"
+      ]
+     },
+     "store": {
+      "choice": [
+       "Main store",
+       "Science store",
+       "IT store"
+      ]
+     },
+     "on_hand": {
+      "int": [
+       0,
+       400
+      ]
+     },
+     "reorder_level": {
+      "choice": [
+       10,
+       20,
+       50
+      ]
+     }
+    }
+   },
+   {
+    "entity": "ticket",
+    "count": 80,
+    "fields": {
+     "number": {
+      "seq": "INC{n:07d}"
+     },
+     "ticket_type": {
+      "weighted": {
+       "maintenance": 0.5,
+       "it": 0.5
+      }
+     },
+     "short_description": {
+      "choice": [
+       "Air conditioning not cooling",
+       "Projector not working",
+       "Water leak in corridor",
+       "Cannot access email",
+       "Wi-Fi drops in library",
+       "Broken chair",
+       "Printer jam",
+       "Lab sink blocked"
+      ]
+     },
+     "category": {
+      "choice": [
+       "hvac",
+       "hardware",
+       "plumbing",
+       "email",
+       "network",
+       "furniture"
+      ]
+     },
+     "location": {
+      "choice": [
+       "Engineering",
+       "Science",
+       "Business",
+       "Humanities",
+       "Library",
+       "Admin",
+       "Student Centre"
+      ]
+     },
+     "caller_ref": {
+      "ref": {
+       "system": "hrms",
+       "entity": "worker",
+       "field": "workerId"
+      }
+     },
+     "assignment_group": {
+      "choice": [
+       "Maintenance",
+       "IT Service Desk"
+      ]
+     },
+     "priority": {
+      "weighted": {
+       "1": 0.05,
+       "2": 0.15,
+       "3": 0.6,
+       "4": 0.2
+      }
+     },
+     "state": {
+      "weighted": {
+       "1": 0.2,
+       "2": 0.25,
+       "3": 0.05,
+       "6": 0.3,
+       "7": 0.2
+      }
+     },
+     "opened_at": {
+      "date_in": [
+       "2026-10-01",
+       "2026-12-05",
+       "%Y-%m-%d %H:%M:%S"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

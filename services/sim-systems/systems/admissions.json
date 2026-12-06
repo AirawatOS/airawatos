@@ -1,0 +1,82 @@
+{
+  "system": "admissions",
+  "title": "Admissions and CRM (simulated)",
+  "description": "Applicants, applications, enquiries and admission offers. Vendor style (CRM): camelCase, ISO timestamps, cursor paging {records, totalSize, nextPageToken} with ?pageSize=&pageToken=, errors {errorCode, message}.",
+  "format": {
+    "paging": {"style": "cursor", "cursor_param": "pageToken", "limit_param": "pageSize"},
+    "list": {"items": "records", "total": "totalSize", "next": "nextPageToken"},
+    "error": {"status": {"422": 400}, "body": {"errorCode": "$code", "message": "$message"}, "details": "fields"}
+  },
+  "faults": {"latency_ms": [60, 300], "error_rate": 0, "timeout_rate": 0, "partial_page_rate": 0, "duplicate_rate": 0},
+  "entities": {
+    "application": {"key": "applicationId", "fields": {"applicationId": "string", "applicantFirstLast": "string", "applicantFirstLastAr": "string", "gender": "string", "email": "string", "programmeCode": "string", "intake": "string", "stage": "string", "score": "number", "submittedAt": "string", "studentId": "string"}},
+    "enquiry": {"key": "enquiryId", "prefix": "ENQ", "required": ["channel", "subject", "contactEmail"],
+      "fields": {"enquiryId": "string", "channel": "string", "subject": "string", "contactEmail": "string", "programmeCode": "string", "status": "string", "openedAt": "string"}},
+    "offer": {"key": "offerId", "prefix": "OFR", "required": ["applicationId", "offerType"],
+      "fields": {"offerId": "string", "applicationId": "string", "offerType": "string", "conditions": "string", "expiresOn": "string", "status": "string", "issuedAt": "string"}}
+  },
+  "operations": [
+    {"name": "GetApplication", "method": "GET", "path": "/applications/{applicationId}", "kind": "get", "entity": "application", "side_effect": "none"},
+    {"name": "SearchApplications", "method": "GET", "path": "/applications", "kind": "list", "entity": "application", "filters": ["stage", "programmeCode", "intake", "applicantFirstLast"], "text_filters": ["applicantFirstLast"], "side_effect": "none"},
+    {"name": "GetEnquiry", "method": "GET", "path": "/enquiries/{enquiryId}", "kind": "get", "entity": "enquiry", "side_effect": "none"},
+    {"name": "ListOffers", "method": "GET", "path": "/applications/{applicationId}/offers", "kind": "list", "entity": "offer", "match": {"applicationId": "applicationId"}, "side_effect": "none"},
+    {"name": "UpdateApplicationStatus", "method": "PATCH", "path": "/applications/{applicationId}", "kind": "update", "entity": "application", "side_effect": "updates",
+      "requires_idempotency_key": true, "fields": ["stage"],
+      "transitions": {"stage": {"SUBMITTED": ["UNDER_REVIEW", "WITHDRAWN"], "UNDER_REVIEW": ["OFFERED", "WAITLISTED", "REJECTED"], "WAITLISTED": ["OFFERED", "REJECTED"], "OFFERED": ["ACCEPTED", "DECLINED"], "ACCEPTED": ["ENROLLED"], "REJECTED": [], "DECLINED": [], "WITHDRAWN": [], "ENROLLED": []}}},
+    {"name": "CreateAdmissionOffer", "method": "POST", "path": "/applications/{applicationId}/offers", "kind": "create", "entity": "offer", "side_effect": "creates",
+      "requires_idempotency_key": true, "from_path": {"applicationId": "applicationId"}, "defaults": {"status": "ISSUED"},
+      "lookups": {"app": {"entity": "application", "where": {"applicationId": "$params.applicationId"}, "code": "NOT_FOUND", "message": "application not found"}},
+      "checks": [
+        {"rule": {"in": ["$app.stage", ["UNDER_REVIEW", "WAITLISTED"]]}, "status": 409, "code": "INVALID_STAGE", "message": "an offer can be made only to an application under review or waitlisted", "details": {"stage": "$app.stage"}},
+        {"rule": {"in": ["$body.offerType", ["UNCONDITIONAL", "CONDITIONAL"]]}, "code": "INVALID_OFFER_TYPE", "message": "offerType must be UNCONDITIONAL or CONDITIONAL"},
+        {"rule": {"if": {"compare": ["$body.offerType", "==", "CONDITIONAL"]}, "then": {"present": "$body.conditions"}}, "code": "CONDITIONS_REQUIRED", "message": "a conditional offer needs its conditions"}
+      ],
+      "effects": [{"entity": "application", "where": {"applicationId": "$params.applicationId"}, "set": {"stage": "OFFERED"}}]},
+    {"name": "LogEnquiry", "method": "POST", "path": "/enquiries", "kind": "create", "entity": "enquiry", "side_effect": "creates",
+      "requires_idempotency_key": true, "defaults": {"status": "OPEN"},
+      "checks": [{"rule": {"in": ["$body.channel", ["WEB", "EMAIL", "PHONE", "WALK_IN", "CHAT"]]}, "code": "INVALID_CHANNEL", "message": "channel must be WEB, EMAIL, PHONE, WALK_IN or CHAT"}]}
+  ],
+  "seed": {
+    "random_seed": 3103, "people_from": "sis",
+    "steps": [
+      {"entity": "application", "for_each": "sis:student", "where": {"admitted": "2026-09"}, "fields": {
+        "applicationId": {"seq": "APP-2026-{n:05d}"},
+        "gender": {"parent": "gender"},
+        "applicantFirstLast": {"parent": "name_en"},
+        "applicantFirstLastAr": {"parent": "name_ar"},
+        "email": {"template": "applicant{n:05d}@mail.example", "args": {}},
+        "programmeCode": {"parent": "programme_id"},
+        "intake": "2026-FALL",
+        "stage": "ENROLLED",
+        "score": {"float": [70, 99, 1]},
+        "submittedAt": {"date_in": ["2026-01-10", "2026-05-30", "%Y-%m-%dT09:00:00Z"]},
+        "studentId": {"parent": "student_id"}}},
+      {"entity": "application", "count": 140, "fields": {
+        "applicationId": {"seq": "APP-2027-{n:05d}"},
+        "gender": {"choice": ["F", "M"]},
+        "applicantFirstLast": {"person": {"gender_field": "gender", "suffixes": ["", "Ar"]}},
+        "email": {"template": "applicant{n:05d}@mail.example", "args": {}},
+        "programmeCode": {"weighted": {"BENG-CIV": 1.2, "BENG-ELE": 1.1, "BSC-CS": 1.8, "BSC-MATH": 0.6, "BBA": 1.7, "BA-ENG": 0.7, "BA-ARB": 0.6, "MBA": 0.8, "MENG": 0.4}},
+        "intake": "2027-FALL",
+        "stage": {"weighted": {"SUBMITTED": 0.3, "UNDER_REVIEW": 0.3, "WAITLISTED": 0.08, "OFFERED": 0.15, "ACCEPTED": 0.07, "REJECTED": 0.07, "WITHDRAWN": 0.03}},
+        "score": {"float": [55, 99, 1]},
+        "submittedAt": {"date_in": ["2026-10-01", "2026-12-05", "%Y-%m-%dT10:30:00Z"]}}},
+      {"entity": "offer", "for_each": "application", "where": {"stage": ["OFFERED", "ACCEPTED"]}, "fields": {
+        "offerId": {"seq": "OFR-{n:05d}"},
+        "applicationId": {"parent": "applicationId"},
+        "offerType": {"weighted": {"UNCONDITIONAL": 0.6, "CONDITIONAL": 0.4}},
+        "conditions": {"choice": ["", "IELTS 6.0 by 2027-06-30", "Final transcript showing 85% or higher"]},
+        "expiresOn": {"date_in": ["2027-01-15", "2027-03-31"]},
+        "status": "ISSUED",
+        "issuedAt": {"date_in": ["2026-11-01", "2026-12-05", "%Y-%m-%dT12:00:00Z"]}}},
+      {"entity": "enquiry", "count": 60, "fields": {
+        "enquiryId": {"seq": "ENQ-{n:05d}"},
+        "channel": {"weighted": {"WEB": 0.4, "EMAIL": 0.3, "PHONE": 0.15, "WALK_IN": 0.05, "CHAT": 0.1}},
+        "subject": {"choice": ["Entry requirements", "Scholarship availability", "Application deadline", "Transfer credits", "Accommodation", "Tuition fees"]},
+        "contactEmail": {"seq": "enquirer{n:04d}@mail.example"},
+        "programmeCode": {"choice": ["BSC-CS", "BBA", "BENG-CIV", "MBA", ""]},
+        "status": {"weighted": {"OPEN": 0.3, "ANSWERED": 0.6, "CLOSED": 0.1}},
+        "openedAt": {"date_in": ["2026-09-01", "2026-12-05", "%Y-%m-%dT08:00:00Z"]}}}
+    ]
+  }
+}
