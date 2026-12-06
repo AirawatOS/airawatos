@@ -30,6 +30,11 @@ answer for that account and for every other database account.
 
 ## Decision
 
+> **Secrets store.** "Vault" below means the platform's secrets store. ADR-0168 proposes moving it from HashiCorp Vault
+> to **OpenBao ≥ 2.7** (free ML-DSA). OpenBao keeps the database secrets engine, AppRole and the API this ADR uses, so
+> the design is the same on either; if both are approved, build this on OpenBao rather than migrating it twice.
+
+
 ### 1. Database credentials are issued by Vault, per use, with an expiry
 
 Vault's **database secrets engine** (PostgreSQL plugin) becomes the only source of database credentials for running
