@@ -181,6 +181,53 @@ is published.
    with the decision function and second-operator approval. On staging, once the page covers what Portainer is used
    for, Portainer is bound to `127.0.0.1` or removed.
 
+### Getting to the new registry layout (owner, 2026-12-06)
+
+The layout is the time-partitioned registry with the generated `organisation` and `record_type` columns (§4).
+How a deployment gets there depends on where it starts:
+
+**New installs: the new layout from the start.** On an empty database it costs nothing: the migrator
+(`tools/db_migrate`) creates the registry in its final shape. Most deployments do not exist yet, so a correct
+starting layout means few ever need the conversion below.
+
+**Existing installs: a one-time conversion that an operator starts; never automatic.** The conversion needs room for
+two copies of the registry, runs for hours on a large table, and ends with a short write pause. Someone should
+choose when that happens.
+- **The platform detects and prepares.** The status page (§6) shows "registry in the old layout" and what conversion
+  needs, each checked live:
+  - free disk at least the table's size plus a margin (staging: about 66 GB more, so after the disk is grown);
+  - a good backup newer than a set age;
+  - an estimate of the time it will take.
+- **Starting it is an operator action.** It is disruptive, so it needs a second operator (§6), and it is recorded like
+  every decision.
+- **The tool** is a new, resumable mode of the migrator, `db_migrate --convert-registry` (it survives a restart and
+  continues where it stopped), run as the migrator role by the same service that builds declared indexes:
+  1. creates the new partitioned table beside the old one;
+  2. starts **capturing changes** to the old table. Old rows are updated when a record gets a new version (their
+     `tx_to` is set), so copying in insertion order (`seq`) is not enough. A trigger records every changed row's key
+     in a side table;
+  3. copies rows in batches, at a rate that leaves headroom for live traffic;
+  4. replays captured changes until the backlog is small;
+  5. **verifies:** row counts per partition, and checksums per record type and organisation, old against new;
+  6. **switches over** in one short transaction (pause writes, replay the last changes, swap the table names);
+  7. **keeps the old table** for rollback until the operator confirms. Dropping it is a separate, recorded action.
+- **Rollback** before confirmation swaps the names back. Writes made after the switchover are carried back by the
+  same change capture, running in the other direction.
+
+**Ongoing upkeep is automatic.** Creating the coming periods' partitions ahead of time, and dropping or archiving
+expired ones under the retention rules (§3), is routine. The kernel's maintenance job does it, recorded and shown on
+the status page; no operator decision is needed.
+
+**Specification changes first (ADR-0164 §2):**
+- **The key.** In Postgres a partitioned table's unique keys must include the partition column, so the registry's key
+  changes from `seq` to (`seq`, partition time). Every unique index changes the same way, including the
+  one-live-version-per-id guarantee, which must be re-proved under partitioning.
+- **The partition time.** The time a version was recorded (`tx_from`) is the natural choice: it never changes after
+  the row is written, so a row never moves between partitions. Retention by a record's own valid time is then a
+  filter within partitions, not a partition drop.
+- **The kernel never depends on the layout.** It reads and writes the same way on both layouts, so a deployment can
+  run the old layout safely until its operator converts.
+
 ## Open questions for the owner
 
 1. Default retention for `platform.event` (proposal: 30 days hot, 1 year archived) and operational status types.
@@ -193,6 +240,8 @@ is published.
 
 6. Partitioning: by time only, or by time and then by organisation (hash), so that a very large organisation's data
    is physically separate and an organisation can be exported or removed by partition?
+7. Partition period (proposal: monthly), and the backup age and disk margin the conversion must see before it may start
+   (proposal: a good backup under 24 hours old; free disk at least 1.2 × the registry's size).
 
 ## Alternatives considered
 
