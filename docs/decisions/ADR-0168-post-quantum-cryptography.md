@@ -14,7 +14,7 @@ database credentials), `kernel/services/receipts/crypto.py` (signature suites).
 | Platform signatures: service and user tokens, records, receipts, certificates, network keys, participation credentials | Ed25519 (JWS `EdDSA`, JWK `OKP`) | Vault transit keys created as `ed25519` (`deploy/installer/_keys.py`); kernel, network, components |
 | Tokens from external identity providers | RS256 | `kernel/services/authn.py`, network |
 | Encryption between parties | none (X25519 envelopes are a later ADR-0024 track) | — |
-| HTTPS | decided by whatever terminates TLS. Staging: `airos.airawat.org` → an nginx on AWS (terminates TLS) → the staging host's nginx on **port 80** | the AWS nginx |
+| HTTPS | **none in the shipped stack** (plain HTTP edge). Staging: `airos.airawat.org` → a separate host terminates TLS → the staging host's nginx over plain HTTP on **port 80**, across the public internet | — |
 
 A cryptographically relevant quantum computer would break all of these: it could forge Ed25519 and RSA signatures
 and recover keys agreed with X25519. Two different threats follow, with different deadlines.
@@ -40,25 +40,36 @@ What does not:
 
 ## Decision
 
-### 1. Hybrid key exchange on every TLS endpoint, and on every hop, now
+### 1. AirawatOS terminates TLS itself, with hybrid key exchange
 
-Every TLS endpoint AirawatOS ships or documents offers **X25519MLKEM768 first**, with classical X25519 as a fallback for
-old clients. For staging (owner, 2026-12-06), the public endpoint is an nginx on AWS that terminates TLS and forwards to
-the staging host's nginx on port 80:
-- **The AWS nginx** gets `ssl_ecdh_curve X25519MLKEM768:X25519;` (needs OpenSSL ≥ 3.5 there). This is the change that
-  matters for browsers.
-- **The hop from AWS to the staging host is plain HTTP today.** If it crosses the public internet rather than a private
-  VPC address, everything on it (session cookies, tokens, records) is readable now, quantum or not. It must become TLS
-  (or move to a private network), with the same hybrid group on both ends.
+**Assumption (owner, 2026-12-06): organisations deploy AirawatOS directly on the internet**, not behind a proxy someone
+else runs. Today the shipped edge has **no TLS at all**: the local-dev nginx publishes `127.0.0.1:8080` over plain
+HTTP, and the release compose's nginx listens on port 80. Staging works only because a **separate public host**
+(13.61.56.103) terminates TLS and forwards to the staging host (13.205.13.220) over **plain HTTP on port 80**. That hop
+crosses the public internet, so sessions, tokens and records on it are readable today, quantum or not
+(`deploy/ec2/nginx/README.md`).
 
-In general:
-- the edge (nginx) in the shipped compose files, when TLS is enabled there:
-  `ssl_ecdh_curve X25519MLKEM768:X25519;` with OpenSSL ≥ 3.5 in the image;
-- the deployment guide for a load balancer or CDN in front (AWS, Cloudflare and others offer hybrid post-quantum
-  policies).
+**Decision.** The shipped edge is a complete, internet-facing HTTPS endpoint:
+- **It listens on 443 with TLS 1.3**, offering `X25519MLKEM768` first and `X25519` as a fallback
+  (`ssl_ecdh_curve X25519MLKEM768:X25519;`). The edge image must have OpenSSL ≥ 3.5; `make verify` checks the version
+  and does a handshake with `openssl s_client -groups X25519MLKEM768`.
+- **Port 80 only redirects to HTTPS** and answers ACME challenges. HSTS is on.
+- **Certificates:**
+  - by default obtained and renewed automatically via ACME (Let's Encrypt or any ACME CA) for the configured hostname;
+  - or supplied by the operator (path in install config);
+  - a self-signed certificate only in `AIRAWAT_ENV=development`.
+- **Production refuses to start without TLS.** The baked entrypoint guard (gateflags) fails closed when the edge has
+  no certificate, unless the operator explicitly declares `AIRAWAT_TLS_UPSTREAM=<proxy address>`. That declaration
+  says a proxy in front terminates TLS; then the edge accepts plain HTTP **only from that address and only on a
+  private network**, and the installer warns that the proxy must offer the hybrid group too.
+- **Internal traffic** stays on the internal Docker networks (no route out, ADR flow map). Any traffic that leaves the
+  host (federation between organisations' deployments, calls to external providers) is TLS with the hybrid group
+  where the other side supports it.
 
-`make verify` checks the edge with `openssl s_client -groups X25519MLKEM768` when TLS is configured. Internal
-service-to-service traffic stays on internal Docker networks. If it is ever encrypted, it uses the same hybrid group.
+**Staging (this instance), until it is redeployed in the standard way:**
+- the separate edge host gets the hybrid group;
+- the hop from it to the staging host becomes TLS (or a private network);
+- the staging host's port 80 accepts connections only from the edge host.
 
 ### 2. Algorithm agility: every signature says what made it; verifiers accept a configured set
 
@@ -142,9 +153,10 @@ the hybrid suite, so old receipts gain a post-quantum anchor without being rewri
 
 ## Rollout
 
-1. **Hybrid TLS** (days): on staging, the AWS nginx gets the hybrid group, and the AWS → staging-host hop becomes TLS
-   (or private). The shipped nginx image moves to OpenSSL ≥ 3.5 with the hybrid group; deployment guide for load
-   balancers; `make verify` check.
+1. **TLS in the product** (1–2 weeks): the edge listens on 443 with the hybrid group, ACME certificates, a
+   redirect-only port 80 and HSTS; the production guard refuses plain HTTP unless `AIRAWAT_TLS_UPSTREAM` is declared;
+   `make verify` checks the handshake. **Staging now** (days): hybrid group on the edge host, TLS (or a private
+   network) on the hop to the staging host, port 80 restricted to the edge host.
 2. **Agility** (weeks): inventory every signing and verifying site; move them behind the shared crypto module; reject
    signatures with no suite; declare `CRYPTO_ACCEPT` / `CRYPTO_SIGN`; publish them in key snapshots. No algorithm
    change; every existing test keeps passing.
@@ -190,8 +202,10 @@ the hybrid suite, so old receipts gain a post-quantum anchor without being rewri
 
 ## Open questions
 
-1. Does the AWS → staging-host hop cross the public internet? If so, closing it (§1) is urgent regardless of quantum.
-2. What will terminate HTTPS in production deployments, and who configures it?
+1. Which ACME client: nginx with a small renewer, or an edge that does ACME natively (for example Caddy)? Either must
+   offer the hybrid group and pass `make verify`.
+2. Deployments with no public hostname (an organisation's internal network): operator-supplied certificates from the
+   organisation's own CA. Should the installer help create that CA, on OpenBao PKI with ML-DSA?
 3. Retention horizons per organisation decide which records sit in the **Permanent** tier and how often they are
    re-attested.
 4. Should network root keys use SLH-DSA instead of the hybrid suite?
