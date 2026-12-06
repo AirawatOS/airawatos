@@ -59,7 +59,8 @@ services:
     environment: { POSTGRES_DB: kernel, POSTGRES_USER: kernel, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-}" }   # slice-1d: no literal superuser password
     volumes: [ localdev_pg:/var/lib/postgresql/data ]     # DURABLE (AIRAWAT_EPHEMERAL_OK unset)
     # ADR-0166: a runaway query fails fast instead of filling the disk (2026-12-06 staging incident). The kernel exempts
-    # its own index-building sessions (SET statement_timeout = 0) — AirawatOS/kernel#8 must be deployed first.
+    # its own index builds and long admin jobs (SET statement_timeout = 0) — the kernel image must include
+    # AirawatOS/kernel#8, #9 and #10 before these limits are safe.
     command: ["postgres", "-c", "temp_file_limit=512MB", "-c", "statement_timeout=60s"]
     healthcheck: { test: ["CMD-SHELL","pg_isready -U kernel"], interval: 5s, timeout: 5s, retries: 10 }
     restart: unless-stopped

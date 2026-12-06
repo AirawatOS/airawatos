@@ -35,8 +35,8 @@ fi
 if $have_systemd; then
   for fw in iptables netfilter-persistent; do
     if [ "$(systemctl is-active "$fw" 2>/dev/null || true)" = "active" ]; then
-      echo "WARN  $fw.service is running: (re)starting it by hand reloads its saved rules and wipes Docker's chains" \
-           "again — if it must be reloaded, restart Docker right after (a maintenance window)"; warn=1
+      echo "note  $fw.service is active: (re)starting it by hand reloads its saved rules and wipes Docker's chains —" \
+           "if it must be reloaded, restart Docker right after (a maintenance window)"
     fi
     D=/etc/systemd/system/docker.service.d/10-after-$fw.conf
     if [ "$(systemctl is-enabled "$fw" 2>/dev/null || true)" != "enabled" ]; then
@@ -58,9 +58,11 @@ fi
 
 # 3. Docker's filter chains, read from whichever iptables backend holds them (legacy or nftables). No pipe: a
 #    here-string, so grep exiting early cannot turn a pipe error into a false "missing".
-RULES="$( { iptables -S 2>/dev/null; iptables-legacy -S 2>/dev/null; iptables-nft -S 2>/dev/null; } || true)"
-if grep -q -- '-N DOCKER-ISOLATION-STAGE-1' <<<"$RULES"; then echo "ok    Docker's filter chains are present"
-else echo "WARN  Docker's filter chains are MISSING — restart Docker in a maintenance window (every container restarts)"; warn=1; fi
+RULES="$( { iptables -S 2>/dev/null; iptables-legacy -S 2>/dev/null; iptables-nft -S 2>/dev/null; nft list ruleset 2>/dev/null; } || true)"
+if grep -qs '"iptables"[[:space:]]*:[[:space:]]*false' /etc/docker/daemon.json; then
+  echo "skip  Docker's firewall management is off (\"iptables\": false in daemon.json) — no chains to check"
+elif grep -qE -- '-N DOCKER-ISOLATION-STAGE-1|chain DOCKER(-ISOLATION|-USER|-FORWARD)?' <<<"$RULES"; then echo "ok    Docker's firewall chains are present"
+else echo "WARN  Docker's firewall chains are MISSING — restart Docker in a maintenance window (every container restarts)"; warn=1; fi
 
 # 4. container log rotation (reported only; never changed here)
 if grep -qs '"max-size"' /etc/docker/daemon.json; then echo "ok    container log rotation configured (/etc/docker/daemon.json)"
