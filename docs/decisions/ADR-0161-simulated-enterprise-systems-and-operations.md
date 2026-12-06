@@ -225,6 +225,27 @@ data. No per-system code.
 **Catalogue entries** for the nine go where S4's are; moving the catalogue under the domain owner (change 1) is a
 separate decision and S5 does not depend on it.
 
+**Where each piece lives (built 2026-12-06).** One source — components `drivers/operation-runner/mappings/build_simulated.py`
+— writes three files that cannot drift apart:
+
+| Piece | Says | Lives in | Per environment? |
+|---|---|---|---|
+| catalogue (57 operations) | what an operation means, in catalogue field names | platform manifest `platform-adr0161-s5.json` (steward) | no |
+| bindings | which system name performs it | the organisation's configuration package (university 0.12.0) | no |
+| mapping (`MAPPING_JSON`) | how to reach and talk to that system | Settings → Components, per environment — never packaged (ADR-0158 rule 3) | **yes** |
+
+So staging and development point the system names at the simulators, and production points the **same names** at the
+real systems: no process, binding, catalogue or runner change. `test_conformance_s5.py` proves a mapping — every
+operation, every outcome, late completion, every paging style; mutation-checked (a leaked vendor field, unconverted
+units, refusals treated as temporary, missing late completion, wrong paging are each caught).
+
+**Finding (2026-12-06) — egress hosts are fixed at certification.** A run's allowed hosts come only from the
+component's certified manifest (`egress`, kernel `_egress_policy`). Pointing the runner at a real system's host today
+therefore needs a new runner version (publish + certify) — no process change, but a release. To make it a configuration
+step, an organisation's administrator would declare extra hosts for a connector-type component in its install,
+recorded and audited, with the run token carrying them to the broker. That changes the run path (scheduler, run token,
+broker) and needs the owner's decision; not built.
+
 ## Rollout
 
 | Slice | Work | Est. (days) |
