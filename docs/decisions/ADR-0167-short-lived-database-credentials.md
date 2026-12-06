@@ -11,8 +11,8 @@ Every database account AirawatOS uses has a **long-lived password**:
 
 | Account | Who uses it | What it may do | Password |
 |---|---|---|---|
-| `postgres` superuser (`POSTGRES_USER`) | installer only | everything | generated once into the host's gitignored `.env` |
-| `migrator` | installer; from #35 the always-on `index-builder` | owns every table; all DDL | Vault KV `secret/data/<inst>/migrator/password` |
+| `kernel`, the superuser (`POSTGRES_USER`) | installer only | everything | generated once into the host's gitignored `.env` |
+| `migrator` | installer; from #35 the always-on `index-builder` | owns every table except `identity_login_fails` (created by the superuser; an audited exception); all DDL | Vault KV `secret/data/<inst>/migrator/password` |
 | `kernel_app` | kernel | DML on the registry, KV, audit tables (append-only) | Vault KV `…/kernel-app/password` |
 | `network_app` | network | DML on `network_kv` | Vault KV `…/network-app/password` |
 | `identity_lockout` | identity | lockout table only | Vault KV `…/identity-lockout/password` |
@@ -50,7 +50,7 @@ services. On request, Vault creates a new login role with a random name and pass
 
 The privileges that today sit on `migrator`, `kernel_app`, `network_app` and `identity_lockout` move, unchanged, to
 **`NOLOGIN` group roles** of the same purpose: `aos_owner`, `aos_kernel`, `aos_network`, `aos_identity_lockout`.
-Every table stays owned by `aos_owner`.
+Every table stays owned by `aos_owner` (except `identity_login_fails`, as today's grant audit allows).
 
 Each Vault *role* (the template for a credential) creates a login role that is a member of **exactly one** group,
 with `VALID UNTIL` set to the lease's end:
@@ -95,8 +95,9 @@ A service:
 - before the maximum lifetime, obtains a **new** credential, opens new pool connections with it, lets the old ones
   drain, and then revokes the old lease.
 
-The kernel's registry pool (`ThreadedConnectionPool` with a fixed DSN) becomes a rotating pool behind the same
-`_conn()` interface, so no query code changes. A connection refused because a credential expired is retried once with
+The kernel has two pools with a fixed DSN: the registry's (`services/registry/pg_store.py`, behind `_conn()`) and the
+key-value store's (`services/kv.py`). Both become rotating pools behind their existing interfaces, so no query code
+changes. A connection refused because a credential expired is retried once with
 a fresh credential, and never surfaces to a caller as an error.
 
 ### 5. Audits and conformance follow the new shape
