@@ -1320,6 +1320,10 @@
    "ordering": "validates/looks up before authenticating \u2014 reorder (auth first)",
    "who": "kernel admin (_require_admin: home-issued admin role)"
   },
+  "GET /v1/registry/schemas/declared-indexes": {
+   "class": "authority",
+   "who": "kernel admin (_require_admin: home-issued admin role) \u2014 kernel #9: every declared index and its state"
+  },
   "POST /v1/registry/usage": {
    "class": "authority",
    "who": "kernel admin (_require_admin: home-issued admin role)"

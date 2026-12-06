@@ -20,7 +20,7 @@ verify-fast: clean-results banned svcclient gtw-static known-violations decide-u
 	@echo "✓ make verify-fast: all assurance nets green (no fresh install)"
 
 clean-results:   ## slice-1h B99 — delete the previous run's evidence so only THIS run's can reach the matrix
-	rm -f conformance/results/*.json
+	mkdir -p conformance/results && rm -f conformance/results/*.json
 	@echo "▶ run $(AOS_RUN_ID): previous evidence removed"
 
 banned:          ## net 6 — banned patterns (static), each mapped to its rule
