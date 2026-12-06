@@ -143,7 +143,8 @@ services:
     networks: [aos-data-facts, aos-data-secrets]  # postgres + vault only: no service net, no egress, serves nothing
     # One CONCURRENT build per pass (never blocks writes), every 15 min, under an advisory lock shared with any other
     # builder. The kernel (non-owner kernel_app) records the declarations; this builds them.
-    command: ["python","-m","tools.db_migrate","--declared-indexes","--watch","900"]
+    # Guard: an older kernel image ignores --declared-indexes and would run (and re-run, on restart) the full migration.
+    command: ["sh","-c","grep -q -- '--declared-indexes' tools/db_migrate.py && exec python -m tools.db_migrate --declared-indexes --watch 900 || { echo '[index-builder] this kernel image has no --declared-indexes (needs AirawatOS/kernel#9): idle'; exec sleep infinity; }"]
     healthcheck: { test: ["CMD","python3","/opt/airawat/svc_health.py"], interval: 30s, timeout: 8s, retries: 3, start_period: 30s }   # Vault token alive
     environment:
       <<: *devenv

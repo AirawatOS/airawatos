@@ -33,6 +33,8 @@ TIGHT = {
     "notify":      ("secret/data/localdev-operator/notify/password",       "secret/data/localdev/kernel-app/password"),
     # slice-1c-iv step 2: the runtime manager reads ONLY the launcher password (moved off the scheduler).
     "runtime-manager": ("secret/data/localdev-operator/launcher/password", "secret/data/localdev-operator/scheduler/password"),
+    # kernel #9: the declared-index builder reads ONLY the migrator password (DDL owner).
+    "index-builder": ("secret/data/localdev/migrator/password", "secret/data/localdev/kernel-app/password"),
 }
 # slice-1g (DEBT-B89) — the two KV BROKERS (secrets broker, model-gateway) hold component secrets ONLY. Component
 # secrets live in their OWN KV mount (`components/`, per-(tenant, component)); platform credentials (DB passwords, the
@@ -137,7 +139,7 @@ def granted(c, write=False):
 # keys ONLY by the network; every other service touches no transit key.
 TRANSIT_KEYS = {"airawat-identity": "identity", "airawat-authority": "network", "steward-localdev": "network"}
 TRANSIT_SERVICES = ["kernel", "network", "identity", "app-host", "scheduler", "secrets", "model-gateway", "decision",
-                    "workflow", "notify", "automation", "event-relay", "runtime-manager"]
+                    "workflow", "notify", "automation", "event-relay", "runtime-manager", "index-builder"]
 
 
 import re as _re
@@ -158,6 +160,7 @@ READ_ALLOW = {   # service -> regexes of the ONLY Vault paths it may read (data 
     "workflow": [r"^secret/(data|metadata)/localdev-operator/workflow/"],
     "notify": [r"^secret/(data|metadata)/localdev-operator/notify/"],
     "runtime-manager": [r"^secret/(data|metadata)/localdev-operator/launcher/"],
+    "index-builder": [r"^secret/(data|metadata)/localdev/migrator/"],
     "secrets": [r"^components/(data|metadata)/"],
     "model-gateway": [r"^components/(data|metadata)/"],
 }
@@ -399,6 +402,7 @@ def main():
         "decision": {"localdev-operator/decision"}, "workflow": {"localdev-operator/workflow"},
         "notify": {"localdev-operator/notify"},
         "runtime-manager": {"localdev-operator/launcher"},
+        "index-builder": {"localdev/migrator"},
     }
     for svc, own in OWN.items():
         cp = caps(svc, PLATFORM_CREDS)["CAP"]
