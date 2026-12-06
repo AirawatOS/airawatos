@@ -111,8 +111,10 @@ Every action:
 - is authorised by the **one decision function** (`services/authz/decide.py`) against a recorded operator grant, never
   a token claim;
 - is **recorded** like every decision (allow and deny, with reason and basis) and shows on the status page's history;
-- if disruptive (restarting the kernel, network, identity or Postgres), needs a **second operator's approval**
-  through the normal service workflow, as a case, in the Task Inbox. No separate approval mechanism.
+- if **disruptive**, needs a **second operator's approval** through the normal service workflow, as a case, in the
+  Task Inbox. No separate approval mechanism. Disruptive means restarting the **kernel, network, identity or
+  Postgres** (owner, 2026-12-06); every other action needs one operator. The requesting operator can never be the
+  approver.
 
 There is deliberately **no** shell, no arbitrary command, no image or environment editing and no file browser. Changes
 to what runs go through the installer and a release, as today.
@@ -162,8 +164,9 @@ is published.
 2. Which schedules are **essential** by default (proposal: none — organisations opt in).
 3. Whether the 95 % back-pressure may also **refuse new non-essential writes** (stronger) or only pause schedules.
 4. Disk alert recipients in production: platform operator only, or also each affected organisation's administrator.
-5. Which operator actions count as disruptive and need a second operator (proposal: restarting the kernel, network,
-   identity or Postgres; everything else single-operator), and whether a single-operator deployment may waive it.
+5. Whether a deployment with only one operator may waive the second-operator approval (and if so, how the waiver
+   is recorded). (Decided 2026-12-06: the disruptive actions are restarting the kernel, network, identity or
+   Postgres.)
 
 ## Alternatives considered
 
