@@ -69,6 +69,25 @@ A query that would exceed its limit **fails fast with a clear error** instead of
   per update (or with a short retention rule).
 - `registry_version` is **partitioned by time**, so expired history is dropped by partition (seconds, no rewrite,
   no free space needed) rather than deleted row by row.
+- The new registry table gets **two real columns** for what nearly every query filters on, computed by Postgres from
+  data already in each row (generated, stored), so no writer changes and they can never disagree with the record:
+  - `organisation`: the organisation part of the id (`ds:<organisation>:…`);
+  - `record_type`: the record's type (today read out of the content, `object #>> '{schema}'`, on every query).
+
+  What they give:
+  - **Plain indexes.** "This type, for this organisation" becomes an ordinary equality lookup that also returns rows
+    in id order. Today it needs an id-prefix index in pattern order (REG-INDEX-006, 2026-12-06), because under the
+    database's `en_US` ordering an id prefix cannot bound a scan. Without it, an existence check for an organisation
+    with none of a type walked every row of the type: over 100 s on staging.
+  - **Organisation isolation enforced by the database as well.** A row-level security policy (`organisation =` the
+    session's organisation) becomes a second, independent wall. Today isolation rests only on the kernel adding the
+    right id prefix to every query.
+  - **Per-organisation retention, reports and offboarding.** §3's retention rules, §5's "top growers", and exporting or
+    removing an organisation's data become simple queries on an indexed column.
+
+  They arrive **with the partitioned table**, not before. Adding a stored column to the existing table rewrites all of
+  it (66 GB on staging) under an exclusive lock. The migration builds the new table, copies records across in
+  batches while the old one keeps serving, then switches over.
 
 ### 5. Watch, warn, slow down
 
@@ -141,6 +160,8 @@ is published.
 - Organisations gain a visible, governed retention choice per record type; domain owners gain the duty to set
   minimums.
 - Moving events and status out of the versioned registry is a data-model change to plan (ADR-0164 §2 spec first).
+- The registry migration (layer 4) is a full copy of the table into its new shape. It needs disk space for both copies
+  while it runs, so it comes after the disk is grown.
 - Operators get one place to see health, capacity and upkeep, and a short list of recorded actions. A Docker console
   stops being necessary, and the platform stops depending on the security group to keep one off the internet.
 
@@ -153,7 +174,9 @@ is published.
 4. **Indexes for declared queryable fields; capped counts** (layer 2).
 5. **Retention rules as governed configuration + the nightly job** (layer 3), starting with `platform.schedule`,
    `media.frame`, `device.stream_health`.
-6. **Event stream and partitioned registry** (layer 4) — a spec change first (ADR-0164 §2).
+6. **Event stream and partitioned registry** (layer 4) — a spec change first (ADR-0164 §2). The new table carries
+   the generated `organisation` and `record_type` columns and their indexes; row-level security by organisation is
+   switched on once the kernel sets the session's organisation on every connection it uses for a request.
 7. **Operator status page** (§6): first the read-only page and logs through the host collector; then the actions,
    with the decision function and second-operator approval. On staging, once the page covers what Portainer is used
    for, Portainer is bound to `127.0.0.1` or removed.
@@ -167,6 +190,9 @@ is published.
 5. Whether a deployment with only one operator may waive the second-operator approval (and if so, how the waiver
    is recorded). (Decided 2026-12-06: the disruptive actions are restarting the kernel, network, identity or
    Postgres.)
+
+6. Partitioning: by time only, or by time and then by organisation (hash), so that a very large organisation's data
+   is physically separate and an organisation can be exported or removed by partition?
 
 ## Alternatives considered
 
