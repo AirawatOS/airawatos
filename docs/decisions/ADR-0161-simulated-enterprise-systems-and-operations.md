@@ -1,6 +1,6 @@
 # ADR-0161 — Simulated enterprise systems and governed operations
 
-**Status:** Accepted (owner, 2026-12-03). S1 done 2026-12-03: `sim-systems` on staging with the Student Information System (airawatos `feat/sim-systems`). S2 done 2026-12-04: `record-sync` 0.1.0 copies the SIS into `education.*` records in university-staging (PQ-210); reads limited by role (G-37 closed, K-ra + patch 123). S3 done 2026-12-04: broker K-op + secrets S-op, `integration.operation_request`, `operation-runner` 0.1.0; verified in university-staging (PQ-213, PQ-214). S4 done 2026-12-04: catalogue + bindings + runner 0.2.0, kernel K-ib/K-ib2, verified (PQ-215, PQ-216); change 1 (catalogue owned by the domain owner, network-governed) pending. Next: change 1, then S5.
+**Status:** Accepted (owner, 2026-12-03). S1 done 2026-12-03: `sim-systems` on staging with the Student Information System (airawatos `feat/sim-systems`). S2 done 2026-12-04: `record-sync` 0.1.0 copies the SIS into `education.*` records in university-staging (PQ-210); reads limited by role (G-37 closed, K-ra + patch 123). S3 done 2026-12-04: broker K-op + secrets S-op, `integration.operation_request`, `operation-runner` 0.1.0; verified in university-staging (PQ-213, PQ-214). S4 done 2026-12-04: catalogue + bindings + runner 0.2.0, kernel K-ib/K-ib2, verified (PQ-215, PQ-216); change 1 (catalogue owned by the domain owner, network-governed) pending. S5 design approved 2026-12-06 (below): Operation Runner 0.3.0 translation first, then the nine systems; change 1 is a separate decision.
 **Related:** university gaps G-09, G-10, G-11, G-12 (`docs/plans/university-tenant/03-gap-register.md`); ADR-0108 (verb
 naming), data-connectors (`data.read@0.1.0`, warm connectors, `rest-connector`), broker `/v1/fetch` (egress, Vault).
 
@@ -152,6 +152,79 @@ a **request/response translation per system operation** in the organisation's ma
 formats, nesting, codes — like record-sync's read mapping). Planned as Operation Runner 0.3.0, the first part of S5;
 the nine further simulated systems will deliberately use different formats to prove it.
 
+## S5 design (approved by the owner 2026-12-06)
+
+**Principle (owner, 2026-12-06): a simulated system must be replaceable by the real one with minimal code changes —
+in practice none above one generic component.**
+
+```
+process / app / component ──names──▶ catalogue operation        (never a system, never a system's format)
+                                     organisation's binding + translation   (configuration, per organisation)
+                                     Operation Runner                        (one generic component)
+                                     broker egress + Vault key ──▶ simulated system ⇄ real system
+```
+
+1. **Only catalogue operations above the runner.** Processes, apps and components name catalogue operations and use
+   catalogue field names; none names a system, an address, a vendor field or a vendor code.
+2. **Operation Runner 0.3.0 — translation in the binding (first part of S5).** Each binding carries, as
+   configuration: the system operation (method + path template); **request mapping** (renames, value codes, date and
+   number formats, nesting, constants); **response mapping** (envelope, paging, renames back); **error mapping** from
+   the system's statuses/bodies to five catalogue outcomes — `invalid`, `not_permitted`, `not_found`, `conflict`,
+   `retry_later` (only `retry_later` is retried); **late completion** — for a system that accepts now and finishes
+   later (202 + a status resource): the status operation to poll, the field, the values meaning done / failed, the
+   interval and limit. Reads go through the runner too (operation-only: data stays in its system of record).
+3. **The simulators behave like different vendors on purpose.** Each of the nine uses its own field names, codes,
+   date formats, response envelope, paging style and error body — none uses the catalogue's names — so every binding
+   proves the translation. (The SIS keeps the catalogue's names; it is the control case.)
+4. **Simulator-only features stay invisible.** Fault injection (`X-Sim-Fault`, fault profiles), reset and the admin
+   key are used only by tests; no platform component calls them.
+5. **One conformance suite per operation, any system.** Each catalogue operation has test cases (a valid request, an
+   invalid one, a refused one, a repeat with the same key, a late completion where it applies); running them through
+   an organisation's binding proves that binding — against the simulator today and against the real system's
+   binding when it arrives.
+
+**Replacing a simulator** = a new binding + translation, the real host on the egress allow-list, its key in Vault.
+No process, app, component or runner change. Code is needed only for a system that does not speak HTTP/JSON (SOAP,
+files, SFTP) — one adapter component behind the same binding.
+
+**The nine systems** (brief §7; operations marked + added where a lighthouse needs them):
+
+| System | Holds | Reads | Writes (keyed) | For |
+|---|---|---|---|---|
+| Admissions & CRM | applicants, applications, enquiries, offers | GetApplication, SearchApplications, +GetEnquiry | UpdateApplicationStatus, CreateAdmissionOffer, +LogEnquiry | UNI-008 |
+| Learning Management | courses (SIS ids), activities, assessments, submissions | GetCourse, GetLearningActivity, GetAssessmentResults, +ListSubmissions | +RecordAssessmentResult | at-risk, integrity |
+| Finance & ERP | cost centres, budgets + commitments, fee accounts, supplier invoices, payments | GetBudget, CheckBudgetAvailability, GetInvoice, GetPaymentStatus, +GetFeeAccount | CreatePaymentRequest, +CommitBudget, +RecordFeePayment | L4, L5, UNI-008 |
+| HRMS | employees, positions, leave, candidates, payroll entries | GetEmployee, GetLeaveBalance, GetCandidate, +SearchEmployees | CreateEmployeeRecord, +RequestLeave, +AddToPayroll | L6 |
+| Procurement | suppliers, requisitions, purchase orders + lines, goods receipts, tenders | GetSupplier, GetPurchaseOrder, GetGoodsReceipt, +ListOpenPurchaseOrders | CreatePurchaseRequisition, +RecordGoodsReceipt | L4 |
+| Research | grants, projects, publications, ethics applications | GetGrant, GetResearchProject, GetPublicationRecords, +GetEthicsApplication | CreateGrantApplication, +SubmitEthicsApplication | research |
+| Document Management | official files + metadata (contracts, evidence, invoice PDFs) | SearchDocuments, GetDocument, GetDocumentMetadata | +StoreDocument | L2, L5 |
+| Facilities & IT | rooms, assets, maintenance tickets, inventory, IT accounts + service requests | GetAsset, CheckRoomAvailability, +GetTicket | CreateMaintenanceRequest, CreateITServiceRequest, +ProvisionITAccount, +BookRoom | L6, grievances |
+| Library | catalogue, holdings, loans, fines | SearchCatalogue, GetResourceAvailability, GetBorrowingRecord | +PlaceHold | assistant, clearance |
+
+**Rules the systems enforce** (declared in the definition, so processes meet realistic refusals): Finance refuses a
+payment request above the remaining budget and, above a set limit, without an approval reference; Procurement refuses
+a goods receipt against a closed order; HRMS refuses leave beyond the balance; Facilities refuses a clashing room
+booking; every system refuses a read-only client's writes (authorisation failure).
+
+**Owner decisions (2026-12-06):**
+- **Document Management is simulated** as a separate external store; the Knowledge library stays the governed index
+  and may import from it.
+- **Operation-only**: the nine are called through the catalogue when a process needs them; nothing is copied into
+  platform records unless a process must search it (record-sync stays the SIS's).
+- **Late completion**: some writes (e.g. ProvisionITAccount) answer *pending* and finish — or fail — after a
+  configurable delay, so onboarding (L6) exercises waiting, retry and compensation.
+
+**One synthetic population (T-04)**, reproducible from one seed: the SIS's students recur in Admissions, Finance fee
+accounts, the LMS and the Library; HRMS staff recur in Finance cost centres and Research; supplier invoices match
+purchase orders and goods receipts, with deliberate mismatches; amounts in the organisation's currency.
+
+**Engine additions (generic, declared per system):** write checks, write effects on other rows, late completion,
+a read-only client key, per-system response envelope / error body / paging style, and seeding from another system's
+data. No per-system code.
+
+**Catalogue entries** for the nine go where S4's are; moving the catalogue under the domain owner (change 1) is a
+separate decision and S5 does not depend on it.
+
 ## Rollout
 
 | Slice | Work | Est. (days) |
@@ -160,7 +233,7 @@ the nine further simulated systems will deliberately use different formats to pr
 | S2 | Governed `education.student` / `education.enrolment` / `education.attendance` / `education.grade` types (T-01) + a `rest-connector` configuration reading SIS into them; searchable in the Data app with the university's roles | 1–2 |
 | S3 | Operation interface (G-09/G-10) + SIS write operations through it; idempotency and retry tested with the fault profile | 2–3 |
 | S4 | Operation catalogue (G-12), per-organisation bindings | 2 |
-| S5 | The other nine systems as definitions (configuration, not code) | 3–4 |
+| S5 | Operation Runner 0.3.0 (translation, error mapping, late completion); the other nine systems as definitions in their own vendor formats (configuration, not code); shared synthetic population; conformance suite per operation | 4–5 |
 
 ## Consequences
 
