@@ -1,0 +1,882 @@
+{
+ "system": "finance",
+ "title": "Finance and ERP (simulated)",
+ "description": "Cost centres, budgets and commitments, student fee accounts, supplier invoices, payments and payment requests. Vendor style: camelCase fields, dates DD/MM/YYYY, short status codes, page paging {data, paging}, single records as {data}, errors {error: {code, detail, info}}.",
+ "format": {
+  "paging": {
+   "style": "page",
+   "page_param": "page",
+   "limit_param": "pageSize"
+  },
+  "list": {
+   "items": "data",
+   "total": "paging.totalRecords",
+   "page": "paging.page",
+   "pages": "paging.pageCount"
+  },
+  "item": "data",
+  "error": {
+   "status": {
+    "422": 400
+   },
+   "body": {
+    "error.code": "$code",
+    "error.detail": "$message"
+   },
+   "details": "error.info"
+  }
+ },
+ "faults": {
+  "latency_ms": [
+   100,
+   500
+  ],
+  "error_rate": 0,
+  "timeout_rate": 0,
+  "partial_page_rate": 0,
+  "duplicate_rate": 0
+ },
+ "entities": {
+  "costCentre": {
+   "key": "costCentreCode",
+   "fields": {
+    "costCentreCode": "string",
+    "name": "string",
+    "managerTitle": "string"
+   }
+  },
+  "budget": {
+   "key": "budgetId",
+   "fields": {
+    "budgetId": "string",
+    "costCentreCode": "string",
+    "fiscalYear": "string",
+    "budgetAmount": "number",
+    "committedAmount": "number",
+    "spentAmount": "number",
+    "availableAmount": "number",
+    "currency": "string"
+   }
+  },
+  "commitment": {
+   "key": "commitmentId",
+   "prefix": "CMT",
+   "required": [
+    "costCentreCode",
+    "amount",
+    "reference"
+   ],
+   "fields": {
+    "commitmentId": "string",
+    "costCentreCode": "string",
+    "fiscalYear": "string",
+    "amount": "number",
+    "reference": "string",
+    "description": "string",
+    "status": "string"
+   }
+  },
+  "feeAccount": {
+   "key": "accountNo",
+   "fields": {
+    "accountNo": "string",
+    "studentNo": "string",
+    "studentName": "string",
+    "termCode": "string",
+    "termFee": "number",
+    "paidAmount": "number",
+    "balance": "number",
+    "holdFlag": "string",
+    "currency": "string"
+   }
+  },
+  "feePayment": {
+   "key": "receiptNo",
+   "prefix": "RCPT",
+   "required": [
+    "accountNo",
+    "amount",
+    "method"
+   ],
+   "fields": {
+    "receiptNo": "string",
+    "accountNo": "string",
+    "amount": "number",
+    "method": "string",
+    "paidOn": "string",
+    "reference": "string"
+   }
+  },
+  "supplierInvoice": {
+   "key": "invoiceNo",
+   "fields": {
+    "invoiceNo": "string",
+    "supplierCode": "string",
+    "supplierInvoiceRef": "string",
+    "poNumber": "string",
+    "invoiceDate": "string",
+    "dueDate": "string",
+    "totalAmount": "number",
+    "currency": "string",
+    "statusCode": "string"
+   }
+  },
+  "invoiceLine": {
+   "key": "lineRef",
+   "fields": {
+    "lineRef": "string",
+    "invoiceNo": "string",
+    "poNumber": "string",
+    "poLineId": "string",
+    "description": "string",
+    "quantity": "number",
+    "unitPrice": "number",
+    "lineAmount": "number"
+   }
+  },
+  "payment": {
+   "key": "paymentRef",
+   "fields": {
+    "paymentRef": "string",
+    "invoiceNo": "string",
+    "amount": "number",
+    "paidOn": "string",
+    "statusCode": "string"
+   }
+  },
+  "paymentRequest": {
+   "key": "requestNo",
+   "prefix": "PRQ",
+   "required": [
+    "payeeName",
+    "amount",
+    "costCentreCode",
+    "purpose"
+   ],
+   "fields": {
+    "requestNo": "string",
+    "payeeName": "string",
+    "payeeRef": "string",
+    "amount": "number",
+    "currency": "string",
+    "costCentreCode": "string",
+    "fiscalYear": "string",
+    "purpose": "string",
+    "approvalRef": "string",
+    "statusCode": "string",
+    "rejectReason": "string"
+   }
+  }
+ },
+ "operations": [
+  {
+   "name": "GetCostCentre",
+   "method": "GET",
+   "path": "/cost-centres/{costCentreCode}",
+   "kind": "get",
+   "entity": "costCentre",
+   "side_effect": "none"
+  },
+  {
+   "name": "GetBudget",
+   "method": "GET",
+   "path": "/cost-centres/{costCentreCode}/budget",
+   "kind": "get",
+   "entity": "budget",
+   "by": "costCentreCode",
+   "side_effect": "none"
+  },
+  {
+   "name": "ListBudgets",
+   "method": "GET",
+   "path": "/budgets",
+   "kind": "list",
+   "entity": "budget",
+   "filters": [
+    "fiscalYear",
+    "costCentreCode"
+   ],
+   "side_effect": "none"
+  },
+  {
+   "name": "GetInvoice",
+   "method": "GET",
+   "path": "/invoices/{invoiceNo}",
+   "kind": "get",
+   "entity": "supplierInvoice",
+   "side_effect": "none"
+  },
+  {
+   "name": "GetInvoiceLines",
+   "method": "GET",
+   "path": "/invoices/{invoiceNo}/lines",
+   "kind": "list",
+   "entity": "invoiceLine",
+   "match": {
+    "invoiceNo": "invoiceNo"
+   },
+   "side_effect": "none"
+  },
+  {
+   "name": "ListInvoices",
+   "method": "GET",
+   "path": "/invoices",
+   "kind": "list",
+   "entity": "supplierInvoice",
+   "filters": [
+    "statusCode",
+    "supplierCode",
+    "poNumber"
+   ],
+   "side_effect": "none"
+  },
+  {
+   "name": "GetPaymentStatus",
+   "method": "GET",
+   "path": "/invoices/{invoiceNo}/payment",
+   "kind": "get",
+   "entity": "payment",
+   "by": "invoiceNo",
+   "side_effect": "none"
+  },
+  {
+   "name": "GetFeeAccount",
+   "method": "GET",
+   "path": "/students/{studentNo}/fee-account",
+   "kind": "get",
+   "entity": "feeAccount",
+   "by": "studentNo",
+   "side_effect": "none"
+  },
+  {
+   "name": "GetPaymentRequest",
+   "method": "GET",
+   "path": "/payment-requests/{requestNo}",
+   "kind": "get",
+   "entity": "paymentRequest",
+   "side_effect": "none"
+  },
+  {
+   "name": "CommitBudget",
+   "method": "POST",
+   "path": "/commitments",
+   "kind": "create",
+   "entity": "commitment",
+   "side_effect": "creates",
+   "requires_idempotency_key": true,
+   "defaults": {
+    "fiscalYear": "FY2026",
+    "status": "OPEN"
+   },
+   "lookups": {
+    "budget": {
+     "entity": "budget",
+     "where": {
+      "costCentreCode": "$body.costCentreCode"
+     },
+     "code": "NO_BUDGET",
+     "message": "no budget for this cost centre"
+    }
+   },
+   "checks": [
+    {
+     "rule": {
+      "compare": [
+       "$body.amount",
+       ">",
+       0
+      ]
+     },
+     "code": "INVALID_AMOUNT",
+     "message": "amount must be greater than zero"
+    },
+    {
+     "rule": {
+      "compare": [
+       "$body.amount",
+       "<=",
+       "$budget.availableAmount"
+      ]
+     },
+     "code": "INSUFFICIENT_BUDGET",
+     "message": "the amount exceeds the budget available",
+     "details": {
+      "availableAmount": "$budget.availableAmount"
+     }
+    }
+   ],
+   "effects": [
+    {
+     "entity": "budget",
+     "where": {
+      "costCentreCode": "$body.costCentreCode"
+     },
+     "add": {
+      "committedAmount": "$body.amount",
+      "availableAmount": {
+       "neg": "$body.amount"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "RecordFeePayment",
+   "method": "POST",
+   "path": "/fee-accounts/{accountNo}/payments",
+   "kind": "create",
+   "entity": "feePayment",
+   "side_effect": "creates",
+   "requires_idempotency_key": true,
+   "from_path": {
+    "accountNo": "accountNo"
+   },
+   "lookups": {
+    "acct": {
+     "entity": "feeAccount",
+     "where": {
+      "accountNo": "$params.accountNo"
+     },
+     "code": "NOT_FOUND",
+     "message": "fee account not found"
+    }
+   },
+   "checks": [
+    {
+     "rule": {
+      "compare": [
+       "$body.amount",
+       ">",
+       0
+      ]
+     },
+     "code": "INVALID_AMOUNT",
+     "message": "amount must be greater than zero"
+    },
+    {
+     "rule": {
+      "compare": [
+       "$body.amount",
+       "<=",
+       "$acct.balance"
+      ]
+     },
+     "code": "OVERPAYMENT",
+     "message": "the amount exceeds the outstanding balance",
+     "details": {
+      "balance": "$acct.balance"
+     }
+    },
+    {
+     "rule": {
+      "in": [
+       "$body.method",
+       [
+        "CARD",
+        "BANK",
+        "CASH",
+        "SPONSOR",
+        "SCHOLARSHIP"
+       ]
+      ]
+     },
+     "code": "INVALID_METHOD",
+     "message": "method must be CARD, BANK, CASH, SPONSOR or SCHOLARSHIP"
+    }
+   ],
+   "effects": [
+    {
+     "entity": "feeAccount",
+     "where": {
+      "accountNo": "$params.accountNo"
+     },
+     "add": {
+      "paidAmount": "$body.amount",
+      "balance": {
+       "neg": "$body.amount"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "CreatePaymentRequest",
+   "method": "POST",
+   "path": "/payment-requests",
+   "kind": "create",
+   "entity": "paymentRequest",
+   "side_effect": "creates",
+   "requires_idempotency_key": true,
+   "defaults": {
+    "currency": "XXX",
+    "fiscalYear": "FY2026"
+   },
+   "lookups": {
+    "budget": {
+     "entity": "budget",
+     "where": {
+      "costCentreCode": "$body.costCentreCode"
+     },
+     "code": "NO_BUDGET",
+     "message": "no budget for this cost centre"
+    }
+   },
+   "checks": [
+    {
+     "rule": {
+      "compare": [
+       "$body.amount",
+       ">",
+       0
+      ]
+     },
+     "code": "INVALID_AMOUNT",
+     "message": "amount must be greater than zero"
+    },
+    {
+     "rule": {
+      "compare": [
+       "$body.amount",
+       "<=",
+       "$budget.availableAmount"
+      ]
+     },
+     "code": "INSUFFICIENT_BUDGET",
+     "message": "the amount exceeds the budget available",
+     "details": {
+      "availableAmount": "$budget.availableAmount"
+     }
+    },
+    {
+     "rule": {
+      "if": {
+       "compare": [
+        "$body.amount",
+        ">",
+        50000
+       ]
+      },
+      "then": {
+       "present": "$body.approvalRef"
+      }
+     },
+     "code": "APPROVAL_REQUIRED",
+     "message": "a payment above 50,000 needs an approval reference"
+    }
+   ],
+   "effects": [
+    {
+     "entity": "budget",
+     "where": {
+      "costCentreCode": "$body.costCentreCode"
+     },
+     "add": {
+      "committedAmount": "$body.amount",
+      "availableAmount": {
+       "neg": "$body.amount"
+      }
+     }
+    }
+   ],
+   "completes_later": {
+    "field": "statusCode",
+    "pending": "PEND",
+    "done": "PAID",
+    "failed": "RJCT",
+    "after_s": [
+     30,
+     120
+    ],
+    "failure_rate": 0.05,
+    "failure_reason": "rejected by treasury: payee bank details could not be verified",
+    "reason_field": "rejectReason",
+    "on_fail": [
+     {
+      "entity": "budget",
+      "where": {
+       "costCentreCode": "$row.costCentreCode"
+      },
+      "add": {
+       "committedAmount": {
+        "neg": "$row.amount"
+       },
+       "availableAmount": "$row.amount"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "seed": {
+  "random_seed": 3102,
+  "steps": [
+   {
+    "entity": "costCentre",
+    "rows": [
+     {
+      "costCentreCode": "CC-1100",
+      "name": "Faculty of Engineering",
+      "managerTitle": "Dean of Engineering"
+     },
+     {
+      "costCentreCode": "CC-1200",
+      "name": "Faculty of Science",
+      "managerTitle": "Dean of Science"
+     },
+     {
+      "costCentreCode": "CC-2100",
+      "name": "School of Business",
+      "managerTitle": "Dean of Business"
+     },
+     {
+      "costCentreCode": "CC-2200",
+      "name": "Faculty of Humanities",
+      "managerTitle": "Dean of Humanities"
+     },
+     {
+      "costCentreCode": "CC-2300",
+      "name": "Registrar's Office",
+      "managerTitle": "Registrar"
+     },
+     {
+      "costCentreCode": "CC-2400",
+      "name": "Student Affairs",
+      "managerTitle": "Dean of Students"
+     },
+     {
+      "costCentreCode": "CC-3100",
+      "name": "Library",
+      "managerTitle": "University Librarian"
+     },
+     {
+      "costCentreCode": "CC-3200",
+      "name": "Research Office",
+      "managerTitle": "Director of Research"
+     },
+     {
+      "costCentreCode": "CC-4100",
+      "name": "Information Technology",
+      "managerTitle": "Chief Information Officer"
+     },
+     {
+      "costCentreCode": "CC-4200",
+      "name": "Campus Operations",
+      "managerTitle": "Director of Campus Operations"
+     },
+     {
+      "costCentreCode": "CC-5100",
+      "name": "Human Resources",
+      "managerTitle": "Director of HR"
+     },
+     {
+      "costCentreCode": "CC-5200",
+      "name": "Finance Department",
+      "managerTitle": "Chief Financial Officer"
+     },
+     {
+      "costCentreCode": "CC-6100",
+      "name": "Procurement Department",
+      "managerTitle": "Head of Procurement"
+     },
+     {
+      "costCentreCode": "CC-6200",
+      "name": "Quality and Compliance",
+      "managerTitle": "Head of Quality"
+     },
+     {
+      "costCentreCode": "CC-7100",
+      "name": "Scholarships",
+      "managerTitle": "Scholarships Manager"
+     },
+     {
+      "costCentreCode": "CC-7200",
+      "name": "President's Office",
+      "managerTitle": "Chief of Staff"
+     }
+    ]
+   },
+   {
+    "entity": "budget",
+    "for_each": "costCentre",
+    "count": 1,
+    "fields": {
+     "budgetId": {
+      "template": "BUD-FY2026-{cc}",
+      "args": {
+       "cc": "$parent.costCentreCode"
+      }
+     },
+     "costCentreCode": {
+      "parent": "costCentreCode"
+     },
+     "fiscalYear": "FY2026",
+     "budgetAmount": {
+      "choice": [
+       400000,
+       650000,
+       900000,
+       1200000,
+       1800000,
+       2500000
+      ]
+     },
+     "spentAmount": {
+      "mul": [
+       "$row.budgetAmount",
+       {
+        "float": [
+         0.2,
+         0.55,
+         2
+        ]
+       },
+       0
+      ]
+     },
+     "committedAmount": {
+      "mul": [
+       "$row.budgetAmount",
+       {
+        "float": [
+         0.05,
+         0.3,
+         2
+        ]
+       },
+       0
+      ]
+     },
+     "availableAmount": {
+      "add": [
+       "$row.budgetAmount",
+       {
+        "mul": [
+         "$row.spentAmount",
+         -1
+        ]
+       },
+       {
+        "mul": [
+         "$row.committedAmount",
+         -1
+        ]
+       }
+      ]
+     },
+     "currency": "XXX"
+    }
+   },
+   {
+    "entity": "feeAccount",
+    "for_each": "sis:student",
+    "where": {
+     "status": [
+      "active",
+      "suspended"
+     ]
+    },
+    "fields": {
+     "accountNo": {
+      "seq": "FA{n:06d}"
+     },
+     "studentNo": {
+      "parent": "student_id"
+     },
+     "studentName": {
+      "parent": "name_en"
+     },
+     "termCode": "2026T1",
+     "termFee": {
+      "choice": [
+       18000,
+       18000,
+       22500,
+       26000
+      ]
+     },
+     "paidAmount": {
+      "mul": [
+       "$row.termFee",
+       {
+        "weighted": {
+         "1": 0.7,
+         "0.5": 0.15,
+         "0": 0.15
+        }
+       },
+       0
+      ]
+     },
+     "balance": {
+      "add": [
+       "$row.termFee",
+       {
+        "mul": [
+         "$row.paidAmount",
+         -1
+        ]
+       }
+      ]
+     },
+     "holdFlag": {
+      "weighted": {
+       "N": 0.92,
+       "Y": 0.08
+      }
+     },
+     "currency": "XXX"
+    }
+   },
+   {
+    "entity": "supplierInvoice",
+    "for_each": "procurement:purchaseOrder",
+    "where": {
+     "Status": [
+      "PartiallyReceived",
+      "Received",
+      "Closed"
+     ]
+    },
+    "sample": 0.85,
+    "fields": {
+     "invoiceNo": {
+      "seq": "INV-26-{n:05d}"
+     },
+     "supplierCode": {
+      "parent": "SupplierId"
+     },
+     "supplierInvoiceRef": {
+      "template": "{s}/{n:04d}",
+      "args": {
+       "s": "$parent.SupplierId"
+      }
+     },
+     "poNumber": {
+      "parent": "PONumber"
+     },
+     "invoiceDate": {
+      "date_in": [
+       "2026-08-01",
+       "2026-12-01",
+       "%d/%m/%Y"
+      ]
+     },
+     "dueDate": {
+      "date_in": [
+       "2026-09-01",
+       "2027-01-31",
+       "%d/%m/%Y"
+      ]
+     },
+     "currency": "XXX",
+     "statusCode": {
+      "weighted": {
+       "RCVD": 0.35,
+       "APPR": 0.2,
+       "HOLD": 0.1,
+       "PAID": 0.35
+      }
+     }
+    }
+   },
+   {
+    "entity": "invoiceLine",
+    "for_each": "procurement:poLine",
+    "where_in": {
+     "PONumber": "supplierInvoice.poNumber"
+    },
+    "fields": {
+     "lineRef": {
+      "seq": "IL{n:07d}"
+     },
+     "invoiceNo": {
+      "ref": {
+       "entity": "supplierInvoice",
+       "field": "invoiceNo",
+       "where": {
+        "poNumber": "$parent.PONumber"
+       }
+      }
+     },
+     "poNumber": {
+      "parent": "PONumber"
+     },
+     "poLineId": {
+      "parent": "LineId"
+     },
+     "description": {
+      "parent": "Description"
+     },
+     "quantity": {
+      "mul": [
+       "$parent.Qty",
+       {
+        "weighted": {
+         "1": 0.86,
+         "1.2": 0.07,
+         "0.8": 0.07
+        }
+       },
+       0
+      ]
+     },
+     "unitPrice": {
+      "mul": [
+       "$parent.UnitPrice",
+       {
+        "weighted": {
+         "1": 0.9,
+         "1.05": 0.06,
+         "0.95": 0.04
+        }
+       },
+       2
+      ]
+     },
+     "lineAmount": {
+      "mul": [
+       "$row.quantity",
+       "$row.unitPrice",
+       2
+      ]
+     }
+    }
+   },
+   {
+    "aggregate": {
+     "entity": "supplierInvoice",
+     "field": "totalAmount",
+     "from": "invoiceLine",
+     "by": "invoiceNo",
+     "sum": "lineAmount"
+    }
+   },
+   {
+    "entity": "payment",
+    "for_each": "supplierInvoice",
+    "where": {
+     "statusCode": "PAID"
+    },
+    "fields": {
+     "paymentRef": {
+      "seq": "PAY-{n:06d}"
+     },
+     "invoiceNo": {
+      "parent": "invoiceNo"
+     },
+     "amount": {
+      "parent": "totalAmount"
+     },
+     "paidOn": {
+      "date_in": [
+       "2026-09-01",
+       "2026-12-05",
+       "%d/%m/%Y"
+      ]
+     },
+     "statusCode": "SETTLED"
+    }
+   }
+  ]
+ }
+}

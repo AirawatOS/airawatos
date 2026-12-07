@@ -1,0 +1,60 @@
+{
+  "system": "dms",
+  "title": "Document Management System (simulated)",
+  "description": "The institution's official files and their metadata — contracts, evidence, supplier invoices, policies of record. Vendor style (document library): PascalCase list-item fields (Title, FileRef, Modified), cursor paging {value, nextLink} with ?$top=&$skiptoken=, errors {error: {code, message}}. The Knowledge library is the governed, searchable index and may import from here (owner decision 2026-12-06).",
+  "format": {
+    "paging": {"style": "cursor", "cursor_param": "$skiptoken", "limit_param": "$top"},
+    "list": {"items": "value", "next": "nextLink"},
+    "error": {"status": {"422": 400}, "body": {"error.code": "$code", "error.message": "$message"}, "details": "error.innerError"}
+  },
+  "faults": {"latency_ms": [80, 450], "error_rate": 0, "timeout_rate": 0, "partial_page_rate": 0, "duplicate_rate": 0},
+  "entities": {
+    "document": {"key": "Id", "prefix": "DOC", "required": ["Title", "Library", "ContentType", "FileName"], "created_field": "Created", "updated_field": "Modified",
+      "fields": {"Id": "string", "Title": "string", "Library": "string", "ContentType": "string", "FileName": "string", "FileRef": "string", "MimeType": "string", "SizeBytes": "integer",
+                 "Owner": "string", "Classification": "string", "RelatedRef": "string", "Language": "string", "Created": "string", "Modified": "string", "Version": "string", "Text": "string"}}
+  },
+  "operations": [
+    {"name": "GetDocument", "method": "GET", "path": "/items/{Id}", "kind": "get", "entity": "document", "side_effect": "none"},
+    {"name": "GetDocumentMetadata", "method": "GET", "path": "/items/{Id}/properties", "kind": "get", "entity": "document", "side_effect": "none"},
+    {"name": "SearchDocuments", "method": "GET", "path": "/items", "kind": "list", "entity": "document", "filters": ["Library", "ContentType", "RelatedRef", "Classification", "Title"], "text_filters": ["Title"], "side_effect": "none"},
+    {"name": "StoreDocument", "method": "POST", "path": "/items", "kind": "create", "entity": "document", "side_effect": "creates",
+      "requires_idempotency_key": true, "defaults": {"Version": "1.0", "Classification": "Internal"},
+      "checks": [
+        {"rule": {"in": ["$body.Library", ["Contracts", "Invoices", "Evidence", "Policies", "Correspondence"]]}, "code": "invalidRequest", "message": "Library must be Contracts, Invoices, Evidence, Policies or Correspondence"},
+        {"rule": {"none": {"entity": "document", "where": {"Library": "$body.Library", "FileName": "$body.FileName"}}}, "status": 409, "code": "nameAlreadyExists", "message": "a file with this name already exists in the library"}
+      ]}
+  ],
+  "seed": {
+    "random_seed": 3107,
+    "steps": [
+      {"entity": "document", "for_each": "finance:supplierInvoice", "fields": {
+        "Id": {"seq": "DOC-{n:06d}"},
+        "Title": {"template": "Supplier invoice {i}", "args": {"i": "$parent.supplierInvoiceRef"}},
+        "Library": "Invoices", "ContentType": "Supplier Invoice",
+        "FileName": {"template": "{i}.pdf", "args": {"i": "$parent.invoiceNo"}},
+        "FileRef": {"template": "/sites/finance/Invoices/{i}.pdf", "args": {"i": "$parent.invoiceNo"}},
+        "MimeType": "application/pdf", "SizeBytes": {"int": [40000, 380000]},
+        "Owner": "fin-ap", "Classification": "Confidential",
+        "RelatedRef": {"parent": "poNumber"}, "Language": "en",
+        "Created": {"date_in": ["2026-08-01", "2026-12-01", "%Y-%m-%dT%H:%M:%SZ"]}, "Version": "1.0"}},
+      {"entity": "document", "for_each": "procurement:supplier", "where": {"Status": "Active"}, "fields": {
+        "Id": {"seq": "DOC-{n:06d}"},
+        "Title": {"template": "Framework agreement — {s}", "args": {"s": "$parent.Name"}},
+        "Library": "Contracts", "ContentType": "Contract",
+        "FileName": {"template": "contract-{s}.pdf", "args": {"s": "$parent.SupplierId"}},
+        "FileRef": {"template": "/sites/procurement/Contracts/contract-{s}.pdf", "args": {"s": "$parent.SupplierId"}},
+        "MimeType": "application/pdf", "SizeBytes": {"int": [120000, 900000]},
+        "Owner": "proc-sup", "Classification": "Confidential", "RelatedRef": {"parent": "SupplierId"}, "Language": "en",
+        "Created": {"date_in": ["2024-01-01", "2026-06-30", "%Y-%m-%dT%H:%M:%SZ"]}, "Version": "2.0"}},
+      {"entity": "document", "for_each": "sis:student", "where": {"status": "active"}, "sample": 0.2, "fields": {
+        "Id": {"seq": "DOC-{n:06d}"},
+        "Title": {"template": "Supporting evidence — {s}", "args": {"s": "$parent.student_id"}},
+        "Library": "Evidence", "ContentType": {"choice": ["Income certificate", "Transcript", "Medical certificate", "Identity document"]},
+        "FileName": {"template": "evidence-{s}-{n:04d}.pdf", "args": {"s": "$parent.student_id"}},
+        "FileRef": {"template": "/sites/student-affairs/Evidence/{s}/{n:04d}.pdf", "args": {"s": "$parent.student_id"}},
+        "MimeType": "application/pdf", "SizeBytes": {"int": [30000, 600000]},
+        "Owner": "sa-sch", "Classification": "Restricted", "RelatedRef": {"parent": "student_id"}, "Language": {"choice": ["en", "ar"]},
+        "Created": {"date_in": ["2026-09-01", "2026-12-01", "%Y-%m-%dT%H:%M:%SZ"]}, "Version": "1.0"}}
+    ]
+  }
+}

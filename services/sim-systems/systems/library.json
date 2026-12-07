@@ -1,0 +1,65 @@
+{
+  "system": "library",
+  "title": "Library Management System (simulated)",
+  "description": "Catalogue (bibliographic records), holdings (physical items), loans, fines and holds. Vendor style (library platform): snake_case bibliographic fields (mms_id, barcode), item status codes (AVL available, LOAN on loan, MISS missing, PROC in process), offset paging with a list key per kind {bib|item|loan|fee, total_record_count}, errors {errorsExist, errorList: {error: {errorCode, errorMessage}}}.",
+  "format": {
+    "paging": {"style": "offset", "offset_param": "offset", "limit_param": "limit"},
+    "list": {"items": "item", "total": "total_record_count"},
+    "error": {"status": {"422": 400}, "body": {"errorsExist": true, "errorList.error.errorCode": "$code", "errorList.error.errorMessage": "$message"}, "details": "errorList.error.trackingInfo"}
+  },
+  "faults": {"latency_ms": [50, 250], "error_rate": 0, "timeout_rate": 0, "partial_page_rate": 0, "duplicate_rate": 0},
+  "entities": {
+    "bib": {"key": "mms_id", "fields": {"mms_id": "string", "title": "string", "author": "string", "isbn": "string", "publication_year": "integer", "resource_type": "string", "language": "string"}},
+    "item": {"key": "barcode", "fields": {"barcode": "string", "mms_id": "string", "location": "string", "call_number": "string", "item_status": "string"}},
+    "loan": {"key": "loan_id", "fields": {"loan_id": "string", "user_primary_id": "string", "barcode": "string", "loan_date": "string", "due_date": "string", "loan_status": "string"}},
+    "fee": {"key": "fee_id", "fields": {"fee_id": "string", "user_primary_id": "string", "type": "string", "balance": "number", "status": "string"}},
+    "hold": {"key": "request_id", "prefix": "REQ", "required": ["user_primary_id", "mms_id", "pickup_location"],
+      "fields": {"request_id": "string", "user_primary_id": "string", "mms_id": "string", "pickup_location": "string", "request_status": "string"}}
+  },
+  "operations": [
+    {"name": "SearchCatalogue", "method": "GET", "path": "/bibs", "kind": "list", "entity": "bib", "filters": ["title", "author", "resource_type", "language"], "text_filters": ["title", "author"], "envelope": {"items": "bib", "total": "total_record_count"}, "side_effect": "none"},
+    {"name": "GetBib", "method": "GET", "path": "/bibs/{mms_id}", "kind": "get", "entity": "bib", "side_effect": "none"},
+    {"name": "GetResourceAvailability", "method": "GET", "path": "/bibs/{mms_id}/items", "kind": "list", "entity": "item", "match": {"mms_id": "mms_id"}, "filters": ["item_status"], "envelope": {"items": "item", "total": "total_record_count"}, "side_effect": "none"},
+    {"name": "GetBorrowingRecord", "method": "GET", "path": "/users/{user_primary_id}/loans", "kind": "list", "entity": "loan", "match": {"user_primary_id": "user_primary_id"}, "filters": ["loan_status"], "envelope": {"items": "item_loan", "total": "total_record_count"}, "side_effect": "none"},
+    {"name": "GetFees", "method": "GET", "path": "/users/{user_primary_id}/fees", "kind": "list", "entity": "fee", "match": {"user_primary_id": "user_primary_id"}, "filters": ["status"], "envelope": {"items": "fee", "total": "total_record_count"}, "side_effect": "none"},
+    {"name": "PlaceHold", "method": "POST", "path": "/users/{user_primary_id}/requests", "kind": "create", "entity": "hold", "side_effect": "creates",
+      "requires_idempotency_key": true, "natural_key": ["user_primary_id", "mms_id"], "from_path": {"user_primary_id": "user_primary_id"}, "defaults": {"request_status": "NOT_STARTED"},
+      "lookups": {"bib": {"entity": "bib", "where": {"mms_id": "$body.mms_id"}, "code": "401652", "message": "the requested title does not exist"}},
+      "checks": [
+        {"rule": {"none": {"entity": "fee", "where": {"user_primary_id": "$params.user_primary_id", "status": "ACTIVE"}}}, "status": 409, "code": "401153", "message": "the patron has outstanding fines and cannot place requests"},
+        {"rule": {"in": ["$body.pickup_location", ["MAIN", "SCIENCE", "ENGINEERING"]]}, "code": "401664", "message": "pickup_location must be MAIN, SCIENCE or ENGINEERING"}
+      ]}
+  ],
+  "seed": {
+    "random_seed": 3109,
+    "steps": [
+      {"entity": "bib", "count": 200, "fields": {
+        "mms_id": {"seq": "9910{n:08d}"},
+        "title": {"template": "{a} {b}", "args": {"a": {"choice": ["Introduction to", "Principles of", "Advanced", "A History of", "Readings in", "مقدمة في", "أسس"]}, "b": {"choice": ["Structural Engineering", "Data Science", "Microeconomics", "Arabic Rhetoric", "Organic Chemistry", "Linear Algebra", "Management", "English Literature", "الأدب العربي", "الاقتصاد"]}}},
+        "author": {"choice": ["Al-Khalil, H.", "Smith, J.", "Haddad, R.", "Nasser, L.", "Brown, A.", "Karim, S.", "Ibn Rushd Studies Group"]},
+        "isbn": {"seq": "978603{n:07d}"},
+        "publication_year": {"int": [1998, 2026]},
+        "resource_type": {"weighted": {"book": 0.75, "ebook": 0.15, "journal": 0.1}},
+        "language": {"weighted": {"eng": 0.7, "ara": 0.3}}}},
+      {"entity": "item", "for_each": "bib", "per": [0, 3], "fields": {
+        "barcode": {"seq": "39{n:010d}"},
+        "mms_id": {"parent": "mms_id"},
+        "location": {"choice": ["MAIN", "SCIENCE", "ENGINEERING"]},
+        "call_number": {"template": "QA{n:03d}.{y}", "args": {"y": "$parent.publication_year"}},
+        "item_status": {"weighted": {"AVL": 0.7, "LOAN": 0.25, "MISS": 0.02, "PROC": 0.03}}}},
+      {"entity": "loan", "for_each": "item", "where": {"item_status": "LOAN"}, "fields": {
+        "loan_id": {"seq": "L{n:08d}"},
+        "user_primary_id": {"ref": {"system": "sis", "entity": "student", "field": "student_id"}},
+        "barcode": {"parent": "barcode"},
+        "loan_date": {"date_in": ["2026-09-15", "2026-11-30"]},
+        "due_date": {"date_in": ["2026-11-15", "2026-12-30"]},
+        "loan_status": {"weighted": {"ACTIVE": 0.8, "OVERDUE": 0.2}}}},
+      {"entity": "fee", "for_each": "loan", "where": {"loan_status": "OVERDUE"}, "fields": {
+        "fee_id": {"seq": "F{n:07d}"},
+        "user_primary_id": {"parent": "user_primary_id"},
+        "type": "OVERDUEFINE",
+        "balance": {"choice": [5, 10, 15, 25, 40]},
+        "status": {"weighted": {"ACTIVE": 0.8, "CLOSED": 0.2}}}}
+    ]
+  }
+}

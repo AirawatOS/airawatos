@@ -21,10 +21,21 @@ staging. **Synthetic data only — never deploy where real personal data is allo
 Systems: **sis** — Student Information System (300 students, programmes, courses, sections, enrolments, attendance,
 grades, standing; writes: RecordAttendance, RequestGradeChange, UpdateStudentStatus).
 
+S5 (2026-12-06): **admissions, lms, finance, hrms, procurement, research, dms, facilities, library** — each in its own
+vendor format (`"format"`: list envelope + paging style, single-record envelope, error body + statuses), with business
+rules (`"checks"`, `"lookups"`), effects on other rows (`"effects"`), writes that finish later (`"completes_later"`: 202,
+then done or failed — `SIM_LATER_SCALE` scales the delay, `POST /_admin/<s>/settle` finishes them now), a read-only key
+(`SIM_KEY_<S>_READONLY`: writes 403) and `X-Sim-Fault: forbidden | later-fail`. One synthetic population: a step may
+seed from another system's seeded rows (`"for_each": "sis:student"`, `ref.system`), so students, staff, purchase orders
+and invoices line up across systems. Tests: `test_sim_systems_s5.py`; every operation end to end through the
+Operation Runner: components `drivers/operation-runner/test_conformance_s5.py`.
+
 Tests: `python3 test_sim_systems.py`.
 
 ## Seed primitives
 
-`seq`, `choice`, `weighted`, `int`, `float`, `date_in`, `parent`, `field`, `ref` (a row of another entity, optionally
-matched to the parent), `classify` (bands), `pct_of`, and `person` (aligned English/Arabic names by gender). Steps run
+`seq`, `choice`, `weighted`, `int`, `float`, `date_in` (optional output format, e.g. `%d/%m/%Y`, `%s`), `parent`, `field`,
+`ref` (a row of another entity — or another system's — optionally matched), `classify` (bands), `pct_of`, `mul`, `add`,
+`template`, `map`, `add_time`, and `person` (aligned English/Arabic names by gender). Steps may filter parents (`where`,
+`where_in`, `sample`) and total children into a parent (`aggregate`). Steps run
 in order; `for_each` + `per`/`count` generate child rows.

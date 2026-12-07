@@ -1,0 +1,357 @@
+{
+ "system": "lms",
+ "title": "Learning Management System (simulated)",
+ "description": "Courses (the SIS's course ids), learning activities, assessments and submissions. Vendor style (LMS web services): lowercase run-together ids (courseid, userid), timestamps as epoch seconds, offset paging {items, total, nextoffset} with ?offset=&limit=, errors {exception, errorcode, message}.",
+ "format": {
+  "paging": {
+   "style": "offset",
+   "offset_param": "offset",
+   "limit_param": "limit"
+  },
+  "list": {
+   "items": "items",
+   "total": "total",
+   "next": "nextoffset"
+  },
+  "error": {
+   "status": {
+    "422": 400
+   },
+   "body": {
+    "exception": "invalid_parameter_exception",
+    "errorcode": "$code",
+    "message": "$message"
+   },
+   "details": "debuginfo"
+  }
+ },
+ "faults": {
+  "latency_ms": [
+   40,
+   250
+  ],
+  "error_rate": 0,
+  "timeout_rate": 0,
+  "partial_page_rate": 0,
+  "duplicate_rate": 0
+ },
+ "entities": {
+  "course": {
+   "key": "courseid",
+   "fields": {
+    "courseid": "string",
+    "shortname": "string",
+    "fullname": "string",
+    "programme": "string",
+    "visible": "integer"
+   }
+  },
+  "activity": {
+   "key": "cmid",
+   "fields": {
+    "cmid": "string",
+    "courseid": "string",
+    "modname": "string",
+    "name": "string",
+    "duedate": "integer",
+    "maxgrade": "number"
+   }
+  },
+  "submission": {
+   "key": "submissionid",
+   "fields": {
+    "submissionid": "string",
+    "cmid": "string",
+    "courseid": "string",
+    "userid": "string",
+    "status": "string",
+    "timemodified": "integer",
+    "grade": "number",
+    "similarity": "number"
+   }
+  },
+  "result": {
+   "key": "resultid",
+   "prefix": "RES",
+   "required": [
+    "cmid",
+    "userid",
+    "grade"
+   ],
+   "fields": {
+    "resultid": "string",
+    "cmid": "string",
+    "userid": "string",
+    "grade": "number",
+    "feedback": "string",
+    "gradedby": "string"
+   }
+  }
+ },
+ "operations": [
+  {
+   "name": "GetCourse",
+   "method": "GET",
+   "path": "/courses/{courseid}",
+   "kind": "get",
+   "entity": "course",
+   "side_effect": "none"
+  },
+  {
+   "name": "ListCourseActivities",
+   "method": "GET",
+   "path": "/courses/{courseid}/activities",
+   "kind": "list",
+   "entity": "activity",
+   "match": {
+    "courseid": "courseid"
+   },
+   "filters": [
+    "modname"
+   ],
+   "side_effect": "none"
+  },
+  {
+   "name": "GetLearningActivity",
+   "method": "GET",
+   "path": "/activities/{cmid}",
+   "kind": "get",
+   "entity": "activity",
+   "side_effect": "none"
+  },
+  {
+   "name": "ListSubmissions",
+   "method": "GET",
+   "path": "/activities/{cmid}/submissions",
+   "kind": "list",
+   "entity": "submission",
+   "match": {
+    "cmid": "cmid"
+   },
+   "filters": [
+    "userid",
+    "status"
+   ],
+   "side_effect": "none"
+  },
+  {
+   "name": "GetAssessmentResults",
+   "method": "GET",
+   "path": "/users/{userid}/submissions",
+   "kind": "list",
+   "entity": "submission",
+   "match": {
+    "userid": "userid"
+   },
+   "filters": [
+    "courseid"
+   ],
+   "side_effect": "none"
+  },
+  {
+   "name": "RecordAssessmentResult",
+   "method": "POST",
+   "path": "/activities/{cmid}/results",
+   "kind": "create",
+   "entity": "result",
+   "side_effect": "creates",
+   "idempotent": true,
+   "natural_key": [
+    "cmid",
+    "userid"
+   ],
+   "from_path": {
+    "cmid": "cmid"
+   },
+   "lookups": {
+    "act": {
+     "entity": "activity",
+     "where": {
+      "cmid": "$params.cmid"
+     },
+     "code": "invalidrecord",
+     "message": "activity not found"
+    }
+   },
+   "checks": [
+    {
+     "rule": {
+      "compare": [
+       "$body.grade",
+       ">=",
+       0
+      ]
+     },
+     "code": "gradeoutofrange",
+     "message": "grade must be at least 0"
+    },
+    {
+     "rule": {
+      "compare": [
+       "$body.grade",
+       "<=",
+       "$act.maxgrade"
+      ]
+     },
+     "code": "gradeoutofrange",
+     "message": "grade exceeds the activity's maximum",
+     "details": {
+      "maxgrade": "$act.maxgrade"
+     }
+    }
+   ],
+   "effects": [
+    {
+     "entity": "submission",
+     "where": {
+      "cmid": "$params.cmid",
+      "userid": "$body.userid"
+     },
+     "set": {
+      "grade": "$body.grade",
+      "status": "graded"
+     }
+    }
+   ]
+  }
+ ],
+ "seed": {
+  "random_seed": 3104,
+  "steps": [
+   {
+    "entity": "course",
+    "for_each": "sis:course",
+    "fields": {
+     "courseid": {
+      "parent": "course_id"
+     },
+     "shortname": {
+      "template": "{c}-26A",
+      "args": {
+       "c": "$parent.course_id"
+      }
+     },
+     "fullname": {
+      "parent": "title"
+     },
+     "programme": {
+      "parent": "programme_id"
+     },
+     "visible": 1
+    }
+   },
+   {
+    "entity": "activity",
+    "for_each": "course",
+    "per": [
+     2,
+     4
+    ],
+    "fields": {
+     "cmid": {
+      "seq": "{n:05d}"
+     },
+     "courseid": {
+      "parent": "courseid"
+     },
+     "modname": {
+      "weighted": {
+       "assign": 0.6,
+       "quiz": 0.4
+      }
+     },
+     "name": {
+      "choice": [
+       "Assignment 1",
+       "Assignment 2",
+       "Midterm quiz",
+       "Lab report",
+       "Project proposal",
+       "Final project"
+      ]
+     },
+     "duedate": {
+      "date_in": [
+       "2026-10-01",
+       "2026-12-20",
+       "%s"
+      ]
+     },
+     "maxgrade": {
+      "choice": [
+       10,
+       20,
+       100,
+       100
+      ]
+     }
+    }
+   },
+   {
+    "entity": "submission",
+    "for_each": "sis:enrolment",
+    "where": {
+     "state": "enrolled"
+    },
+    "sample": 0.5,
+    "fields": {
+     "submissionid": {
+      "seq": "{n:06d}"
+     },
+     "courseid": {
+      "ref": {
+       "system": "sis",
+       "entity": "section",
+       "field": "course_id",
+       "where": {
+        "section_id": "$parent.section_id"
+       }
+      }
+     },
+     "cmid": {
+      "ref": {
+       "entity": "activity",
+       "field": "cmid",
+       "where": {
+        "courseid": "$row.courseid"
+       }
+      }
+     },
+     "userid": {
+      "parent": "student_id"
+     },
+     "status": {
+      "weighted": {
+       "submitted": 0.55,
+       "graded": 0.35,
+       "new": 0.1
+      }
+     },
+     "timemodified": {
+      "date_in": [
+       "2026-10-01",
+       "2026-12-05",
+       "%s"
+      ]
+     },
+     "grade": {
+      "float": [
+       40,
+       100,
+       0
+      ]
+     },
+     "similarity": {
+      "weighted": {
+       "4": 0.5,
+       "12": 0.3,
+       "27": 0.12,
+       "58": 0.05,
+       "81": 0.03
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,692 @@
+{
+ "system": "procurement",
+ "title": "Procurement System (simulated)",
+ "description": "Suppliers, purchase requisitions, purchase orders with lines, goods receipts and tenders. Vendor style: PascalCase fields, dates as yyyyMMdd, offset paging {Results, Count, Next}, errors {Message, ErrorType}.",
+ "format": {
+  "paging": {
+   "style": "offset",
+   "offset_param": "offset",
+   "limit_param": "limit"
+  },
+  "list": {
+   "items": "Results",
+   "total": "Count",
+   "next": "Next"
+  },
+  "error": {
+   "status": {
+    "422": 400
+   },
+   "body": {
+    "ErrorType": "$code",
+    "Message": "$message"
+   },
+   "details": "Details"
+  }
+ },
+ "faults": {
+  "latency_ms": [
+   80,
+   400
+  ],
+  "error_rate": 0,
+  "timeout_rate": 0,
+  "partial_page_rate": 0,
+  "duplicate_rate": 0
+ },
+ "entities": {
+  "supplier": {
+   "key": "SupplierId",
+   "fields": {
+    "SupplierId": "string",
+    "Name": "string",
+    "TaxNo": "string",
+    "Category": "string",
+    "Status": "string",
+    "PaymentTermsDays": "integer",
+    "Email": "string"
+   }
+  },
+  "requisition": {
+   "key": "ReqNo",
+   "prefix": "PR",
+   "required": [
+    "CostCentre",
+    "Description",
+    "Qty",
+    "EstUnitPrice",
+    "RequestedBy"
+   ],
+   "fields": {
+    "ReqNo": "string",
+    "CostCentre": "string",
+    "Description": "string",
+    "Qty": "number",
+    "EstUnitPrice": "number",
+    "EstTotal": "number",
+    "RequestedBy": "string",
+    "NeededBy": "string",
+    "Status": "string",
+    "SupplierId": "string"
+   }
+  },
+  "purchaseOrder": {
+   "key": "PONumber",
+   "fields": {
+    "PONumber": "string",
+    "SupplierId": "string",
+    "CostCentre": "string",
+    "OrderDate": "string",
+    "Status": "string",
+    "Total": "number",
+    "Currency": "string"
+   }
+  },
+  "poLine": {
+   "key": "LineId",
+   "fields": {
+    "LineId": "string",
+    "PONumber": "string",
+    "LineNo": "integer",
+    "Description": "string",
+    "Qty": "number",
+    "UnitPrice": "number",
+    "Amount": "number",
+    "POStatus": "string",
+    "Received": "number"
+   }
+  },
+  "goodsReceipt": {
+   "key": "GRNNo",
+   "prefix": "GRN",
+   "required": [
+    "PONumber",
+    "LineId",
+    "ReceivedQty"
+   ],
+   "fields": {
+    "GRNNo": "string",
+    "PONumber": "string",
+    "LineId": "string",
+    "ReceivedQty": "number",
+    "ReceivedDate": "string",
+    "ReceivedBy": "string"
+   }
+  },
+  "tender": {
+   "key": "TenderNo",
+   "fields": {
+    "TenderNo": "string",
+    "Title": "string",
+    "CostCentre": "string",
+    "Status": "string",
+    "ClosingDate": "string",
+    "EstimatedValue": "number"
+   }
+  }
+ },
+ "operations": [
+  {
+   "name": "GetSupplier",
+   "method": "GET",
+   "path": "/suppliers/{SupplierId}",
+   "kind": "get",
+   "entity": "supplier",
+   "side_effect": "none"
+  },
+  {
+   "name": "ListSuppliers",
+   "method": "GET",
+   "path": "/suppliers",
+   "kind": "list",
+   "entity": "supplier",
+   "filters": [
+    "Category",
+    "Status"
+   ],
+   "text_filters": [],
+   "side_effect": "none"
+  },
+  {
+   "name": "GetPurchaseOrder",
+   "method": "GET",
+   "path": "/purchase-orders/{PONumber}",
+   "kind": "get",
+   "entity": "purchaseOrder",
+   "side_effect": "none"
+  },
+  {
+   "name": "GetPurchaseOrderLines",
+   "method": "GET",
+   "path": "/purchase-orders/{PONumber}/lines",
+   "kind": "list",
+   "entity": "poLine",
+   "match": {
+    "PONumber": "PONumber"
+   },
+   "side_effect": "none"
+  },
+  {
+   "name": "ListOpenPurchaseOrders",
+   "method": "GET",
+   "path": "/purchase-orders",
+   "kind": "list",
+   "entity": "purchaseOrder",
+   "filters": [
+    "Status",
+    "SupplierId",
+    "CostCentre"
+   ],
+   "side_effect": "none"
+  },
+  {
+   "name": "GetGoodsReceipt",
+   "method": "GET",
+   "path": "/purchase-orders/{PONumber}/receipts",
+   "kind": "list",
+   "entity": "goodsReceipt",
+   "match": {
+    "PONumber": "PONumber"
+   },
+   "side_effect": "none"
+  },
+  {
+   "name": "ListTenders",
+   "method": "GET",
+   "path": "/tenders",
+   "kind": "list",
+   "entity": "tender",
+   "filters": [
+    "Status",
+    "CostCentre"
+   ],
+   "side_effect": "none"
+  },
+  {
+   "name": "CreatePurchaseRequisition",
+   "method": "POST",
+   "path": "/requisitions",
+   "kind": "create",
+   "entity": "requisition",
+   "side_effect": "creates",
+   "requires_idempotency_key": true,
+   "defaults": {
+    "Status": "Submitted"
+   },
+   "checks": [
+    {
+     "rule": {
+      "compare": [
+       "$body.Qty",
+       ">",
+       0
+      ]
+     },
+     "code": "InvalidQuantity",
+     "message": "Qty must be greater than zero"
+    },
+    {
+     "rule": {
+      "compare": [
+       "$body.EstUnitPrice",
+       ">",
+       0
+      ]
+     },
+     "code": "InvalidPrice",
+     "message": "EstUnitPrice must be greater than zero"
+    },
+    {
+     "rule": {
+      "in": [
+       "$body.CostCentre",
+       [
+        "CC-1100",
+        "CC-1200",
+        "CC-2100",
+        "CC-2200",
+        "CC-2300",
+        "CC-2400",
+        "CC-3100",
+        "CC-3200",
+        "CC-4100",
+        "CC-4200",
+        "CC-5100",
+        "CC-5200",
+        "CC-6100",
+        "CC-6200",
+        "CC-7100",
+        "CC-7200"
+       ]
+      ]
+     },
+     "code": "UnknownCostCentre",
+     "message": "CostCentre is not a valid cost centre"
+    }
+   ]
+  },
+  {
+   "name": "RecordGoodsReceipt",
+   "method": "POST",
+   "path": "/purchase-orders/{PONumber}/receipts",
+   "kind": "create",
+   "entity": "goodsReceipt",
+   "side_effect": "creates",
+   "requires_idempotency_key": true,
+   "from_path": {
+    "PONumber": "PONumber"
+   },
+   "lookups": {
+    "po": {
+     "entity": "purchaseOrder",
+     "where": {
+      "PONumber": "$params.PONumber"
+     },
+     "code": "NotFound",
+     "message": "purchase order not found"
+    },
+    "line": {
+     "entity": "poLine",
+     "where": {
+      "LineId": "$body.LineId",
+      "PONumber": "$params.PONumber"
+     },
+     "code": "NotFound",
+     "message": "no such line on this purchase order"
+    }
+   },
+   "checks": [
+    {
+     "rule": {
+      "in": [
+       "$po.Status",
+       [
+        "Open",
+        "PartiallyReceived"
+       ]
+      ]
+     },
+     "status": 409,
+     "code": "OrderNotOpen",
+     "message": "goods cannot be received against a purchase order that is not open",
+     "details": {
+      "Status": "$po.Status"
+     }
+    },
+    {
+     "rule": {
+      "compare": [
+       "$body.ReceivedQty",
+       ">",
+       0
+      ]
+     },
+     "code": "InvalidQuantity",
+     "message": "ReceivedQty must be greater than zero"
+    },
+    {
+     "rule": {
+      "compare": [
+       {
+        "add": [
+         "$body.ReceivedQty",
+         "$line.Received"
+        ]
+       },
+       "<=",
+       "$line.Qty"
+      ]
+     },
+     "code": "OverReceipt",
+     "message": "this receipt would take the line past the ordered quantity",
+     "details": {
+      "Ordered": "$line.Qty",
+      "AlreadyReceived": "$line.Received"
+     }
+    }
+   ],
+   "effects": [
+    {
+     "entity": "poLine",
+     "where": {
+      "LineId": "$body.LineId",
+      "PONumber": "$params.PONumber"
+     },
+     "add": {
+      "Received": "$body.ReceivedQty"
+     }
+    },
+    {
+     "entity": "purchaseOrder",
+     "where": {
+      "PONumber": "$params.PONumber"
+     },
+     "set": {
+      "Status": "PartiallyReceived"
+     }
+    }
+   ]
+  }
+ ],
+ "seed": {
+  "random_seed": 3101,
+  "steps": [
+   {
+    "entity": "supplier",
+    "count": 30,
+    "fields": {
+     "SupplierId": {
+      "seq": "SUP-{n:04d}"
+     },
+     "Name": {
+      "template": "{a} {b}",
+      "args": {
+       "a": {
+        "choice": [
+         "Gulf",
+         "Crescent",
+         "Oasis",
+         "Summit",
+         "Delta",
+         "Horizon",
+         "Falcon",
+         "Cedar",
+         "Atlas",
+         "Harbour"
+        ]
+       },
+       "b": {
+        "choice": [
+         "Trading Co.",
+         "Supplies LLC",
+         "Office Solutions",
+         "Technologies",
+         "Lab Equipment",
+         "Facilities Services",
+         "Books & Media",
+         "Catering"
+        ]
+       }
+      }
+     },
+     "TaxNo": {
+      "seq": "300{n:09d}3"
+     },
+     "Category": {
+      "weighted": {
+       "IT": 0.25,
+       "Office": 0.2,
+       "Laboratory": 0.15,
+       "Facilities": 0.15,
+       "Library": 0.1,
+       "Catering": 0.05,
+       "Services": 0.1
+      }
+     },
+     "Status": {
+      "weighted": {
+       "Active": 0.9,
+       "Blocked": 0.1
+      }
+     },
+     "PaymentTermsDays": {
+      "choice": [
+       30,
+       30,
+       45,
+       60
+      ]
+     },
+     "Email": {
+      "seq": "accounts{n:03d}@supplier.example"
+     }
+    }
+   },
+   {
+    "entity": "purchaseOrder",
+    "count": 120,
+    "fields": {
+     "PONumber": {
+      "seq": "4500{n:06d}"
+     },
+     "SupplierId": {
+      "ref": {
+       "entity": "supplier",
+       "field": "SupplierId",
+       "where": {
+        "Status": "Active"
+       }
+      }
+     },
+     "CostCentre": {
+      "choice": [
+       "CC-1100",
+       "CC-1200",
+       "CC-2100",
+       "CC-2200",
+       "CC-2300",
+       "CC-2400",
+       "CC-3100",
+       "CC-3200",
+       "CC-4100",
+       "CC-4200",
+       "CC-5100",
+       "CC-5200",
+       "CC-6100",
+       "CC-6200",
+       "CC-7100",
+       "CC-7200"
+      ]
+     },
+     "OrderDate": {
+      "date_in": [
+       "2026-07-01",
+       "2026-11-30",
+       "%Y%m%d"
+      ]
+     },
+     "Status": {
+      "weighted": {
+       "Open": 0.25,
+       "PartiallyReceived": 0.1,
+       "Received": 0.45,
+       "Closed": 0.15,
+       "Cancelled": 0.05
+      }
+     },
+     "Currency": "XXX"
+    }
+   },
+   {
+    "entity": "poLine",
+    "for_each": "purchaseOrder",
+    "per": [
+     1,
+     4
+    ],
+    "fields": {
+     "PONumber": {
+      "parent": "PONumber"
+     },
+     "LineId": {
+      "template": "{po}-{n:05d}",
+      "args": {
+       "po": "$parent.PONumber"
+      }
+     },
+     "LineNo": {
+      "int": [
+       1,
+       9
+      ]
+     },
+     "Description": {
+      "choice": [
+       "Laptop computers",
+       "Laboratory reagents",
+       "Office chairs",
+       "Printer toner",
+       "Network switches",
+       "Projector lamps",
+       "Cleaning services (monthly)",
+       "Textbooks",
+       "Microscope maintenance",
+       "Catering for event",
+       "Air-conditioning service",
+       "Software licences"
+      ]
+     },
+     "Qty": {
+      "choice": [
+       1,
+       2,
+       4,
+       5,
+       10,
+       12,
+       20,
+       25,
+       50
+      ]
+     },
+     "UnitPrice": {
+      "float": [
+       15,
+       4500,
+       2
+      ]
+     },
+     "Amount": {
+      "mul": [
+       "$row.Qty",
+       "$row.UnitPrice",
+       2
+      ]
+     },
+     "POStatus": {
+      "parent": "Status"
+     }
+    }
+   },
+   {
+    "aggregate": {
+     "entity": "purchaseOrder",
+     "field": "Total",
+     "from": "poLine",
+     "by": "PONumber",
+     "sum": "Amount"
+    }
+   },
+   {
+    "entity": "goodsReceipt",
+    "for_each": "poLine",
+    "sample": 0.92,
+    "fields": {
+     "GRNNo": {
+      "seq": "GRN-{n:06d}"
+     },
+     "PONumber": {
+      "parent": "PONumber"
+     },
+     "LineId": {
+      "parent": "LineId"
+     },
+     "ReceivedQty": {
+      "mul": [
+       "$parent.Qty",
+       {
+        "weighted": {
+         "1": 0.88,
+         "0.8": 0.12
+        }
+       },
+       0
+      ]
+     },
+     "ReceivedDate": {
+      "date_in": [
+       "2026-07-15",
+       "2026-12-01",
+       "%Y%m%d"
+      ]
+     },
+     "ReceivedBy": {
+      "choice": [
+       "store.main",
+       "store.science",
+       "store.it"
+      ]
+     }
+    },
+    "where": {
+     "POStatus": [
+      "PartiallyReceived",
+      "Received",
+      "Closed"
+     ]
+    }
+   },
+   {
+    "aggregate": {
+     "entity": "poLine",
+     "field": "Received",
+     "from": "goodsReceipt",
+     "by": "LineId",
+     "sum": "ReceivedQty"
+    }
+   },
+   {
+    "entity": "tender",
+    "count": 12,
+    "fields": {
+     "TenderNo": {
+      "seq": "TND-2026-{n:03d}"
+     },
+     "Title": {
+      "choice": [
+       "Campus cleaning services 2027",
+       "Student laptops framework",
+       "Library e-resources",
+       "Laboratory equipment upgrade",
+       "Catering concession",
+       "Security services",
+       "Data centre refresh",
+       "Sports facility maintenance"
+      ]
+     },
+     "CostCentre": {
+      "choice": [
+       "CC-2100",
+       "CC-3100",
+       "CC-4100",
+       "CC-5100",
+       "CC-6100"
+      ]
+     },
+     "Status": {
+      "weighted": {
+       "Draft": 0.2,
+       "Published": 0.3,
+       "Evaluation": 0.25,
+       "Awarded": 0.25
+      }
+     },
+     "ClosingDate": {
+      "date_in": [
+       "2026-11-01",
+       "2027-02-28",
+       "%Y%m%d"
+      ]
+     },
+     "EstimatedValue": {
+      "float": [
+       50000,
+       900000,
+       0
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

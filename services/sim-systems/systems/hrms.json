@@ -1,0 +1,92 @@
+{
+  "system": "hrms",
+  "title": "Human Resources Management System (simulated)",
+  "description": "Workers, positions, leave balances and requests, candidates and payroll enrolments. Vendor style (HCM): camelCase, worker ids W-…, LEAVE IN HOURS (8 per day), offset paging {data, total, nextOffset}, errors {error, errors: [...]}.",
+  "format": {
+    "paging": {"style": "offset", "offset_param": "offset", "limit_param": "limit"},
+    "list": {"items": "data", "total": "total", "next": "nextOffset"},
+    "error": {"status": {"422": 400}, "body": {"error": "$code", "message": "$message"}, "details": "errors"}
+  },
+  "faults": {"latency_ms": [80, 350], "error_rate": 0, "timeout_rate": 0, "partial_page_rate": 0, "duplicate_rate": 0},
+  "entities": {
+    "worker": {"key": "workerId", "prefix": "W", "required": ["legalName", "positionId", "hireDate", "workerType"],
+      "fields": {"workerId": "string", "legalName": "string", "legalNameLocal": "string", "gender": "string", "workEmail": "string", "positionId": "string", "department": "string", "workerType": "string", "hireDate": "string", "status": "string", "managerId": "string", "candidateId": "string"}},
+    "position": {"key": "positionId", "fields": {"positionId": "string", "title": "string", "department": "string", "costCentre": "string", "grade": "string", "filled": "boolean"}},
+    "leaveBalance": {"key": "balanceId", "fields": {"balanceId": "string", "workerId": "string", "leaveType": "string", "hoursEntitled": "number", "hoursTaken": "number", "hoursAvailable": "number", "year": "integer"}},
+    "leaveRequest": {"key": "leaveRequestId", "prefix": "LR", "required": ["workerId", "leaveType", "startDate", "endDate", "hours"],
+      "fields": {"leaveRequestId": "string", "workerId": "string", "leaveType": "string", "startDate": "string", "endDate": "string", "hours": "number", "status": "string", "comment": "string"}},
+    "candidate": {"key": "candidateId", "fields": {"candidateId": "string", "fullName": "string", "fullNameLocal": "string", "gender": "string", "email": "string", "requisitionPositionId": "string", "stage": "string", "offerAccepted": "boolean", "expectedStart": "string"}},
+    "payrollEnrolment": {"key": "payrollId", "prefix": "PAY", "required": ["workerId", "payGroup", "annualSalary", "bankAccountRef"],
+      "fields": {"payrollId": "string", "workerId": "string", "payGroup": "string", "annualSalary": "number", "bankAccountRef": "string", "effectiveFrom": "string", "status": "string"}}
+  },
+  "operations": [
+    {"name": "GetEmployee", "method": "GET", "path": "/workers/{workerId}", "kind": "get", "entity": "worker", "side_effect": "none"},
+    {"name": "SearchEmployees", "method": "GET", "path": "/workers", "kind": "list", "entity": "worker", "filters": ["department", "status", "workerType", "legalName"], "text_filters": ["legalName"], "side_effect": "none"},
+    {"name": "GetLeaveBalance", "method": "GET", "path": "/workers/{workerId}/leave-balances", "kind": "list", "entity": "leaveBalance", "match": {"workerId": "workerId"}, "filters": ["leaveType", "year"], "side_effect": "none"},
+    {"name": "GetCandidate", "method": "GET", "path": "/candidates/{candidateId}", "kind": "get", "entity": "candidate", "side_effect": "none"},
+    {"name": "GetPosition", "method": "GET", "path": "/positions/{positionId}", "kind": "get", "entity": "position", "side_effect": "none"},
+    {"name": "CreateEmployeeRecord", "method": "POST", "path": "/workers", "kind": "create", "entity": "worker", "side_effect": "creates",
+      "requires_idempotency_key": true, "natural_key": ["candidateId"], "defaults": {"status": "PRE_HIRE"},
+      "lookups": {"pos": {"entity": "position", "where": {"positionId": "$body.positionId"}, "code": "POSITION_NOT_FOUND", "message": "position not found"}},
+      "checks": [
+        {"rule": {"compare": ["$pos.filled", "!=", true]}, "status": 409, "code": "POSITION_FILLED", "message": "the position is already filled"},
+        {"rule": {"in": ["$body.workerType", ["EMPLOYEE", "CONTRACTOR"]]}, "code": "INVALID_WORKER_TYPE", "message": "workerType must be EMPLOYEE or CONTRACTOR"}
+      ],
+      "effects": [{"entity": "position", "where": {"positionId": "$body.positionId"}, "set": {"filled": true}}]},
+    {"name": "RequestLeave", "method": "POST", "path": "/workers/{workerId}/leave-requests", "kind": "create", "entity": "leaveRequest", "side_effect": "creates",
+      "requires_idempotency_key": true, "from_path": {"workerId": "workerId"}, "defaults": {"status": "SUBMITTED"},
+      "lookups": {"bal": {"entity": "leaveBalance", "where": {"workerId": "$params.workerId", "leaveType": "$body.leaveType"}, "code": "NO_BALANCE", "message": "no balance for this leave type"}},
+      "checks": [
+        {"rule": {"compare": ["$body.hours", ">", 0]}, "code": "INVALID_HOURS", "message": "hours must be greater than zero"},
+        {"rule": {"compare": ["$body.hours", "<=", "$bal.hoursAvailable"]}, "code": "INSUFFICIENT_BALANCE", "message": "the request exceeds the leave balance", "details": {"hoursAvailable": "$bal.hoursAvailable"}},
+        {"rule": {"compare": ["$body.startDate", "<=", "$body.endDate"]}, "code": "INVALID_DATES", "message": "startDate must not be after endDate"}
+      ],
+      "effects": [{"entity": "leaveBalance", "where": {"workerId": "$params.workerId", "leaveType": "$body.leaveType"}, "add": {"hoursTaken": "$body.hours", "hoursAvailable": {"neg": "$body.hours"}}}]},
+    {"name": "AddToPayroll", "method": "POST", "path": "/workers/{workerId}/payroll", "kind": "create", "entity": "payrollEnrolment", "side_effect": "creates",
+      "requires_idempotency_key": true, "natural_key": ["workerId"], "from_path": {"workerId": "workerId"}, "defaults": {"status": "ACTIVE"},
+      "lookups": {"w": {"entity": "worker", "where": {"workerId": "$params.workerId"}, "code": "WORKER_NOT_FOUND", "message": "worker not found"}},
+      "checks": [
+        {"rule": {"compare": ["$body.annualSalary", ">", 0]}, "code": "INVALID_SALARY", "message": "annualSalary must be greater than zero"},
+        {"rule": {"in": ["$body.payGroup", ["ACADEMIC", "ADMIN", "CONTRACT"]]}, "code": "INVALID_PAY_GROUP", "message": "payGroup must be ACADEMIC, ADMIN or CONTRACT"}
+      ]}
+  ],
+  "seed": {
+    "random_seed": 3105, "people_from": "sis",
+    "steps": [
+      {"entity": "position", "count": 90, "fields": {
+        "positionId": {"seq": "POS-{n:04d}"},
+        "department": {"weighted": {"Faculty of Engineering": 1.4, "Faculty of Science": 1.3, "School of Business": 1.1, "Faculty of Humanities": 1, "Registrar's Office": 0.6, "Student Affairs": 0.6, "Library": 0.5, "Research Office": 0.4, "Information Technology": 0.7, "Campus Operations": 0.7, "Human Resources": 0.4, "Finance Department": 0.5, "Procurement Department": 0.3}},
+        "title": {"choice": ["Assistant Professor", "Associate Professor", "Lecturer", "Administrative Officer", "Senior Officer", "Specialist", "Coordinator", "Technician"]},
+        "costCentre": {"choice": ["CC-1100", "CC-1200", "CC-2100", "CC-2200", "CC-2300", "CC-2400", "CC-3100", "CC-3200", "CC-4100", "CC-4200", "CC-5100", "CC-5200", "CC-6100"]},
+        "grade": {"choice": ["G7", "G8", "G9", "G10", "G11", "G12"]},
+        "filled": {"weighted": {"true": 0.85, "false": 0.15}}}},
+      {"entity": "worker", "for_each": "position", "where": {"filled": true}, "fields": {
+        "workerId": {"seq": "W{n:05d}"},
+        "gender": {"choice": ["F", "M"]},
+        "legalName": {"person": {"gender_field": "gender", "suffixes": ["", "Local"]}},
+        "workEmail": {"seq": "staff{n:05d}@demo-university.example"},
+        "positionId": {"parent": "positionId"},
+        "department": {"parent": "department"},
+        "workerType": {"weighted": {"EMPLOYEE": 0.9, "CONTRACTOR": 0.1}},
+        "hireDate": {"date_in": ["2012-01-01", "2026-09-01"]},
+        "status": {"weighted": {"ACTIVE": 0.95, "ON_LEAVE": 0.05}}}},
+      {"entity": "leaveBalance", "for_each": "worker", "count": 1, "fields": {
+        "balanceId": {"seq": "LB-{n:05d}-AN"}, "workerId": {"parent": "workerId"}, "leaveType": "ANNUAL",
+        "hoursEntitled": {"choice": [176, 240]}, "hoursTaken": {"choice": [0, 16, 40, 64, 96, 120]},
+        "hoursAvailable": {"add": ["$row.hoursEntitled", {"mul": ["$row.hoursTaken", -1]}]}, "year": 2026}},
+      {"entity": "leaveBalance", "for_each": "worker", "count": 1, "fields": {
+        "balanceId": {"seq": "LB-{n:05d}-SK"}, "workerId": {"parent": "workerId"}, "leaveType": "SICK",
+        "hoursEntitled": 120, "hoursTaken": {"choice": [0, 0, 8, 16, 24]},
+        "hoursAvailable": {"add": ["$row.hoursEntitled", {"mul": ["$row.hoursTaken", -1]}]}, "year": 2026}},
+      {"entity": "candidate", "for_each": "position", "where": {"filled": false}, "fields": {
+        "candidateId": {"seq": "CND-{n:04d}"},
+        "gender": {"choice": ["F", "M"]},
+        "fullName": {"person": {"gender_field": "gender", "suffixes": ["", "Local"]}},
+        "email": {"seq": "candidate{n:04d}@mail.example"},
+        "requisitionPositionId": {"parent": "positionId"},
+        "stage": {"weighted": {"SCREENING": 0.2, "INTERVIEW": 0.3, "OFFER": 0.2, "HIRED": 0.3}},
+        "offerAccepted": {"weighted": {"true": 0.5, "false": 0.5}},
+        "expectedStart": {"date_in": ["2026-12-15", "2027-02-15"]}}}
+    ]
+  }
+}
