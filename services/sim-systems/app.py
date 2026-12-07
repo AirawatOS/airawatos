@@ -22,7 +22,7 @@ Behaves like a real system on purpose:
 ENDPOINTS: GET /healthz · GET / (systems) · GET /<system> (its contract) · the system's operations ·
 POST /_admin/<system>/reset|faults|settle
 SYNTHETIC DATA ONLY — never deploy where real personal data is allowed."""
-import base64, hashlib, json, os, random, re, threading, time
+import base64, calendar, hashlib, hmac, json, os, random, re, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -45,9 +45,10 @@ _SEEDED = {}                                                 # system name → i
 # ---- seed generation (generic primitives; no per-system code) ------------------------------------------------
 def _num(x):
     try:
-        return float(x) if "." in str(x) else int(x)
-    except (TypeError, ValueError):
+        v = float(x) if ("." in str(x) or "e" in str(x).lower() or "n" in str(x).lower()) else int(x)
+    except (TypeError, ValueError, OverflowError):
         return None
+    return v if v == v and v not in (float("inf"), float("-inf")) else None     # NaN / ±inf are not numbers here
 
 
 def _gen_value(spec, rng, ctx):
@@ -106,13 +107,13 @@ def _gen_value(spec, rng, ctx):
     if k == "add_time":                              # {"add_time": ["$row.start", {"minutes": 90}]} (ISO date or date-time)
         base, d = str(_gen_value(v[0], rng, ctx)), v[1]
         fmt = "%Y-%m-%dT%H:%M" if "T" in base else "%Y-%m-%d"
-        t = time.mktime(time.strptime(base[:16] if "T" in base else base[:10], fmt))
+        t = calendar.timegm(time.strptime(base[:16] if "T" in base else base[:10], fmt))   # UTC: same seed on any host
         g = lambda u: _num(_gen_value(d.get(u, 0), rng, ctx)) or 0
         t += g("minutes") * 60 + g("hours") * 3600 + g("days") * 86400
-        return time.strftime(fmt, time.localtime(t))
+        return time.strftime(fmt, time.gmtime(t))
     if k == "date_in":                               # {"date_in": ["2026-09-01", "2026-12-15", ("%d/%m/%Y")]}
-        t0 = time.mktime(time.strptime(v[0], "%Y-%m-%d")); t1 = time.mktime(time.strptime(v[1], "%Y-%m-%d"))
-        return time.strftime(v[2] if len(v) > 2 else "%Y-%m-%d", time.localtime(rng.uniform(t0, t1)))
+        t0 = calendar.timegm(time.strptime(v[0], "%Y-%m-%d")); t1 = calendar.timegm(time.strptime(v[1], "%Y-%m-%d"))
+        return time.strftime(v[2] if len(v) > 2 else "%Y-%m-%d", time.gmtime(rng.uniform(t0, t1)))   # UTC, host-independent
     raise ValueError("unknown seed primitive %r" % k)
 
 
@@ -248,6 +249,15 @@ def _cond(c, env, sysm):
     raise ValueError("unknown condition %r" % k)
 
 
+def _apply_effects(sysm, effects, env):
+    for e in effects or []:
+        for r in _match(sysm, e["entity"], e.get("where") or {}, env):
+            for f, v in (e.get("add") or {}).items():
+                r[f] = round((_num(r.get(f)) or 0) + (_num(_operand(v, env)) or 0), 2)
+            for f, v in (e.get("set") or {}).items():
+                r[f] = _operand(v, env)
+
+
 def _match(sysm, entity, where, env):
     want = {col: _operand(val, env) for col, val in where.items()}
     return [r for r in sysm.db.get(entity, []) if all(str(r.get(c)) == str(w) for c, w in want.items())]
@@ -304,8 +314,10 @@ class System:
             for r in self.db.get(op["entity"], []):
                 if r.get(later["field"]) == later["pending"] and "_due" in r and (force or r["_due"] <= now):
                     r[later["field"]] = later["failed"] if r.pop("_fail", False) else later["done"]
-                    if r[later["field"]] == later["failed"] and later.get("failure_reason"):
-                        r[later.get("reason_field", "failure_reason")] = later["failure_reason"]
+                    if r[later["field"]] == later["failed"]:
+                        if later.get("failure_reason"):
+                            r[later.get("reason_field", "failure_reason")] = later["failure_reason"]
+                        _apply_effects(self, later.get("on_fail"), {"row": r, "body": r})   # e.g. release the budget
                     r.pop("_due", None); r["completed_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                     n += 1
         if n:
@@ -332,7 +344,7 @@ def load_systems():
     DEFS.clear(); DEFS.update(defs); _SEEDED.clear()
     INSTANCES.clear()
     for inst in INSTANCE_NAMES:
-        if inst in defs or inst.startswith("_") or not inst.replace("-", "").isalnum():
+        if inst in defs or inst in ("healthz", "_admin") or inst.startswith("_") or not inst.replace("-", "").isalnum():
             raise SystemExit("SIM_INSTANCES: %r is not a valid instance name (it must not be a system name)" % inst)
         INSTANCES[inst] = {name: System(d, inst) for name, d in defs.items()}
     return {name: System(d) for name, d in defs.items()}
@@ -441,8 +453,10 @@ class H(BaseHTTPRequestHandler):
         env_name = "SIM_KEY_" + sysm.name.upper().replace("-", "_")
         want, ro = os.environ.get(env_name, ""), os.environ.get(env_name + "_READONLY", "")
         auth = self.headers.get("Authorization", "")
-        read_only = bool(ro) and auth == "Bearer " + ro
-        if want and auth != "Bearer " + want and not read_only:
+        eq = lambda a, b: hmac.compare_digest(a.encode(), b.encode())
+        full = bool(want) and eq(auth, "Bearer " + want)
+        read_only = bool(ro) and eq(auth, "Bearer " + ro)
+        if (want or ro) and not (full or read_only):
             return self._err(sysm, 401, "UNAUTHENTICATED", "invalid or missing API key")
         sub = "/" + "/".join(parts[1:])
         if sub == "/" and method == "GET":
@@ -468,6 +482,10 @@ class H(BaseHTTPRequestHandler):
             time.sleep(TIMEOUT_S)
             return self._err(sysm, 504, "TIMEOUT", "upstream timeout (simulated)")
         try:
+            if op["kind"] in ("get", "list"):                   # read a consistent copy: writes and settle() hold the lock
+                with sysm.lock:
+                    sysm.settle()
+                    return self._operate(sysm, op, params, q, method, forced)
             with sysm.lock:
                 sysm.settle()
             return self._operate(sysm, op, params, q, method, forced)
@@ -513,7 +531,7 @@ class H(BaseHTTPRequestHandler):
             start = max(0, int((q.get(pg.get("offset_param", "offset")) or [0])[0]))
         else:
             cur = (q.get(pg.get("cursor_param", "cursor")) or [""])[0]
-            start = _uncursor(cur) if cur else 0
+            start = max(0, _uncursor(cur)) if cur else 0
         page = out[start:start + limit]
         if forced == "partial" or (not forced and page and random.random() < sysm.faults.get("partial_page_rate", 0)):
             page = page[: max(1, len(page) // 2)]                        # fewer items, the pointer still moves on
@@ -542,6 +560,8 @@ class H(BaseHTTPRequestHandler):
 
     def _write(self, sysm, op, params, method, forced):
         body = self._body()
+        if not isinstance(body, dict):
+            return self._err(sysm, 400, "BAD_REQUEST", "the request body must be a JSON object")
         ikey = self.headers.get("Idempotency-Key")
         if op.get("requires_idempotency_key") and not ikey:
             return self._err(sysm, 428, "IDEMPOTENCY_KEY_REQUIRED", "this operation requires an Idempotency-Key header")
@@ -563,7 +583,7 @@ class H(BaseHTTPRequestHandler):
                     w = {}; _put(w, sysm.fmt["item"], out); out = w
             if ikey and code < 500:
                 sysm.idem[op["name"] + ":" + ikey] = {"hash": bhash, "code": code, "body": out}
-            if code < 300:
+            if code < 300 or (ikey and code < 500):              # a refusal kept for replay survives a restart too
                 sysm._save()
         return self._send(code, out)
 
@@ -581,12 +601,7 @@ class H(BaseHTTPRequestHandler):
         return None
 
     def _effects(self, sysm, op, env):
-        for e in op.get("effects") or []:
-            for r in _match(sysm, e["entity"], e.get("where") or {}, env):
-                for f, v in (e.get("add") or {}).items():
-                    r[f] = round((_num(r.get(f)) or 0) + (_num(_operand(v, env)) or 0), 2)
-                for f, v in (e.get("set") or {}).items():
-                    r[f] = _operand(v, env)
+        _apply_effects(sysm, op.get("effects"), env)
 
     def _create(self, sysm, op, params, body, forced):
         ent = op["entity"]; spec = sysm.defn["entities"][ent]; rows = sysm.db.setdefault(ent, [])
@@ -606,10 +621,16 @@ class H(BaseHTTPRequestHandler):
         if bad:
             return bad
         key = spec["key"]
-        if not row.get(key):
-            row[key] = "%s-%06d" % (spec.get("prefix", ent[:3].upper()), len(rows) + 1)
-        for f, v in (op.get("defaults") or {}).items():
-            row.setdefault(f, v)
+        if not op.get("client_key"):                         # the SYSTEM assigns keys — a client cannot pick (or clash with) one
+            taken = {str(r.get(key)) for r in rows}
+            n = len(rows) + 1
+            while "%s-%06d" % (spec.get("prefix", ent[:3].upper()), n) in taken:
+                n += 1
+            row[key] = "%s-%06d" % (spec.get("prefix", ent[:3].upper()), n)
+        elif not row.get(key) or any(str(r.get(key)) == str(row.get(key)) for r in rows):
+            return ("error", 409, "DUPLICATE_KEY", "%s %s already exists" % (ent, row.get(key)), None)
+        for f, v in (op.get("defaults") or {}).items():       # fixed by the system (a client cannot pre-approve itself)
+            row[f] = v
         row[spec.get("created_field", "created_at")] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         code = 201
         later = op.get("completes_later")
@@ -646,7 +667,7 @@ class H(BaseHTTPRequestHandler):
 
     # -- admin --------------------------------------------------------------------------------------------------
     def _admin(self, method, parts, instance=None):
-        if not ADMIN_KEY or self.headers.get("Authorization", "") != "Bearer " + ADMIN_KEY:
+        if not ADMIN_KEY or not hmac.compare_digest(self.headers.get("Authorization", "").encode(), ("Bearer " + ADMIN_KEY).encode()):
             return self._send(401, {"error": "admin key required"})
         if instance and instance not in INSTANCES:
             return self._send(404, {"error": "no such instance"})

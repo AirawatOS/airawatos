@@ -19,6 +19,9 @@ import app  # noqa: E402
 app.SYSTEMS.update(app.load_systems())
 for s in list(app.SYSTEMS.values()) + [x for reg in app.INSTANCES.values() for x in reg.values()]:
     s.faults["latency_ms"] = [0, 0]
+    for o, _ in s.ops:                           # late failures only when a test asks (X-Sim-Fault: later-fail)
+        if o.get("completes_later"):
+            o["completes_later"]["failure_rate"] = 0
 threading.Thread(target=app.ThreadingHTTPServer(("127.0.0.1", PORT), app.H).serve_forever, daemon=True).start()
 BASE = "http://127.0.0.1:%d" % PORT
 
@@ -195,6 +198,46 @@ class PerSystem(unittest.TestCase):
         self.assertEqual(call("GET", "/dev/finance/cost-centres/CC-1200/budget", system="finance")[1]["data"]["availableAmount"], a["availableAmount"])
         self.assertEqual(call("POST", "/_admin/finance/reset?instance=nope", {}, key=False, headers={"Authorization": "Bearer adm"})[0], 404)
         self.assertEqual(call("GET", "/dev/finance/budgets", key=False, system="finance")[0], 401)   # same keys per instance
+
+    def test_10_review_findings(self):
+        H = lambda k: {"Idempotency-Key": k}
+        # a payment request refused later releases its budget again
+        before = call("GET", "/finance/cost-centres/CC-2400/budget")[1]["data"]["availableAmount"]
+        c, r, _ = call("POST", "/finance/payment-requests", {"payeeName": "x", "amount": 700, "costCentreCode": "CC-2400", "purpose": "p"},
+                       headers={"Idempotency-Key": "rv1", "X-Sim-Fault": "later-fail"})
+        call("GET", "/finance/payment-requests/" + r["data"]["requestNo"])          # settles (scale 0)
+        self.assertEqual(call("GET", "/finance/cost-centres/CC-2400/budget")[1]["data"]["availableAmount"], before)
+        # goods cannot be received past the ordered quantity, however it is split
+        po = next(p for p in app.SYSTEMS["procurement"].db["purchaseOrder"] if p["Status"] == "Open")
+        ln = next(l for l in app.SYSTEMS["procurement"].db["poLine"] if l["PONumber"] == po["PONumber"] and l["Qty"] >= 2)
+        q = ln["Qty"] - (ln.get("Received") or 0)
+        self.assertEqual(call("POST", "/procurement/purchase-orders/%s/receipts" % po["PONumber"], {"LineId": ln["LineId"], "ReceivedQty": q - 1}, headers=H("g1"))[0], 201)
+        self.assertEqual(call("POST", "/procurement/purchase-orders/%s/receipts" % po["PONumber"], {"LineId": ln["LineId"], "ReceivedQty": 2}, headers=H("g2"))[0], 400)
+        self.assertEqual(call("POST", "/procurement/purchase-orders/%s/receipts" % po["PONumber"], {"LineId": ln["LineId"], "ReceivedQty": 1}, headers=H("g3"))[0], 201)
+        # a client cannot choose (or clash with) a record's key, nor pre-set its workflow status
+        c, r, _ = call("POST", "/procurement/purchase-orders/%s/receipts" % po["PONumber"],
+                       {"GRNNo": "GRN-000001", "LineId": ln["LineId"], "ReceivedQty": 0.0001}, headers=H("g4"))
+        if c == 201:
+            self.assertNotEqual(r["GRNNo"], "GRN-000001")
+        keys = [x["GRNNo"] for x in app.SYSTEMS["procurement"].db["goodsReceipt"]]
+        self.assertEqual(len(keys), len(set(keys)))
+        proj = app.SYSTEMS["research"].db["project"][-1]["project_ref"]
+        c, r, _ = call("POST", "/research/ethics", {"project_ref": proj, "risk_level": "low", "involves_human_participants": False, "status": "approved"}, headers=H("e1"))
+        self.assertEqual((c, r.get("status")), (201, "submitted"))
+        # malformed bodies are refused, not a dropped connection
+        self.assertEqual(call("POST", "/finance/commitments", [], headers=H("m1"))[0], 400)
+        self.assertEqual(call("POST", "/finance/commitments", {"costCentreCode": "CC-1100", "amount": float("inf"), "reference": "x"}, headers=H("m2"))[0], 400)
+        # a negative cursor does not wrap round to the end
+        c, b, _ = call("GET", "/admissions/applications?pageSize=5&pageToken=" + app._cursor(-3))
+        self.assertEqual(b["records"][0]["applicationId"], app.SYSTEMS["admissions"].db["application"][0]["applicationId"])
+
+    def test_11_read_only_key_alone_still_requires_a_key(self):
+        os.environ.pop("SIM_KEY_LMS", None)
+        try:
+            self.assertEqual(call("POST", "/lms/activities/00001/results", {"userid": "x", "grade": 1}, key=False)[0], 401)
+            self.assertEqual(call("GET", "/lms/courses/C001", key="ro-lms")[0], 200)
+        finally:
+            os.environ["SIM_KEY_LMS"] = "k-lms"
 
 
 if __name__ == "__main__":

@@ -92,7 +92,8 @@
     "Qty": "number",
     "UnitPrice": "number",
     "Amount": "number",
-    "POStatus": "string"
+    "POStatus": "string",
+    "Received": "number"
    }
   },
   "goodsReceipt": {
@@ -326,19 +327,35 @@
     {
      "rule": {
       "compare": [
-       "$body.ReceivedQty",
+       {
+        "add": [
+         "$body.ReceivedQty",
+         "$line.Received"
+        ]
+       },
        "<=",
        "$line.Qty"
       ]
      },
      "code": "OverReceipt",
-     "message": "ReceivedQty exceeds the ordered quantity",
+     "message": "this receipt would take the line past the ordered quantity",
      "details": {
-      "Ordered": "$line.Qty"
+      "Ordered": "$line.Qty",
+      "AlreadyReceived": "$line.Received"
      }
     }
    ],
    "effects": [
+    {
+     "entity": "poLine",
+     "where": {
+      "LineId": "$body.LineId",
+      "PONumber": "$params.PONumber"
+     },
+     "add": {
+      "Received": "$body.ReceivedQty"
+     }
+    },
     {
      "entity": "purchaseOrder",
      "where": {
@@ -607,6 +624,15 @@
       "Received",
       "Closed"
      ]
+    }
+   },
+   {
+    "aggregate": {
+     "entity": "poLine",
+     "field": "Received",
+     "from": "goodsReceipt",
+     "by": "LineId",
+     "sum": "ReceivedQty"
     }
    },
    {
