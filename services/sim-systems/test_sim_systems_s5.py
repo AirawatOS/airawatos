@@ -8,7 +8,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 with socket.socket() as s:
     s.bind(("127.0.0.1", 0)); PORT = s.getsockname()[1]
 NINE = ["admissions", "lms", "finance", "hrms", "procurement", "research", "dms", "facilities", "library"]
-env = {"DATA_DIR": tempfile.mkdtemp(), "PORT": str(PORT), "SIM_ADMIN_KEY": "adm", "SIM_TIMEOUT_S": "0.1", "SIM_LATER_SCALE": "0"}
+env = {"DATA_DIR": tempfile.mkdtemp(), "PORT": str(PORT), "SIM_ADMIN_KEY": "adm", "SIM_TIMEOUT_S": "0.1", "SIM_LATER_SCALE": "0",
+       "SIM_INSTANCES": "dev,staging"}
 for n in NINE:
     env["SIM_KEY_" + n.upper()] = "k-" + n; env["SIM_KEY_%s_READONLY" % n.upper()] = "ro-" + n
 os.environ.update(env)
@@ -16,7 +17,7 @@ sys.path.insert(0, HERE)
 import app  # noqa: E402
 
 app.SYSTEMS.update(app.load_systems())
-for s in app.SYSTEMS.values():
+for s in list(app.SYSTEMS.values()) + [x for reg in app.INSTANCES.values() for x in reg.values()]:
     s.faults["latency_ms"] = [0, 0]
 threading.Thread(target=app.ThreadingHTTPServer(("127.0.0.1", PORT), app.H).serve_forever, daemon=True).start()
 BASE = "http://127.0.0.1:%d" % PORT
@@ -165,6 +166,35 @@ class PerSystem(unittest.TestCase):
         lines = {x["LineId"]: x for x in db["procurement"]["poLine"]}
         diff = [x for x in db["finance"]["invoiceLine"] if (lines[x["poLineId"]]["Qty"], lines[x["poLineId"]]["UnitPrice"]) != (x["quantity"], x["unitPrice"])]
         self.assertTrue(0 < len(diff) < len(db["finance"]["invoiceLine"]) / 3)                  # some mismatches, not most
+
+
+    def test_09_each_environment_has_its_own_instance(self):
+        self.assertEqual(sorted(app.INSTANCES), ["dev", "staging"])
+        c, h, _ = call("GET", "/healthz", key=False)
+        self.assertEqual(h["instances"], ["dev", "staging"])
+        a = call("GET", "/dev/finance/cost-centres/CC-1200/budget", system="finance")[1]["data"]
+        b = call("GET", "/staging/finance/cost-centres/CC-1200/budget", system="finance")[1]["data"]
+        self.assertEqual(a, b)                                             # the same population in every instance
+        room = next(x for x in app.INSTANCES["dev"]["facilities"].db["room"] if x["bookable"])["room_id"]
+        slot = {"start": "2027-03-01T09:00", "end": "2027-03-01T10:00", "booked_for": "t"}
+        self.assertEqual(call("POST", "/dev/facilities/rooms/%s/bookings" % room, slot, system="facilities",
+                              headers={"Idempotency-Key": "i1"})[0], 201)
+        # the same booking in STAGING is free: dev's write is not visible there (nor in the shared default)
+        self.assertEqual(call("POST", "/staging/facilities/rooms/%s/bookings" % room, slot, system="facilities",
+                              headers={"Idempotency-Key": "i1"})[0], 201)
+        self.assertEqual(call("POST", "/facilities/rooms/%s/bookings" % room, slot, headers={"Idempotency-Key": "i1"})[0], 201)
+        self.assertEqual(call("POST", "/dev/facilities/rooms/%s/bookings" % room, slot, system="facilities",
+                              headers={"Idempotency-Key": "i2"})[0], 409)       # dev still remembers its own
+        call("POST", "/dev/finance/commitments", {"costCentreCode": "CC-1200", "amount": 500, "reference": "I"}, system="finance",
+             headers={"Idempotency-Key": "i3"})
+        self.assertEqual(call("GET", "/dev/finance/cost-centres/CC-1200/budget", system="finance")[1]["data"]["availableAmount"], a["availableAmount"] - 500)
+        self.assertEqual(call("GET", "/staging/finance/cost-centres/CC-1200/budget", system="finance")[1]["data"]["availableAmount"], a["availableAmount"])
+        # state on disk per instance; reset one instance only
+        self.assertTrue(os.path.isfile(os.path.join(os.environ["DATA_DIR"], "_instances", "dev", "finance", "state.json")))
+        self.assertEqual(call("POST", "/_admin/finance/reset?instance=dev", {}, key=False, headers={"Authorization": "Bearer adm"})[0], 200)
+        self.assertEqual(call("GET", "/dev/finance/cost-centres/CC-1200/budget", system="finance")[1]["data"]["availableAmount"], a["availableAmount"])
+        self.assertEqual(call("POST", "/_admin/finance/reset?instance=nope", {}, key=False, headers={"Authorization": "Bearer adm"})[0], 404)
+        self.assertEqual(call("GET", "/dev/finance/budgets", key=False, system="finance")[0], 401)   # same keys per instance
 
 
 if __name__ == "__main__":

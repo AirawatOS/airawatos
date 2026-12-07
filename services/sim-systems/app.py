@@ -32,6 +32,11 @@ DATA_DIR = os.environ.get("DATA_DIR", "/data")
 ADMIN_KEY = os.environ.get("SIM_ADMIN_KEY", "")
 TIMEOUT_S = float(os.environ.get("SIM_TIMEOUT_S", "20"))
 LATER_SCALE = float(os.environ.get("SIM_LATER_SCALE", "1"))   # scales "completes_later" delays (0 in tests)
+# Separate INSTANCES per environment (ADR-0161 S5, owner 2026-12-07): SIM_INSTANCES="dev,staging" serves every system
+# again under /<instance>/<system>/…, each with its OWN state (seeded from the same population) — like a vendor's
+# separate sandbox per environment, so tests in one environment never change another's data. The unprefixed paths
+# remain the shared default instance. Each environment's mapping (MAPPING_JSON) points at its own instance.
+INSTANCE_NAMES = [x.strip() for x in os.environ.get("SIM_INSTANCES", "").split(",") if x.strip()]
 MAX_PAGE = 200
 DEFS = {}                                                    # system name → definition (for seeding across systems)
 _SEEDED = {}                                                 # system name → its deterministic seed tables (cache)
@@ -250,12 +255,13 @@ def _match(sysm, entity, where, env):
 
 # ---- systems --------------------------------------------------------------------------------------------------
 class System:
-    def __init__(self, defn):
+    def __init__(self, defn, instance=None):
         self.defn = defn
         self.name = defn["system"]
+        self.instance = instance
         self.fmt = defn.get("format") or {}
         self.lock = threading.Lock()
-        self.dir = os.path.join(DATA_DIR, self.name)
+        self.dir = os.path.join(DATA_DIR, self.name) if not instance else os.path.join(DATA_DIR, "_instances", instance, self.name)
         os.makedirs(self.dir, exist_ok=True)
         self.state_path = os.path.join(self.dir, "state.json")
         self.faults = dict(defn.get("faults") or {})
@@ -324,10 +330,16 @@ def load_systems():
                 d = json.load(f)
             defs[d["system"]] = d
     DEFS.clear(); DEFS.update(defs); _SEEDED.clear()
+    INSTANCES.clear()
+    for inst in INSTANCE_NAMES:
+        if inst in defs or inst.startswith("_") or not inst.replace("-", "").isalnum():
+            raise SystemExit("SIM_INSTANCES: %r is not a valid instance name (it must not be a system name)" % inst)
+        INSTANCES[inst] = {name: System(d, inst) for name, d in defs.items()}
     return {name: System(d) for name, d in defs.items()}
 
 
 SYSTEMS = {}
+INSTANCES = {}          # instance → {system name → System}
 
 
 def _cursor(n):
@@ -412,12 +424,18 @@ class H(BaseHTTPRequestHandler):
     def _route(self, method):
         u = urlparse(self.path); parts = [p for p in u.path.split("/") if p]
         if u.path == "/healthz":
-            return self._send(200, {"ok": True, "systems": sorted(SYSTEMS)})
+            return self._send(200, {"ok": True, "systems": sorted(SYSTEMS), "instances": sorted(INSTANCES)})
         if not parts:
-            return self._send(200, {"simulated": True, "systems": {n: s.defn.get("title") for n, s in SYSTEMS.items()}})
+            return self._send(200, {"simulated": True, "systems": {n: s.defn.get("title") for n, s in SYSTEMS.items()},
+                                    "instances": sorted(INSTANCES)})
         if parts[0] == "_admin":
-            return self._admin(method, parts[1:])
-        sysm = SYSTEMS.get(parts[0])
+            return self._admin(method, parts[1:], (parse_qs(u.query).get("instance") or [None])[0])
+        reg = SYSTEMS
+        if parts[0] in INSTANCES:                                        # /<instance>/<system>/… — its own state
+            reg, parts = INSTANCES[parts[0]], parts[1:]
+            if not parts:
+                return self._send(200, {"simulated": True, "systems": sorted(reg)})
+        sysm = reg.get(parts[0])
         if not sysm:
             return self._send(404, {"error": "no such system"})
         env_name = "SIM_KEY_" + sysm.name.upper().replace("-", "_")
@@ -627,10 +645,12 @@ class H(BaseHTTPRequestHandler):
         return 200, row
 
     # -- admin --------------------------------------------------------------------------------------------------
-    def _admin(self, method, parts):
+    def _admin(self, method, parts, instance=None):
         if not ADMIN_KEY or self.headers.get("Authorization", "") != "Bearer " + ADMIN_KEY:
             return self._send(401, {"error": "admin key required"})
-        sysm = SYSTEMS.get(parts[0]) if parts else None
+        if instance and instance not in INSTANCES:
+            return self._send(404, {"error": "no such instance"})
+        sysm = (INSTANCES[instance] if instance else SYSTEMS).get(parts[0]) if parts else None
         if not sysm or len(parts) < 2 or method != "POST":
             return self._send(404, {"error": "POST /_admin/<system>/faults|reset|settle"})
         if parts[1] == "faults":
@@ -648,7 +668,8 @@ class H(BaseHTTPRequestHandler):
 
 def main():
     SYSTEMS.update(load_systems())
-    print("[sim] simulated systems on :%d — %s (SYNTHETIC DATA ONLY)" % (PORT, ", ".join(sorted(SYSTEMS))), flush=True)
+    print("[sim] simulated systems on :%d — %s; instances: %s (SYNTHETIC DATA ONLY)" % (
+        PORT, ", ".join(sorted(SYSTEMS)), ", ".join(sorted(INSTANCES)) or "none"), flush=True)
     ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()
 
 
