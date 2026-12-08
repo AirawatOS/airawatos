@@ -105,3 +105,15 @@ recommendation, marked as AI), and the decision (who, when, reason). Every save 
    binding and simulator support — configuration only — so the outcome reaches Finance.
 4. **Approval authority:** anyone with the reviewer role may approve a variance for L4; an amount limit with a second
    approver comes with L5 (G-20).
+
+## Build notes
+
+- **2026-12-08 — the matcher ships inside the runner.** A component run through the broker cannot call another engine
+  (`ctx.call` exists only in the platform's in-process runtime), so the generic matcher is a pure module
+  (`drivers/reconcile-runner/match.py`) inside the one generic component, not a separate engine. It stays generic and
+  ruleset-driven; another reconciliation reuses the component with its own `reconcile.ruleset` and `reconcile.job`.
+- **2026-12-08 — measured on the simulators' seeded data** (the same deterministic seed every environment starts
+  from): 80 supplier invoices, 35 awaiting verification. With the approved ruleset: 18 exceptions, 2 matched with
+  notes, 15 matched. Every deviation present was flagged — goods not received 3/3, price above the order 6/6, price
+  below 4/4, quantity above what was received 14/14, below 4/4 — and nothing else (no line-amount, total or
+  unknown-line findings). The AED 5 per-unit floor did not hide any seeded overcharge.
