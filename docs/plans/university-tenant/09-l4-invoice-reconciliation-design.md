@@ -1,6 +1,6 @@
 # L4 — Invoice verification and reconciliation (UNI-036): design
 
-**Status:** Proposed for owner approval, 2026-12-08. Nothing built.
+**Status:** Approved by the owner 2026-12-08 (decisions below). Build started.
 **Brief:** §13 Lighthouse 4 — multiple enterprise operations; retrieve invoices, purchase orders and goods receipts;
 deterministic matching and financial validation; AI-assisted discrepancy analysis; exception and human review;
 evidence and provenance.
@@ -96,12 +96,12 @@ recommendation, marked as AI), and the decision (who, when, reason). Every save 
 - Approving with variance requires a reason; the decision and its reason are on the match record.
 - The same ruleset run against staging's simulator gives the same kind of results.
 
-## Decisions for the owner
+## Owner decisions (2026-12-08)
 
-1. **Tolerances** — the defaults above (price 1% or AED 5 a unit; quantities exact against what was received; notes,
-   not exceptions, for under-billing)?
-2. **Reviewer** — `finance.finance-officer`, one task per invoice (not per line)?
-3. **Write-back** — add a catalogue write `finance.set_invoice_status` (approve / hold / reject, keyed) so the outcome
-   reaches Finance; or record the outcome only in AirawatOS for now?
-4. **Approval authority** — anyone with the reviewer role may approve a variance (proposed for L4), or a limit by
-   amount above which a second person approves (that is G-20, planned for L5)?
+1. **Tolerances** as proposed: unit price more than 1% (or AED 5 a unit, whichever is larger) above the order is an
+   exception; quantities exact against what was received; under-billing is a note, not an exception.
+2. **Reviewer:** `finance.finance-officer`, one task per invoice.
+3. **Write-back:** add the catalogue write `finance.set_invoice_status` (approve / hold / reject, keyed) with its
+   binding and simulator support — configuration only — so the outcome reaches Finance.
+4. **Approval authority:** anyone with the reviewer role may approve a variance for L4; an amount limit with a second
+   approver comes with L5 (G-20).
