@@ -1,6 +1,6 @@
 # ADR-0171 — Mobile clients: app sign-in, an installable web app, push notifications and a client library
 
-**Status:** Proposed — open questions decided by the owner 2026-12-08 (below); awaiting acceptance to build
+**Status:** Accepted (owner, 2026-12-08). Open questions decided the same day (below). Build: M1 first, in university-dev.
 **Date:** 2026-12-08
 **Related:** ADR-0082 (edge-trust offline relay, device credentials), ADR-0081 (personal agent), ADR-0139 amendment
 (members sign in on the organisation's own site), ADR-0151 (organisation roles), ADR-0155 (website assistant),
