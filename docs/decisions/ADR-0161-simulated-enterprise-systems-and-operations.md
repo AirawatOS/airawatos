@@ -1,6 +1,6 @@
 # ADR-0161 — Simulated enterprise systems and governed operations
 
-**Status:** Accepted (owner, 2026-12-03). S1 done 2026-12-03: `sim-systems` on staging with the Student Information System (airawatos `feat/sim-systems`). S2 done 2026-12-04: `record-sync` 0.1.0 copies the SIS into `education.*` records in university-staging (PQ-210); reads limited by role (G-37 closed, K-ra + patch 123). S3 done 2026-12-04: broker K-op + secrets S-op, `integration.operation_request`, `operation-runner` 0.1.0; verified in university-staging (PQ-213, PQ-214). S4 done 2026-12-04: catalogue + bindings + runner 0.2.0, kernel K-ib/K-ib2, verified (PQ-215, PQ-216); change 1 (catalogue owned by the domain owner, network-governed) pending. S5 design approved 2026-12-06 (below): Operation Runner 0.3.0 translation first, then the nine systems; change 1 is a separate decision.
+**Status:** Accepted (owner, 2026-12-03). S1 done 2026-12-03: `sim-systems` on staging with the Student Information System (airawatos `feat/sim-systems`). S2 done 2026-12-04: `record-sync` 0.1.0 copies the SIS into `education.*` records in university-staging (PQ-210); reads limited by role (G-37 closed, K-ra + patch 123). S3 done 2026-12-04: broker K-op + secrets S-op, `integration.operation_request`, `operation-runner` 0.1.0; verified in university-staging (PQ-213, PQ-214). S4 done 2026-12-04: catalogue + bindings + runner 0.2.0, kernel K-ib/K-ib2, verified (PQ-215, PQ-216); change 1 (catalogue owned by the domain owner, network-governed) pending. S5 design approved 2026-12-06 (below): Operation Runner 0.3.0 translation first, then the nine systems; change 1 is a separate decision. **Amendment A1 (organisation-chosen connection hosts) proposed 2026-12-08.**
 **Related:** university gaps G-09, G-10, G-11, G-12 (`docs/plans/university-tenant/03-gap-register.md`); ADR-0108 (verb
 naming), data-connectors (`data.read@0.1.0`, warm connectors, `rest-connector`), broker `/v1/fetch` (egress, Vault).
 
@@ -245,6 +245,88 @@ therefore needs a new runner version (publish + certify) — no process change, 
 step, an organisation's administrator would declare extra hosts for a connector-type component in its install,
 recorded and audited, with the run token carrying them to the broker. That changes the run path (scheduler, run token,
 broker) and needs the owner's decision; not built.
+
+## Amendment A1 — the organisation chooses where a connector connects (Proposed, 2026-12-08)
+
+**Owner direction (2026-12-08):** an organisation must not wait for a component release to connect one of its own
+systems. Which systems an organisation connects to is that organisation's configuration, set in each of its
+environments — not something a generic component carries.
+
+**Today (read from the code).** The broker (`/v1/fetch`) allows a run only the hosts in its run token's `egress`,
+and the run token's `egress` comes only from the component's certificate (`_egress_policy`). The Operation Runner's
+certificate names `sim-systems`, so connecting the university's real ERP needs a new runner version, published and
+certified, and every organisation's copy updated — and the generic runner would collect every organisation's private
+hosts.
+
+**Two gaps found while reading it (they exist today, for certified hosts too):**
+- **Redirects are followed to any host.** The secrets service calls the system with `urllib.request.urlopen`, which
+  follows a 30x to whatever address the answer names, carrying the injected key with it. An allowed host that answers
+  with a redirect can send the call — and the key — somewhere that was never allowed, including inside the platform.
+- **Internal addresses are not refused.** Nothing stops an allowed name from resolving to a platform-internal or
+  private address (the kernel, Vault, the database, the cloud metadata address).
+
+Organisation-chosen hosts make both matter more, so the guards below are part of this amendment.
+
+### Decision
+
+1. **The component opts in, once, at certification.** A connector-type component declares
+   `egress: organisation` (instead of, or as well as, fixed hosts). The certifier reviews that the component sends
+   data only to the configured systems (as the runner does: only to a mapping's `source_url`). Every other component
+   keeps fixed hosts; nothing changes for it.
+2. **The organisation lists the hosts, per environment.** A new governed record type
+   `integration.connection_host` in the organisation's own tenant: `{component, host, scheme (https), port, writes
+   (true/false), rate_per_min, reason, status: proposed → active | refused → retired}`. It is the organisation's
+   configuration, like the mapping: it is never part of a package and is not promoted between environments — each
+   environment lists its own (development and staging → the simulators, production → the real systems).
+3. **Who may change it.**
+   - Development and staging: an organisation administrator adds or retires a host directly (recorded: who, when).
+   - **Production:** adding a host or raising `writes`/`rate_per_min` files a request that **another** organisation
+     administrator approves — through the existing service workflow → case → Task Inbox, not a new page. Retiring a
+     host takes effect at once (removing access is never held for approval).
+4. **The run gets the union, and only for opted-in components.** When a run token is minted (scheduler, Run now,
+   sandbox), the kernel adds this environment's `active` hosts for that component to the run's `egress` — only if
+   the certificate says `egress: organisation`. The broker check itself is unchanged: host in the run's list, rate
+   limit, `Idempotency-Key` for declared write hosts, key injected from Vault, every call audited.
+5. **Audit says why a host was allowed.** `prov.egress` gains `allowed_by`: `certificate` or
+   `organisation:<connection_host id>@<version>`.
+6. **Guards, for every brokered call (certified hosts included):**
+   - `https` only for organisation hosts; port 443 unless the record names another.
+   - The name is resolved once per call and refused if any address is loopback, private (10/8, 172.16/12,
+     192.168/16, fc00::/7), link-local (169.254/16, fe80::/10, which includes the cloud metadata address) or a
+     platform service name; the call is made to the checked address.
+   - **Redirects are not followed.** A 30x is returned to the component as the answer; the key is never sent to the
+     address it names.
+   - A small operator-run list of **platform test hosts** (today: `sim-systems`) may be listed by organisations in
+     **development and staging only**; those are the only hosts allowed over plain `http` or on internal addresses.
+7. **Taking a host away.** Retiring a host removes it from the next run token. A run already in progress keeps its
+   allowance until it ends (runs are short; suspending the component stops it immediately, as today).
+
+**What does not change:** the catalogue, bindings, mappings, keys (stored by name, injected by the broker), the
+runner's code, and any component that does not opt in.
+
+**Connecting a real system then becomes three organisation steps, in its own environment:** list the host
+(approved by a second administrator in production), store the key, point the mapping at it. No component release.
+
+### Rollout
+
+| Slice | Work | Where first |
+|---|---|---|
+| A1.1 | Guards for all brokered calls: no redirects, internal-address refusal, platform test-host list (fixes the two gaps for today's certified hosts too) | staging, all tenants |
+| A1.2 | `integration.connection_host` type (filed by airawatplatform, approved by airawatstandards); run-token union for `egress: organisation`; `allowed_by` in the audit; Operation Runner 0.4.0 opting in | university-dev, then university-staging |
+| A1.3 | Settings → Components → *Connections* (list, add, retire, with the reason) in the generic Settings app | university-dev |
+| A1.4 | Production approval through a case in the Task Inbox | university (production) when it exists |
+
+**Tests:** a host not listed → 403, audited; a listed host → allowed, `allowed_by` names the record; a component
+without the opt-in ignores organisation hosts; a redirect to another host → returned, not followed, key not sent; an
+allowed name resolving to an internal address → refused; `sim-systems` listed in a production tenant → refused;
+a retired host → refused from the next run; another organisation's hosts never reach this organisation's runs.
+
+### Open questions for the owner
+
+1. Should development and staging also need a second administrator's approval? (Proposed: no — they hold no real
+   data and point at simulators.)
+2. Should the platform (airawatstandards) be able to block a host for every organisation? (Proposed: only the
+   platform test-host list and the internal-address rules; no central approval of each organisation's systems.)
 
 ## Rollout
 
