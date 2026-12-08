@@ -118,7 +118,8 @@
     "dueDate": "string",
     "totalAmount": "number",
     "currency": "string",
-    "statusCode": "string"
+    "statusCode": "string",
+    "statusNote": "string"
    }
   },
   "invoiceLine": {
@@ -238,6 +239,37 @@
    "entity": "payment",
    "by": "invoiceNo",
    "side_effect": "none"
+  },
+  {
+   "name": "SetInvoiceStatus",
+   "method": "PATCH",
+   "path": "/invoices/{invoiceNo}",
+   "kind": "update",
+   "entity": "supplierInvoice",
+   "side_effect": "updates",
+   "requires_idempotency_key": true,
+   "fields": [
+    "statusCode",
+    "statusNote"
+   ],
+   "transitions": {
+    "statusCode": {
+     "RCVD": [
+      "APPR",
+      "HOLD",
+      "RJCT"
+     ],
+     "HOLD": [
+      "APPR",
+      "RJCT"
+     ],
+     "APPR": [
+      "PAID"
+     ],
+     "PAID": [],
+     "RJCT": []
+    }
+   }
   },
   {
    "name": "GetFeeAccount",
