@@ -1,6 +1,6 @@
 # ADR-0171 — Mobile clients: app sign-in, an installable web app, push notifications and a client library
 
-**Status:** Proposed
+**Status:** Proposed — open questions decided by the owner 2026-12-08 (below); awaiting acceptance to build
 **Date:** 2026-12-08
 **Related:** ADR-0082 (edge-trust offline relay, device credentials), ADR-0081 (personal agent), ADR-0139 amendment
 (members sign in on the organisation's own site), ADR-0151 (organisation roles), ADR-0155 (website assistant),
@@ -68,7 +68,7 @@ All four are **generic platform features**, configured per organisation, never b
   connection returns, each with an idempotency key so a resend never duplicates, and shown to the person as
   *waiting to send* until confirmed. Conflicts (the record changed meanwhile) come back to the person, never silently
   overwritten. Certification checks that the declared types are not sensitive, or that the app requires device
-  binding.
+  binding (owner decision 4).
 - The organisation's website (`/t/<organisation>`) gets the same manifest, so residents can add it to the home screen.
 
 ### 3. Push notifications as a governed channel
@@ -134,14 +134,16 @@ unchanged; the platform's apps stay generic.
 - A push payload contains no personal data; a dead device token is removed; quiet hours hold.
 - OTP sign-in is still refused for privileged accounts (PQ-171).
 
-## Open questions for the owner
+## Owner decisions (2026-12-08)
 
-1. **Who approves an organisation's own app** — its administrator alone (proposed), or also the platform?
-2. **Push provider keys** — one platform-wide FCM/APNs account for the platform's own app (proposed), with
-   organisations that publish their own branded app bringing their own keys?
-3. **React Native first** (proposed: one library covers web and mobile), or native Swift/Kotlin libraries as well?
-4. **Offline writes for sensitive record types** — never (proposed default), or allowed only with device-bound
-   tokens (M6)?
+1. **An organisation's own app is approved by that organisation's administrator alone**, for that organisation
+   only, through a case in the Task Inbox. The platform approves only the platform's own apps.
+2. **Push provider keys:** one platform-wide FCM/APNs account for the platform's own app; an organisation that
+   publishes its own branded app brings its own keys, stored in its Vault and used through the broker.
+3. **React Native first:** `@airawat/client` covers web and React Native; no native Swift/Kotlin libraries for now
+   (native apps use the documented HTTP API and sign-in flow).
+4. **Offline writes never include sensitive record types by default;** an app may queue them only when it requires
+   device-bound tokens (M6), and certification checks this.
 
 ## Alternatives considered
 
