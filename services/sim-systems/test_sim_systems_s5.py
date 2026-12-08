@@ -240,5 +240,25 @@ class PerSystem(unittest.TestCase):
             os.environ["SIM_KEY_LMS"] = "k-lms"
 
 
+    def test_12_invoice_status_after_checking(self):
+        """L4 write-back: received → approved / on hold / rejected; on hold → approved / rejected; nothing else."""
+        inv = {i["statusCode"]: i for i in app.SYSTEMS["finance"].db["supplierInvoice"]}
+        rcvd, paid = inv["RCVD"]["invoiceNo"], inv["PAID"]["invoiceNo"]
+        st, b, _ = call("PATCH", "/finance/invoices/%s" % rcvd, {"statusCode": "HOLD", "statusNote": "asked the supplier"},
+                        headers={"Idempotency-Key": "l4-hold-1"})
+        self.assertEqual(st, 200, b)
+        st, b, _ = call("GET", "/finance/invoices/%s" % rcvd)
+        self.assertEqual((b["data"]["statusCode"], b["data"]["statusNote"]), ("HOLD", "asked the supplier"))
+        st, b, h = call("PATCH", "/finance/invoices/%s" % rcvd, {"statusCode": "HOLD", "statusNote": "asked the supplier"},
+                        headers={"Idempotency-Key": "l4-hold-1"})
+        self.assertEqual(st, 200); self.assertEqual(h.get("Idempotent-Replayed"), "true")        # a repeat is not re-applied
+        st, b, _ = call("PATCH", "/finance/invoices/%s" % rcvd, {"statusCode": "APPR"}, headers={"Idempotency-Key": "l4-appr-1"})
+        self.assertEqual(st, 200, b)
+        st, b, _ = call("PATCH", "/finance/invoices/%s" % paid, {"statusCode": "RJCT"}, headers={"Idempotency-Key": "l4-rjct-1"})
+        self.assertEqual(st, 409, b)                                                                # a paid invoice cannot be rejected
+        st, b, _ = call("PATCH", "/finance/invoices/%s" % rcvd, {"statusCode": "APPR"})
+        self.assertEqual(st, 428, b)                                                                # a write needs a key
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
