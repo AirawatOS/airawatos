@@ -310,9 +310,11 @@ a system this way. The owner asked for a way to configure it, and for an AI assi
   systems and translations are set per environment, since each points at different systems (simulators in
   development and staging, the real systems in production).
 - **Where the mapping lives.** Today one value on the runner's configuration. To make it editable per operation and
-  reviewable, it moves into governed records — `integration.system` (address, key name, formats, paging, errors) and
-  the binding's own `translation` — which the Operation Runner reads (0.4.0), falling back to `MAPPING_JSON` while
-  organisations move over.
+  reviewable, it moves into governed records — `integration.system` (address, key name, errors, paging, refusals and
+  each system operation's translation) — which the Operation Runner reads (0.4.0), falling back to `MAPPING_JSON`
+  while organisations move over. **Translations live on the system record, not on bindings** (correction made while
+  building A2.1, 2026-12-09): bindings travel with the organisation's package, translations must not — a promoted
+  binding would otherwise overwrite production's real-system translation with the simulator's.
 
 ### 2. Networks → Commons → Operations (the catalogue, governed by domain owners)
 
@@ -352,7 +354,7 @@ same assistant is available on every Settings screen.
 
 | Step | Work | Est. (days) |
 |---|---|---|
-| A2.1 | `integration.system` type; binding `translation` (additive); Operation Runner 0.4.0 reads them (MAPPING_JSON fallback); migration of the simulated mappings into records | 2 |
+| A2.1 | `integration.system` type (with each operation's translation); Operation Runner 0.4.0 reads it (MAPPING_JSON fallback); migration of the simulated mappings into records | 2 |
 | A2.2 | Settings → Connected systems: Systems, Operations, Activity | 2.5 |
 | A2.3 | Translation form + preview; Test (conformance cases through the normal path) | 3 |
 | A2.4 | Settings assistant: explain + drafting in Connected systems; key-like text guard; `drafted_by_ai` | 2 |
