@@ -50,7 +50,15 @@ def run():
     }]
     n = ctx.write_many(rows)                      # a WRITE (tracked), bitemporal
     print(f"{n} fact(s) written to tenant {ctx.tenant}")
+
+if __name__ == "__main__":
+    driver.run()                                  # starts the driver when the platform runs it
 ```
+
+> **Keep the last two lines.** `@driver.main` only *registers* the function; `driver.run()` starts it when the
+> platform runs your component (a Studio Test, a schedule, a sandbox run). `aos test` calls the registered function
+> itself, so it works either way — which is exactly why a missing `driver.run()` goes unnoticed until the real run
+> does nothing.
 
 `ctx` is the one I/O surface — `get`/`facts` to read, `write`/`write_many` to write, `fetch` to call an
 allowed site (secrets injected server-side), `file` for blobs, `ai` to ask the model. See
