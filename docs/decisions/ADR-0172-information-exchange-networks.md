@@ -1,15 +1,15 @@
 # ADR-0172 — Information exchange networks: offers, scoped grants and shared reference registries
 
-**Status:** Proposed (2026-12-10) — owner direction 2026-12-10 (BMMMS); for approval.
+**Status:** Accepted (2026-12-10) — owner approved 2026-12-10; build started.
 **Related:** ADR-0138 (network roles and capabilities), ADR-0140 (listings), ADR-0143 (the Networks app), ADR-0144
 (participation credentials, local verification), ADR-0149 (interaction evidence), ADR-0151 (organisation roles),
 ADR-0161 (systems, bindings, operations), ADR-0164 (specifications); network patch N34 (domain owners decide);
 the network's Data Exchange (`data.offering`, `/v1/data-requests`, offering-scoped grants).
-**First instance:** BMMMS — Bharat Multi Modal Mobility Stack sandbox, on staging.
+**First instance:** BM³S — Bharat Multi Modal Mobility Stack: the **BM³S Sandbox** network, governed by the **BM³S Consortium**, on staging (ids `bm3s`; `³` is shown, never used in ids).
 
 ## Context
 
-The BMMMS consortium wants an open sandbox where organisations exchange mobility information: some make it available
+The BM³S Consortium wants an open sandbox where organisations exchange mobility information: some make it available
 (Mobility Information Providers, MIPs), some use it (Mobility Information Users, MIUs), many do both. The consortium
 governs the sandbox and its standards; it does not prescribe use cases. Owner requirements (2026-12-10):
 
@@ -41,10 +41,10 @@ What exists today:
 ### 1. An information exchange network is an ordinary network, configured
 
 No per-network code. A network becomes an information exchange network by configuration:
-- **roles** that *provide* or *use* information types (ADR-0138) — for BMMMS, **MIP** and **MIU**; one member may
+- **roles** that *provide* or *use* information types (ADR-0138) — for BM³S, **MIP** and **MIU**; one member may
   hold both;
-- **membership approved by the network's administrator** (BMMMS: the consortium's administrator);
-- a **domain** owned by the network's governing organisation (BMMMS: `mobility`, owned by the consortium), whose
+- **membership approved by the network's administrator** (BM³S: the consortium's administrator);
+- a **domain** owned by the network's governing organisation (BM³S: `mobility`, owned by the consortium), whose
   governed **information types** say what can be exchanged; new types are requested from and decided by the domain
   owner (N34).
 
@@ -58,7 +58,7 @@ away; "open" information is an offer whose access mode is *open* — the provide
 
 The domain owner publishes reference registries that every member reads and nobody else edits. They are governed record
 types marked **shared on the network**: readable by every member, written only by the domain owner, versioned, never
-deleted (retired instead). Offers, requests and grants refer to them **by code**. BMMMS starts with:
+deleted (retired instead). Offers, requests and grants refer to them **by code**. BM³S starts with:
 
 | Registry | Contents | Source |
 |---|---|---|
@@ -128,7 +128,7 @@ subject of its own ADR.
   window, purpose and validity (network); the row condition at the kernel's cross-organisation read (kernel); receipts
   for reads (network); the Networks app screens for offers, requests and grants.
 
-## Demonstration (BMMMS sandbox, staging)
+## Demonstration (BM³S sandbox, staging)
 
 1. The consortium's administrator approves CUMTA (MIU), a simulated Chennai transit operator (MIP) and a simulated
    Bengaluru traffic provider (MIP).
