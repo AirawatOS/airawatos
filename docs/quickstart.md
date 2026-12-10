@@ -1,104 +1,259 @@
-# Quickstart — your first solution (Hello World)
+# Quickstart — your first data app in Studio
 
-*Build, publish, and install a tiny working solution on AirawatOS in about ten minutes — first the fast, AI-assisted way, then the same thing by hand so you can see every moving part.*
+*Build a record type, a driver that writes data into the registry, and an app that reads it and lets people add to it — in your development sandbox, in the browser, in about twenty minutes.*
 
-This quickstart uses **Studio**, the platform's own in-browser build workspace — no toolchain to install, and you never touch the servers; the platform certifies, delivers, and runs your work for you. Prefer to build in your own editor? The same lifecycle runs from the command line — see the [**`aos` CLI quickstart**](/developer/build/quickstart/). Studio and the CLI are two front doors onto the *same* governed pipeline; use whichever fits you.
+This quickstart uses **Studio**, the platform's own in-browser build workspace — no toolchain to install. Prefer to build in your own editor? The same lifecycle runs from the command line — see the [**`aos` CLI quickstart**](/developer/build/quickstart/).
+
+You'll build three things in your development sandbox (`airawatdeveloper`):
+
+1. A **record type**, `demo.person_profile` — a person's name and age.
+2. A **driver**, which writes 10 random profiles into the registry.
+3. An **app**, which lists the profiles and lets you add one.
+
+Everything stays in your sandbox. Nothing is filed to the network or the Marketplace.
 
 ## Before you start
 
-- **Sign in as a developer.** You need a developer login with its own **sandbox tenant** — a safe, walled-off workspace with test data, where nothing you do affects a real deployment. If you don't have one, ask your operator to provision a developer participant for you.
-- **Know the shape of the goal.** A **component** is one building block (a driver, an engine, an app). A **solution** bundles components into something installable in one click. "Hello World" is the smallest possible version: one component, published and installed as a one-member solution.
-
-That's the whole mental model. Now let's build it.
-
----
-
-## The fast path — with the AI copilot
-
-Studio has a built-in AI assistant, the **Solution Expert**, that helps you go from a sentence to working, certified components.
-
-1. **Open Studio** and create a **New Project** (pick it from the project dropdown, top-left). A project is your build workspace — it holds the components you're working on before they're published.
-
-2. **Open the Solution Expert** (the 🧠 panel on the right) and describe what you want in plain words — for example:
-
-   > *"A simple app that greets the signed-in user and shows which tenant they're in."*
-
-   The assistant proposes a small set of components for your goal and can **scaffold** them into your project — each with a valid `meta.yaml` and a runnable starting point.
-
-3. **Generate the code.** Open a scaffolded component and use **✨ Generate with AI** (or keep chatting with the Solution Expert). It drafts the code from your description. Read what it wrote — you're always in control; the AI drafts, you decide.
-
-4. **Test it (safety gate 1).** Run the component in the sandbox: **Test** for a driver/engine, or **Preview** for an app. It must produce a passing run before it can be published — broken code stops here.
-
-5. **Publish it (safety gate 2).** **Publish** certifies the component — checks it conforms and signs it — and lists it in the Marketplace. A component that hasn't passed a test can't be published.
-
-6. **Compose a solution.** Once your component is published, **Compose** the project into a **solution** — a one-click bundle. (Yours has a single member for now; real solutions bundle several.)
-
-7. **Install it.** Open the **Marketplace**, find your solution, and **Install** it into your tenant. Installing fans out and sets everything up.
-
-8. **See it live.** Open your app from the desktop (or, for a driver, check that it wrote its data in the **Data** browser). That's a working solution you built, certified, and installed — end to end.
-
-You just used the full lifecycle: **describe → generate → test → publish → compose → install**. Everything you built is signed, sandboxed, and traceable, without you wiring any of that up.
+- Sign in to `airawatdeveloper` and open **Studio** from the desktop.
+- Creating a project and a record type needs a project-creating role: administrator, product manager or project manager. A business analyst can create record types but not projects. If you only have the developer role, ask one of them to create the project and add you under **Project ▾ → 👥 Team & roles…**
+- If you were given a role recently, sign out and back in so Studio shows the matching menus.
 
 ---
 
-## The same thing by hand
+## Step 1: Create a project
 
-The AI path did a few things for you. Here's what actually happened underneath — do it yourself once and the platform stops feeling like magic.
+1. Choose **Project ▾ → ＋ New Project…**
+2. **Name:** `Profiles Tutorial`.
+3. Untick **"Ask the Solution Expert to propose the component graph now"**.
+4. Press **Create**.
 
-### 1 · Add a component
+---
 
-In your project's explorer, **right-click a layer → ＋ New** and pick a kind (`app` for our greeter). Studio **scaffolds** it: a folder with a `meta.yaml` and a starting entrypoint.
+## Step 2: Define the record type
 
-### 2 · Fill in the description file (`meta.yaml`)
+Your records need a type, named `<domain>.<name>`. Use the `demo` domain for experiments, with a name nobody has used. Some names are already taken on the network with a different shape; `civic.profile`, for example, is the citizen profile.
 
-`meta.yaml` *is* your component's contract — its identity and everything it's allowed to touch. A minimal app:
+1. Choose **Contracts ▾ → 📄 New Spec → 🧱 Noun**, or right-click **🔗 Contracts → 📄 New Spec…**
+2. **schema id:** `demo.person_profile`; **version:** `0.1.0`.
+3. Replace the **definition** with:
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Person profile",
+  "x-kind": "entity",
+  "description": "A person's name and age — the Studio tutorial's record type (demo data).",
+  "required": ["schema", "id", "name"],
+  "properties": {
+    "schema":     {"const": "demo.person_profile"},
+    "id":         {"type": "string", "pattern": "^ds:[a-z0-9-]+:\\S+$"},
+    "tenant":     {"type": ["string", "null"]},
+    "name":       {"type": "string", "title": "Name"},
+    "age":        {"type": ["string", "null"], "title": "Age", "pattern": "^[0-9]{1,3}$"},
+    "created_at": {"type": ["string", "null"]},
+    "created_by": {"type": ["string", "null"]},
+    "updated_at": {"type": ["string", "null"]},
+    "updated_by": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}
+```
+
+4. Press **💾 Save draft**. The type is saved in your project. That's all this tutorial needs; nothing is sent to the network.
+
+What the definition says:
+- every profile has a `name`;
+- `age` is text of 1–3 digits;
+- `tenant` and the `created_*` / `updated_*` fields are listed because the platform may add them when saving;
+- `additionalProperties: false` refuses any field not listed here.
+
+> **File to Network** is only needed later, to **Publish** (see *Next steps*).
+
+---
+
+## Step 3: Write the driver that generates data
+
+### 3.1 Create and configure the driver
+
+1. In the left explorer, right-click **🔌 Data In → ＋ New Driver**.
+2. Under **New — id**, enter `ds:airawatdeveloper:driver/profile-generator`, then **Add + scaffold**.
+3. Open **meta.yaml**:
+   - replace `TODO.schema` with `demo.person_profile` everywhere it appears (in `writes` and in `scopes`);
+   - set `egress: []`, since this driver calls no outside site.
+
+   Press **Save**.
+
+### 3.2 Implement the driver
+
+Open **run.py**, replace everything with the following, and press **Save**:
+
+```python
+from aos import driver, ctx
+import random
+
+@driver.main
+def run():
+    names = ["Asha", "Ravi", "Meena", "Arjun", "Priya", "Kiran", "Divya", "Suresh"]
+    rows = [{"schema": "demo.person_profile",
+             "id": f"ds:{ctx.tenant}:demo.person_profile/p{i}",
+             "name": random.choice(names), "age": str(random.randint(18, 80))}
+            for i in range(1, 11)]
+    print(f"{ctx.write_many(rows)} profiles written to {ctx.tenant}")
+
+if __name__ == "__main__":
+    driver.run()
+```
+
+> **Important:** don't leave out the last two lines. `@driver.main` only *registers* the function, and `driver.run()` starts it. Without them the run does nothing, and Studio warns: *"This run printed nothing after the launcher line…"*
+
+### 3.3 Test the driver and see the data
+
+1. Press **Test**. The **Output** panel shows:
 
 ```
-component_id: ds:<your-developer-id>:app/hello-world   # its unique, resolvable name
-kind: app
-version: 0.1.0
-entrypoint: index.html      # apps ship a web page; the bundle lives under dist/
-reads:  []                  # this greeter needs no governed data
-writes: []                  # …and writes none
+✓ ran OK
+[launcher] dev run of ds:airawatdeveloper:driver/profile-generator in airawatdeveloper …
+10 profiles written to airawatdeveloper
 ```
 
-For an app this is just identity — a greeter touches no governed data. A driver or engine touches more (data it **reads** / **writes**, outside sites it may **call**, **secrets** it needs), but you don't hand-write those lists: you write the code against `ctx`, and `aos check` (or Studio) **derives** them into `meta.yaml` for you. See [What your code can touch](/developer/build/capabilities/) and [Anatomy of a component](/developer/build/anatomy/).
+2. Under the output, press **🔎 View demo.person_profile in Data**. The Data app opens in a new tab on your 10 profiles. Click any row to see the full record and who wrote it.
 
-### 3 · Write the code
+Things to know:
+- Test is a real run, so the 10 profiles are now in your sandbox's registry.
+- Each record id starts with `ds:airawatdeveloper:`, because a run can only write into its own organisation.
+- Running Test again rewrites the same 10 records (same ids), so they never duplicate.
+- The **View … in Data** button appears for every type listed under `writes` in the driver's `meta.yaml`.
 
-For our app, edit `dist/index.html` — a plain page. It reads the platform-provided config (which tells it the signed-in user's tenant) and says hello:
+---
 
+## Step 4: Write the app that reads and adds profiles
+
+### 4.1 Create and configure the app
+
+1. Right-click **📱 Apps & Screens → ＋ New App**.
+2. Under **New — id**, enter `ds:airawatdeveloper:app/profile-viewer`, then **Add + scaffold**.
+3. Open **meta.yaml** and set:
+
+```yaml
+display_name: Profile Viewer
+required_schemas: [demo.person_profile]   # the types this app reads
+writes: [demo.person_profile]             # the types this app may save
 ```
-<!doctype html><meta charset=utf-8>
-<h1 id=greeting>Hello…</h1>
+
+   Press **Save**.
+
+### 4.2 Implement the app
+
+Open **dist/index.html**, replace everything with the following, and press **Save**:
+
+```html
+<!doctype html>
+<meta charset="utf-8">
+<title>Profile Viewer</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 24px; background: #0d1117; color: #e6edf3; }
+  table { border-collapse: collapse; width: 100%; max-width: 520px; }
+  th, td { border-bottom: 1px solid #21262d; padding: 8px; text-align: left; font-size: 14px; }
+  th { color: #8b949e; font-weight: 600; }
+  td.n { text-align: right; }
+  form { display: flex; gap: 8px; margin: 16px 0; max-width: 520px; }
+  input { flex: 1; padding: 8px; background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; }
+  button { padding: 8px 14px; border: 0; border-radius: 6px; background: #2f81f7; color: #fff; font-weight: 600; cursor: pointer; }
+  #msg { color: #f85149; font-size: 13px; }
+</style>
+<h2>Profile Viewer</h2>
+<form id="f">
+  <input id="name" placeholder="Name" required>
+  <input id="age" placeholder="Age" type="number" min="0" max="130" required style="flex:0 0 90px">
+  <button>Add</button>
+</form>
+<div id="msg"></div>
+<div id="app">loading…</div>
 <script>
-  fetch('config.json').then(r=>r.json()).then(c=>{
-    document.getElementById('greeting').textContent = 'Hello — you are in tenant ' + (c.tenant || 'unknown');
-  });
+  const APP = 'profile-viewer', SCHEMA = 'demo.person_profile';
+  const post = (p, b) => fetch(p, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(b)
+  }).then(r => r.json());
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let tenant = '';
+
+  async function load() {
+    const d = await post('/bridge/query', { app_id: APP, schema: SCHEMA });
+    if (d.error) { document.getElementById('app').textContent = 'Error: ' + d.error; return; }
+    const rows = (d.results || []).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    document.getElementById('app').innerHTML = rows.length
+      ? '<table><tr><th>Name</th><th style="text-align:right">Age</th></tr>' +
+        rows.map(r => `<tr><td>${esc(r.name)}</td><td class="n">${esc(r.age)}</td></tr>`).join('') +
+        `</table><p style="color:#8b949e;font-size:13px">${rows.length} people</p>`
+      : '<p>No profiles yet.</p>';
+  }
+
+  document.getElementById('f').onsubmit = async e => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const age = document.getElementById('age').value.trim();
+    const r = await post('/bridge/save', {
+      app_id: APP,
+      object: { schema: SCHEMA, id: `ds:${tenant}:demo.person_profile/u${Date.now()}`, name, age }
+    });
+    if (r.error || r.detail) { document.getElementById('msg').textContent = r.error || r.detail; return; }
+    document.getElementById('msg').textContent = '';
+    document.getElementById('f').reset();
+    load();
+  };
+
+  fetch('config.json').then(r => r.json()).then(c => { tenant = c.tenant; load(); });
 </script>
 ```
 
-An **app holds no authority of its own** — it acts as the signed-in user and reaches data only through the platform, never a side channel. A **driver** or **engine** instead has a `run.py`: a driver marks its entrypoint with `@driver.main` (it runs to completion); an engine marks each action with `@engine.verb`. Both do all their I/O through the one `ctx` surface — backed by the **broker**, the single guarded door described in [Zero-Trust Architecture](/developer/deep-dives/zero-trust/).
+### 4.3 How the page talks to the platform
 
-### 4 · Test, publish, compose, install
-
-The rest is the same as the fast path, just done by clicking rather than chatting:
-
-- **Test / Preview** — run it in the sandbox (gate 1).
-- **Publish** — certify + sign + list in the Marketplace (gate 2).
-- **Compose** — bundle the project into a solution.
-- **Install** — from the Marketplace, into your tenant.
-
-Open it, and you've hand-built your first solution.
+- **`/bridge/query`** reads records of a type. The app may read only the types in its `required_schemas`.
+- **`/bridge/save`** writes a record. It's saved as you, through this app. Every record needs a `schema` and an `id` starting with `ds:<your organisation>:`.
+- **`config.json`** is provided by the platform and tells the page which organisation it's running in.
+- `APP` must be the last part of the app's id (`profile-viewer`).
 
 ---
 
-## What you just learned
+## Step 5: Try it
 
-- A **solution** is a bundle of **components**; you build components in **Studio** and install them from the **Marketplace**.
-- Every component **declares what it may touch** in `meta.yaml`, and nothing else is reachable — trust rests on the certificate and the host, not your code.
-- Two gates protect every release: it must **test green**, then it's **certified and signed** before it can be published or run.
-- The AI copilot is a shortcut through that same governed path — never a bypass of it.
+1. With the app selected, press **Preview**. A new tab opens with the 10 profiles in a Name / Age table and "10 people" underneath.
+   > Preview reads data only in a **development** organisation, such as `airawatdeveloper`. In staging or production the app has to be published first.
+2. Add a person, for example name `Manish`, age `45`, and press **Add**. They appear in the table straight away, and the count becomes "11 people".
+3. Run the driver's **Test** again, then **refresh the preview tab**: the people you added from the app are still there. The driver only rewrites `p1`…`p10`; app-added records have their own ids (`u…`).
+4. Press **🔎 View demo.person_profile in Data** again. The Data app now shows all 11 records. Open the one you added to see that it was written by you through the Profile Viewer app.
+
+---
+
+## Troubleshooting
+
+| What you see | Meaning | Fix |
+|---|---|---|
+| **New Project** or **New Spec** is greyed out | You don't have the role, or Studio hasn't picked it up | Ask an administrator for the role, then sign out and back in |
+| ⚠ "This run printed nothing after the launcher line" | The driver never started | Add `if __name__ == "__main__":` with `driver.run()` at the end of `run.py` |
+| No **View … in Data** button after Test | The driver's `meta.yaml` doesn't list the type under `writes` | Replace `TODO.schema` with `demo.person_profile` in `writes` and `scopes` |
+| "Error: unknown app" in Preview | The page wasn't opened through Studio's Preview, or `APP` doesn't match the app's id | Open it with **Preview**; set `APP` to the last part of the id |
+| "Error: schema '…' not in app allow-list" | The type isn't in `required_schemas` | Make `required_schemas` and `SCHEMA` match exactly (lower case) |
+| "No profiles yet", although Test wrote them | The page reads a different type | Check that `SCHEMA`, `required_schemas` and the driver's type are the same |
+| A save error under the form | The record was refused | Check the id starts with `ds:<your organisation>:`, the type name is right, and the age is 1–3 digits |
+
+---
+
+## Next steps (optional)
+
+**Put the app on the desktop**
+1. Open your `demo.person_profile` draft (under **🔗 Contracts**) and press **File to Network**.
+2. The owner of the `demo` domain approves it. That's the **airawatstandards** administrator, under **Networks → Airawat Commons → Vocabulary → Change requests**. Track it under **Contracts ▾ → 📥 My requests**.
+3. Once it's approved, press **Publish** on the app. In a development organisation, Publish installs it in your sandbox only, and a **Profile Viewer** tile appears on your desktop.
+
+**Run the driver on a schedule**
+After the type is approved, **Publish** the driver; it needs a green Test first. Then add it under **Settings → Schedule**, for example daily.
+
+**Open the Data app directly on a type**
+Any link of the form `/apps/data/#schema=<type>` opens the Data app on that type, for example `/apps/data/#schema=demo.person_profile`. You can bookmark it or share it with your team.
 
 ## Where to go next
 
