@@ -1,6 +1,7 @@
 # ADR-0176 — Delegated authority: role grants as signed credentials the network can verify
 
-**Status:** Accepted (owner, 2026-12-11) — open questions decided the same day (below); build D1 started.
+**Status:** Accepted (owner, 2026-12-11) — open questions decided the same day (below); D1 and D2 built on staging.
+Amendment 1 (three ways to release a component) accepted the same day.
 **Date:** 2026-12-11
 **Related:** ADR-0144 (participation credentials, organisation keys in the directory, status lists, local
 verification), ADR-0147 (mandates and intake grants), ADR-0150 (publishers, certifiers, listings), ADR-0151
@@ -123,7 +124,9 @@ All 17 paths that sign in as the steward or as `devrick` change:
 - A person without the grant is refused; with it, allowed — and the record names them and the grant.
 - A grant signed by another organisation's key, a forged or altered grant, an expired grant, or a revoked one: refused.
 - Withdrawing a role in Org Setup stops the next act at once for live acts, and within the status list's refresh for others.
-- A development organisation cannot obtain a Marketplace listing, whatever roles its people hold.
+- ~~A development organisation cannot obtain a Marketplace listing, whatever roles its people hold.~~ Superseded by
+  Amendment 1 (B): a development organisation may submit; its *builds* never run outside its sandbox, and installers get
+  their own copies of the certified version.
 - No code path signs in as the steward or as any person other than the one acting; `devrick` can be removed without
   breaking anyone else's publishing.
 
@@ -151,7 +154,7 @@ one's own.
   it proves what the identity provider says, not what the organisation's administrator granted, and cannot be scoped or
   revoked independently.
 
-## Amendment 1 — three ways to release a component (Proposed, 2026-12-11)
+## Amendment 1 — three ways to release a component (Accepted, owner 2026-12-11)
 
 **Owner direction (2026-12-11):** *1. A developer should be able to build and deploy locally without any restrictions.
 2. A developer can certify the app and share it with others without publishing to the Marketplace. 3. A developer can
@@ -166,7 +169,7 @@ separates three steps, each with exactly the trust it needs:
 |---|---|---|---|---|---|
 | **1. Build and run locally** | Install the build in the developer's **own development organisation** and run it | the **organisation's own key** (an install record: which bundle, by whom) — no certification | anyone with a Studio role in that organisation (checked by the app-host, as today) | nobody — no approval | **no** |
 | **2. Certify and share** | The network runs the certification checks and signs a certificate; the developer then **shares** the certified version directly with named organisations (no Marketplace listing) | the **network** (certificate) | a Studio role, presenting their grant (§2) | each **receiving organisation's administrator** decides to install it (install-as-grant: they see what it reads and writes) | yes |
-| **3. Publish to the Marketplace** | Submit a **certified** version for a Marketplace listing | the network (certificate) and, once approved, the **organisation's key** (the listing) | see open question A | see open question C | yes |
+| **3. Publish to the Marketplace** | Submit a **certified** version for a Marketplace listing | the network (certificate) and, once approved, the **organisation's key** (the listing) | any Studio role, presenting their grant (A) | the developer's **organisation's administrator**, then the **network's reviewer** (C) | yes |
 
 ### Step 1 — local, without gates
 
@@ -195,7 +198,9 @@ separates three steps, each with exactly the trust it needs:
   be submitted.
 - Submitting is a request (§3 rules table); the listing, once approved, is signed by the organisation (§3) and recorded (§4).
 
-### Open questions for the owner
+### Owner decisions (2026-12-11): A — any Studio role; B — development organisations may submit; C — the organisation's administrator, then the network's reviewer
+
+The questions as asked:
 
 - **A. Who may share and who may submit to the Marketplace?** Proposed: *certify and share* — any Studio role;
   *submit to the Marketplace* — any Studio role may submit, but see C.
