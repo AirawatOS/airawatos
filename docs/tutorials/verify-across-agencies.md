@@ -190,5 +190,5 @@ For any cross-agency credential check to be sound:
   (X25519 sealing is pending). Fine for a pilot; not for sensitive personal data at scale.
 
 > Related: [Interaction](/developer/deep-dives/interaction/) (how requests + receipts work),
-> [Data Ownership & Consent](/developer/deep-dives/ownership-and-consent/) (who owns a record and how sharing is
+> [Data Ownership & Consent](/developer/deep-dives/ownership-consent/) (who owns a record and how sharing is
 > consented), and [Participants](/developer/deep-dives/participants/) (identity + roles on the network).
