@@ -12,6 +12,11 @@ You'll build three things in your development sandbox (`airawatdeveloper`):
 
 Everything stays in your sandbox. Nothing is filed to the network or the Marketplace.
 
+> **You share the sandbox.** Everyone in `airawatdeveloper` builds in the same organisation, so component names and
+> record ids must be your own. Wherever this tutorial shows **`yash`**, put **your username** instead (it is shown at
+> the top right of the desktop). The record type `demo.person_profile` is shared: if someone already saved it, saving
+> it again with the same definition is fine — and the app will list their profiles too.
+
 ## Before you start
 
 - Sign in to `airawatdeveloper` and open **Studio** from the desktop.
@@ -61,7 +66,7 @@ Your records need a type, named `<domain>.<name>`. Use the `demo` domain for exp
 }
 ```
 
-4. Press **💾 Save locally** (or Ctrl/Cmd-S). The type is saved in your project and, in a development organisation such as `airawatdeveloper`, also made usable in your sandbox: every write of `demo.person_profile` there is checked against this definition, and **Publish** to your sandbox accepts components that use it. Nothing is sent to the network. The message under the toolbar confirms it: *"✓ sandbox-only — installed in your sandbox and approved for your development organisation."*
+4. Press **💾 Save locally** (or Ctrl/Cmd-S). The type is saved in your project and, in a development organisation such as `airawatdeveloper`, also made usable in your sandbox: every write of `demo.person_profile` there is checked against this definition, and **🚀 Run** accepts components that use it in your sandbox. Nothing is sent to the network. The message under the toolbar confirms it: *"✓ sandbox-only — installed in your sandbox and approved for your development organisation."*
 
 What the definition says:
 - every profile has a `name`;
@@ -78,12 +83,13 @@ What the definition says:
 ### 3.1 Create and configure the driver
 
 1. Press **＋ Add → 🔌 New Driver**.
-2. Under **New — id**, enter `ds:airawatdeveloper:driver/profile-generator`; under **Type it writes**, enter `demo.person_profile`. Press **Add + scaffold**.
+2. Under **New — id**, enter `ds:airawatdeveloper:driver/profile-generator-yash` (with your username); under **Type it writes**, enter `demo.person_profile`. Press **Add + scaffold**.
 3. Open **meta.yaml** to see what was generated: `writes` and `scopes` already name `demo.person_profile`, and `egress: []` because this driver calls no outside site. Nothing to change.
 
 ### 3.2 Implement the driver
 
-Open **run.py**. The scaffold already has the right shape — it writes three sample records. Replace everything with the following, which writes 10 profiles with a name and age, and press **Save**:
+Open **run.py**. The scaffold already has the right shape — it writes three sample records. Replace everything with the following, which writes 10 profiles with a name and age, and press **Save**. Change
+`OWNER` to your username — it keeps your record ids (`yash-1` … `yash-10`) apart from other developers':
 
 ```python
 from aos import driver, ctx
@@ -91,9 +97,10 @@ import random
 
 @driver.main
 def run():
+    OWNER = "yash"   # your username
     names = ["Asha", "Ravi", "Meena", "Arjun", "Priya", "Kiran", "Divya", "Suresh"]
     rows = [{"schema": "demo.person_profile",
-             "id": f"ds:{ctx.tenant}:demo.person_profile/p{i}",
+             "id": f"ds:{ctx.tenant}:demo.person_profile/{OWNER}-{i}",
              "name": random.choice(names), "age": str(random.randint(18, 80))}
             for i in range(1, 11)]
     print(f"{ctx.write_many(rows)} profiles written to {ctx.tenant}")
@@ -104,22 +111,23 @@ if __name__ == "__main__":
 
 > **Important:** don't leave out the last two lines. `@driver.main` only *registers* the function, and `driver.run()` starts it. Without them the run does nothing, and Studio warns: *"This run printed nothing after the launcher line…"*
 
-### 3.3 Test the driver and see the data
+### 3.3 Debug the driver and see the data
 
-1. Press **Test**. The **Output** panel shows:
+1. Press **▶ Debug**. The **Output** panel shows:
 
 ```
 ✓ ran OK
-[launcher] dev run of ds:airawatdeveloper:driver/profile-generator in airawatdeveloper …
+[launcher] dev run of ds:airawatdeveloper:driver/profile-generator-yash in airawatdeveloper …
 10 profiles written to airawatdeveloper
 ```
 
-2. Under the output, press **🔎 View demo.person_profile in Data**. The Data app opens in a new tab on your 10 profiles. Click any row to see the full record and who wrote it.
+2. Under the output, press **🔎 View demo.person_profile in Data**. The Data app opens in a new tab on `demo.person_profile`: your 10 profiles (ids `yash-1` … `yash-10`) and any that
+other developers wrote. Click any row to see the full record and who wrote it.
 
 Things to know:
-- Test is a real run, so the 10 profiles are now in your sandbox's registry.
+- Debug is a real run, so the 10 profiles are now in your sandbox's registry.
 - Each record id starts with `ds:airawatdeveloper:`, because a run can only write into its own organisation.
-- Running Test again rewrites the same 10 records (same ids), so they never duplicate.
+- Running Debug again rewrites the same 10 records (same ids), so they never duplicate — and never touches another developer's.
 - The **View … in Data** button appears for every type listed under `writes` in the driver's `meta.yaml`.
 
 ---
@@ -129,7 +137,7 @@ Things to know:
 ### 4.1 Create and configure the app
 
 1. Press **＋ Add → 📱 New App**.
-2. Under **New — id**, enter `ds:airawatdeveloper:app/profile-viewer`; under **Type it reads**, enter `demo.person_profile`. Press **Add + scaffold**.
+2. Under **New — id**, enter `ds:airawatdeveloper:app/profile-viewer-yash` (with your username); under **Type it reads**, enter `demo.person_profile`. Press **Add + scaffold**.
 3. Open **meta.yaml**. `required_schemas` already names the type; set the display name and the type the app may save:
 
 ```yaml
@@ -148,80 +156,61 @@ Open **dist/index.html**, replace everything with the following, and press **Sav
 <!doctype html>
 <meta charset="utf-8">
 <title>Profile Viewer</title>
-<style>
-  body { font-family: -apple-system, system-ui, sans-serif; margin: 24px; background: #0d1117; color: #e6edf3; }
-  table { border-collapse: collapse; width: 100%; max-width: 520px; }
-  th, td { border-bottom: 1px solid #21262d; padding: 8px; text-align: left; font-size: 14px; }
-  th { color: #8b949e; font-weight: 600; }
-  td.n { text-align: right; }
-  form { display: flex; gap: 8px; margin: 16px 0; max-width: 520px; }
-  input { flex: 1; padding: 8px; background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; }
-  button { padding: 8px 14px; border: 0; border-radius: 6px; background: #2f81f7; color: #fff; font-weight: 600; cursor: pointer; }
-  #msg { color: #f85149; font-size: 13px; }
-</style>
-<h2>Profile Viewer</h2>
-<form id="f">
-  <input id="name" placeholder="Name" required>
-  <input id="age" placeholder="Age" type="number" min="0" max="130" required style="flex:0 0 90px">
-  <button>Add</button>
-</form>
-<div id="msg"></div>
+<link rel="stylesheet" href="/shared/aos.css">
+<script src="/shared/i18n.js"></script>
+<script src="/shared/aos.js"></script>
 <div id="app">loading…</div>
 <script>
-  const APP = 'profile-viewer', SCHEMA = 'demo.person_profile';
-  const post = (p, b) => fetch(p, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(b)
-  }).then(r => r.json());
-  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let tenant = '';
+  const TYPE = 'demo.person_profile';
 
-  async function load() {
-    const d = await post('/bridge/query', { app_id: APP, schema: SCHEMA });
-    if (d.error) { document.getElementById('app').textContent = 'Error: ' + d.error; return; }
-    const rows = (d.results || []).sort((a, b) => String(a.name).localeCompare(String(b.name)));
-    document.getElementById('app').innerHTML = rows.length
-      ? '<table><tr><th>Name</th><th style="text-align:right">Age</th></tr>' +
-        rows.map(r => `<tr><td>${esc(r.name)}</td><td class="n">${esc(r.age)}</td></tr>`).join('') +
-        `</table><p style="color:#8b949e;font-size:13px">${rows.length} people</p>`
-      : '<p>No profiles yet.</p>';
+  async function show() {
+    const people = (await AOS.query(TYPE)).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    AOS.page('app', { title: 'Profile Viewer', sub: people.length + ' people',
+                      actions: [{ label: 'Add', primary: true, onClick: add }] },
+      AOS.table(people, [{ key: 'name', label: 'Name' }, { key: 'age', label: 'Age', align: 'right' }],
+                { empty: 'No profiles yet.' }));
   }
 
-  document.getElementById('f').onsubmit = async e => {
-    e.preventDefault();
-    const name = document.getElementById('name').value.trim();
-    const age = document.getElementById('age').value.trim();
-    const r = await post('/bridge/save', {
-      app_id: APP,
-      object: { schema: SCHEMA, id: `ds:${tenant}:demo.person_profile/u${Date.now()}`, name, age }
-    });
-    if (r.error || r.detail) { document.getElementById('msg').textContent = r.error || r.detail; return; }
-    document.getElementById('msg').textContent = '';
-    document.getElementById('f').reset();
-    load();
-  };
+  function add() {
+    AOS.form('Add a person', [
+      { id: 'name', label: 'Name', required: true },
+      { id: 'age', label: 'Age', type: 'number', required: true }
+    ], { onSave: async v => {
+      const r = await AOS.save({ schema: TYPE, name: v.name, age: v.age });
+      if (!r.error) show();
+      return r;                     // a refusal is shown in the form, with its reason
+    } });
+  }
 
-  fetch('config.json').then(r => r.json()).then(c => { tenant = c.tenant; load(); });
+  AOS.boot(show);
 </script>
 ```
 
 ### 4.3 How the page talks to the platform
 
-- **`/bridge/query`** reads records of a type. The app may read only the types in its `required_schemas`.
-- **`/bridge/save`** writes a record. It's saved as you, through this app. Every record needs a `schema` and an `id` starting with `ds:<your organisation>:`.
-- **`config.json`** is provided by the platform and tells the page which organisation it's running in.
-- `APP` must be the last part of the app's id (`profile-viewer`).
+The page uses the platform's app library, **`/shared/aos.js`**, and its stylesheet, **`/shared/aos.css`**:
+
+- **`AOS.boot(show)`** finds out which app this is and which organisation it runs in, then calls `show`.
+- **`AOS.query(type)`** reads records of a type. The app may read only the types in its `required_schemas`.
+- **`AOS.save(record)`** writes a record. It's saved as you, through this app. The library gives a new record its
+  `id` (`ds:<your organisation>:demo.person_profile/…`); if the platform refuses it, `r.error` says why.
+- **`AOS.page`**, **`AOS.table`** and **`AOS.form`** draw the heading, the table and the "Add a person" form in the
+  platform's look, which follows each person's theme (dark, light or high contrast) and language.
+
+The library also has `AOS.toast`, `AOS.modal`, number and date formatting, and more; the comment at the top of
+`/shared/aos.js` lists everything.
 
 ---
 
 ## Step 5: Try it
 
-1. With the app selected, press **Preview**. A new tab opens with the 10 profiles in a Name / Age table and "10 people" underneath.
-   > Preview reads data only in a **development** organisation, such as `airawatdeveloper`. In staging or production the app has to be published first.
-2. Add a person, for example name `Manish`, age `45`, and press **Add**. They appear in the table straight away, and the count becomes "11 people".
-3. Run the driver's **Test** again, then **refresh the preview tab**: the people you added from the app are still there. The driver only rewrites `p1`…`p10`; app-added records have their own ids (`u…`).
-4. Press **🔎 View demo.person_profile in Data** again. The Data app now shows all 11 records. Open the one you added to see that it was written by you through the Profile Viewer app.
+1. With the app selected, press **▶ Debug**. A window opens on your desktop with a Name / Age table of every `demo.person_profile` in
+   the sandbox — your 10, plus any other developers wrote — and the total ("N people") under the heading.
+   > Debug reads data only in a **development** organisation, such as `airawatdeveloper`. Elsewhere the app has to be certified and published first.
+2. Press **Add**, enter a person (for example your own name and age) and press **Save**. They appear in the table
+   straight away, and the count goes up by one.
+3. Press **▶ Debug** on the driver again, then press **▶ Debug** on the app again: the people you added from the app are still there. The driver only rewrites `yash-1` … `yash-10`; records added from the app get their own ids from the library.
+4. Press **🔎 View demo.person_profile in Data** again. The Data app shows the person you added too. Open their record to see that it was written by you through the Profile Viewer app.
 
 ---
 
@@ -232,10 +221,10 @@ Open **dist/index.html**, replace everything with the following, and press **Sav
 | **New Project** or **New record type** says a role is needed | You don't have the role, or Studio hasn't picked it up | Ask an administrator for the role, then sign out and back in |
 | ⚠ "… is already a type on the network" under the type's toolbar | Someone already uses that id, with its own shape | Choose another name, e.g. under `demo.` |
 | ⚠ "This run printed nothing after the launcher line" | The driver never started | Add `if __name__ == "__main__":` with `driver.run()` at the end of `run.py` |
-| No **View … in Data** button after Test | The driver's `meta.yaml` doesn't list the type under `writes` | Put `demo.person_profile` in `writes` and `scopes` (Studio fills them in when you give **Type it writes** while adding the driver) |
-| "Error: unknown app" in Preview | The page wasn't opened through Studio's Preview, or `APP` doesn't match the app's id | Open it with **Preview**; set `APP` to the last part of the id |
-| "Error: schema '…' not in app allow-list" | The type isn't in `required_schemas` | Make `required_schemas` and `SCHEMA` match exactly (lower case) |
-| "No profiles yet", although Test wrote them | The page reads a different type | Check that `SCHEMA`, `required_schemas` and the driver's type are the same |
+| No **View … in Data** button after Debug | The driver's `meta.yaml` doesn't list the type under `writes` | Put `demo.person_profile` in `writes` and `scopes` (Studio fills them in when you give **Type it writes** while adding the driver) |
+| "unknown app", or the table stays on "loading…" | The page wasn't opened through Studio | Open it with **▶ Debug** on the app |
+| "Error: schema '…' not in app allow-list" | The type isn't in `required_schemas` | Make `required_schemas` and `TYPE` match exactly (lower case) |
+| "No profiles yet", although Debug wrote them | The page reads a different type | Check that `TYPE`, `required_schemas` and the driver's type are the same |
 | A save error under the form | The record was refused | Check the id starts with `ds:<your organisation>:`, the type name is right, and the age is 1–3 digits |
 
 ---
@@ -243,10 +232,10 @@ Open **dist/index.html**, replace everything with the following, and press **Sav
 ## Next steps (optional)
 
 **Put the app on the desktop**
-Press **Publish** on the app. Because you used **Save locally** on the type, Publish to your sandbox accepts it: in a development organisation it installs only in your sandbox, and a **Profile Viewer** tile appears on your desktop.
+Press **🚀 Run** on the app. Because you used **Save locally** on the type, Run accepts it: it installs only in your sandbox, and a **Profile Viewer** tile appears on your desktop. When you want others to use it, press **✔ Certify**, then **⬆ Publish** to submit it to the Marketplace.
 
 **Run the driver on a schedule**
-**Publish** the driver (it needs a green Test first), then add it under **Settings → Schedule**, for example daily.
+**🚀 Run** the driver, then add it under **Settings → Schedule**, for example daily.
 
 **Share the type with every organisation**
 Open the `demo.person_profile` tab and press **⬆ Publish**. Studio asks *"Publish demo.person_profile to the network?"*; confirm, and it goes to the owner of the `demo` domain (the **airawatstandards** administrator, under **Networks → Airawat Commons → Vocabulary → Change requests**). Track it under **Contracts ▾ → 📥 My requests**. Your sandbox copy keeps working meanwhile.
