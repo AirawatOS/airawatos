@@ -1,6 +1,6 @@
 # ADR-0173 — Notifications: one record, raised through the platform, delivered the way each person chooses
 
-**Status:** Proposed (2026-12-11). Owner decision already taken: **items that ask someone to act are created only by
+**Status:** Accepted (owner, 2026-12-11) — open questions decided the same day (below); build N1 started. Owner decision: **items that ask someone to act are created only by
 workflows** (service workflow → case → Task Inbox); apps may only inform.
 **Date:** 2026-12-11
 **Related:** ADR-0171 (mobile clients — `notify.device`, push through the broker, My account → *Notifications*, its
@@ -150,7 +150,13 @@ Task Inbox + desktop.
 - Push and SMS payloads carry no personal data; email carries the body only where the organisation allows it.
 - Every delivery has a `notify.delivery` record; a failed channel is retried and then marked failed, never silently lost.
 
-## Open questions for the owner
+## Owner decisions (2026-12-11)
+
+All three accepted as proposed: email by default for tasks (title + link only; no email by default for information
+items); limits of 30 an hour per app per person and 2 000 a day per app per organisation; information items expire
+after 30 days, tasks never.
+
+## Questions as asked
 
 1. **Email by default for tasks?** Proposed: yes (title + link only). Information items: no email by default.
 2. **Limits:** 30 an hour per app per person and 2 000 a day per app per organisation — acceptable starting values?
