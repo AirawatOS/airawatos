@@ -42,7 +42,7 @@ and delivered by one service. Version **0.3.0** adds (all optional, backwards co
 | `dedupe_key` | a repeat with the same key updates the existing item instead of adding one |
 | `expires_at` | information items disappear after it (default 30 days); tasks never expire |
 
-Delivery is recorded separately in **`notify.delivery`** `{item, recipient, channel, status, at, error}` — so the item
+Delivery is recorded separately in **`platform.notification_delivery`** `{item, recipient, channel, status, at, error}` — so the item
 itself is not rewritten for every channel, and "was this person told, and how?" can be answered.
 
 ### 2. Two kinds of item, two ways in
@@ -81,7 +81,7 @@ rules. Rules create information items only (§2).
 ### 5. One delivery service
 
 The existing **`airawat-notify`** becomes the dispatcher. For each new item: resolve recipients → read each person's
-preferences (§7) → send on each chosen channel → record `notify.delivery`.
+preferences (§7) → send on each chosen channel → record `platform.notification_delivery`.
 
 | Channel | Reaches the person when… | Stage |
 |---|---|---|
@@ -119,7 +119,7 @@ Task Inbox + desktop.
 - Push and SMS carry no personal data (ADR-0171): "You have a new task", "You have 2 new notifications".
 - Email by default carries the title and a link, not the body; an organisation may allow the body.
 - Pop-ups show title and body only on the person's own signed-in desktop.
-- Every delivery is recorded (`notify.delivery`); items are visible only to their recipients (role items to the
+- Every delivery is recorded (`platform.notification_delivery`); items are visible only to their recipients (role items to the
   role's holders), the same rule the Task Inbox applies today.
 
 ## What does not change
@@ -132,7 +132,7 @@ Task Inbox + desktop.
 
 | Stage | What | Where | Days |
 |---|---|---|---|
-| N1 | `platform.inbox_item` 0.3.0 + `notify.delivery`; `notify.send` verb (`/bridge/notify`, `ctx.notify`, `notifies:` in meta, limits); `/bridge/attention`; desktop bell, pop-ups, tile counts; Chat raises grouped items, PQ-340 polling retired | staging | 4–5 |
+| N1 | `platform.inbox_item` 0.3.0 + `platform.notification_delivery`; `notify.send` verb (`/bridge/notify`, `ctx.notify`, `notifies:` in meta, limits); `/bridge/attention`; desktop bell, pop-ups, tile counts; Chat raises grouped items, PQ-340 polling retired | staging | 4–5 |
 | N2 | Preferences (My account → *Notifications*, organisation defaults); email at once + daily summary through `/bridge/email` | staging | 3 |
 | N3 | Push — **ADR-0171 M5** (Web Push first) | university-dev → staging | (M5) |
 | N4 | `notify.rule` as automation subscriptions; Org Setup → *Notifications* | staging | 3 |
@@ -148,7 +148,7 @@ Task Inbox + desktop.
 - Opening an item anywhere marks it read everywhere; a grouped chat item counts once.
 - Quiet hours hold for normal items; a person who muted an app gets nothing from it except in the Task Inbox.
 - Push and SMS payloads carry no personal data; email carries the body only where the organisation allows it.
-- Every delivery has a `notify.delivery` record; a failed channel is retried and then marked failed, never silently lost.
+- Every delivery has a `platform.notification_delivery` record; a failed channel is retried and then marked failed, never silently lost.
 
 ## Owner decisions (2026-12-11)
 
