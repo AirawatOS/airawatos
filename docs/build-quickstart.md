@@ -29,7 +29,8 @@ aos new driver ds:airawatdeveloper:driver/hello-weather --into hello-weather
 ```
 
 You get `run.py` (the SDK model) and a minimal `meta.yaml` carrying only identity — you never hand-write
-what the component reads, writes, or calls; `aos check` derives that from the code.
+what the component reads, writes, or calls: `aos test` records what the code actually does, and
+`aos meta --write` declares it in `meta.yaml`.
 
 ## 3 · Write the logic — against `ctx`
 
@@ -64,14 +65,18 @@ if __name__ == "__main__":
 allowed site (secrets injected server-side), `file` for blobs, `ai` to ask the model. See
 [Working with governed data](/developer/build/governed-data/) and [Anatomy of a component](/developer/build/anatomy/).
 
-## 4 · Check, derive, test — all offline
+## 4 · Test, declare, check — all offline
 
 ```bash
-aos check hello-weather        # derives reads/writes/scopes/egress/secrets into meta + validates
-aos meta  hello-weather --write
-aos test  hello-weather        # runs it against an in-memory registry — no services
+aos test  hello-weather        # runs it against an in-memory registry — no services — and records what it read/wrote
 #   → 1 fact(s) written …  writes=['demo.greeting']
+aos meta  hello-weather --write   # declares those reads/writes (+ scopes, egress, secrets) in meta.yaml
+aos check hello-weather        # validates meta.yaml; warns if the code touches a type meta.yaml doesn't declare
 ```
+
+Run them in that order: `aos check` and `aos meta` only *load* your code, while reads and writes are
+observed when it *runs* — so `aos test` comes first (it saves what it saw in `.aos-observed.json` next to
+`run.py`). A published component may only touch what its `meta.yaml` declares.
 
 ## 5 · Add an app (a clickable tile)
 
