@@ -150,3 +150,70 @@ one's own.
 - **Put roles in the person's sign-in token only.** Kept for use inside the organisation, but not enough for the network:
   it proves what the identity provider says, not what the organisation's administrator granted, and cannot be scoped or
   revoked independently.
+
+## Amendment 1 — three ways to release a component (Proposed, 2026-12-11)
+
+**Owner direction (2026-12-11):** *1. A developer should be able to build and deploy locally without any restrictions.
+2. A developer can certify the app and share it with others without publishing to the Marketplace. 3. A developer can
+choose to publish to the Marketplace, which mandates certification.*
+
+Today every Studio "Publish" goes to the network to be **certified** (checked and signed by the network) even when
+the component is only installed in the developer's own development sandbox (verified 2026-12-11: yash's sandbox publish
+ran two network publisher checks). That makes the network a gate on private work it has no stake in. The amendment
+separates three steps, each with exactly the trust it needs:
+
+| Step | What happens | Who signs | Who may | Who decides | Network involved |
+|---|---|---|---|---|---|
+| **1. Build and run locally** | Install the build in the developer's **own development organisation** and run it | the **organisation's own key** (an install record: which bundle, by whom) — no certification | anyone with a Studio role in that organisation (checked by the app-host, as today) | nobody — no approval | **no** |
+| **2. Certify and share** | The network runs the certification checks and signs a certificate; the developer then **shares** the certified version directly with named organisations (no Marketplace listing) | the **network** (certificate) | a Studio role, presenting their grant (§2) | each **receiving organisation's administrator** decides to install it (install-as-grant: they see what it reads and writes) | yes |
+| **3. Publish to the Marketplace** | Submit a **certified** version for a Marketplace listing | the network (certificate) and, once approved, the **organisation's key** (the listing) | see open question A | see open question C | yes |
+
+### Step 1 — local, without gates
+
+- **No certification, no approvals, no network.** The platform still runs the certification checks and shows the
+  results as **advice** (so step 2 holds no surprises), but nothing is refused because of them.
+- **The sandbox boundary stays.** A local install runs only inside its own development organisation, with the reach the
+  kernel already confines development runs to (no other organisation's data, no Marketplace, no sharing). This
+  boundary is what makes dropping the gates safe; "without restrictions" means *no gates*, not *no boundary*.
+- The kernel accepts a local install **only** when the install record is signed by the organisation's own key (D1) and
+  the target is that same organisation's development tenant. Any other target needs a network certificate.
+- Record types and roles the developer drafts stay development drafts (ADR-0106, N27) — usable locally, never shared.
+
+### Step 2 — certify and share
+
+- **Certification is the network's** (one set of checks, one signature, one meaning: *these declarations were checked
+  and this exact bundle is bound to them*). The checks are the same code in steps 1 and 2.
+- **Sharing is a direct offer** to named organisations — no listing, no public catalogue. The receiving organisation's
+  administrator sees the declared reads, writes, outbound hosts and secrets, and installs (or ignores) it. The share,
+  the install and any withdrawal are recorded with the person and the grant (§4).
+- A shared component can use only **governed** record types and roles (development drafts must first be proposed to
+  their domain owner and approved).
+
+### Step 3 — publish to the Marketplace
+
+- A Marketplace listing **requires a valid network certificate** for that exact version; an uncertified version cannot
+  be submitted.
+- Submitting is a request (§3 rules table); the listing, once approved, is signed by the organisation (§3) and recorded (§4).
+
+### Open questions for the owner
+
+- **A. Who may share and who may submit to the Marketplace?** Proposed: *certify and share* — any Studio role;
+  *submit to the Marketplace* — any Studio role may submit, but see C.
+- **B. Development organisations and the Marketplace.** The accepted §3 table and acceptance test (from ADR-0163) say a
+  development organisation can never obtain a listing. Direction 3 says a developer can choose to publish.
+  Proposed: a developer in a development organisation **may submit**; on approval the listing names the **publishing
+  organisation** that owns it, and installing organisations get their own copies (ADR-0163 per-organisation copies) —
+  i.e. ADR-0163's rule becomes "development *builds* never run outside the sandbox", not "development organisations never
+  publish". Alternative: keep ADR-0163 as is — the developer submits, and the listing moves to a publisher organisation
+  their organisation belongs to.
+- **C. Who approves a Marketplace listing?** Proposed: first the **developer's own organisation's administrator**
+  (consent to publish in its name), then the **network's reviewer** (standards body) for the listing.
+
+### Build (replaces the D3 row's Marketplace part)
+
+| Stage | What |
+|---|---|
+| D3a | Network: rules as data; verify the chain on requests (record type, interface, role, domain) and on certification; refusals with reasons |
+| D3b | Step 1: organisation-signed local installs (kernel accepts them for the same development organisation only); Studio "Publish" becomes "Run in my sandbox" (no network) |
+| D3c | Step 2: "Certify" and "Share with…" (direct offers; the receiving administrator installs) |
+| D3d | Step 3: Marketplace submission requires a certificate; approvals per C |
