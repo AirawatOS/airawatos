@@ -10,13 +10,16 @@ You'll build three things in your development sandbox (`airawatdeveloper`):
 2. A **driver**, which writes 10 random profiles into the registry.
 3. An **app**, which lists the profiles and lets you add one.
 
-Everything stays in your sandbox. Nothing is filed to the network or the Marketplace.
+Then you bundle them into a **solution**, publish it to the Marketplace, and install it from there.
+
+Steps 1–5 stay in your sandbox. In Step 6 you publish the result to the Marketplace and install it from there.
 
 > **You share the sandbox.** Everyone in `airawatdeveloper` builds in the same organisation, so everything you name
 > must be your own. Wherever this tutorial shows **`yash`**, put **your username** instead (it is shown at the top
 > right of the desktop).
 
 - **Components** (apps, drivers, engines): end the id with `-<your username>`, for example `ds:airawatdeveloper:app/profile-viewer-yash`.
+- **Projects:** include your username in the name, for example `Profiles Tutorial yash`. The name becomes the id of the project's solution.
 - **Record types you create:** end the name with `_<your username>`, for example `demo.person_profile_yash`. Record-type names allow only lower-case letters, digits and underscores, so it is `_`, not `-`.
 - **Record ids your code writes:** include your username, for example `yash-1`, `yash-2`. Otherwise you will overwrite someone else's data.
 - **The one exception** is this tutorial's record type, `demo.person_profile`, which everyone shares on purpose. If someone already saved it, saving it again with the same definition is fine, and the app will list their profiles too.
@@ -56,7 +59,7 @@ organisation may use it. Until then, **💾 Save locally** makes it usable in yo
 ## Step 1: Create a project
 
 1. Choose **Project ▾ → ＋ New Project…**
-2. **Name:** `Profiles Tutorial`.
+2. **Name:** `Profiles Tutorial yash` (with your username). The project's name becomes its solution's id in Step 6 (`solution/profiles-tutorial-yash`), so it must be your own too.
 3. Untick **"Ask the Solution Expert to propose the component graph now"**.
 4. Press **Create**.
 
@@ -238,6 +241,28 @@ The library also has `AOS.toast`, `AOS.modal`, number and date formatting, and m
    straight away, and the count goes up by one.
 3. Press **▶ Debug** on the driver again, then press **▶ Debug** on the app again: the people you added from the app are still there. The driver only rewrites `yash-1` … `yash-10`; records added from the app get their own ids from the library.
 4. Press **🔎 View demo.person_profile in Data** again. The Data app shows the person you added too. Open their record to see that it was written by you through the Profile Viewer app.
+
+---
+
+## Step 6: Publish it to the Marketplace and install it from there
+
+So far everything lives in your sandbox. Now share it the way a real solution is shared: bundle the driver and the
+app into one **solution**, publish it to the Marketplace, and install it back from there.
+
+1. **Bundle it and install it locally.** Choose **Project ▾ → 🚀 Install locally (as a solution)**. Studio builds one
+   solution from your project's components, certifies it and installs it in your sandbox:
+   *"✓ composed ds:airawatdeveloper:solution/profiles-tutorial-yash (2 members, verified=true) and INSTALLED in your
+   sandbox — open your app from the Desktop."*
+   > If Studio warns that a record type is "not governed yet", that type has to be proposed and approved first (see
+   > *Share the type with every organisation* below) — the Marketplace only carries governed types.
+   > `demo.person_profile` is already governed.
+2. **Publish it.** Choose **Project ▾ → ⬆ Publish solution to the Marketplace**. Studio confirms:
+   *"✓ profiles-tutorial-yash submitted to the Marketplace — certified. It is listed once it is approved."*
+3. **Wait for approval.** A reviewer approves each submission before it is listed.
+4. **Install it from the Marketplace.** Open **Marketplace** on the desktop, find **Profiles Tutorial yash**, and press
+   **Install**. The Profile Viewer now comes from the Marketplace — check that it works as it did in your sandbox.
+5. **Publish a change.** Each version is listed only once. After a change, choose **🚀 Install locally** again — it
+   makes the next version — and then **⬆ Publish solution to the Marketplace**.
 
 ---
 
