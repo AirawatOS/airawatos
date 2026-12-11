@@ -12,6 +12,11 @@ You'll build three things in your development sandbox (`airawatdeveloper`):
 
 Everything stays in your sandbox. Nothing is filed to the network or the Marketplace.
 
+> **You share the sandbox.** Everyone in `airawatdeveloper` builds in the same organisation, so component names and
+> record ids must be your own. Wherever this tutorial shows **`yash`**, put **your username** instead (it is shown at
+> the top right of the desktop). The record type `demo.person_profile` is shared: if someone already saved it, saving
+> it again with the same definition is fine — and the app will list their profiles too.
+
 ## Before you start
 
 - Sign in to `airawatdeveloper` and open **Studio** from the desktop.
@@ -78,12 +83,13 @@ What the definition says:
 ### 3.1 Create and configure the driver
 
 1. Press **＋ Add → 🔌 New Driver**.
-2. Under **New — id**, enter `ds:airawatdeveloper:driver/profile-generator`; under **Type it writes**, enter `demo.person_profile`. Press **Add + scaffold**.
+2. Under **New — id**, enter `ds:airawatdeveloper:driver/profile-generator-yash` (with your username); under **Type it writes**, enter `demo.person_profile`. Press **Add + scaffold**.
 3. Open **meta.yaml** to see what was generated: `writes` and `scopes` already name `demo.person_profile`, and `egress: []` because this driver calls no outside site. Nothing to change.
 
 ### 3.2 Implement the driver
 
-Open **run.py**. The scaffold already has the right shape — it writes three sample records. Replace everything with the following, which writes 10 profiles with a name and age, and press **Save**:
+Open **run.py**. The scaffold already has the right shape — it writes three sample records. Replace everything with the following, which writes 10 profiles with a name and age, and press **Save**. Change
+`OWNER` to your username — it keeps your record ids (`yash-1` … `yash-10`) apart from other developers':
 
 ```python
 from aos import driver, ctx
@@ -91,9 +97,10 @@ import random
 
 @driver.main
 def run():
+    OWNER = "yash"   # your username
     names = ["Asha", "Ravi", "Meena", "Arjun", "Priya", "Kiran", "Divya", "Suresh"]
     rows = [{"schema": "demo.person_profile",
-             "id": f"ds:{ctx.tenant}:demo.person_profile/p{i}",
+             "id": f"ds:{ctx.tenant}:demo.person_profile/{OWNER}-{i}",
              "name": random.choice(names), "age": str(random.randint(18, 80))}
             for i in range(1, 11)]
     print(f"{ctx.write_many(rows)} profiles written to {ctx.tenant}")
@@ -110,16 +117,17 @@ if __name__ == "__main__":
 
 ```
 ✓ ran OK
-[launcher] dev run of ds:airawatdeveloper:driver/profile-generator in airawatdeveloper …
+[launcher] dev run of ds:airawatdeveloper:driver/profile-generator-yash in airawatdeveloper …
 10 profiles written to airawatdeveloper
 ```
 
-2. Under the output, press **🔎 View demo.person_profile in Data**. The Data app opens in a new tab on your 10 profiles. Click any row to see the full record and who wrote it.
+2. Under the output, press **🔎 View demo.person_profile in Data**. The Data app opens in a new tab on `demo.person_profile`: your 10 profiles (ids `yash-1` … `yash-10`) and any that
+other developers wrote. Click any row to see the full record and who wrote it.
 
 Things to know:
 - Test is a real run, so the 10 profiles are now in your sandbox's registry.
 - Each record id starts with `ds:airawatdeveloper:`, because a run can only write into its own organisation.
-- Running Test again rewrites the same 10 records (same ids), so they never duplicate.
+- Running Test again rewrites the same 10 records (same ids), so they never duplicate — and never touches another developer's.
 - The **View … in Data** button appears for every type listed under `writes` in the driver's `meta.yaml`.
 
 ---
@@ -129,7 +137,7 @@ Things to know:
 ### 4.1 Create and configure the app
 
 1. Press **＋ Add → 📱 New App**.
-2. Under **New — id**, enter `ds:airawatdeveloper:app/profile-viewer`; under **Type it reads**, enter `demo.person_profile`. Press **Add + scaffold**.
+2. Under **New — id**, enter `ds:airawatdeveloper:app/profile-viewer-yash` (with your username); under **Type it reads**, enter `demo.person_profile`. Press **Add + scaffold**.
 3. Open **meta.yaml**. `required_schemas` already names the type; set the display name and the type the app may save:
 
 ```yaml
@@ -168,7 +176,7 @@ Open **dist/index.html**, replace everything with the following, and press **Sav
 <div id="msg"></div>
 <div id="app">loading…</div>
 <script>
-  const APP = 'profile-viewer', SCHEMA = 'demo.person_profile';
+  const APP = 'profile-viewer-yash', SCHEMA = 'demo.person_profile';   // APP = the last part of your app's id
   const post = (p, b) => fetch(p, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -211,17 +219,19 @@ Open **dist/index.html**, replace everything with the following, and press **Sav
 - **`/bridge/query`** reads records of a type. The app may read only the types in its `required_schemas`.
 - **`/bridge/save`** writes a record. It's saved as you, through this app. Every record needs a `schema` and an `id` starting with `ds:<your organisation>:`.
 - **`config.json`** is provided by the platform and tells the page which organisation it's running in.
-- `APP` must be the last part of the app's id (`profile-viewer`).
+- `APP` must be the last part of the app's id (`profile-viewer-yash`, with your username).
 
 ---
 
 ## Step 5: Try it
 
-1. With the app selected, press **Preview**. A new tab opens with the 10 profiles in a Name / Age table and "10 people" underneath.
+1. With the app selected, press **Preview**. A new tab opens with a Name / Age table of every `demo.person_profile` in
+   the sandbox — your 10, plus any other developers wrote — and the total ("N people") underneath.
    > Preview reads data only in a **development** organisation, such as `airawatdeveloper`. In staging or production the app has to be published first.
-2. Add a person, for example name `Manish`, age `45`, and press **Add**. They appear in the table straight away, and the count becomes "11 people".
-3. Run the driver's **Test** again, then **refresh the preview tab**: the people you added from the app are still there. The driver only rewrites `p1`…`p10`; app-added records have their own ids (`u…`).
-4. Press **🔎 View demo.person_profile in Data** again. The Data app now shows all 11 records. Open the one you added to see that it was written by you through the Profile Viewer app.
+2. Add a person, for example your own name and age, and press **Add**. They appear in the table straight away, and the
+   count goes up by one.
+3. Run the driver's **Test** again, then **refresh the preview tab**: the people you added from the app are still there. The driver only rewrites `yash-1` … `yash-10`; app-added records have their own ids (`u…`).
+4. Press **🔎 View demo.person_profile in Data** again. The Data app shows the person you added too. Open their record to see that it was written by you through the Profile Viewer app.
 
 ---
 
