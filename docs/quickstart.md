@@ -15,8 +15,9 @@ Everything stays in your sandbox. Nothing is filed to the network or the Marketp
 ## Before you start
 
 - Sign in to `airawatdeveloper` and open **Studio** from the desktop.
-- Creating a project and a record type needs a project-creating role: administrator, product manager or project manager. A business analyst can create record types but not projects. If you only have the developer role, ask one of them to create the project and add you under **Project ▾ → 👥 Team & roles…**
+- Creating a project and a record type needs a project-creating role: administrator, product manager or project manager. A business analyst can create record types but not projects. If you only have the developer role, ask one of them to create the project and add you under **Project ▾ → 👥 Team & roles…** (Studio tells you which role is missing if you try.)
 - If you were given a role recently, sign out and back in so Studio shows the matching menus.
+- The left side of Studio lists everything in your project. **＋ Add** at the top of that list (or right-clicking empty space in it) creates new things.
 
 ---
 
@@ -33,9 +34,9 @@ Everything stays in your sandbox. Nothing is filed to the network or the Marketp
 
 Your records need a type, named `<domain>.<name>`. Use the `demo` domain for experiments, with a name nobody has used. Some names are already taken on the network with a different shape; `civic.profile`, for example, is the citizen profile.
 
-1. Choose **Contracts ▾ → 📄 New Spec → 🧱 Noun**, or right-click **🔗 Contracts → 📄 New Spec…**
-2. **schema id:** `demo.person_profile`; **version:** `0.1.0`.
-3. Replace the **definition** with:
+1. Press **＋ Add → 🧱 New record type**. The type opens as a tab in the main editor, like code.
+2. In the tab's toolbar, set the **schema id** to `demo.person_profile` and the **version** to `0.1.0`. If the id is already used on the network, Studio warns you under the toolbar — pick another name.
+3. Replace the definition in the editor with:
 
 ```json
 {
@@ -60,7 +61,7 @@ Your records need a type, named `<domain>.<name>`. Use the `demo` domain for exp
 }
 ```
 
-4. Press **💾 Save draft**. The type is saved in your project. That's all this tutorial needs; nothing is sent to the network.
+4. Press **💾 Save locally** (or Ctrl/Cmd-S). The type is saved in your project and, in a development organisation such as `airawatdeveloper`, also made usable in your sandbox: every write of `demo.person_profile` there is checked against this definition, and **Publish** to your sandbox accepts components that use it. Nothing is sent to the network. The message under the toolbar confirms it: *"✓ sandbox-only — installed in your sandbox and approved for your development organisation."*
 
 What the definition says:
 - every profile has a `name`;
@@ -68,7 +69,7 @@ What the definition says:
 - `tenant` and the `created_*` / `updated_*` fields are listed because the platform may add them when saving;
 - `additionalProperties: false` refuses any field not listed here.
 
-> **File to Network** is only needed later, to **Publish** (see *Next steps*).
+> **⬆ Publish** (in the same toolbar) is only for sharing the type with every organisation — see *Next steps*.
 
 ---
 
@@ -76,17 +77,13 @@ What the definition says:
 
 ### 3.1 Create and configure the driver
 
-1. In the left explorer, right-click **🔌 Data In → ＋ New Driver**.
-2. Under **New — id**, enter `ds:airawatdeveloper:driver/profile-generator`, then **Add + scaffold**.
-3. Open **meta.yaml**:
-   - replace `TODO.schema` with `demo.person_profile` everywhere it appears (in `writes` and in `scopes`);
-   - set `egress: []`, since this driver calls no outside site.
-
-   Press **Save**.
+1. Press **＋ Add → 🔌 New Driver**.
+2. Under **New — id**, enter `ds:airawatdeveloper:driver/profile-generator`; under **Type it writes**, enter `demo.person_profile`. Press **Add + scaffold**.
+3. Open **meta.yaml** to see what was generated: `writes` and `scopes` already name `demo.person_profile`, and `egress: []` because this driver calls no outside site. Nothing to change.
 
 ### 3.2 Implement the driver
 
-Open **run.py**, replace everything with the following, and press **Save**:
+Open **run.py**. The scaffold already has the right shape — it writes three sample records. Replace everything with the following, which writes 10 profiles with a name and age, and press **Save**:
 
 ```python
 from aos import driver, ctx
@@ -131,9 +128,9 @@ Things to know:
 
 ### 4.1 Create and configure the app
 
-1. Right-click **📱 Apps & Screens → ＋ New App**.
-2. Under **New — id**, enter `ds:airawatdeveloper:app/profile-viewer`, then **Add + scaffold**.
-3. Open **meta.yaml** and set:
+1. Press **＋ Add → 📱 New App**.
+2. Under **New — id**, enter `ds:airawatdeveloper:app/profile-viewer`; under **Type it reads**, enter `demo.person_profile`. Press **Add + scaffold**.
+3. Open **meta.yaml**. `required_schemas` already names the type; set the display name and the type the app may save:
 
 ```yaml
 display_name: Profile Viewer
@@ -232,9 +229,10 @@ Open **dist/index.html**, replace everything with the following, and press **Sav
 
 | What you see | Meaning | Fix |
 |---|---|---|
-| **New Project** or **New Spec** is greyed out | You don't have the role, or Studio hasn't picked it up | Ask an administrator for the role, then sign out and back in |
+| **New Project** or **New record type** says a role is needed | You don't have the role, or Studio hasn't picked it up | Ask an administrator for the role, then sign out and back in |
+| ⚠ "… is already a type on the network" under the type's toolbar | Someone already uses that id, with its own shape | Choose another name, e.g. under `demo.` |
 | ⚠ "This run printed nothing after the launcher line" | The driver never started | Add `if __name__ == "__main__":` with `driver.run()` at the end of `run.py` |
-| No **View … in Data** button after Test | The driver's `meta.yaml` doesn't list the type under `writes` | Replace `TODO.schema` with `demo.person_profile` in `writes` and `scopes` |
+| No **View … in Data** button after Test | The driver's `meta.yaml` doesn't list the type under `writes` | Put `demo.person_profile` in `writes` and `scopes` (Studio fills them in when you give **Type it writes** while adding the driver) |
 | "Error: unknown app" in Preview | The page wasn't opened through Studio's Preview, or `APP` doesn't match the app's id | Open it with **Preview**; set `APP` to the last part of the id |
 | "Error: schema '…' not in app allow-list" | The type isn't in `required_schemas` | Make `required_schemas` and `SCHEMA` match exactly (lower case) |
 | "No profiles yet", although Test wrote them | The page reads a different type | Check that `SCHEMA`, `required_schemas` and the driver's type are the same |
@@ -245,12 +243,13 @@ Open **dist/index.html**, replace everything with the following, and press **Sav
 ## Next steps (optional)
 
 **Put the app on the desktop**
-1. Open your `demo.person_profile` draft (under **🔗 Contracts**) and press **File to Network**.
-2. The owner of the `demo` domain approves it. That's the **airawatstandards** administrator, under **Networks → Airawat Commons → Vocabulary → Change requests**. Track it under **Contracts ▾ → 📥 My requests**.
-3. Once it's approved, press **Publish** on the app. In a development organisation, Publish installs it in your sandbox only, and a **Profile Viewer** tile appears on your desktop.
+Press **Publish** on the app. Because you used **Save locally** on the type, Publish to your sandbox accepts it: in a development organisation it installs only in your sandbox, and a **Profile Viewer** tile appears on your desktop.
 
 **Run the driver on a schedule**
-After the type is approved, **Publish** the driver; it needs a green Test first. Then add it under **Settings → Schedule**, for example daily.
+**Publish** the driver (it needs a green Test first), then add it under **Settings → Schedule**, for example daily.
+
+**Share the type with every organisation**
+Open the `demo.person_profile` tab and press **⬆ Publish**. Studio asks *"Publish demo.person_profile to the network?"*; confirm, and it goes to the owner of the `demo` domain (the **airawatstandards** administrator, under **Networks → Airawat Commons → Vocabulary → Change requests**). Track it under **Contracts ▾ → 📥 My requests**. Your sandbox copy keeps working meanwhile.
 
 **Open the Data app directly on a type**
 Any link of the form `/apps/data/#schema=<type>` opens the Data app on that type, for example `/apps/data/#schema=demo.person_profile`. You can bookmark it or share it with your team.
