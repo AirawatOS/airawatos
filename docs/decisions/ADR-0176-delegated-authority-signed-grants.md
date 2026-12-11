@@ -1,6 +1,6 @@
 # ADR-0176 — Delegated authority: role grants as signed credentials the network can verify
 
-**Status:** Proposed (2026-12-11).
+**Status:** Accepted (owner, 2026-12-11) — open questions decided the same day (below); build D1 started.
 **Date:** 2026-12-11
 **Related:** ADR-0144 (participation credentials, organisation keys in the directory, status lists, local
 verification), ADR-0147 (mandates and intake grants), ADR-0150 (publishers, certifiers, listings), ADR-0151
@@ -127,7 +127,13 @@ All 17 paths that sign in as the steward or as `devrick` change:
 - No code path signs in as the steward or as any person other than the one acting; `devrick` can be removed without
   breaking anyone else's publishing.
 
-## Open questions for the owner
+## Owner decisions (2026-12-11)
+
+All three as proposed: grants live 30 days and renew automatically; roles held only in the identity provider get
+grant credentials in the D1 sweep; the platform holds hosted organisations' keys for now, with the option to bring
+one's own.
+
+## Questions as asked
 
 1. **Grant lifetime:** 30 days with automatic renewal (proposed)?
 2. **Roles held only in the identity provider** (set up before Org Setup existed): issue grant credentials for them in
