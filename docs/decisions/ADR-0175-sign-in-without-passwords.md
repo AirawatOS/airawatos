@@ -64,12 +64,11 @@ than 15 minutes. Recorded with the action.
 - On approval the account is switched on and the administrator signs in with a code to that email, then registers a
   passkey. On rejection the account is removed.
 
-### 6. Switching over, organisation by organisation
+### 6. Switching over (owner 2026-12-11: one date for everyone)
 
-- Each organisation has a sign-in setting: **passwords** (today) → **codes and passkeys** (passwords become
-  break-glass only). New organisations start on codes and passkeys.
-- The switch is the organisation administrator's decision (a sensitive action, §4); the platform's own organisations
-  switch first.
+- One platform-wide switch date, announced in advance: from then on everyone signs in with codes and passkeys;
+  passwords become the operator's break-glass only. New organisations start on codes and passkeys at once.
+- Before the date, each administrator sees who in their organisation has no verified email or mobile.
 - A person with no verified email (or mobile) cannot be switched; the administrator sees who and adds one.
 
 ### 7. Recovery
@@ -105,7 +104,19 @@ organisation over, PQ-171 + I5 stand for it.
 - A registration's administrator cannot sign in before approval; a rejected registration leaves no account.
 - No password, code or passkey secret appears in any log or record; every sign-in, recovery and switch is recorded.
 
-## Open questions for the owner
+## Owner decisions (2026-12-11)
+
+1. **Codes by email and mobile** — both from the start (mobile where a number is verified).
+2. **Passkeys required for administrators** within 14 days of their first sign-in under this ADR (as proposed).
+3. **Switch-over on one date for everyone** (not organisation by organisation) — §6 changes accordingly: a platform-wide
+   date announced in advance; people without a verified email or mobile are listed to their administrators before it.
+4. **Staging delivery:** open — the owner asked whether staging could show the code on screen; not adopted as asked
+   (anyone who knows a username could then sign in as that person on an internet-facing system with administrator
+   accounts). Proposed instead: an operator-only staging outbox (codes in a file on the host) now, Amazon SES (sandbox:
+   verified addresses only) next; on-screen codes only for accounts of a marked test organisation with no administrator
+   roles, if wanted for demos.
+
+## Questions as asked
 
 1. **Codes by email only first, or mobile too?** (Proposed: email first; SMS where an organisation enables it.)
 2. **Passkeys:** required for administrators within 14 days (proposed) — and optional for everyone else?
