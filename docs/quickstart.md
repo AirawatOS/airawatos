@@ -12,10 +12,14 @@ You'll build three things in your development sandbox (`airawatdeveloper`):
 
 Everything stays in your sandbox. Nothing is filed to the network or the Marketplace.
 
-> **You share the sandbox.** Everyone in `airawatdeveloper` builds in the same organisation, so component names and
-> record ids must be your own. Wherever this tutorial shows **`yash`**, put **your username** instead (it is shown at
-> the top right of the desktop). The record type `demo.person_profile` is shared: if someone already saved it, saving
-> it again with the same definition is fine — and the app will list their profiles too.
+> **You share the sandbox.** Everyone in `airawatdeveloper` builds in the same organisation, so everything you name
+> must be your own. Wherever this tutorial shows **`yash`**, put **your username** instead (it is shown at the top
+> right of the desktop).
+
+- **Components** (apps, drivers, engines): end the id with `-<your username>`, for example `ds:airawatdeveloper:app/profile-viewer-yash`.
+- **Record types you create:** end the name with `_<your username>`, for example `demo.person_profile_yash`. Record-type names allow only lower-case letters, digits and underscores, so it is `_`, not `-`.
+- **Record ids your code writes:** include your username, for example `yash-1`, `yash-2`. Otherwise you will overwrite someone else's data.
+- **The one exception** is this tutorial's record type, `demo.person_profile`, which everyone shares on purpose. If someone already saved it, saving it again with the same definition is fine, and the app will list their profiles too.
 
 ## Debug, Run, Certify, Publish
 
