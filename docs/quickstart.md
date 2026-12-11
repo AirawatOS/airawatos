@@ -17,6 +17,29 @@ Everything stays in your sandbox. Nothing is filed to the network or the Marketp
 > the top right of the desktop). The record type `demo.person_profile` is shared: if someone already saved it, saving
 > it again with the same definition is fine — and the app will list their profiles too.
 
+## Debug, Run, Certify, Publish
+
+Every component you build in Studio has four buttons in its toolbar, also on its right-click menu. They take it from
+your screen to the Marketplace, one step at a time; most of your work happens in the first two.
+
+| Button | What it does | Who can use the result | Checks |
+|---|---|---|---|
+| **▶ Debug** | Runs it **once, here in Studio**. A driver or engine runs and shows its output in the **Output** panel; an app opens in a **🐞 Debug** window on your desktop. Press it again after every change. | Only you, while you look at it | None |
+| **🚀 Run** | **Installs it in your development sandbox.** An app gets a tile on your desktop; a driver or engine can be run on a schedule. | Everyone in your development organisation | None needed. *For now, Run also has the network check the component on the way, so a failed check stops it; an update removes that step.* |
+| **✔ Certify** | The **network checks** it — the record types it reads and writes are governed, it follows the house rules — and **certifies this exact version**. Nothing is installed or listed. A driver or engine needs a passing Debug run first. | — (a certificate, not an installation) | All of them |
+| **⬆ Publish** | **Submits a certified version to the Marketplace**, where other organisations can find and install it. It is listed once it is approved. | Other organisations, after approval | Needs a certificate for this version |
+
+A typical day: **Debug** while you write, **Run** when you want to use it, and — when it is ready for others —
+**Certify**, then **Publish**.
+
+> **The certified badge.** After Certify, a **✔** appears next to the component in the list. Hover over it to see when
+> it was certified, by whom, and how many checks passed. If you change the code afterwards it turns to **✔⚠** —
+> *modified since it was certified* — and you certify again before you publish. A **✖** means the certificate was
+> withdrawn.
+
+Record types have their own button: **⬆ Propose** sends a new type to the owner of its domain, who decides whether every
+organisation may use it. Until then, **💾 Save locally** makes it usable in your sandbox.
+
 ## Before you start
 
 - Sign in to `airawatdeveloper` and open **Studio** from the desktop.
@@ -74,7 +97,7 @@ What the definition says:
 - `tenant` and the `created_*` / `updated_*` fields are listed because the platform may add them when saving;
 - `additionalProperties: false` refuses any field not listed here.
 
-> **⬆ Publish** (in the same toolbar) is only for sharing the type with every organisation — see *Next steps*.
+> **⬆ Propose** (in the same toolbar) is only for sharing the type with every organisation — see *Next steps*.
 
 ---
 
@@ -238,7 +261,7 @@ Press **🚀 Run** on the app. Because you used **Save locally** on the type, Ru
 **🚀 Run** the driver, then add it under **Settings → Schedule**, for example daily.
 
 **Share the type with every organisation**
-Open the `demo.person_profile` tab and press **⬆ Publish**. Studio asks *"Publish demo.person_profile to the network?"*; confirm, and it goes to the owner of the `demo` domain (the **airawatstandards** administrator, under **Networks → Airawat Commons → Vocabulary → Change requests**). Track it under **Contracts ▾ → 📥 My requests**. Your sandbox copy keeps working meanwhile.
+Open the `demo.person_profile` tab and press **⬆ Propose**. Studio asks *"Propose demo.person_profile to the domain owner?"*; confirm, and it goes to the owner of the `demo` domain (the **airawatstandards** administrator, under **Networks → Airawat Commons → Vocabulary → Change requests**). Track it under **Contracts ▾ → 📥 My requests**. Your sandbox copy keeps working meanwhile.
 
 **Open the Data app directly on a type**
 Any link of the form `/apps/data/#schema=<type>` opens the Data app on that type, for example `/apps/data/#schema=demo.person_profile`. You can bookmark it or share it with your team.
