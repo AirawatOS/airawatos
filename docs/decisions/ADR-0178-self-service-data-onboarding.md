@@ -1,7 +1,7 @@
 # ADR-0178 — Self-service data onboarding: a city brings its own data in, without writing code
 
-**Status:** Proposed (2026-12-12).
-**Date:** 2026-12-12
+**Status:** Accepted (2026-12-12, owner — see *Owner decisions*). Built and proven on staging 2026-12-12/13 — see *As built*.
+**Date:** 2026-12-12 (updated 2026-12-13)
 **Related:** ADR-0163 (each organisation keeps its own copy), ADR-0150 (components as federated listings),
 ADR-0151 (organisation roles), ADR-0173 (notifications), ADR-0176 (delegated authority). The Amritsar property-tax gap
 work of 2026-12-12 (platform-spec PQ-394…PQ-412) is the worked example.
@@ -121,12 +121,57 @@ existing drivers. The importer is one more certified component; templates are on
 - A Data steward can import; a person without the role cannot; every import is in the record.
 - Masking, when chosen, leaves no real name or phone in the loaded records.
 
-## Open questions for the owner
+## Owner decisions (2026-12-12)
 
-1. **Who may import:** administrators and a new **Data steward** role (proposed), or administrators only?
-2. **Shared templates:** publish them on the Marketplace like components (proposed), or keep them per organisation?
-3. **Masking:** available to any import (off by default, proposed), or only in development organisations?
-4. **Order:** build I1–I3 first and prove them on Ludhiana before I4–I6 (proposed)?
+1. **Who may import:** administrators and a **Data steward** role. *(As built, the host accepts administrators and
+   holders of `<org>.data-steward` / `platform.data-steward`; the role itself is not yet created, so today the app is
+   visible to administrators only.)*
+2. **Shared templates:** shareable, like components. *(As built, a template carries `shared`; publishing it on the
+   Marketplace is not built yet — templates travel in solution packages instead, see I5.)*
+3. **Masking:** available, off by default. *(Not built yet; the demonstration cities use pre-masked or simulated
+   files.)*
+4. **Order:** I1–I3 first, proven on Ludhiana, then I4–I7 — done in that order.
+5. **Authority (asked while building):** the organisation approves **each record type** the importer may write — a
+   Task Inbox task "Allow Data Import to write <type>" for administrators; approving signs a per-record-type grant;
+   revocable. Installing a solution package counts as that approval for the record types its templates fill.
+
+## As built (staging, 2026-12-12/13)
+
+| Stage | What was built | Where (monorepo PR · staging patch) | Proven |
+|---|---|---|---|
+| I1 | `platform.import_template`, `platform.import_run` record types | manifest `platform-import-0.1` | approved by airawatstandards |
+| I2 | **record-importer**: template → records; rule catalogue (trim, upper/lower/title, number, integer, digits, present, bool, map, floors, make_id, unit, default, prefix, date, area); check = kernel validate-only; load in batches without load timestamps; refused rows counted with reasons. Grant-scoped: writes only record types the organisation approved | #29, #32 · kernel K-imp, K-imp b; network N42, N42b | Ludhiana ward 23: 2,569 assessments, 0 refused (PQ-418) |
+| I3 | **Data Import** app: upload (chunked) → choose type → mapping with suggestions → cleaning rules → check → load → recent imports; approval task in the Task Inbox | #29, #30, #31 · app-host p179, p179b, p179c, p179d | Ludhiana (PQ-418) |
+| I3+ | Suggestions: saved templates (column, rules, key), names, values; **Suggest with AI** through the model gateway — the AI sees field definitions and per column only the name, value *patterns* and the few values of low-variety non-personal columns, never names, phones, ids or rows; answers validated against the catalogue and marked for review; runs in the background | #30, #31 · p179b–d | geo.parcel: 23 suggestions, 0 dropped (PQ-423) |
+| I4 | **Areas**: create zones/wards from a file's columns (preview, conflicts block, existing never changed; administrators only); the `area` rule matches "WARD-23" / "23" / "Ward 23" to the organisation's area and refuses unknown ones; suggestions keep what a column holds (code or name) | #32 · p179e | Ludhiana: zone ZB + ward 23 created and used (PQ-426) |
+| I5 | **Solution packages**: `package/` in a solution's certified source — required record types (install refuses if missing), import templates and default records added only if absent, import approvals by the installing administrator. **Tax Gap Finder 0.9.1** = 12 members + GIS-survey and mSeva templates + default gap policy | #33, #34 · app-host p180; network N43 (members from the certified source) | Jalandhar: one Install, 12 members, templates, policy kept (PQ-429) |
+| I6 | **Background runs**: `/bridge/background` — an app starts only components its certified meta lists under `background:`; recorded as `platform.background_run`. Tax Config Console 0.2: gap scan in the background (whole city / one zone), recent scans; policy screen gains gap-list weights, survey gap flag, footprint switch, revenue rates. tax-gap-engine prints a RESULT line | #35, #36 · app-host p181; manifest `platform-background-run-0.1` | Jalandhar: whole city 7,600 parcels (PQ-432) |
+| I7 | One city end to end through the screens only | — | Jalandhar ward 17 (simulated): 3,800 parcels + 2,133 assessments via Data Import with the package templates, background scan of zone South → 1,667 candidates (PQ-434) |
+
+**Decisions made while building**
+
+- The template of a package does not use the `area` rule, so it works before a city has areas; suggestions add it
+  once the city has them.
+- An area created from a file takes the cleaned value as its code ("23"), so existing records and screens keep their
+  values; its id is `ds:<org>:area/<level>-<code>`.
+- A solution's package is read only from its **certified** Marketplace source, checked against its content id.
+- Long work never runs inside a web request (the front proxy ends requests at 60 s): imports, AI suggestions and
+  scans run in the background and the app polls.
+
+**Acceptance tests — status**
+
+| Test | Status |
+|---|---|
+| An administrator loads a GIS survey and an mSeva export through the screens and gets the records the scripts produced | **Met on simulated data**: the package templates reproduce the bespoke drivers' records (GIS: all 4,200 parcels identical except "N/A" → empty in two columns; mSeva: the 2,569 assessments, without register-only columns) and Jalandhar ward 17 was loaded through the screens. Not yet repeated with Amritsar's own (masked) files. |
+| The check step shows refused rows and why, and writes nothing | **Met** (kernel validate-only; refusals counted per reason, rows listed). |
+| A second import of the same file changes nothing; ten changed rows write ten | **By design** (no load timestamps; unchanged records are not rewritten) — not yet measured on staging. |
+| A template shared by one city is used by another with no re-mapping | **Met through packages** (the same templates in Jalandhar); Marketplace sharing of a city's own template not built. |
+| A Data steward can import; a person without the role cannot; every import is recorded | **Partly**: recorded (`platform.import_run`); administrators only today — the Data steward role is not yet created. |
+| Masking leaves no real name or phone | **Not built.** |
+
+**Follow-ups:** Data steward role; masking on import; publishing a city's template on the Marketplace; placing a
+newly approved app on the app-host automatically; `aos publish` sending a solution's members; readable area names
+when the name column repeats the code; marking imported rows with coordinates as geocoded.
 
 ## Alternatives considered
 
