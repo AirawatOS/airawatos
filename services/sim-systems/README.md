@@ -30,6 +30,14 @@ seed from another system's seeded rows (`"for_each": "sis:student"`, `ref.system
 and invoices line up across systems. Tests: `test_sim_systems_s5.py`; every operation end to end through the
 Operation Runner: components `drivers/operation-runner/test_conformance_s5.py`.
 
+Property Tax C3 (2026-12-14): **mseva** — a city's property-tax system of record (Punjab mSeva style). The city
+files an assessment application for a property it has issued a notice for (`POST /pt/applications`, natural key
+tenantCode + noticeNo); 60% are ASSESSED, 40% LAPSE; an assessed application creates the mSeva property and a demand;
+70% of demands are PAID (receipt, channel), 30% fall OVERDUE. Engine additions it uses (generic): `"on_done"` effects on
+a write that finishes later (as `"on_fail"`), the `"create"` effect (a new row with a system-assigned key, optionally
+finishing later itself via `"later": "<operation name>"`), and the `concat` / `choice` operands. Tests:
+`test_sim_mseva.py`.
+
 Tests: `python3 test_sim_systems.py`.
 
 ## Seed primitives
