@@ -58,6 +58,7 @@ This is the **go-forward decision record**. It lives alongside the reference imp
 | 0163 | [Each organisation keeps its own copy; development is local; promotion copies packages](ADR-0163-each-organisation-keeps-its-own-copy.md) | Proposed |
 | 0164 | [Layers, specifications and pipelines](ADR-0164-layers-specifications-and-pipelines.md) | Proposed |
 | 0178 | [Self-service data onboarding](ADR-0178-self-service-data-onboarding.md) | Proposed |
+| 0179 | [Mobile-ready apps: every AirawatOS app works on a phone](ADR-0179-mobile-ready-apps.md) | Accepted |
 
 ## Migration backlog — legacy AirOS ADRs to rewrite for AirawatOS
 
