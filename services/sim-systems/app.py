@@ -202,6 +202,10 @@ def _operand(x, env):
             return round((_num(_operand(v[0], env)) or 0) * (_num(_operand(v[1], env)) or 0), 2)
         if k == "add":
             return round(sum((_num(_operand(a, env)) or 0) for a in v), 2)
+        if k == "concat":                                  # {"concat": ["R-", "$row.demandId"]} — ids, receipt numbers
+            return "".join("" if _operand(a, env) is None else str(_operand(a, env)) for a in v)
+        if k == "choice":                                  # {"choice": ["online", "cash"]} — a simulated choice
+            return random.choice(v)
         return x
     if isinstance(x, str) and x.startswith("$") and "." in x:
         src, f = x[1:].split(".", 1)
@@ -249,8 +253,35 @@ def _cond(c, env, sysm):
     raise ValueError("unknown condition %r" % k)
 
 
+def _schedule_later(row, later):
+    """A write that finishes later: pending now, done (or failed, at failure_rate) after a delay (scaled)."""
+    row[later["field"]] = later["pending"]
+    lo, hi = later.get("after_s", [30, 120])
+    row["_due"] = time.time() + random.uniform(lo, hi) * LATER_SCALE
+    row["_fail"] = random.random() < later.get("failure_rate", 0)
+
+
+def _later_of(sysm, name):
+    return next((op.get("completes_later") for op, _ in sysm.ops if op.get("name") == name and op.get("completes_later")), None)
+
+
 def _apply_effects(sysm, effects, env):
     for e in effects or []:
+        if e.get("create"):                                 # {"create": {"entity", "row": {f: operand}, "later": "<op name>"}}
+            c = e["create"]; spec = sysm.defn["entities"][c["entity"]]; rows = sysm.db.setdefault(c["entity"], [])
+            row = {f: _operand(v, env) for f, v in (c.get("row") or {}).items()}
+            key = spec["key"]
+            if not row.get(key):                            # the system assigns the key, as for a create
+                taken, n = {str(r.get(key)) for r in rows}, len(rows) + 1
+                while "%s-%06d" % (spec.get("prefix", c["entity"][:3].upper()), n) in taken:
+                    n += 1
+                row[key] = "%s-%06d" % (spec.get("prefix", c["entity"][:3].upper()), n)
+            row[spec.get("created_field", "created_at")] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            later = _later_of(sysm, c["later"]) if c.get("later") else None
+            if later:
+                _schedule_later(row, later)
+            rows.append(row)
+            continue
         for r in _match(sysm, e["entity"], e.get("where") or {}, env):
             for f, v in (e.get("add") or {}).items():
                 r[f] = round((_num(r.get(f)) or 0) + (_num(_operand(v, env)) or 0), 2)
@@ -314,11 +345,13 @@ class System:
             for r in self.db.get(op["entity"], []):
                 if r.get(later["field"]) == later["pending"] and "_due" in r and (force or r["_due"] <= now):
                     r[later["field"]] = later["failed"] if r.pop("_fail", False) else later["done"]
+                    r.pop("_due", None); r["completed_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                     if r[later["field"]] == later["failed"]:
                         if later.get("failure_reason"):
                             r[later.get("reason_field", "failure_reason")] = later["failure_reason"]
                         _apply_effects(self, later.get("on_fail"), {"row": r, "body": r})   # e.g. release the budget
-                    r.pop("_due", None); r["completed_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                    else:
+                        _apply_effects(self, later.get("on_done"), {"row": r, "body": r})   # e.g. the next step starts
                     n += 1
         if n:
             self._save()
@@ -635,10 +668,9 @@ class H(BaseHTTPRequestHandler):
         code = 201
         later = op.get("completes_later")
         if later:                                                        # accepted now, finished (or failed) later
-            row[later["field"]] = later["pending"]
-            lo, hi = later.get("after_s", [30, 120])
-            row["_due"] = time.time() + random.uniform(lo, hi) * LATER_SCALE
-            row["_fail"] = forced == "later-fail" or random.random() < later.get("failure_rate", 0)
+            _schedule_later(row, later)
+            if forced == "later-fail":
+                row["_fail"] = True
             code = 202
         rows.append(row)
         self._effects(sysm, op, dict(env, row=row))

@@ -1,0 +1,61 @@
+{
+  "system": "mseva",
+  "title": "mSeva property tax (simulated)",
+  "description": "A city's property-tax system of record, simulated for the Property Tax gap demo (Punjab mSeva style). The city files an assessment application for a property it has issued a notice for; the owner self-assesses or the application lapses; an assessed property gets a demand, which is paid or falls overdue. Rates follow the owner's demo decision (2026-12-13): 60% of noticed properties are assessed, 70% of demands are paid. Delays are in seconds and scaled by SIM_LATER_SCALE; POST /_admin/mseva/settle finishes everything now (for a demo). Synthetic data only.",
+  "faults": {"latency_ms": [50, 300], "error_rate": 0, "timeout_rate": 0, "partial_page_rate": 0, "duplicate_rate": 0},
+  "entities": {
+    "application": {
+      "key": "applicationNo", "prefix": "PTAPP",
+      "required": ["surveyId", "noticeNo"],
+      "fields": {"applicationNo": "string", "tenantCode": "string", "surveyId": "string", "noticeNo": "string",
+                 "ward": "string", "zone": "string", "locality": "string", "usage": "string",
+                 "builtUpArea": "number", "estimatedTax": "number", "status": "string", "propertyId": "string",
+                 "created_at": "string", "completed_at": "string"}
+    },
+    "property": {
+      "key": "propertyId", "prefix": "PT",
+      "fields": {"propertyId": "string", "tenantCode": "string", "surveyId": "string", "applicationNo": "string",
+                 "noticeNo": "string", "ward": "string", "zone": "string", "locality": "string", "usage": "string",
+                 "builtUpArea": "number", "annualTax": "number", "status": "string", "created_at": "string"}
+    },
+    "demand": {
+      "key": "demandId", "prefix": "DMD",
+      "fields": {"demandId": "string", "tenantCode": "string", "applicationNo": "string", "surveyId": "string",
+                 "financialYear": "string", "amount": "number", "status": "string", "receiptNo": "string",
+                 "channel": "string", "created_at": "string", "completed_at": "string"}
+    }
+  },
+  "operations": [
+    {"name": "FileAssessmentApplication", "method": "POST", "path": "/pt/applications", "kind": "create",
+     "entity": "application", "side_effect": "creates", "requires_idempotency_key": true, "natural_key": ["tenantCode", "noticeNo"],
+     "checks": [{"rule": {"compare": ["$body.estimatedTax", ">=", 0]}, "code": "INVALID_AMOUNT", "message": "estimatedTax must not be negative"}],
+     "completes_later": {"field": "status", "pending": "PENDING", "done": "ASSESSED", "failed": "LAPSED",
+                         "failure_rate": 0.4, "after_s": [120, 600], "failure_reason": "owner did not respond to the notice",
+                         "on_done": [
+                           {"create": {"entity": "property", "row": {
+                             "propertyId": {"concat": ["PT-", "$row.applicationNo"]}, "tenantCode": "$row.tenantCode",
+                             "surveyId": "$row.surveyId", "applicationNo": "$row.applicationNo", "noticeNo": "$row.noticeNo",
+                             "ward": "$row.ward", "zone": "$row.zone", "locality": "$row.locality", "usage": "$row.usage",
+                             "builtUpArea": "$row.builtUpArea", "annualTax": "$row.estimatedTax", "status": "ACTIVE"}}},
+                           {"entity": "application", "where": {"applicationNo": "$row.applicationNo"},
+                            "set": {"propertyId": {"concat": ["PT-", "$row.applicationNo"]}}},
+                           {"create": {"entity": "demand", "later": "RaiseDemand", "row": {
+                             "tenantCode": "$row.tenantCode", "applicationNo": "$row.applicationNo", "surveyId": "$row.surveyId",
+                             "financialYear": "2026-27", "amount": "$row.estimatedTax"}}}]}},
+    {"name": "RaiseDemand", "method": "POST", "path": "/pt/demands", "kind": "create", "entity": "demand",
+     "side_effect": "creates", "requires_idempotency_key": true, "natural_key": ["tenantCode", "applicationNo", "financialYear"],
+     "completes_later": {"field": "status", "pending": "DUE", "done": "PAID", "failed": "OVERDUE",
+                         "failure_rate": 0.3, "after_s": [120, 900], "failure_reason": "not paid by the due date",
+                         "on_done": [{"entity": "demand", "where": {"demandId": "$row.demandId"},
+                                      "set": {"receiptNo": {"concat": ["RCPT-", "$row.demandId"]},
+                                              "channel": {"choice": ["online", "online", "upi", "cash", "cheque"]}}}]}},
+    {"name": "ListApplications", "method": "GET", "path": "/pt/applications", "kind": "list", "entity": "application",
+     "filters": ["tenantCode", "status", "ward", "noticeNo"], "side_effect": "none"},
+    {"name": "GetApplication", "method": "GET", "path": "/pt/applications/{applicationNo}", "kind": "get", "entity": "application", "side_effect": "none"},
+    {"name": "ListProperties", "method": "GET", "path": "/pt/properties", "kind": "list", "entity": "property",
+     "filters": ["tenantCode", "ward", "surveyId"], "side_effect": "none"},
+    {"name": "ListDemands", "method": "GET", "path": "/pt/demands", "kind": "list", "entity": "demand",
+     "filters": ["tenantCode", "status", "applicationNo"], "side_effect": "none"}
+  ],
+  "seed": {"random_seed": 6070, "steps": []}
+}
