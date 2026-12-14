@@ -1,6 +1,6 @@
 # ADR-0179 — Mobile-ready apps: every AirawatOS app works on a phone
 
-**Status:** Proposed (2026-12-14)
+**Status:** Accepted (owner, 2026-12-14 — "accept as proposed"; see *Owner decisions*). Build: R1 first.
 **Date:** 2026-12-14
 **Related:** ADR-0171 (mobile clients — app sign-in, the installable web app, push, offline writes; this ADR covers
 the apps' screens, which 0171 does not), ADR-0150 (components as federated listings — certification), ADR-0153
@@ -124,13 +124,13 @@ They become the reference implementation for `aos-app.css` and `aos-fields.js`.
 - A desktop-width layout is unchanged by linking `aos-app.css`.
 - Task Inbox and Tax Gap Campaign pass the check after R1.
 
-## Owner decisions needed
+## Owner decisions (2026-12-14: accepted as proposed)
 
-1. **Consoles:** may large-screen consoles (Model Lab, Service Studio, city consoles) stay `desktop-only` for now?
-   Proposed: yes, with a note.
-2. **Enforcement start:** refuse failing `ready` apps from R3 onward, or warn for two weeks first?
-   Proposed: warn for two weeks, then refuse.
-3. **Smallest width:** 360 px (most Android phones) as the floor? Proposed: yes.
+1. **Consoles** (Model Lab, Service Studio, city consoles) may stay `desktop-only` for now, each with a
+   `mobile_note`.
+2. **Enforcement:** from R3 the phone check **warns** for two weeks (shown in the Studio and in the certificate),
+   then **refuses** a failing `ready` app.
+3. **Smallest width:** 360 px is the floor; the check renders at 390 × 844 and 360 × 740.
 
 ## Alternatives considered
 
