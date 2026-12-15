@@ -59,7 +59,7 @@ This is the **go-forward decision record**. It lives alongside the reference imp
 | 0164 | [Layers, specifications and pipelines](ADR-0164-layers-specifications-and-pipelines.md) | Proposed |
 | 0178 | [Self-service data onboarding](ADR-0178-self-service-data-onboarding.md) | Proposed |
 | 0179 | [Mobile-ready apps: every AirawatOS app works on a phone](ADR-0179-mobile-ready-apps.md) | Accepted |
-| 0180 | [Voice and a proactive personal assistant](ADR-0180-voice-and-proactive-assistant.md) | Proposed |
+| 0180 | [Voice and a proactive personal assistant](ADR-0180-voice-and-proactive-assistant.md) | Accepted |
 
 ## Migration backlog — legacy AirOS ADRs to rewrite for AirawatOS
 

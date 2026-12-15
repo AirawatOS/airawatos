@@ -1,6 +1,6 @@
 # ADR-0180 — Voice and a proactive personal assistant
 
-**Status:** Proposed (owner decisions of 2026-12-15 recorded below)
+**Status:** Accepted (owner, 2026-12-15: "accept"; decisions below). Build: V1 first.
 **Date:** 2026-12-15
 **Related:**
 - ADR-0179: mobile-ready apps (the assistant must work on a phone).
@@ -58,6 +58,9 @@ So voice is not new, and neither is acting as the person. What's new is:
   - **Later:** an Indian-language voice through the model gateway, chosen like any other provider (open question 1).
 - **The 30-second limit:** Bodhan takes at most 30 seconds of audio per request. Longer speech is split on pauses, and the parts are joined in order.
 - **Availability:** each organisation sets its own Bodhan key (Settings → Components → Bodhan AI), as today. With no key, there's no mic and the assistant still works by typing.
+- **The voice model is switchable in Settings → AI Models,** like the assistant's model (owner, 2026-12-15).
+  - **Today:** the model gateway already routes speech by task (`transcribe`) to whichever provider record offers it, so a swap needs no code. But Settings → AI Models lists only *Assistant and writing help* (`chat`) and *Code and schema authoring* (`code`).
+  - **V1 adds rows:** *Voice (speech to text)* (`transcribe`), and later *Read aloud* (`speak`). An administrator picks the provider and model per organisation, from the providers installed and keyed there (Bodhan by default).
 
 ### 2. The assistant knows what's on screen — and nothing it shouldn't
 
@@ -145,7 +148,7 @@ How the suggestions are made and limited:
 
 | Slice | Work | Est. (days) |
 |---|---|---|
-| V1 | Push to talk in the desktop and assistant panel (reuse `voice.js` → Bodhan); en/hi/pa picker; answer in the spoken language; 30-second splitting; read-aloud with browser speech (off by default); phone layout | 3 |
+| V1 | Push to talk in the desktop and assistant panel (reuse `voice.js` → Bodhan); en/hi/pa picker; answer in the spoken language; 30-second splitting; read-aloud with browser speech (off by default); phone layout; Settings → AI Models gains *Voice (speech to text)* (task `transcribe`) | 3.5 |
 | V2 | `assistant.profile` record type (domain owner: platform); My account → Assistant (level, language, read-aloud, goals, delete); levels 0–2 incl. the daily summary | 3 |
 | V3 | `aos:context` from apps via `aos-app.js` (after ADR-0179 R1) + desktop context; the assistant uses it at level ≥ 1 | 2 |
 | V4 | Suggestion engine: event rules → one model call → panel suggestions (level 3) and bell nudges (level 4); budgets, quiet hours, "why", Useful / Not now / Less like this | 4–5 |
@@ -171,6 +174,7 @@ How the suggestions are made and limited:
 2. **Languages first:** English, Hindi, Punjabi.
 3. **Default level:** 2.
 4. **Push to talk only;** no wake word.
+5. **The voice model is chosen in Settings → AI Models,** per organisation, like the assistant's model (§1; built in V1).
 
 ## Open questions
 
