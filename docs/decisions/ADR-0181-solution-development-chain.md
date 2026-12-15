@@ -1,6 +1,6 @@
 # ADR-0181 — From what you want to a running solution: requirements → specification → build → test → release
 
-**Status:** Proposed (owner decisions of 2026-12-15 recorded below)
+**Status:** Accepted (owner, 2026-12-15: "accept"; decisions below). Build: C1 first.
 **Date:** 2026-12-15
 **Related:**
 - ADR-0109: service specifications (spec-author → spec-compile → `platform.service_spec`).
