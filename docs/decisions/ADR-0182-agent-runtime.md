@@ -1,6 +1,6 @@
 # ADR-0182 — The Agent Runtime: one governed harness for every AI agent on AirawatOS
 
-**Status:** Proposed (owner, 2026-12-15: "suggest an AI agent harness that we should incorporate into AirawatOS, that can be used by all components"; "yes, write ADR-0182").
+**Status:** Accepted (owner, 2026-12-15: "accept ADR-0182, merge #68 and start R1"). Asked for 2026-12-15: "suggest an AI agent harness that we should incorporate into AirawatOS, that can be used by all components".
 **Date:** 2026-12-15
 **Related:**
 - ADR-0081: agent session receipts (`platform.agent_session`).
@@ -191,7 +191,15 @@ Other components move onto the runtime as each one is next changed, not in one g
 6. **Changing the model is visible.** Switching an organisation's chat model replays the agent's example cases and shows what changed.
 7. **Limits hold.** A run that reaches its token or step limit stops with a plain message, and its usage is recorded.
 
-## Open questions
+## Owner decisions (2026-12-15)
+
+Accepted as written. Where an open question below had a proposed answer, it is taken:
+1. **The runtime is its own service**, so runs outlive app-host restarts.
+2. **Daily caps:** no proposed default. This stays open until R4.
+3. **Example cases replay automatically** whenever an organisation's model changes.
+4. **Reasoning text is never stored**, only structured results and usage.
+
+## Open questions (as proposed)
 
 1. **Where the runtime runs:** its own service (proposed, so runs outlive app-host restarts), or inside the scheduler, which already runs components.
 2. **Daily caps:** default per organisation, or none until an administrator sets one.
