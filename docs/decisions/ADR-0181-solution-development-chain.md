@@ -95,6 +95,12 @@ A solution is developed as a **chain of five governed artifacts**. Each is produ
    - its requirements and spec are written first;
    - every agent is tested by reproducing it in a fresh organisation.
 
+## Naming (C1, 2026-12-15)
+
+The network has a `studio` domain, which owns `studio.project`, and no `solution` domain. So the artifacts are
+`studio.requirements`, `studio.question`, `studio.spec`, `studio.build`, `studio.tests` and `studio.release`, in the
+existing domain. The `solution.*` names above describe the same records.
+
 ## What already exists and is reused
 
 - **ADR-0109 spec authoring:** spec-author, spec-compile (which checks verbs against the governed set) and spec-govern. These are the base of the specs agent.
