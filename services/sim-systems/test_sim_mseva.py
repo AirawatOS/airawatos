@@ -105,5 +105,56 @@ class Mseva(unittest.TestCase):
         self.assertEqual(c, 200); self.assertEqual(set(b["entities"]), {"application", "property", "demand"})
 
 
+class Cancel(unittest.TestCase):
+    """2026-12-15: CancelApplication — a withdrawn notice's application is withdrawn in mSeva and its demand cancelled."""
+    def setUp(self):
+        self.sysm = app.SYSTEMS["mseva"]
+        self.saved = {op["name"]: dict(op["completes_later"]) for op, _ in self.sysm.ops if op.get("completes_later")}
+
+    def tearDown(self):
+        for op, _ in self.sysm.ops:
+            if op["name"] in self.saved:
+                op["completes_later"] = dict(self.saved[op["name"]])
+
+    def rates(self, assess_fail, pay_fail):
+        for op, _ in self.sysm.ops:
+            if op["name"] == "FileAssessmentApplication":
+                op["completes_later"]["failure_rate"] = assess_fail
+            if op["name"] == "RaiseDemand":
+                op["completes_later"]["failure_rate"] = pay_fail
+
+    def cancel(self, no, reason="survey error: plot area", key="c"):
+        body = {"status": "WITHDRAWN", **({"cancelReason": reason} if reason else {})}
+        return call("PATCH", "/mseva/pt/applications/" + no, body, {"Idempotency-Key": key + no})
+
+    def test_assessed_overdue_is_withdrawn_and_demand_cancelled(self):
+        self.rates(0, 1)                                                     # assessed, then the bill falls overdue
+        c, a = call("POST", "/mseva/pt/applications", app_body(901), {"Idempotency-Key": "w901"}); self.assertEqual(c, 202)
+        settle(); settle()
+        d = items("/mseva/pt/demands?applicationNo=" + a["applicationNo"])[0]; self.assertEqual(d["status"], "OVERDUE")
+        c, r = self.cancel(a["applicationNo"]); self.assertEqual(c, 200, r)
+        self.assertEqual((r["status"], r["cancelReason"]), ("WITHDRAWN", "survey error: plot area"))
+        self.assertEqual(items("/mseva/pt/demands?applicationNo=" + a["applicationNo"])[0]["status"], "CANCELLED")
+        self.assertEqual(items("/mseva/pt/properties?surveyId=JAL-W17-00901")[0]["status"], "INACTIVE")
+        c, r = self.cancel(a["applicationNo"], key="again"); self.assertEqual(c, 409)       # WITHDRAWN is final
+
+    def test_withdrawn_stays_withdrawn(self):
+        self.rates(0, 0)
+        c, a = call("POST", "/mseva/pt/applications", app_body(902), {"Idempotency-Key": "w902"})
+        c, r = self.cancel(a["applicationNo"]); self.assertEqual((c, r.get("status")), (200, "WITHDRAWN"))
+        settle(); settle()                                                   # nothing scheduled may revive it
+        self.assertEqual(items("/mseva/pt/applications?noticeNo=JAL%2FPT%2F2026%2F00902")[0]["status"], "WITHDRAWN")
+        # (with SIM_LATER_SCALE=0 the assessment may already have landed before the cancel; any demand stays cancelled)
+        self.assertTrue(all(d["status"] == "CANCELLED" for d in items("/mseva/pt/demands?applicationNo=" + a["applicationNo"])))
+
+    def test_refused_without_reason_or_once_paid(self):
+        self.rates(0, 0)
+        c, a = call("POST", "/mseva/pt/applications", app_body(903), {"Idempotency-Key": "w903"})
+        settle(); settle()
+        self.assertEqual(items("/mseva/pt/demands?applicationNo=" + a["applicationNo"])[0]["status"], "PAID")
+        c, r = self.cancel(a["applicationNo"], reason=None); self.assertEqual(c, 422, r)
+        c, r = self.cancel(a["applicationNo"], key="paid"); self.assertEqual(c, 422, r); self.assertIn("paid", json.dumps(r))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

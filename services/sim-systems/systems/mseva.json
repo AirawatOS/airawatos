@@ -1,7 +1,7 @@
 {
   "system": "mseva",
   "title": "mSeva property tax (simulated)",
-  "description": "A city's property-tax system of record, simulated for the Property Tax gap demo (Punjab mSeva style). The city files an assessment application for a property it has issued a notice for; the owner self-assesses or the application lapses; an assessed property gets a demand, which is paid or falls overdue. Rates follow the owner's demo decision (2026-12-13): 60% of noticed properties are assessed, 70% of demands are paid. Delays are in seconds and scaled by SIM_LATER_SCALE; POST /_admin/mseva/settle finishes everything now (for a demo). Synthetic data only.",
+  "description": "A city's property-tax system of record, simulated for the Property Tax gap demo (Punjab mSeva style). The city files an assessment application for a property it has issued a notice for; the owner self-assesses or the application lapses; an assessed property gets a demand, which is paid or falls overdue. Rates follow the owner's demo decision (2026-12-13): 60% of noticed properties are assessed, 70% of demands are paid. Delays are in seconds and scaled by SIM_LATER_SCALE; POST /_admin/mseva/settle finishes everything now (for a demo). An application can be withdrawn (CancelApplication, 2026-12-15): a reason is required, it is refused once a demand is paid, and its demands are cancelled and the property made inactive. Synthetic data only.",
   "faults": {"latency_ms": [50, 300], "error_rate": 0, "timeout_rate": 0, "partial_page_rate": 0, "duplicate_rate": 0},
   "entities": {
     "application": {
@@ -10,7 +10,7 @@
       "fields": {"applicationNo": "string", "tenantCode": "string", "surveyId": "string", "noticeNo": "string",
                  "ward": "string", "zone": "string", "locality": "string", "usage": "string",
                  "builtUpArea": "number", "estimatedTax": "number", "status": "string", "propertyId": "string",
-                 "created_at": "string", "completed_at": "string"}
+                 "created_at": "string", "completed_at": "string", "cancelReason": "string"}
     },
     "property": {
       "key": "propertyId", "prefix": "PT",
@@ -49,6 +49,14 @@
                          "on_done": [{"entity": "demand", "where": {"demandId": "$row.demandId"},
                                       "set": {"receiptNo": {"concat": ["RCPT-", "$row.demandId"]},
                                               "channel": {"choice": ["online", "online", "upi", "cash", "cheque"]}}}]}},
+    {"name": "CancelApplication", "method": "PATCH", "path": "/pt/applications/{applicationNo}", "kind": "update",
+     "entity": "application", "side_effect": "updates", "requires_idempotency_key": true, "fields": ["status", "cancelReason"],
+     "transitions": {"status": {"PENDING": ["WITHDRAWN"], "ASSESSED": ["WITHDRAWN"]}},
+     "checks": [{"rule": {"present": "$body.cancelReason"}, "code": "REASON_REQUIRED", "message": "say why the application is withdrawn (cancelReason)"},
+                {"rule": {"none": {"entity": "demand", "where": {"applicationNo": "$row.applicationNo", "status": "PAID"}}},
+                 "code": "ALREADY_PAID", "message": "a demand for this application is paid — refund it first"}],
+     "effects": [{"entity": "demand", "where": {"applicationNo": "$row.applicationNo"}, "set": {"status": "CANCELLED"}},
+                 {"entity": "property", "where": {"applicationNo": "$row.applicationNo"}, "set": {"status": "INACTIVE"}}]},
     {"name": "ListApplications", "method": "GET", "path": "/pt/applications", "kind": "list", "entity": "application",
      "filters": ["tenantCode", "status", "ward", "noticeNo"], "side_effect": "none"},
     {"name": "GetApplication", "method": "GET", "path": "/pt/applications/{applicationNo}", "kind": "get", "entity": "application", "side_effect": "none"},
