@@ -1,6 +1,6 @@
 # ADR-0183 — Several accounts in one browser, and sessions that survive restarts
 
-**Status:** Proposed (owner, 2026-12-16: "can we build support for multiple users to be signed into different realms as different users at the same time"; "yes, write the ADR").
+**Status:** Accepted (owner, 2026-12-16: "accept ADR-0183, merge #69 and start M1"). Asked for 2026-12-16: "can we build support for multiple users to be signed into different realms as different users at the same time".
 **Date:** 2026-12-16
 **Related:**
 - ADR-0139: services belong to their organisation.
@@ -94,7 +94,14 @@ A browser can hold **several signed-in accounts at once**, and each tab works as
 4. **Signing out is clear.** Signing out one account leaves the others signed in, and "Sign out of all" signs out all of them.
 5. **Every app works as account 1.** The M3 walk-through passes for every installed app, on desktop and phone.
 
-## Open questions
+## Owner decisions (2026-12-16)
+
+Accepted as written, and the build starts with M1. Open questions with a proposed answer take it:
+1. **At most 5 accounts per browser.**
+2. **The development vs live warning stays open** (no proposed answer). It will be decided in M3.
+3. **A bookmark without `/u/<n>/` always opens as account 0.**
+
+## Open questions (as proposed)
 
 1. **Maximum accounts:** 5 (proposed), or more for testers?
 2. **Development organisations:** should a tab show a stronger warning when one account is in a development organisation and another in a live one?
