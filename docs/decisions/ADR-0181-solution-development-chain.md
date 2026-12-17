@@ -167,7 +167,7 @@ code stay with people, and C7 later bundles them as a release.
   - the change is offered as a reviewable diff, a branch or patch, never applied silently.
 - **C5c:** settings screens and assistant tools as generators; new-component scaffolds.
 
-## Amendment: C5b is test-first (2026-12-17, Proposed)
+## Amendment: C5b is test-first (2026-12-17, Accepted — owner: "accept #72")
 
 **Why:** the owner, after three code drafts of B2 (the gap scan writes `tax.property_view`): "then we should write the test
 cases first before writing the code… Test Driven Development".
