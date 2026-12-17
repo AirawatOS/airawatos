@@ -167,7 +167,7 @@ code stay with people, and C7 later bundles them as a release.
   - the change is offered as a reviewable diff, a branch or patch, never applied silently.
 - **C5c:** settings screens and assistant tools as generators; new-component scaffolds.
 
-## Amendment: people edit directly too (2026-12-17, Proposed)
+## Amendment: people edit directly too (2026-12-17, Accepted — owner: "accept #71")
 
 **Why:** the owner asked "is there a reason why you have restricted this only to the AI agent? Should we allow users
 with permission to edit directly as well?" There was no reason. The agent path was built first, and direct editing was
