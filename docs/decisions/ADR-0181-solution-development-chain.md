@@ -167,6 +167,53 @@ code stay with people, and C7 later bundles them as a release.
   - the change is offered as a reviewable diff, a branch or patch, never applied silently.
 - **C5c:** settings screens and assistant tools as generators; new-component scaffolds.
 
+## Amendment: C5b is test-first (2026-12-17, Proposed)
+
+**Why:** the owner, after three code drafts of B2 (the gap scan writes `tax.property_view`): "then we should write the test
+cases first before writing the code… Test Driven Development".
+
+**What the three drafts showed:**
+- Every draft drifted from definitions that lived only in the task's prose:
+  - "not in the register" means `in_mseva` false;
+  - ward is "unknown" when missing;
+  - no `created_at` in a closed record type.
+- The third draft's tests all failed, and the agent could not know, because C5b-1 compiles code but never runs it.
+
+**The rule.** A code task is built in two steps, and **people approve the tests before any code is drafted**:
+1. **Tests first.** The build agent drafts only tests, from:
+   - the task's text;
+   - the specification items it realises;
+   - the acceptance criteria of the requirements those items serve.
+
+   They are plain test files in the component's existing style, each runnable as `python3 test_<name>.py`, and they
+   include a check against the governed record types the code writes. The code checks that they run, use the
+   component's real functions, and name every item the task realises.
+2. **People review and approve the tests** in Studio (edit directly, or ask for a change). The approved tests are saved in
+   the build plan with their fingerprint.
+3. **Red:** the approved tests run against the current code in the sandbox runtime, and must fail. A test that already
+   passes tests nothing new, and the reviewer is told so.
+4. **Code:** the agent drafts the change. Its check runs the approved tests and all the component's existing tests in
+   the sandbox runtime. Failures go back to the agent as repairs. A person sees the draft only when everything passes
+   (green).
+5. **Approved tests are fixed:** any edit to them in a code draft is refused. Changing a test goes back to step 2.
+6. People review the green draft and put it in the component's draft. Certification and publishing are unchanged.
+
+**Where tests run:** only in the sandbox runtime that already runs drafts (scheduler → runtime manager, development
+organisation, dev token). The runtime gains a test mode: it runs the component's `test_*.py` files and returns, per
+file, passed or failed with the output. Model-written code never runs in the app-host or in an engine.
+
+**Slices (about 3 days):**
+- **T1:** the sandbox test mode (runtime manager and scheduler), returning results per file.
+- **T2:** the `test-draft` agent and its checks; **Approve tests** in Studio, recorded in `studio.build` (task fields
+  `tests` and `tests_digest`; a minor version of the record type).
+- **T3:** the code check runs the tests (red before, green after), and refuses edits to approved tests.
+
+C6 (the test agent) partly comes forward into this: acceptance tests per code task now. Whole-solution tests, sample
+data and simulators stay in C6.
+
+**B2 meanwhile:** hand-finished from the second draft (owner, 2026-12-17), so the map work is not held for three days. B8
+(City Explorer) is the first task through the test-first flow.
+
 ## Amendment: people edit directly too (2026-12-17, Accepted — owner: "accept #71")
 
 **Why:** the owner asked "is there a reason why you have restricted this only to the AI agent? Should we allow users
