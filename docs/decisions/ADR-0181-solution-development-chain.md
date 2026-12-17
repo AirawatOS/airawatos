@@ -167,6 +167,60 @@ code stay with people, and C7 later bundles them as a release.
   - the change is offered as a reviewable diff, a branch or patch, never applied silently.
 - **C5c:** settings screens and assistant tools as generators; new-component scaffolds.
 
+## Amendment: people edit directly too (2026-12-17, Accepted — owner: "accept #71")
+
+**Why:** the owner asked "is there a reason why you have restricted this only to the AI agent? Should we allow users
+with permission to edit directly as well?" There was no reason. The agent path was built first, and direct editing was
+never added. Today a person can edit component code in Studio, but can change requirements, a specification or a build
+plan only by asking an agent, or by ticking and unticking its proposals.
+
+**The rule changes.** It was: agents draft, people approve. It becomes: **people and agents both draft, the same checks
+apply to both, and people approve.**
+
+**One path for every edit, whoever makes it:**
+1. **Edit an item:**
+   - a form with that item's fields: a story's as / want / so that and acceptance; a screen's app, kind and fields; a
+     task's kind, component and change;
+   - **Edit as text (JSON)** for anything the form does not cover;
+   - **add** and **remove** items too.
+2. **The same code checks** that agents face run on the edit, without an agent:
+   - ids are unique and stable;
+   - every link names a real item (`serves`, `realises`, acceptance ids);
+   - a configuration task's generator accepts its input;
+   - a non-personal record type holds no personal fields.
+
+   Problems show inline. A draft with problems can be saved, but **Send for approval** stays disabled until they are fixed.
+3. **A new version, never an edit in place.** Saving makes the next version. Its change list says who made each change
+   ("edited by devrick", "proposed by the specs agent"). An approved version is never changed.
+4. **Drift is still flagged down the chain:**
+   - changed requirements mark the specification as out of date;
+   - a changed specification marks the build plan.
+
+   An agent can then propose the follow-on changes, or a person can make them.
+
+**Who may edit what.** Defaults, set per project on the Team page:
+
+| Artifact | Edit | Approve |
+|---|---|---|
+| Requirements | the business owner, and the people they name | the business owner |
+| Specification | the project lead, and team members marked designer | the business owner |
+| Build plan | the project lead, and team members marked developer | the project lead |
+| Code | project members (as today) | certification and the Marketplace review (as today) |
+
+**Not changed:**
+- Approvals stay in the Task Inbox.
+- Agents still never pass a gate.
+- A person's edit is never silently overwritten by an agent run: an agent proposes against the latest version, and the
+  proposal is reviewed like any other.
+
+**Build (about 2–3 days):**
+- **E1:** the checks run without an agent, as authoring-engine verbs (`requirements-check`, `spec-check`,
+  `build-check`). They are the same functions the agents' checks call.
+- **E2:** one generic item editor in Studio, driven by each section's fields. Requirements, specification and build
+  plan all use it. Saving records `edited_by` in the version's change list.
+- **E3:** the edit roles on the Team page (designer, developer, and the names on requirements), enforced in Studio and
+  by the app-host write check for the `studio.*` record types.
+
 ## Acceptance tests
 
 1. **Requirements are recorded and approved.** A person describes a solution in English, Hindi or Punjabi. The requirements agent produces structured requirements with acceptance criteria, explains them back, and the business owner approves them. Each change is versioned with who made it and why.
