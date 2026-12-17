@@ -131,6 +131,42 @@ Requirements first (owner decision 1).
 
 **Acceptance for the whole:** rebuild Property Tax from its requirements in a fresh organisation, compared with 10–15 December. Target: about a day of people's time, no hand-run scripts, and one release.
 
+## C5 design: the build agent (2026-12-17)
+
+The owner asked for C5 ("start with B"). C4 already works end to end: on 2026-12-17 Tax Gap Finder's specification
+moved from v1 to v2 for requirements v6, with 19 changes applied. Those 19 changes are C5's first real input.
+
+**What "build" means here.** Each change in an approved specification becomes **build tasks** of three kinds:
+
+| Kind | Produced by | Reviewed by | Example (spec v2) |
+|---|---|---|---|
+| **Configuration** | a fixed **generator** in code, so the same spec gives the same output byte for byte | the owner, as a list of records | SC6 map layers → `viz.layer` records for City Explorer; a workflow → a `platform.lifecycle` record; a new or changed record type → a manifest for the domain owner |
+| **Code change** to an existing component | the build agent drafts it, with tests that run in the sandbox | code review (owner or team), then certification as usual | `tax-gap-engine` writes cell outlines and `tax.property_view`; City Explorer draws property outlines when zoomed in |
+| **New component** | the build agent scaffolds it, with its meta, code and tests | code review, then the domain owner for any new record type | none in spec v2 |
+
+Data-only steps (for example "run the scan again") are listed, not built.
+
+**The artifact.** `studio.build` is a versioned record per specification version. It lists the tasks, each with:
+- **what it is for:** the spec items it realises;
+- **how it's made:** its kind and generator;
+- **its outputs:** records or file changes, with digests;
+- **its state:** planned → generated → reviewed → applied.
+
+Nothing is installed or published by the agent (rule: agents never pass a gate). Applying configuration and publishing
+code stay with people, and C7 later bundles them as a release.
+
+**Slices:**
+- **C5a:**
+  - the `studio.build` record type;
+  - the **build planner**, which reads the spec changes and the components' declared reads, writes and verbs, and proposes the task list. Code checks that every change is covered and every kind and generator is real;
+  - the first **generators**: `viz.layer` (map screens), `platform.lifecycle` (workflows) and record-type manifests;
+  - Studio **🔨 Build**: review the plan, run the generators, and see the generated records.
+- **C5b:**
+  - **code tasks:** the agent drafts the change to an existing component (sources from the certified package), plus tests;
+  - the tests run in the sandbox;
+  - the change is offered as a reviewable diff, a branch or patch, never applied silently.
+- **C5c:** settings screens and assistant tools as generators; new-component scaffolds.
+
 ## Acceptance tests
 
 1. **Requirements are recorded and approved.** A person describes a solution in English, Hindi or Punjabi. The requirements agent produces structured requirements with acceptance criteria, explains them back, and the business owner approves them. Each change is versioned with who made it and why.
