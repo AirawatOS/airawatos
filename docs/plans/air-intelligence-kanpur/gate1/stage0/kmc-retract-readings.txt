@@ -1,0 +1,7 @@
+ds:kmc:air/sensor_reading/demo-openaq-1
+ds:kmc:air/sensor_reading/demo-openaq-2
+ds:kmc:air/sensor_reading/demo-openaq-3
+ds:kmc:air/sensor_reading/demo-stn-1
+ds:kmc:air/sensor_reading/demo-stn-2
+ds:kmc:air/sensor_reading/demo-stn-3
+ds:kmc:air/sensor_reading/test-openaq-1
