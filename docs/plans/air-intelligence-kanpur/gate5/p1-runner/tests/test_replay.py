@@ -45,11 +45,38 @@ def test_every_hour_predicted_once(preds, stream):
     P = preds[pd.to_datetime(preds.target_hour, utc=True).between(*NOV, inclusive="left")]
     k = P.groupby(["target_hour", "station", "model"]).size()
     assert k.max() == 1 and (k.groupby(level="target_hour").size() == 30).all()
-    # predicted exactly the hours H whose low-cost hour H-1 exists (airveda/aurassure); the rest are ingestion gaps
+    assert P.target_hour.nunique() == 720                      # AM-3: every CPCB label hour, low-cost or not
+    # low-cost models: a value only where low-cost hour H-1 exists; in ingestion gaps a null line with the reason
     R, _ = stream
     lc = R[R.origin.isin(["airveda", "aurassure"]) & R.pm25.notna()].observed_at + pd.Timedelta(hours=1)
-    want = {h.strftime("%Y-%m-%dT%H:%M:%SZ") for h in lc if NOV[0] <= h < NOV[1]}
-    assert set(P.target_hour) == want
+    have = {h.strftime("%Y-%m-%dT%H:%M:%SZ") for h in lc if NOV[0] <= h < NOV[1]}
+    gap = P[~P.target_hour.isin(have) & P.model.isin(["M3", "M4", "M5", "M6", "M7", "M8"])]
+    assert len(gap) and gap.y_pred.isna().all() and gap.null_reason.str.contains("not stored at issuance").all()
+    assert (~gap.inputs_present).all()
+    base = P[~P.target_hour.isin(have) & P.model.isin(["M0", "M1"])]
+    assert base.y_pred.notna().mean() > 0.9                    # CPCB baselines keep predicting through low-cost outages
+    # (CAMS was missing in most of the same snapshot gaps, so M2/M2c null there with their own reason)
+
+
+def test_fallback_estimate_E(replay_out, preds):
+    from p1runner import ledger as L
+    E = pd.DataFrame(L.read_all(os.path.join(replay_out, "estimates")))
+    En = E[pd.to_datetime(E.target_hour, utc=True).between(*NOV, inclusive="left")]
+    assert En.groupby(["target_hour", "station"]).size().max() == 1 and len(En) == 720 * 3
+    assert "E" not in set(preds.model)                         # never mixed into the model lines
+    P = preds.set_index(["target_hour", "station", "model"])
+    order = ["M8", "M7", "M1", "M2c", "M0"]
+    for _, e in En.iterrows():
+        if e.method is None:
+            continue
+        src = P.loc[(e.target_hour, e.station, e.method)]
+        assert src.y_pred == e.y_pred and src.predicted_at == e.predicted_at
+        for higher in order[:order.index(e.method)]:          # every higher level was unavailable, with a reason
+            assert higher in e.higher_levels_unavailable
+        assert e.validity_limits
+        if e.method == "M0":
+            assert pd.Timestamp(e.target_hour) - pd.Timestamp(src.inputs["cpcb_label"]) <= pd.Timedelta(hours=3)
+    assert set(En.method.dropna()) >= {"M8", "M1"}
 
 
 def test_no_input_stored_after_predicted_at(preds, stream):
@@ -136,8 +163,20 @@ def test_leakage_guard_raises(stream, tmp_path, monkeypatch):
         r.predict_target(H)
 
 
-def test_replay_score_and_modellab(replay_out, tmp_path):
+def _truth_file(stream):
+    """CPCB truth in the readings.csv format, built from the same simulated stream (generated, never a stale local file)."""
+    path = os.path.join(WORK, "truth_cpcb.csv")
+    R = stream[0] if isinstance(stream, tuple) else stream
+    t = R[R.origin == "caaqms"].copy()
+    for c in ("observed_at", "stored_at"):
+        t[c] = pd.to_datetime(t[c], utc=True).dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    t[["sensor_id", "origin", "lat", "lon", "observed_at", "pm25", "stored_at"]].to_csv(path, index=False)
+    return path
+
+
+def test_replay_score_and_modellab(replay_out, stream, tmp_path):
     import score
+    _truth_file(stream)
     em = os.path.join(WORK, "replay", "score")
     rep = score.main(["--out", replay_out, "--truth", os.path.join(WORK, "truth_cpcb.csv"), "--from", "2026-11-01T00:00Z",
                       "--to", "2026-12-01T00:00Z", "--emit", em, "--replay", "--name", "replay_nov"])
