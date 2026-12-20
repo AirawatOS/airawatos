@@ -1,0 +1,967 @@
+{
+ "task_type": "regression",
+ "objective": "spatial_pollution",
+ "truth_set": "cpcb_reference_leave_station_out",
+ "estimand": "ambient_pm25_at_location (CPCB-equivalent hourly PM2.5)",
+ "availability": "operational",
+ "evaluation_population": {
+  "rows": 118212,
+  "hash": "sha256:a48b0639fb7007fb84a7c717f7363ed83cae3e92d6a10212fb48af51d2ec968b"
+ },
+ "common_population": {
+  "rows": 118212,
+  "hash": "sha256:a48b0639fb7007fb84a7c717f7363ed83cae3e92d6a10212fb48af51d2ec968b"
+ },
+ "models": {
+  "ungated_pooled_median": {
+   "coverage": 1.0,
+   "own": {
+    "n": 118212,
+    "mae": 26.519,
+    "rmse": 44.59,
+    "bias": -3.672,
+    "r2": 0.3664,
+    "median_abs_pct": 26.38
+   },
+   "common": {
+    "n": 118212,
+    "mae": 26.519,
+    "rmse": 44.59,
+    "bias": -3.672,
+    "r2": 0.3664,
+    "median_abs_pct": 26.38
+   },
+   "by_group": {
+    "fault": {
+     "drift_to_x0.5_14d": {
+      "n": 19949,
+      "mae": 25.196,
+      "rmse": 43.113,
+      "bias": -0.253,
+      "r2": 0.4061,
+      "median_abs_pct": 23.53
+     },
+     "frozen": {
+      "n": 17182,
+      "mae": 27.458,
+      "rmse": 46.094,
+      "bias": -7.123,
+      "r2": 0.3602,
+      "median_abs_pct": 27.59
+     },
+     "gain_x0.4": {
+      "n": 19690,
+      "mae": 28.694,
+      "rmse": 46.622,
+      "bias": 5.853,
+      "r2": 0.3112,
+      "median_abs_pct": 25.57
+     },
+     "gain_x2": {
+      "n": 20177,
+      "mae": 28.16,
+      "rmse": 46.259,
+      "bias": -10.492,
+      "r2": 0.3105,
+      "median_abs_pct": 30.84
+     },
+     "shift_+1h": {
+      "n": 21179,
+      "mae": 24.678,
+      "rmse": 42.477,
+      "bias": -4.902,
+      "r2": 0.4016,
+      "median_abs_pct": 24.96
+     },
+     "shift_-1h": {
+      "n": 20035,
+      "mae": 25.19,
+      "rmse": 43.124,
+      "bias": -5.306,
+      "r2": 0.4052,
+      "median_abs_pct": 25.78
+     }
+    },
+    "n_contaminated": {
+     "1": {
+      "n": 41641,
+      "mae": 25.147,
+      "rmse": 42.959,
+      "bias": -4.321,
+      "r2": 0.3986,
+      "median_abs_pct": 25.61
+     },
+     "2": {
+      "n": 76571,
+      "mae": 27.266,
+      "rmse": 45.452,
+      "bias": -3.319,
+      "r2": 0.3491,
+      "median_abs_pct": 26.83
+     }
+    },
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 45534,
+      "mae": 25.7,
+      "rmse": 41.062,
+      "bias": 7.844,
+      "r2": 0.3514,
+      "median_abs_pct": 29.52
+     },
+     "nehru_nagar": {
+      "n": 47883,
+      "mae": 30.891,
+      "rmse": 51.787,
+      "bias": -21.685,
+      "r2": 0.2652,
+      "median_abs_pct": 26.24
+     },
+     "nsi_kalyanpur": {
+      "n": 24795,
+      "mae": 19.582,
+      "rmse": 34.693,
+      "bias": 9.967,
+      "r2": 0.4893,
+      "median_abs_pct": 21.11
+     }
+    }
+   }
+  },
+  "ungated_median_of_anchors": {
+   "coverage": 1.0,
+   "own": {
+    "n": 118212,
+    "mae": 27.15,
+    "rmse": 45.231,
+    "bias": -4.13,
+    "r2": 0.348,
+    "median_abs_pct": 27.15
+   },
+   "common": {
+    "n": 118212,
+    "mae": 27.15,
+    "rmse": 45.231,
+    "bias": -4.13,
+    "r2": 0.348,
+    "median_abs_pct": 27.15
+   },
+   "by_group": {
+    "fault": {
+     "drift_to_x0.5_14d": {
+      "n": 19949,
+      "mae": 26.066,
+      "rmse": 43.982,
+      "bias": -0.751,
+      "r2": 0.3819,
+      "median_abs_pct": 24.76
+     },
+     "frozen": {
+      "n": 17182,
+      "mae": 27.81,
+      "rmse": 46.547,
+      "bias": -8.025,
+      "r2": 0.3475,
+      "median_abs_pct": 27.92
+     },
+     "gain_x0.4": {
+      "n": 19690,
+      "mae": 30.032,
+      "rmse": 47.738,
+      "bias": 5.844,
+      "r2": 0.2778,
+      "median_abs_pct": 27.23
+     },
+     "gain_x2": {
+      "n": 20177,
+      "mae": 27.572,
+      "rmse": 45.959,
+      "bias": -9.74,
+      "r2": 0.3194,
+      "median_abs_pct": 29.49
+     },
+     "shift_+1h": {
+      "n": 21179,
+      "mae": 25.625,
+      "rmse": 43.353,
+      "bias": -5.935,
+      "r2": 0.3766,
+      "median_abs_pct": 26.21
+     },
+     "shift_-1h": {
+      "n": 20035,
+      "mae": 26.021,
+      "rmse": 43.966,
+      "bias": -6.401,
+      "r2": 0.3818,
+      "median_abs_pct": 26.83
+     }
+    },
+    "n_contaminated": {
+     "1": {
+      "n": 41641,
+      "mae": 25.956,
+      "rmse": 43.747,
+      "bias": -5.039,
+      "r2": 0.3764,
+      "median_abs_pct": 26.63
+     },
+     "2": {
+      "n": 76571,
+      "mae": 27.8,
+      "rmse": 46.017,
+      "bias": -3.636,
+      "r2": 0.3328,
+      "median_abs_pct": 27.39
+     }
+    },
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 45534,
+      "mae": 26.279,
+      "rmse": 41.796,
+      "bias": 8.06,
+      "r2": 0.328,
+      "median_abs_pct": 29.6
+     },
+     "nehru_nagar": {
+      "n": 47883,
+      "mae": 31.898,
+      "rmse": 52.594,
+      "bias": -23.023,
+      "r2": 0.2421,
+      "median_abs_pct": 27.69
+     },
+     "nsi_kalyanpur": {
+      "n": 24795,
+      "mae": 19.582,
+      "rmse": 34.693,
+      "bias": 9.967,
+      "r2": 0.4893,
+      "median_abs_pct": 21.11
+     }
+    }
+   }
+  },
+  "ungated_huber": {
+   "coverage": 1.0,
+   "own": {
+    "n": 118212,
+    "mae": 27.149,
+    "rmse": 44.885,
+    "bias": -2.802,
+    "r2": 0.3579,
+    "median_abs_pct": 26.98
+   },
+   "common": {
+    "n": 118212,
+    "mae": 27.149,
+    "rmse": 44.885,
+    "bias": -2.802,
+    "r2": 0.3579,
+    "median_abs_pct": 26.98
+   },
+   "by_group": {
+    "fault": {
+     "drift_to_x0.5_14d": {
+      "n": 19949,
+      "mae": 25.798,
+      "rmse": 43.359,
+      "bias": 0.841,
+      "r2": 0.3993,
+      "median_abs_pct": 24.1
+     },
+     "frozen": {
+      "n": 17182,
+      "mae": 27.781,
+      "rmse": 45.997,
+      "bias": -6.576,
+      "r2": 0.3629,
+      "median_abs_pct": 27.88
+     },
+     "gain_x0.4": {
+      "n": 19690,
+      "mae": 29.916,
+      "rmse": 47.284,
+      "bias": 8.597,
+      "r2": 0.2915,
+      "median_abs_pct": 27.27
+     },
+     "gain_x2": {
+      "n": 20177,
+      "mae": 28.375,
+      "rmse": 46.646,
+      "bias": -10.746,
+      "r2": 0.2989,
+      "median_abs_pct": 30.9
+     },
+     "shift_+1h": {
+      "n": 21179,
+      "mae": 25.419,
+      "rmse": 42.744,
+      "bias": -4.33,
+      "r2": 0.394,
+      "median_abs_pct": 25.78
+     },
+     "shift_-1h": {
+      "n": 20035,
+      "mae": 25.824,
+      "rmse": 43.37,
+      "bias": -4.78,
+      "r2": 0.3984,
+      "median_abs_pct": 26.24
+     }
+    },
+    "n_contaminated": {
+     "1": {
+      "n": 41641,
+      "mae": 25.756,
+      "rmse": 43.224,
+      "bias": -3.686,
+      "r2": 0.3912,
+      "median_abs_pct": 26.2
+     },
+     "2": {
+      "n": 76571,
+      "mae": 27.906,
+      "rmse": 45.763,
+      "bias": -2.322,
+      "r2": 0.3402,
+      "median_abs_pct": 27.43
+     }
+    },
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 45534,
+      "mae": 26.794,
+      "rmse": 41.885,
+      "bias": 9.396,
+      "r2": 0.3252,
+      "median_abs_pct": 30.24
+     },
+     "nehru_nagar": {
+      "n": 47883,
+      "mae": 31.404,
+      "rmse": 51.79,
+      "bias": -21.014,
+      "r2": 0.2651,
+      "median_abs_pct": 27.0
+     },
+     "nsi_kalyanpur": {
+      "n": 24795,
+      "mae": 19.582,
+      "rmse": 34.693,
+      "bias": 9.967,
+      "r2": 0.4893,
+      "median_abs_pct": 21.11
+     }
+    }
+   }
+  },
+  "ungated_trimmed_mean": {
+   "coverage": 1.0,
+   "own": {
+    "n": 118212,
+    "mae": 27.144,
+    "rmse": 44.948,
+    "bias": -2.489,
+    "r2": 0.3561,
+    "median_abs_pct": 26.98
+   },
+   "common": {
+    "n": 118212,
+    "mae": 27.144,
+    "rmse": 44.948,
+    "bias": -2.489,
+    "r2": 0.3561,
+    "median_abs_pct": 26.98
+   },
+   "by_group": {
+    "fault": {
+     "drift_to_x0.5_14d": {
+      "n": 19949,
+      "mae": 25.708,
+      "rmse": 43.383,
+      "bias": 0.923,
+      "r2": 0.3987,
+      "median_abs_pct": 24.05
+     },
+     "frozen": {
+      "n": 17182,
+      "mae": 27.834,
+      "rmse": 46.173,
+      "bias": -6.586,
+      "r2": 0.358,
+      "median_abs_pct": 27.72
+     },
+     "gain_x0.4": {
+      "n": 19690,
+      "mae": 30.215,
+      "rmse": 47.48,
+      "bias": 9.705,
+      "r2": 0.2856,
+      "median_abs_pct": 27.52
+     },
+     "gain_x2": {
+      "n": 20177,
+      "mae": 28.152,
+      "rmse": 46.442,
+      "bias": -10.802,
+      "r2": 0.3051,
+      "median_abs_pct": 30.59
+     },
+     "shift_+1h": {
+      "n": 21179,
+      "mae": 25.36,
+      "rmse": 42.819,
+      "bias": -3.965,
+      "r2": 0.3919,
+      "median_abs_pct": 25.78
+     },
+     "shift_-1h": {
+      "n": 20035,
+      "mae": 25.836,
+      "rmse": 43.501,
+      "bias": -4.423,
+      "r2": 0.3948,
+      "median_abs_pct": 26.33
+     }
+    },
+    "n_contaminated": {
+     "1": {
+      "n": 41641,
+      "mae": 25.888,
+      "rmse": 43.419,
+      "bias": -3.23,
+      "r2": 0.3857,
+      "median_abs_pct": 26.32
+     },
+     "2": {
+      "n": 76571,
+      "mae": 27.828,
+      "rmse": 45.758,
+      "bias": -2.086,
+      "r2": 0.3403,
+      "median_abs_pct": 27.33
+     }
+    },
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 45534,
+      "mae": 27.102,
+      "rmse": 41.959,
+      "bias": 10.578,
+      "r2": 0.3228,
+      "median_abs_pct": 31.23
+     },
+     "nehru_nagar": {
+      "n": 47883,
+      "mae": 31.1,
+      "rmse": 51.868,
+      "bias": -21.364,
+      "r2": 0.2629,
+      "median_abs_pct": 26.55
+     },
+     "nsi_kalyanpur": {
+      "n": 24795,
+      "mae": 19.582,
+      "rmse": 34.693,
+      "bias": 9.967,
+      "r2": 0.4893,
+      "median_abs_pct": 21.11
+     }
+    }
+   }
+  },
+  "reliability_weighted": {
+   "coverage": 1.0,
+   "own": {
+    "n": 118212,
+    "mae": 25.73,
+    "rmse": 44.649,
+    "bias": -7.606,
+    "r2": 0.3647,
+    "median_abs_pct": 25.78
+   },
+   "common": {
+    "n": 118212,
+    "mae": 25.73,
+    "rmse": 44.649,
+    "bias": -7.606,
+    "r2": 0.3647,
+    "median_abs_pct": 25.78
+   },
+   "by_group": {
+    "fault": {
+     "drift_to_x0.5_14d": {
+      "n": 19949,
+      "mae": 25.247,
+      "rmse": 44.232,
+      "bias": -7.748,
+      "r2": 0.3749,
+      "median_abs_pct": 24.48
+     },
+     "frozen": {
+      "n": 17182,
+      "mae": 26.706,
+      "rmse": 46.491,
+      "bias": -8.285,
+      "r2": 0.3491,
+      "median_abs_pct": 25.96
+     },
+     "gain_x0.4": {
+      "n": 19690,
+      "mae": 26.036,
+      "rmse": 45.555,
+      "bias": -8.432,
+      "r2": 0.3424,
+      "median_abs_pct": 24.83
+     },
+     "gain_x2": {
+      "n": 20177,
+      "mae": 26.953,
+      "rmse": 44.975,
+      "bias": -6.723,
+      "r2": 0.3483,
+      "median_abs_pct": 28.86
+     },
+     "shift_+1h": {
+      "n": 21179,
+      "mae": 24.579,
+      "rmse": 43.07,
+      "bias": -7.013,
+      "r2": 0.3847,
+      "median_abs_pct": 24.96
+     },
+     "shift_-1h": {
+      "n": 20035,
+      "mae": 25.058,
+      "rmse": 43.853,
+      "bias": -7.589,
+      "r2": 0.3849,
+      "median_abs_pct": 25.53
+     }
+    },
+    "n_contaminated": {
+     "1": {
+      "n": 41641,
+      "mae": 24.866,
+      "rmse": 43.538,
+      "bias": -7.287,
+      "r2": 0.3823,
+      "median_abs_pct": 25.29
+     },
+     "2": {
+      "n": 76571,
+      "mae": 26.2,
+      "rmse": 45.242,
+      "bias": -7.78,
+      "r2": 0.3551,
+      "median_abs_pct": 26.05
+     }
+    },
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 45534,
+      "mae": 22.565,
+      "rmse": 38.898,
+      "bias": 2.227,
+      "r2": 0.418,
+      "median_abs_pct": 25.43
+     },
+     "nehru_nagar": {
+      "n": 47883,
+      "mae": 31.917,
+      "rmse": 53.479,
+      "bias": -26.072,
+      "r2": 0.2164,
+      "median_abs_pct": 27.57
+     },
+     "nsi_kalyanpur": {
+      "n": 24795,
+      "mae": 19.593,
+      "rmse": 34.676,
+      "bias": 9.996,
+      "r2": 0.4898,
+      "median_abs_pct": 21.13
+     }
+    }
+   }
+  },
+  "gated_pooled_median": {
+   "coverage": 1.0,
+   "own": {
+    "n": 118212,
+    "mae": 26.694,
+    "rmse": 44.577,
+    "bias": -3.671,
+    "r2": 0.3667,
+    "median_abs_pct": 27.21
+   },
+   "common": {
+    "n": 118212,
+    "mae": 26.694,
+    "rmse": 44.577,
+    "bias": -3.671,
+    "r2": 0.3667,
+    "median_abs_pct": 27.21
+   },
+   "by_group": {
+    "fault": {
+     "drift_to_x0.5_14d": {
+      "n": 19949,
+      "mae": 26.225,
+      "rmse": 43.94,
+      "bias": -3.95,
+      "r2": 0.3831,
+      "median_abs_pct": 26.5
+     },
+     "frozen": {
+      "n": 17182,
+      "mae": 27.734,
+      "rmse": 46.5,
+      "bias": -4.333,
+      "r2": 0.3489,
+      "median_abs_pct": 27.66
+     },
+     "gain_x0.4": {
+      "n": 19690,
+      "mae": 26.021,
+      "rmse": 44.939,
+      "bias": -6.241,
+      "r2": 0.36,
+      "median_abs_pct": 25.38
+     },
+     "gain_x2": {
+      "n": 20177,
+      "mae": 28.217,
+      "rmse": 45.229,
+      "bias": -1.441,
+      "r2": 0.3409,
+      "median_abs_pct": 30.4
+     },
+     "shift_+1h": {
+      "n": 21179,
+      "mae": 25.667,
+      "rmse": 43.031,
+      "bias": -3.05,
+      "r2": 0.3859,
+      "median_abs_pct": 26.26
+     },
+     "shift_-1h": {
+      "n": 20035,
+      "mae": 26.48,
+      "rmse": 44.105,
+      "bias": -3.205,
+      "r2": 0.3778,
+      "median_abs_pct": 27.35
+     }
+    },
+    "n_contaminated": {
+     "1": {
+      "n": 41641,
+      "mae": 25.815,
+      "rmse": 43.338,
+      "bias": -3.292,
+      "r2": 0.388,
+      "median_abs_pct": 26.71
+     },
+     "2": {
+      "n": 76571,
+      "mae": 27.172,
+      "rmse": 45.236,
+      "bias": -3.878,
+      "r2": 0.3553,
+      "median_abs_pct": 27.49
+     }
+    },
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 45534,
+      "mae": 24.598,
+      "rmse": 40.235,
+      "bias": 6.471,
+      "r2": 0.3773,
+      "median_abs_pct": 27.92
+     },
+     "nehru_nagar": {
+      "n": 47883,
+      "mae": 31.541,
+      "rmse": 52.222,
+      "bias": -22.271,
+      "r2": 0.2528,
+      "median_abs_pct": 27.87
+     },
+     "nsi_kalyanpur": {
+      "n": 24795,
+      "mae": 21.18,
+      "rmse": 35.129,
+      "bias": 13.622,
+      "r2": 0.4764,
+      "median_abs_pct": 24.14
+     }
+    }
+   }
+  },
+  "gated_median_of_anchors": {
+   "coverage": 1.0,
+   "own": {
+    "n": 118212,
+    "mae": 26.47,
+    "rmse": 45.266,
+    "bias": -6.172,
+    "r2": 0.347,
+    "median_abs_pct": 26.86
+   },
+   "common": {
+    "n": 118212,
+    "mae": 26.47,
+    "rmse": 45.266,
+    "bias": -6.172,
+    "r2": 0.347,
+    "median_abs_pct": 26.86
+   },
+   "by_group": {
+    "fault": {
+     "drift_to_x0.5_14d": {
+      "n": 19949,
+      "mae": 25.873,
+      "rmse": 44.912,
+      "bias": -7.01,
+      "r2": 0.3555,
+      "median_abs_pct": 25.69
+     },
+     "frozen": {
+      "n": 17182,
+      "mae": 27.653,
+      "rmse": 47.044,
+      "bias": -6.511,
+      "r2": 0.3335,
+      "median_abs_pct": 27.55
+     },
+     "gain_x0.4": {
+      "n": 19690,
+      "mae": 26.189,
+      "rmse": 45.597,
+      "bias": -7.917,
+      "r2": 0.3411,
+      "median_abs_pct": 25.42
+     },
+     "gain_x2": {
+      "n": 20177,
+      "mae": 27.753,
+      "rmse": 45.336,
+      "bias": -3.308,
+      "r2": 0.3378,
+      "median_abs_pct": 29.62
+     },
+     "shift_+1h": {
+      "n": 21179,
+      "mae": 25.444,
+      "rmse": 44.026,
+      "bias": -6.304,
+      "r2": 0.3571,
+      "median_abs_pct": 26.07
+     },
+     "shift_-1h": {
+      "n": 20035,
+      "mae": 26.121,
+      "rmse": 44.955,
+      "bias": -6.076,
+      "r2": 0.3536,
+      "median_abs_pct": 26.77
+     }
+    },
+    "n_contaminated": {
+     "1": {
+      "n": 41641,
+      "mae": 25.642,
+      "rmse": 44.187,
+      "bias": -6.159,
+      "r2": 0.3638,
+      "median_abs_pct": 26.42
+     },
+     "2": {
+      "n": 76571,
+      "mae": 26.921,
+      "rmse": 45.842,
+      "bias": -6.179,
+      "r2": 0.3379,
+      "median_abs_pct": 27.07
+     }
+    },
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 45534,
+      "mae": 23.407,
+      "rmse": 40.192,
+      "bias": 2.905,
+      "r2": 0.3786,
+      "median_abs_pct": 25.82
+     },
+     "nehru_nagar": {
+      "n": 47883,
+      "mae": 32.122,
+      "rmse": 53.697,
+      "bias": -25.053,
+      "r2": 0.21,
+      "median_abs_pct": 28.79
+     },
+     "nsi_kalyanpur": {
+      "n": 24795,
+      "mae": 21.18,
+      "rmse": 35.129,
+      "bias": 13.622,
+      "r2": 0.4764,
+      "median_abs_pct": 24.14
+     }
+    }
+   }
+  },
+  "reference_only_idw": {
+   "coverage": 1.0,
+   "own": {
+    "n": 118212,
+    "mae": 28.931,
+    "rmse": 46.0,
+    "bias": 2.132,
+    "r2": 0.3257,
+    "median_abs_pct": 32.59
+   },
+   "common": {
+    "n": 118212,
+    "mae": 28.931,
+    "rmse": 46.0,
+    "bias": 2.132,
+    "r2": 0.3257,
+    "median_abs_pct": 32.59
+   },
+   "by_group": {
+    "fault": {
+     "drift_to_x0.5_14d": {
+      "n": 19949,
+      "mae": 28.849,
+      "rmse": 46.102,
+      "bias": 1.888,
+      "r2": 0.3209,
+      "median_abs_pct": 32.55
+     },
+     "frozen": {
+      "n": 17182,
+      "mae": 29.076,
+      "rmse": 46.418,
+      "bias": 1.738,
+      "r2": 0.3512,
+      "median_abs_pct": 31.16
+     },
+     "gain_x0.4": {
+      "n": 19690,
+      "mae": 29.011,
+      "rmse": 46.298,
+      "bias": 1.811,
+      "r2": 0.3207,
+      "median_abs_pct": 32.61
+     },
+     "gain_x2": {
+      "n": 20177,
+      "mae": 29.054,
+      "rmse": 46.091,
+      "bias": 2.361,
+      "r2": 0.3155,
+      "median_abs_pct": 33.16
+     },
+     "shift_+1h": {
+      "n": 21179,
+      "mae": 29.021,
+      "rmse": 45.857,
+      "bias": 3.125,
+      "r2": 0.3026,
+      "median_abs_pct": 33.18
+     },
+     "shift_-1h": {
+      "n": 20035,
+      "mae": 28.593,
+      "rmse": 45.296,
+      "bias": 1.749,
+      "r2": 0.3438,
+      "median_abs_pct": 32.78
+     }
+    },
+    "n_contaminated": {
+     "1": {
+      "n": 41641,
+      "mae": 28.721,
+      "rmse": 45.594,
+      "bias": 2.445,
+      "r2": 0.3226,
+      "median_abs_pct": 33.08
+     },
+     "2": {
+      "n": 76571,
+      "mae": 29.046,
+      "rmse": 46.219,
+      "bias": 1.962,
+      "r2": 0.327,
+      "median_abs_pct": 32.43
+     }
+    },
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 45534,
+      "mae": 27.943,
+      "rmse": 43.035,
+      "bias": 22.097,
+      "r2": 0.2876,
+      "median_abs_pct": 38.01
+     },
+     "nehru_nagar": {
+      "n": 47883,
+      "mae": 30.53,
+      "rmse": 48.261,
+      "bias": -27.836,
+      "r2": 0.3619,
+      "median_abs_pct": 30.22
+     },
+     "nsi_kalyanpur": {
+      "n": 24795,
+      "mae": 27.66,
+      "rmse": 46.787,
+      "bias": 23.343,
+      "r2": 0.0712,
+      "median_abs_pct": 32.38
+     }
+    }
+   }
+  }
+ },
+ "ablation": {
+  "ungated_median_of_anchors": {
+   "delta_mae": 0.631,
+   "delta_rmse": 0.641
+  },
+  "ungated_huber": {
+   "delta_mae": 0.63,
+   "delta_rmse": 0.295
+  },
+  "ungated_trimmed_mean": {
+   "delta_mae": 0.625,
+   "delta_rmse": 0.358
+  },
+  "reliability_weighted": {
+   "delta_mae": -0.789,
+   "delta_rmse": 0.059
+  },
+  "gated_pooled_median": {
+   "delta_mae": 0.175,
+   "delta_rmse": -0.013
+  },
+  "gated_median_of_anchors": {
+   "delta_mae": -0.049,
+   "delta_rmse": 0.676
+  },
+  "reference_only_idw": {
+   "delta_mae": 2.412,
+   "delta_rmse": 1.41
+  }
+ }
+}

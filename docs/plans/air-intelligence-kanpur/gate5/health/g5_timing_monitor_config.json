@@ -1,0 +1,39 @@
+{
+ "name": "g5_timing_monitor",
+ "task_type": "anomaly_detection",
+ "objective": "timestamp-shift detection and vendor vs aggregator attribution",
+ "estimand": "per pair and day: rolling 7-day best lag of hourly log-differences; alarm when it departs from the mode of days d-14..d-3 by >=1 h with corr gain >=0.05 for 2 days",
+ "truth_set": "synthetic +1 h shifts (all low-cost, all incl. CPCB, Aurassure only) at 4 onsets; real data for false-alarm days",
+ "split": "no tuning",
+ "exclusion_policy": "pairs with <200 hours around onset not assessable",
+ "models": [
+  "timing_monitor_auto@g5-health-1.1.0"
+ ],
+ "availability": "causal (needs CPCB t+3 for the lag scan)",
+ "group_by": [
+  "variant",
+  "scenario",
+  "pair"
+ ],
+ "dataset_refs": [
+  {
+   "id": "G2_sensor_hour.parquet",
+   "sha256": "0d3de7973a871ce6e5d1ebb0010550f2d6fc86cbe547d67cec1586cd96a33c20"
+  },
+  {
+   "id": "research_readings_ist.parquet",
+   "sha256": "1bf9493d7331221acd85528b44efcd068a57f8c7ac61ecd1c9e2a8edec0e11f4"
+  },
+  {
+   "id": "qa_readings.parquet",
+   "sha256": "ec24590d84b31146ab560886442dc51c467db2518c7d2dd0cdc7297986d63423"
+  },
+  {
+   "id": "sensors.parquet",
+   "sha256": "f9671dc6282e059f647bd7e285f914263ad01aee49b6d1da1b10fe58bb01caca"
+  }
+ ],
+ "code_version": "g5-health-1.1.0+c6-detectors-1.0.0+sha256:2496210f793eebd6",
+ "seed": 20261220,
+ "score_semantics": "deviation statistics (log ratios, robust z, correlations, evidence = drop in squared z); NOT probabilities of fault, not calibrated"
+}

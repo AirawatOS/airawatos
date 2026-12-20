@@ -1,0 +1,474 @@
+{
+ "task_type": "regression",
+ "objective": "spatial_pollution",
+ "truth_set": "cpcb_reference_leave_station_out",
+ "estimand": "ambient_pm25_at_location (CPCB-equivalent hourly PM2.5)",
+ "availability": "operational",
+ "evaluation_population": {
+  "rows": 1434,
+  "hash": "sha256:b9243d2238c7c9fde8fad368d600e5ff4361d628097be625d6fbbe86f82c5513"
+ },
+ "common_population": {
+  "rows": 1434,
+  "hash": "sha256:b9243d2238c7c9fde8fad368d600e5ff4361d628097be625d6fbbe86f82c5513"
+ },
+ "models": {
+  "all_anchors_pooled_median(C5)|regional_plus_residual": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1434,
+    "mae": 34.906,
+    "rmse": 58.168,
+    "bias": 4.512,
+    "r2": -0.144,
+    "median_abs_pct": 31.89
+   },
+   "common": {
+    "n": 1434,
+    "mae": 34.906,
+    "rmse": 58.168,
+    "bias": 4.512,
+    "r2": -0.144,
+    "median_abs_pct": 31.89
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 594,
+      "mae": 30.072,
+      "rmse": 45.29,
+      "bias": 17.809,
+      "r2": 0.1416,
+      "median_abs_pct": 33.85
+     },
+     "nehru_nagar": {
+      "n": 621,
+      "mae": 32.548,
+      "rmse": 52.825,
+      "bias": -25.743,
+      "r2": 0.2362,
+      "median_abs_pct": 27.88
+     },
+     "nsi_kalyanpur": {
+      "n": 219,
+      "mae": 54.703,
+      "rmse": 93.16,
+      "bias": 54.239,
+      "r2": -10.268,
+      "median_abs_pct": 46.93
+     }
+    }
+   }
+  },
+  "c5_hand_exclusion|regional_plus_residual": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1434,
+    "mae": 25.729,
+    "rmse": 42.987,
+    "bias": -6.598,
+    "r2": 0.3752,
+    "median_abs_pct": 26.51
+   },
+   "common": {
+    "n": 1434,
+    "mae": 25.729,
+    "rmse": 42.987,
+    "bias": -6.598,
+    "r2": 0.3752,
+    "median_abs_pct": 26.51
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 594,
+      "mae": 22.062,
+      "rmse": 36.239,
+      "bias": 5.462,
+      "r2": 0.4504,
+      "median_abs_pct": 26.47
+     },
+     "nehru_nagar": {
+      "n": 621,
+      "mae": 32.548,
+      "rmse": 52.825,
+      "bias": -25.743,
+      "r2": 0.2362,
+      "median_abs_pct": 27.88
+     },
+     "nsi_kalyanpur": {
+      "n": 219,
+      "mae": 16.338,
+      "rmse": 25.007,
+      "bias": 14.98,
+      "r2": 0.1881,
+      "median_abs_pct": 22.11
+     }
+    }
+   }
+  },
+  "eligibility_gain_only|regional_plus_residual": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1434,
+    "mae": 26.651,
+    "rmse": 43.552,
+    "bias": -4.59,
+    "r2": 0.3587,
+    "median_abs_pct": 27.59
+   },
+   "common": {
+    "n": 1434,
+    "mae": 26.651,
+    "rmse": 43.552,
+    "bias": -4.59,
+    "r2": 0.3587,
+    "median_abs_pct": 27.59
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 594,
+      "mae": 24.13,
+      "rmse": 38.458,
+      "bias": 8.293,
+      "r2": 0.381,
+      "median_abs_pct": 27.34
+     },
+     "nehru_nagar": {
+      "n": 621,
+      "mae": 32.699,
+      "rmse": 52.391,
+      "bias": -23.815,
+      "r2": 0.2487,
+      "median_abs_pct": 29.52
+     },
+     "nsi_kalyanpur": {
+      "n": 219,
+      "mae": 16.338,
+      "rmse": 25.007,
+      "bias": 14.98,
+      "r2": 0.1881,
+      "median_abs_pct": 22.11
+     }
+    }
+   }
+  },
+  "eligibility_aware(gain+spatial)|regional_plus_residual": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1434,
+    "mae": 28.107,
+    "rmse": 46.626,
+    "bias": -2.445,
+    "r2": 0.265,
+    "median_abs_pct": 28.66
+   },
+   "common": {
+    "n": 1434,
+    "mae": 28.107,
+    "rmse": 46.626,
+    "bias": -2.445,
+    "r2": 0.265,
+    "median_abs_pct": 28.66
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 594,
+      "mae": 27.393,
+      "rmse": 44.325,
+      "bias": 9.744,
+      "r2": 0.1778,
+      "median_abs_pct": 29.22
+     },
+     "nehru_nagar": {
+      "n": 621,
+      "mae": 32.797,
+      "rmse": 54.165,
+      "bias": -20.429,
+      "r2": 0.197,
+      "median_abs_pct": 29.25
+     },
+     "nsi_kalyanpur": {
+      "n": 219,
+      "mae": 16.741,
+      "rmse": 24.23,
+      "bias": 15.487,
+      "r2": 0.2378,
+      "median_abs_pct": 25.14
+     }
+    }
+   }
+  },
+  "all_anchors_pooled_median(C5)|regional_lc_cal": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1434,
+    "mae": 37.087,
+    "rmse": 61.875,
+    "bias": 7.473,
+    "r2": -0.2944,
+    "median_abs_pct": 33.63
+   },
+   "common": {
+    "n": 1434,
+    "mae": 37.087,
+    "rmse": 61.875,
+    "bias": 7.473,
+    "r2": -0.2944,
+    "median_abs_pct": 33.63
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 594,
+      "mae": 34.78,
+      "rmse": 54.368,
+      "bias": 19.557,
+      "r2": -0.237,
+      "median_abs_pct": 36.12
+     },
+     "nehru_nagar": {
+      "n": 621,
+      "mae": 32.623,
+      "rmse": 54.276,
+      "bias": -21.096,
+      "r2": 0.1937,
+      "median_abs_pct": 27.89
+     },
+     "nsi_kalyanpur": {
+      "n": 219,
+      "mae": 56.004,
+      "rmse": 93.261,
+      "bias": 55.705,
+      "r2": -10.2926,
+      "median_abs_pct": 50.5
+     }
+    }
+   }
+  },
+  "c5_hand_exclusion|regional_lc_cal": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1434,
+    "mae": 27.428,
+    "rmse": 46.035,
+    "bias": -3.924,
+    "r2": 0.2835,
+    "median_abs_pct": 27.79
+   },
+   "common": {
+    "n": 1434,
+    "mae": 27.428,
+    "rmse": 46.035,
+    "bias": -3.924,
+    "r2": 0.2835,
+    "median_abs_pct": 27.79
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 594,
+      "mae": 25.632,
+      "rmse": 42.434,
+      "bias": 6.608,
+      "r2": 0.2464,
+      "median_abs_pct": 29.74
+     },
+     "nehru_nagar": {
+      "n": 621,
+      "mae": 32.623,
+      "rmse": 54.276,
+      "bias": -21.096,
+      "r2": 0.1937,
+      "median_abs_pct": 27.89
+     },
+     "nsi_kalyanpur": {
+      "n": 219,
+      "mae": 17.57,
+      "rmse": 25.279,
+      "bias": 16.206,
+      "r2": 0.1703,
+      "median_abs_pct": 24.74
+     }
+    }
+   }
+  },
+  "eligibility_gain_only|regional_lc_cal": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1434,
+    "mae": 28.755,
+    "rmse": 47.053,
+    "bias": -1.775,
+    "r2": 0.2515,
+    "median_abs_pct": 29.67
+   },
+   "common": {
+    "n": 1434,
+    "mae": 28.755,
+    "rmse": 47.053,
+    "bias": -1.775,
+    "r2": 0.2515,
+    "median_abs_pct": 29.67
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 594,
+      "mae": 28.084,
+      "rmse": 45.136,
+      "bias": 9.611,
+      "r2": 0.1474,
+      "median_abs_pct": 31.7
+     },
+     "nehru_nagar": {
+      "n": 621,
+      "mae": 33.342,
+      "rmse": 54.207,
+      "bias": -19.008,
+      "r2": 0.1957,
+      "median_abs_pct": 30.02
+     },
+     "nsi_kalyanpur": {
+      "n": 219,
+      "mae": 17.57,
+      "rmse": 25.279,
+      "bias": 16.206,
+      "r2": 0.1703,
+      "median_abs_pct": 24.74
+     }
+    }
+   }
+  },
+  "eligibility_aware(gain+spatial)|regional_lc_cal": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1434,
+    "mae": 29.132,
+    "rmse": 48.193,
+    "bias": -3.242,
+    "r2": 0.2147,
+    "median_abs_pct": 29.47
+   },
+   "common": {
+    "n": 1434,
+    "mae": 29.132,
+    "rmse": 48.193,
+    "bias": -3.242,
+    "r2": 0.2147,
+    "median_abs_pct": 29.47
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 594,
+      "mae": 27.935,
+      "rmse": 45.755,
+      "bias": 7.679,
+      "r2": 0.1239,
+      "median_abs_pct": 30.72
+     },
+     "nehru_nagar": {
+      "n": 621,
+      "mae": 33.996,
+      "rmse": 55.749,
+      "bias": -20.902,
+      "r2": 0.1493,
+      "median_abs_pct": 29.45
+     },
+     "nsi_kalyanpur": {
+      "n": 219,
+      "mae": 18.587,
+      "rmse": 26.769,
+      "bias": 17.211,
+      "r2": 0.0697,
+      "median_abs_pct": 26.51
+     }
+    }
+   }
+  },
+  "reference_only_idw|ref": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1434,
+    "mae": 28.926,
+    "rmse": 44.239,
+    "bias": 0.325,
+    "r2": 0.3383,
+    "median_abs_pct": 34.24
+   },
+   "common": {
+    "n": 1434,
+    "mae": 28.926,
+    "rmse": 44.239,
+    "bias": 0.325,
+    "r2": 0.3383,
+    "median_abs_pct": 34.24
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 594,
+      "mae": 29.173,
+      "rmse": 43.952,
+      "bias": 24.053,
+      "r2": 0.1916,
+      "median_abs_pct": 40.3
+     },
+     "nehru_nagar": {
+      "n": 621,
+      "mae": 31.612,
+      "rmse": 48.907,
+      "bias": -29.058,
+      "r2": 0.3453,
+      "median_abs_pct": 31.48
+     },
+     "nsi_kalyanpur": {
+      "n": 219,
+      "mae": 20.641,
+      "rmse": 28.154,
+      "bias": 19.286,
+      "r2": -0.0291,
+      "median_abs_pct": 32.51
+     }
+    }
+   }
+  }
+ },
+ "ablation": {
+  "c5_hand_exclusion|regional_plus_residual": {
+   "delta_mae": -9.177,
+   "delta_rmse": -15.181
+  },
+  "eligibility_gain_only|regional_plus_residual": {
+   "delta_mae": -8.255,
+   "delta_rmse": -14.616
+  },
+  "eligibility_aware(gain+spatial)|regional_plus_residual": {
+   "delta_mae": -6.799,
+   "delta_rmse": -11.542
+  },
+  "all_anchors_pooled_median(C5)|regional_lc_cal": {
+   "delta_mae": 2.181,
+   "delta_rmse": 3.707
+  },
+  "c5_hand_exclusion|regional_lc_cal": {
+   "delta_mae": -7.478,
+   "delta_rmse": -12.133
+  },
+  "eligibility_gain_only|regional_lc_cal": {
+   "delta_mae": -6.151,
+   "delta_rmse": -11.115
+  },
+  "eligibility_aware(gain+spatial)|regional_lc_cal": {
+   "delta_mae": -5.774,
+   "delta_rmse": -9.975
+  },
+  "reference_only_idw|ref": {
+   "delta_mae": -5.98,
+   "delta_rmse": -13.929
+  }
+ }
+}

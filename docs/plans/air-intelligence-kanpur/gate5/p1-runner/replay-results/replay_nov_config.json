@@ -1,0 +1,54 @@
+{
+ "task_type": "regression",
+ "objective": "spatial_pollution",
+ "estimand": "ambient_pm25_at_location (CPCB-equivalent hourly PM2.5)",
+ "truth_set": "cpcb_reference_leave_station_out (prospective: truth stored after the committed prediction)",
+ "availability": "operational_nowcast",
+ "dataset_refs": [
+  {
+   "id": "truth_cpcb.csv",
+   "sha256": "sha256:24651dbe87c1024df035340d11a763722dfc1d3f5b3e614b8392c4918b40530e"
+  },
+  {
+   "id": "truth.ndjson",
+   "sha256": "sha256:eff6173606b65e9204d89b9ef13bbefb8591f3f09a217d16af92d9e3ac6088c7"
+  }
+ ],
+ "split": {
+  "kind": "prospective + leave-station-out (M0: at-station persistence ceiling)",
+  "window": [
+   "2026-11-01 00:00:00+00:00",
+   "2026-12-01 00:00:00+00:00"
+  ]
+ },
+ "exclusion_policy": "rows whose CPCB value was stored before the prediction was committed are excluded and counted; nulls are never imputed",
+ "models": [
+  "M0",
+  "M1",
+  "M2",
+  "M2c",
+  "M3",
+  "M4",
+  "M5",
+  "M6",
+  "M7",
+  "M8"
+ ],
+ "code_version": "p1-runner-1.0.0 code_sha256=e120f793845af2103a765fa6130b45dae90601c18cc7b013b365f138cea0b9c5",
+ "config_sha256": "d8071e134f0601b3dc6ece9896424c0714033b0437c67b672520b9a6bee3020c",
+ "config_files_sha256": {
+  "p1_models.json": "7568a86cfab51fcf1ab3ecae8974f56d03267db62b29aea21e650730505bd679",
+  "p1_runner_config.json": "ec546c07a2615934a0035e09e64cb4bbc91b0841e232b48a698717ab8a097f68",
+  "fault_schedule.json": "80684d782ae1c9e1b5986a0e1f258cdea66daec3603136efdabd0a87b67edc42"
+ },
+ "seed": 20261220,
+ "group_by": [
+  "station",
+  "week",
+  "regime",
+  "ref_avail",
+  "network",
+  "fire_tertile"
+ ],
+ "ablation_baseline": "M1"
+}

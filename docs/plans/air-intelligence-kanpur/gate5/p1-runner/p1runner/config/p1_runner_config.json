@@ -1,0 +1,47 @@
+{
+ "runner_version": "p1-runner-1.0.0",
+ "lowcost_networks": ["airveda", "aurassure"],
+ "excluded_origins": {"atmos": "atmos_timestamp_offset_unresolved"},
+ "excluded_origins_note": "Amendment before any P1 data: atmos registry timestamps are offset ~5-6 h (daily cycle matches CPCB only when shifted +5 h, r 0.95 vs -0.18 unshifted). Source/labelling defect under investigation; NOT a performance-based exclusion.",
+ "reference_origin": "caaqms",
+ "stations": ["fti_kidwai_nagar", "nehru_nagar", "nsi_kalyanpur"],
+ "readings_window_days": 21,
+ "archive_days": 56,
+ "max_catchup_hours": 48,
+ "cpcb_last_value_max_age_h": 24,
+ "cams_max_age_h": 6,
+ "min_sensors_city": 5,
+ "refit_after_utc_minutes": 30,
+ "conformal_models": ["M6", "M7", "M8"],
+ "conformal_window_days": 14,
+ "fault_models": ["M6", "M7"],
+ "qa": {
+  "version": "qa-basic-0.1.0(p1 reimplementation)+clip-hours-1.1.0",
+  "pm25_range": [0.5, 999.0],
+  "frozen_min_run_h": 6,
+  "clip": {"networks": ["aurassure"], "exact_values": [700.0], "plateau_min": 650.0, "plateau_min_hours": 3, "plateau_max_ratio": 1.02}
+ },
+ "eligibility": {
+  "version": "eligibility-rules-1.1.0",
+  "base_rules": "eligibility-rules-1.0.0 (vendored unchanged)",
+  "hard_gate_classes": ["suspected_faulty", "restricted"],
+  "clip_restriction_rule": "disabled: clipped hours are QA-flagged at hour level instead of restricting the sensor",
+  "network_gain": "reliability-weighted median of the pooled QA-ok (LC_t, CPCB_t+1) log-ratio pairs of the non-gated candidate anchors (pair weight = the anchor's reliability_weight; anchors with < 12 pairs or weight 0 contribute nothing); >= 24 pairs; carry forward <= 3 days",
+  "spatial_inputs": "all QA-ok low-cost sensors (not eligibility-gated)"
+ },
+ "amendments": [
+  {"id": "AM-1", "date": "2026-12-20", "title": "M7 = eligibility v1.1", "before_any_p1_data": true,
+   "text": "Network gain = reliability-weighted median log-ratio over anchors (weights from eligibility/health evidence, reliability_weight); hard gate drops only anchors classed suspected_faulty or restricted that day; QA flags clipped PM2.5 hours (Aurassure exactly 700.0, or a plateau >= 650 for >= 3 h) at hour level instead of restricting the sensor. M8 uses M7's gain; spatial inputs are all QA-ok sensors."},
+  {"id": "AM-2", "date": "2026-12-20", "title": "Exclude origin atmos", "before_any_p1_data": true,
+   "text": "Exclude origin atmos from all P1 model inputs (reason atmos_timestamp_offset_unresolved). Low-cost inputs = airveda + aurassure only."}
+ ],
+ "interpretations": {
+  "M1": "IDW (1/d^2) of the other two stations' last QA-ok value with label <= H-1 (contemporaneous labels are not yet stored at prediction time), age <= 24 h",
+  "M0": "last QA-ok value at the station with label <= H-1, age <= 24 h",
+  "M2": "CAMS city value for hour H, else the latest stored hour <= H within 6 h",
+  "M6_M7_regional": "median over QA-ok low-cost sensors at hour H-1 of LC / network gain (networks without a gain contribute nothing); >= 5 sensors",
+  "M8": "M7 regional x exp(sum w*lres / (1 + sum w)) over the 8 nearest calibrated sensors to the station, w = 0.35*exp(-d/9 km), lres = log(cal / city median)",
+  "intervals": "residuals log(y/yhat) of the same (instance, model) for targets in the 14 days before the refit day, truth stored after the prediction and before the refit; finite-sample split-conformal quantiles; >= 3 distinct days",
+  "lso_interval_note": "protocol 3 says 'residuals of that instance': an instance's residuals are measured at its held-out station, so interval widths use that station's PAST truth (stored before the refit). Point predictions, gains and eligibility never use it."
+ }
+}
