@@ -1,0 +1,28 @@
+{
+ "name": "c6_calibration",
+ "task_type": "regression",
+ "objective": "sensor_calibration",
+ "estimand": "hourly CPCB PM2.5 (ug/m3) at the nearest CAAQMS station, from a paired Aurassure sensor <=2.5 km",
+ "truth_set": "CPCB CAAQMS hourly PM2.5, QA-ok (physical accuracy; never pooled with low-cost agreement)",
+ "split": "rolling-origin: rolling7d refits daily on the previous 7 days; kalman predicts with the prior state then updates; fixed14d fitted on 2026-10-07..10-20; scored 2026-10-28..11-30",
+ "exclusion_policy": "QA-ok hours only for sensor and CPCB; common population = hours where all four models predict",
+ "models": [
+  "raw",
+  "fixed14d",
+  "rolling7d",
+  "kalman"
+ ],
+ "availability": "CPCB hourly assumed available with < 1 h latency for the online updates",
+ "group_by": [
+  "station",
+  "sensor"
+ ],
+ "dataset_refs": [
+  {
+   "id": "G2_sensor_hour.parquet",
+   "sha256": "0d3de7973a871ce6e5d1ebb0010550f2d6fc86cbe547d67cec1586cd96a33c20"
+  }
+ ],
+ "code_version": "c6-detectors-1.0.0+sha256:cbf8a53d5e0c6e1f",
+ "seed": 20261220
+}

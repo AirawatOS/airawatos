@@ -1,0 +1,493 @@
+{
+ "question": "What evidence explains high concentrations, city-wide and at particular sensors, and how strong is it?",
+ "seed": 3,
+ "evidence_available": {
+  "regional": "CAMS",
+  "accumulation": "ERA5 PBLH + iDSS area wind",
+  "fire": "FIRMS upwind index",
+  "local": "OSM roads only (36,063 segments)",
+  "missing": [
+   "land use / built-up for Kanpur",
+   "industrial units (UPPCB consents)",
+   "construction permits",
+   "traffic counts",
+   "waste-burning reports",
+   "emission inventory"
+  ]
+ },
+ "A_city": {
+  "days": 53,
+  "period": [
+   "2026-10-09",
+   "2026-11-30"
+  ],
+  "r2_all": 0.629,
+  "standardised_coef(log city PM per 1 sd)": {
+   "l_cams": {
+    "coef": 0.417,
+    "ci90": [
+     0.16,
+     0.573
+    ]
+   },
+   "l_pblh": {
+    "coef": 0.068,
+    "ci90": [
+     -0.033,
+     0.37
+    ]
+   },
+   "ws": {
+    "coef": -0.118,
+    "ci90": [
+     -0.306,
+     0.002
+    ]
+   },
+   "l_fire": {
+    "coef": 0.048,
+    "ci90": [
+     -0.06,
+     0.212
+    ]
+   },
+   "westerly": {
+    "coef": -0.006,
+    "ci90": [
+     -0.122,
+     0.136
+    ]
+   }
+  },
+  "drop_one_delta_r2": {
+   "regional_transport (CAMS)": 0.193,
+   "accumulation (mixing height, wind speed)": 0.02,
+   "fire smoke (upwind FRP)": 0.003,
+   "wind direction (westerly)": 0.0
+  },
+  "single_group_r2": {
+   "regional_transport (CAMS)": 0.608,
+   "accumulation (mixing height, wind speed)": 0.222,
+   "fire smoke (upwind FRP)": 0.202,
+   "wind direction (westerly)": 0.122
+  },
+  "note": "Associations with day-to-day variation of the calibrated city median. Groups are correlated (fire season = westerly = low mixing height), so \u0394R\u00b2 understates shared effects. NOT source shares."
+ },
+ "B_sensor": {
+  "sensors": 75,
+  "persistent_excess_vs_major_road_km_500m": {
+   "airveda": {
+    "r": -0.209,
+    "ci90": [
+     -0.541,
+     0.373
+    ],
+    "n": 29
+   },
+   "aurassure": {
+    "r": 0.163,
+    "ci90": [
+     -0.019,
+     0.432
+    ],
+    "n": 46
+   }
+  },
+  "rush_signature_vs_major_road_km_500m": {
+   "airveda": {
+    "r": -0.185,
+    "ci90": [
+     -0.572,
+     0.145
+    ],
+    "n": 29
+   },
+   "aurassure": {
+    "r": 0.408,
+    "ci90": [
+     0.235,
+     0.57
+    ],
+    "n": 46
+   }
+  },
+  "caveat": "Persistent excess mixes local pollution with each sensor's residual calibration error (C8: the two cannot be separated from low-cost data alone).",
+  "wind_sector_range_median": 0.143
+ },
+ "C_event": {
+  "day": "2026-11-07",
+  "city": {
+   "city_calibrated_median": 146.6,
+   "cams": 94.4,
+   "cams_level": "typical",
+   "mixing_height_m": 324.0,
+   "mixing_level": "low",
+   "wind_ms": 1.5,
+   "upwind_fire_index": 378.3,
+   "fire_level": "high",
+   "westerly": true
+  },
+  "city_ranked": [
+   {
+    "hypothesis": "crop / biomass fire smoke (upwind)",
+    "support": [
+     "upwind fire index 378.3 (high)",
+     "westerly flow from the Indo-Gangetic plain"
+    ],
+    "against": [],
+    "rank_score": 3
+   },
+   {
+    "condition": "atmospheric accumulation (not a source)",
+    "support": [
+     "mixing height 324.0 m (low)",
+     "wind 1.5 m/s"
+    ],
+    "against": [],
+    "rank_score": 2
+   },
+   {
+    "hypothesis": "transported regional pollution",
+    "support": [
+     "CAMS regional 94.4 (typical)"
+    ],
+    "against": [],
+    "rank_score": 1
+   },
+   {
+    "hypothesis": "unknown / unobserved sources (industry, waste burning, construction, traffic volume)",
+    "support": [
+     "no data for these sources in Kanpur"
+    ],
+    "against": [],
+    "rank_score": 1
+   }
+  ],
+  "sensors": [
+   {
+    "sensor": "idss-beqbdbtz",
+    "network": "aurassure",
+    "today_local_excess_log": 0.41,
+    "typical_local_excess_log": 0.34,
+    "calibrated_mean": 178.9,
+    "ranked_hypotheses": [
+     {
+      "hypothesis": "sensor artefact / calibration error",
+      "support": [
+       "excess is persistent every day (typical +0.34 log) \u2014 cannot be told from a gain error without a co-location"
+      ],
+      "against": [],
+      "uncertainty": "high",
+      "evidence_balance": 1
+     },
+     {
+      "hypothesis": "traffic (nearby major roads)",
+      "support": [
+       "3.1 km of major road within 500 m"
+      ],
+      "against": [],
+      "uncertainty": "high (roads only; no traffic counts)",
+      "evidence_balance": 1
+     },
+     {
+      "hypothesis": "other local source in one direction (industry, waste burning, construction)",
+      "support": [
+       "excess depends on wind direction (range 0.31 log, highest with wind from W)"
+      ],
+      "against": [],
+      "uncertainty": "high (no industry / construction / land-use data)",
+      "evidence_balance": 1
+     },
+     {
+      "hypothesis": "today-specific local event",
+      "support": [],
+      "against": [
+       "today's excess is typical for this sensor"
+      ],
+      "uncertainty": "medium",
+      "evidence_balance": -1
+     },
+     {
+      "hypothesis": "unknown",
+      "support": [
+       "always retained"
+      ],
+      "against": [],
+      "uncertainty": "\u2014",
+      "evidence_balance": 1
+     }
+    ]
+   },
+   {
+    "sensor": "idss-bpvcuq5w",
+    "network": "aurassure",
+    "today_local_excess_log": 0.29,
+    "typical_local_excess_log": 0.3,
+    "calibrated_mean": 161.0,
+    "ranked_hypotheses": [
+     {
+      "hypothesis": "sensor artefact / calibration error",
+      "support": [
+       "excess is persistent every day (typical +0.30 log) \u2014 cannot be told from a gain error without a co-location"
+      ],
+      "against": [],
+      "uncertainty": "high",
+      "evidence_balance": 1
+     },
+     {
+      "hypothesis": "traffic (nearby major roads)",
+      "support": [
+       "3.0 km of major road within 500 m"
+      ],
+      "against": [],
+      "uncertainty": "high (roads only; no traffic counts)",
+      "evidence_balance": 1
+     },
+     {
+      "hypothesis": "other local source in one direction (industry, waste burning, construction)",
+      "support": [],
+      "against": [
+       "little wind-direction dependence"
+      ],
+      "uncertainty": "high (no industry / construction / land-use data)",
+      "evidence_balance": -1
+     },
+     {
+      "hypothesis": "today-specific local event",
+      "support": [],
+      "against": [
+       "today's excess is typical for this sensor"
+      ],
+      "uncertainty": "medium",
+      "evidence_balance": -1
+     },
+     {
+      "hypothesis": "unknown",
+      "support": [
+       "always retained"
+      ],
+      "against": [],
+      "uncertainty": "\u2014",
+      "evidence_balance": 1
+     }
+    ]
+   },
+   {
+    "sensor": "idss-kns0bu61",
+    "network": "aurassure",
+    "today_local_excess_log": 0.25,
+    "typical_local_excess_log": 0.22,
+    "calibrated_mean": 171.0,
+    "ranked_hypotheses": [
+     {
+      "hypothesis": "sensor artefact / calibration error",
+      "support": [
+       "1 neighbours within 2 km do not share it (their mean -0.23)"
+      ],
+      "against": [],
+      "uncertainty": "high",
+      "evidence_balance": 1
+     },
+     {
+      "hypothesis": "traffic (nearby major roads)",
+      "support": [
+       "2.9 km of major road within 500 m"
+      ],
+      "against": [],
+      "uncertainty": "high (roads only; no traffic counts)",
+      "evidence_balance": 1
+     },
+     {
+      "hypothesis": "other local source in one direction (industry, waste burning, construction)",
+      "support": [],
+      "against": [
+       "little wind-direction dependence"
+      ],
+      "uncertainty": "high (no industry / construction / land-use data)",
+      "evidence_balance": -1
+     },
+     {
+      "hypothesis": "today-specific local event",
+      "support": [],
+      "against": [
+       "today's excess is typical for this sensor"
+      ],
+      "uncertainty": "medium",
+      "evidence_balance": -1
+     },
+     {
+      "hypothesis": "unknown",
+      "support": [
+       "always retained"
+      ],
+      "against": [],
+      "uncertainty": "\u2014",
+      "evidence_balance": 1
+     }
+    ]
+   },
+   {
+    "sensor": "idss-kmluzk9z",
+    "network": "aurassure",
+    "today_local_excess_log": 0.25,
+    "typical_local_excess_log": 0.14,
+    "calibrated_mean": 170.6,
+    "ranked_hypotheses": [
+     {
+      "hypothesis": "other local source in one direction (industry, waste burning, construction)",
+      "support": [
+       "excess depends on wind direction (range 0.32 log, highest with wind from W)"
+      ],
+      "against": [],
+      "uncertainty": "high (no industry / construction / land-use data)",
+      "evidence_balance": 1
+     },
+     {
+      "hypothesis": "sensor artefact / calibration error",
+      "support": [],
+      "against": [],
+      "uncertainty": "high",
+      "evidence_balance": 0
+     },
+     {
+      "hypothesis": "traffic (nearby major roads)",
+      "support": [
+       "1.4 km of major road within 500 m"
+      ],
+      "against": [
+       "no rush-hour signature (+0.00)"
+      ],
+      "uncertainty": "high (roads only; no traffic counts)",
+      "evidence_balance": 0
+     },
+     {
+      "hypothesis": "today-specific local event",
+      "support": [],
+      "against": [
+       "today's excess is typical for this sensor"
+      ],
+      "uncertainty": "medium",
+      "evidence_balance": -1
+     },
+     {
+      "hypothesis": "unknown",
+      "support": [
+       "always retained"
+      ],
+      "against": [],
+      "uncertainty": "\u2014",
+      "evidence_balance": 1
+     }
+    ]
+   },
+   {
+    "sensor": "idss-8udaxf4b",
+    "network": "aurassure",
+    "today_local_excess_log": 0.21,
+    "typical_local_excess_log": 0.07,
+    "calibrated_mean": 185.5,
+    "ranked_hypotheses": [
+     {
+      "hypothesis": "sensor artefact / calibration error",
+      "support": [
+       "3 neighbours within 2 km do not share it (their mean -0.28)"
+      ],
+      "against": [],
+      "uncertainty": "high",
+      "evidence_balance": 1
+     },
+     {
+      "hypothesis": "other local source in one direction (industry, waste burning, construction)",
+      "support": [],
+      "against": [
+       "little wind-direction dependence"
+      ],
+      "uncertainty": "high (no industry / construction / land-use data)",
+      "evidence_balance": -1
+     },
+     {
+      "hypothesis": "today-specific local event",
+      "support": [],
+      "against": [
+       "today's excess is typical for this sensor"
+      ],
+      "uncertainty": "medium",
+      "evidence_balance": -1
+     },
+     {
+      "hypothesis": "traffic (nearby major roads)",
+      "support": [],
+      "against": [
+       "only 0.0 km of major road within 500 m",
+       "no rush-hour signature (-0.09)"
+      ],
+      "uncertainty": "high (roads only; no traffic counts)",
+      "evidence_balance": -2
+     },
+     {
+      "hypothesis": "unknown",
+      "support": [
+       "always retained"
+      ],
+      "against": [],
+      "uncertainty": "\u2014",
+      "evidence_balance": 1
+     }
+    ]
+   },
+   {
+    "sensor": "idss-8qhdh37g",
+    "network": "aurassure",
+    "today_local_excess_log": 0.21,
+    "typical_local_excess_log": 0.15,
+    "calibrated_mean": 149.7,
+    "ranked_hypotheses": [
+     {
+      "hypothesis": "traffic (nearby major roads)",
+      "support": [
+       "2.5 km of major road within 500 m"
+      ],
+      "against": [],
+      "uncertainty": "high (roads only; no traffic counts)",
+      "evidence_balance": 1
+     },
+     {
+      "hypothesis": "sensor artefact / calibration error",
+      "support": [],
+      "against": [],
+      "uncertainty": "high",
+      "evidence_balance": 0
+     },
+     {
+      "hypothesis": "other local source in one direction (industry, waste burning, construction)",
+      "support": [],
+      "against": [
+       "little wind-direction dependence"
+      ],
+      "uncertainty": "high (no industry / construction / land-use data)",
+      "evidence_balance": -1
+     },
+     {
+      "hypothesis": "today-specific local event",
+      "support": [],
+      "against": [
+       "today's excess is typical for this sensor"
+      ],
+      "uncertainty": "medium",
+      "evidence_balance": -1
+     },
+     {
+      "hypothesis": "unknown",
+      "support": [
+       "always retained"
+      ],
+      "against": [],
+      "uncertainty": "\u2014",
+      "evidence_balance": 1
+     }
+    ]
+   }
+  ]
+ },
+ "code_sha": "2ca17d8c01e0"
+}

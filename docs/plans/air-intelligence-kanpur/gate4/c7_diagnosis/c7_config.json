@@ -1,0 +1,20 @@
+{
+ "task_type": "diagnosis",
+ "objective": "pollution_diagnosis",
+ "estimand": "ranked hypotheses with evidence (no shares)",
+ "truth_set": "none (no verified source attributions exist)",
+ "availability": "retrospective (ERA5)",
+ "models": [
+  "evidence-rules 0.1"
+ ],
+ "seed": 3,
+ "code_version": "run_c7.py@2ca17d8c01e0",
+ "dataset_refs": [
+  {
+   "id": "G2_sensor_hour.parquet"
+  },
+  {
+   "id": "kmc geo.osm_feature export 2026-12-20"
+  }
+ ]
+}

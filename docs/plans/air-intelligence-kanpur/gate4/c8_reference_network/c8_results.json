@@ -1,0 +1,2022 @@
+{
+ "inputs": {
+  "n_cells_aoi": 1256,
+  "n_lowcost_sensors": 112,
+  "n_lowcost_in_aoi": 83,
+  "refs": [
+   "idss-caaqms_fti_kidwai_nagar_kanpur_uppcb",
+   "idss-caaqms_nehru_nagar_kanpur_uppcb",
+   "idss-caaqms_nsi_kalyanpur_kanpur_uppcb"
+  ]
+ },
+ "P1_spatial": {
+  "aurassure": {
+   "n_sensors": 51,
+   "n_pairs": 1169,
+   "n_hours": 1384,
+   "period": [
+    "2026-10-01 00:00:00+00:00",
+    "2026-11-30 23:00:00+00:00"
+   ],
+   "var_hourly_anomaly": 0.1782,
+   "var_daily_anomaly": 0.1175,
+   "var_persistent_offset": 0.2499,
+   "rho": [
+    {
+     "bin": "co-located (same site)",
+     "n_pairs": 3,
+     "mean_km": 0.0,
+     "value": 0.75,
+     "lo90": 0.608,
+     "hi90": 0.988
+    },
+    {
+     "bin": "0-1 km",
+     "n_pairs": 3,
+     "mean_km": 0.78,
+     "value": 0.303,
+     "lo90": 0.201,
+     "hi90": 0.385
+    },
+    {
+     "bin": "1-2 km",
+     "n_pairs": 7,
+     "mean_km": 1.53,
+     "value": 0.227,
+     "lo90": -0.02,
+     "hi90": 0.408
+    },
+    {
+     "bin": "2-3 km",
+     "n_pairs": 16,
+     "mean_km": 2.53,
+     "value": 0.306,
+     "lo90": 0.125,
+     "hi90": 0.416
+    },
+    {
+     "bin": "3-5 km",
+     "n_pairs": 45,
+     "mean_km": 4.05,
+     "value": 0.196,
+     "lo90": 0.111,
+     "hi90": 0.266
+    },
+    {
+     "bin": "5-7.5 km",
+     "n_pairs": 86,
+     "mean_km": 6.29,
+     "value": 0.164,
+     "lo90": 0.117,
+     "hi90": 0.221
+    },
+    {
+     "bin": "7.5-10 km",
+     "n_pairs": 97,
+     "mean_km": 8.83,
+     "value": 0.05,
+     "lo90": -0.004,
+     "hi90": 0.114
+    },
+    {
+     "bin": "10-15 km",
+     "n_pairs": 222,
+     "mean_km": 12.59,
+     "value": -0.013,
+     "lo90": -0.053,
+     "hi90": 0.028
+    },
+    {
+     "bin": "15-25 km",
+     "n_pairs": 328,
+     "mean_km": 19.3,
+     "value": -0.044,
+     "lo90": -0.073,
+     "hi90": -0.016
+    },
+    {
+     "bin": "25-100 km",
+     "n_pairs": 362,
+     "mean_km": 34.32,
+     "value": -0.057,
+     "lo90": -0.084,
+     "hi90": -0.032
+    }
+   ],
+   "rho_fit": {
+    "a": 0.435,
+    "L_km": 8.78,
+    "b": -0.085,
+    "L_km_90ci": [
+     6.18,
+     13.49
+    ],
+    "a_90ci": [
+     0.343,
+     0.536
+    ],
+    "share_boot_L_at_bound": 0.0,
+    "rho_0plus": 0.35
+   },
+   "rho_coloc": 0.75,
+   "rho_day": [
+    {
+     "bin": "co-located (same site)",
+     "n_pairs": 3,
+     "mean_km": 0.0,
+     "value": 0.738,
+     "lo90": 0.559,
+     "hi90": 0.955
+    },
+    {
+     "bin": "0-1 km",
+     "n_pairs": 3,
+     "mean_km": 0.78,
+     "value": 0.114,
+     "lo90": -0.066,
+     "hi90": 0.307
+    },
+    {
+     "bin": "1-2 km",
+     "n_pairs": 7,
+     "mean_km": 1.53,
+     "value": 0.22,
+     "lo90": -0.26,
+     "hi90": 0.648
+    },
+    {
+     "bin": "2-3 km",
+     "n_pairs": 14,
+     "mean_km": 2.55,
+     "value": 0.409,
+     "lo90": 0.154,
+     "hi90": 0.618
+    },
+    {
+     "bin": "3-5 km",
+     "n_pairs": 42,
+     "mean_km": 4.03,
+     "value": 0.308,
+     "lo90": 0.173,
+     "hi90": 0.441
+    },
+    {
+     "bin": "5-7.5 km",
+     "n_pairs": 77,
+     "mean_km": 6.32,
+     "value": 0.236,
+     "lo90": 0.138,
+     "hi90": 0.334
+    },
+    {
+     "bin": "7.5-10 km",
+     "n_pairs": 95,
+     "mean_km": 8.82,
+     "value": 0.075,
+     "lo90": -0.022,
+     "hi90": 0.182
+    },
+    {
+     "bin": "10-15 km",
+     "n_pairs": 210,
+     "mean_km": 12.61,
+     "value": 0.003,
+     "lo90": -0.057,
+     "hi90": 0.078
+    },
+    {
+     "bin": "15-25 km",
+     "n_pairs": 303,
+     "mean_km": 19.3,
+     "value": -0.057,
+     "lo90": -0.12,
+     "hi90": 0.007
+    },
+    {
+     "bin": "25-100 km",
+     "n_pairs": 327,
+     "mean_km": 34.51,
+     "value": -0.074,
+     "lo90": -0.123,
+     "hi90": -0.016
+    }
+   ],
+   "rho_day_fit": {
+    "a": 0.5,
+    "L_km": 19.98,
+    "b": -0.199,
+    "L_km_90ci": [
+     10.75,
+     71.94
+    ],
+    "a_90ci": [
+     0.34,
+     0.75
+    ],
+    "share_boot_L_at_bound": 0.006,
+    "rho_0plus": 0.301
+   },
+   "rho_day_coloc": 0.738,
+   "gam_persist": [
+    {
+     "bin": "co-located (same site)",
+     "n_pairs": 3,
+     "mean_km": 0.0,
+     "value": 0.042,
+     "lo90": 0.0,
+     "hi90": 0.064
+    },
+    {
+     "bin": "0-1 km",
+     "n_pairs": 3,
+     "mean_km": 0.78,
+     "value": 0.017,
+     "lo90": 0.0,
+     "hi90": 0.051
+    },
+    {
+     "bin": "1-2 km",
+     "n_pairs": 7,
+     "mean_km": 1.53,
+     "value": 0.25,
+     "lo90": 0.004,
+     "hi90": 0.869
+    },
+    {
+     "bin": "2-3 km",
+     "n_pairs": 16,
+     "mean_km": 2.53,
+     "value": 0.382,
+     "lo90": 0.007,
+     "hi90": 1.261
+    },
+    {
+     "bin": "3-5 km",
+     "n_pairs": 45,
+     "mean_km": 4.05,
+     "value": 0.134,
+     "lo90": 0.017,
+     "hi90": 0.401
+    },
+    {
+     "bin": "5-7.5 km",
+     "n_pairs": 86,
+     "mean_km": 6.29,
+     "value": 0.293,
+     "lo90": 0.019,
+     "hi90": 0.682
+    },
+    {
+     "bin": "7.5-10 km",
+     "n_pairs": 97,
+     "mean_km": 8.83,
+     "value": 0.158,
+     "lo90": 0.02,
+     "hi90": 0.366
+    },
+    {
+     "bin": "10-15 km",
+     "n_pairs": 222,
+     "mean_km": 12.59,
+     "value": 0.182,
+     "lo90": 0.019,
+     "hi90": 0.382
+    },
+    {
+     "bin": "15-25 km",
+     "n_pairs": 328,
+     "mean_km": 19.3,
+     "value": 0.22,
+     "lo90": 0.025,
+     "hi90": 0.416
+    },
+    {
+     "bin": "25-100 km",
+     "n_pairs": 362,
+     "mean_km": 34.32,
+     "value": 0.169,
+     "lo90": 0.071,
+     "hi90": 0.29
+    }
+   ]
+  },
+  "airveda": {
+   "n_sensors": 50,
+   "n_pairs": 1147,
+   "n_hours": 494,
+   "period": [
+    "2026-10-01 00:00:00+00:00",
+    "2026-10-26 05:00:00+00:00"
+   ],
+   "var_hourly_anomaly": 0.0583,
+   "var_daily_anomaly": 0.0158,
+   "var_persistent_offset": 0.0272,
+   "rho": [
+    {
+     "bin": "co-located (same site)",
+     "n_pairs": 3,
+     "mean_km": 0.0,
+     "value": 0.795,
+     "lo90": 0.716,
+     "hi90": 0.95
+    },
+    {
+     "bin": "1-2 km",
+     "n_pairs": 13,
+     "mean_km": 1.73,
+     "value": 0.205,
+     "lo90": 0.049,
+     "hi90": 0.359
+    },
+    {
+     "bin": "2-3 km",
+     "n_pairs": 22,
+     "mean_km": 2.45,
+     "value": 0.273,
+     "lo90": 0.197,
+     "hi90": 0.357
+    },
+    {
+     "bin": "3-5 km",
+     "n_pairs": 60,
+     "mean_km": 4.09,
+     "value": 0.24,
+     "lo90": 0.181,
+     "hi90": 0.319
+    },
+    {
+     "bin": "5-7.5 km",
+     "n_pairs": 106,
+     "mean_km": 6.33,
+     "value": 0.13,
+     "lo90": 0.079,
+     "hi90": 0.18
+    },
+    {
+     "bin": "7.5-10 km",
+     "n_pairs": 125,
+     "mean_km": 8.81,
+     "value": 0.06,
+     "lo90": 0.017,
+     "hi90": 0.114
+    },
+    {
+     "bin": "10-15 km",
+     "n_pairs": 238,
+     "mean_km": 12.44,
+     "value": -0.007,
+     "lo90": -0.041,
+     "hi90": 0.025
+    },
+    {
+     "bin": "15-25 km",
+     "n_pairs": 352,
+     "mean_km": 19.57,
+     "value": -0.068,
+     "lo90": -0.107,
+     "hi90": -0.036
+    },
+    {
+     "bin": "25-100 km",
+     "n_pairs": 228,
+     "mean_km": 35.98,
+     "value": -0.035,
+     "lo90": -0.069,
+     "hi90": -0.012
+    }
+   ],
+   "rho_fit": {
+    "a": 0.424,
+    "L_km": 8.04,
+    "b": -0.072,
+    "L_km_90ci": [
+     5.57,
+     13.19
+    ],
+    "a_90ci": [
+     0.315,
+     0.592
+    ],
+    "share_boot_L_at_bound": 0.0,
+    "rho_0plus": 0.352
+   },
+   "rho_coloc": 0.795,
+   "rho_day": [
+    {
+     "bin": "co-located (same site)",
+     "n_pairs": 3,
+     "mean_km": 0.0,
+     "value": 0.852,
+     "lo90": 0.774,
+     "hi90": 0.991
+    },
+    {
+     "bin": "1-2 km",
+     "n_pairs": 12,
+     "mean_km": 1.72,
+     "value": 0.152,
+     "lo90": -0.326,
+     "hi90": 0.664
+    },
+    {
+     "bin": "2-3 km",
+     "n_pairs": 20,
+     "mean_km": 2.46,
+     "value": 0.469,
+     "lo90": 0.243,
+     "hi90": 0.665
+    },
+    {
+     "bin": "3-5 km",
+     "n_pairs": 57,
+     "mean_km": 4.08,
+     "value": 0.444,
+     "lo90": 0.286,
+     "hi90": 0.582
+    },
+    {
+     "bin": "5-7.5 km",
+     "n_pairs": 103,
+     "mean_km": 6.32,
+     "value": 0.21,
+     "lo90": 0.039,
+     "hi90": 0.368
+    },
+    {
+     "bin": "7.5-10 km",
+     "n_pairs": 112,
+     "mean_km": 8.82,
+     "value": 0.119,
+     "lo90": -0.012,
+     "hi90": 0.266
+    },
+    {
+     "bin": "10-15 km",
+     "n_pairs": 223,
+     "mean_km": 12.41,
+     "value": 0.01,
+     "lo90": -0.073,
+     "hi90": 0.099
+    },
+    {
+     "bin": "15-25 km",
+     "n_pairs": 328,
+     "mean_km": 19.47,
+     "value": -0.159,
+     "lo90": -0.251,
+     "hi90": -0.086
+    },
+    {
+     "bin": "25-100 km",
+     "n_pairs": 206,
+     "mean_km": 36.46,
+     "value": -0.133,
+     "lo90": -0.249,
+     "hi90": -0.041
+    }
+   ],
+   "rho_day_fit": {
+    "a": 0.69,
+    "L_km": 13.1,
+    "b": -0.227,
+    "L_km_90ci": [
+     6.37,
+     46.17
+    ],
+    "a_90ci": [
+     0.46,
+     1.121
+    ],
+    "share_boot_L_at_bound": 0.003,
+    "rho_0plus": 0.463
+   },
+   "rho_day_coloc": 0.852,
+   "gam_persist": [
+    {
+     "bin": "co-located (same site)",
+     "n_pairs": 3,
+     "mean_km": 0.0,
+     "value": 0.011,
+     "lo90": 0.0,
+     "hi90": 0.018
+    },
+    {
+     "bin": "1-2 km",
+     "n_pairs": 13,
+     "mean_km": 1.73,
+     "value": 0.041,
+     "lo90": 0.002,
+     "hi90": 0.105
+    },
+    {
+     "bin": "2-3 km",
+     "n_pairs": 22,
+     "mean_km": 2.45,
+     "value": 0.021,
+     "lo90": 0.008,
+     "hi90": 0.037
+    },
+    {
+     "bin": "3-5 km",
+     "n_pairs": 60,
+     "mean_km": 4.09,
+     "value": 0.018,
+     "lo90": 0.008,
+     "hi90": 0.035
+    },
+    {
+     "bin": "5-7.5 km",
+     "n_pairs": 106,
+     "mean_km": 6.33,
+     "value": 0.023,
+     "lo90": 0.01,
+     "hi90": 0.038
+    },
+    {
+     "bin": "7.5-10 km",
+     "n_pairs": 125,
+     "mean_km": 8.81,
+     "value": 0.033,
+     "lo90": 0.013,
+     "hi90": 0.062
+    },
+    {
+     "bin": "10-15 km",
+     "n_pairs": 238,
+     "mean_km": 12.44,
+     "value": 0.025,
+     "lo90": 0.013,
+     "hi90": 0.04
+    },
+    {
+     "bin": "15-25 km",
+     "n_pairs": 352,
+     "mean_km": 19.57,
+     "value": 0.026,
+     "lo90": 0.013,
+     "hi90": 0.041
+    },
+    {
+     "bin": "25-100 km",
+     "n_pairs": 228,
+     "mean_km": 35.98,
+     "value": 0.025,
+     "lo90": 0.014,
+     "hi90": 0.038
+    }
+   ]
+  }
+ },
+ "covariance_model": {
+  "V_total_hourly_log": 0.1782,
+  "s2_structured": 0.0775,
+  "L_km": 8.78,
+  "L_km_90ci": [
+   6.18,
+   13.49
+  ],
+  "inst_lowcost": 0.0446,
+  "micro_unresolved": 0.0713,
+  "ref_nugget_assumed": 0.01,
+  "prior_sd_structured": 0.2784
+ },
+ "P2_placement": {
+  "strategies": {
+   "current_3": {
+    "0": {
+     "mean_sd": 0.2773,
+     "p90_sd": 0.3243,
+     "cov1km": 1,
+     "cov1km_aoi": 1,
+     "cov2km": 12,
+     "cov2km_aoi": 12,
+     "cov3km": 18,
+     "cov3km_aoi": 18
+    }
+   },
+   "random": {
+    "1": {
+     "mean_sd": 0.2612,
+     "p90_sd": 0.3102,
+     "cov1km": 1.3,
+     "cov1km_aoi": 1.295,
+     "cov2km": 12.87,
+     "cov2km_aoi": 12.83,
+     "cov3km": 19.915,
+     "cov3km_aoi": 19.75,
+     "mean_sd_90range": [
+      0.2553,
+      0.2709
+     ]
+    },
+    "2": {
+     "mean_sd": 0.2512,
+     "p90_sd": 0.3015,
+     "cov1km": 1.535,
+     "cov1km_aoi": 1.505,
+     "cov2km": 14.02,
+     "cov2km_aoi": 13.885,
+     "cov3km": 22.065,
+     "cov3km_aoi": 21.73,
+     "mean_sd_90range": [
+      0.2438,
+      0.2611
+     ]
+    },
+    "3": {
+     "mean_sd": 0.2418,
+     "p90_sd": 0.2932,
+     "cov1km": 1.79,
+     "cov1km_aoi": 1.76,
+     "cov2km": 14.92,
+     "cov2km_aoi": 14.74,
+     "cov3km": 23.815,
+     "cov3km_aoi": 23.385,
+     "mean_sd_90range": [
+      0.2341,
+      0.2515
+     ]
+    },
+    "4": {
+     "mean_sd": 0.2367,
+     "p90_sd": 0.2892,
+     "cov1km": 2.215,
+     "cov1km_aoi": 2.12,
+     "cov2km": 16.235,
+     "cov2km_aoi": 15.98,
+     "cov3km": 26.225,
+     "cov3km_aoi": 25.5,
+     "mean_sd_90range": [
+      0.2284,
+      0.2481
+     ]
+    },
+    "5": {
+     "mean_sd": 0.2303,
+     "p90_sd": 0.283,
+     "cov1km": 2.655,
+     "cov1km_aoi": 2.58,
+     "cov2km": 16.79,
+     "cov2km_aoi": 16.46,
+     "cov3km": 27.74,
+     "cov3km_aoi": 26.895,
+     "mean_sd_90range": [
+      0.2212,
+      0.2408
+     ]
+    },
+    "6": {
+     "mean_sd": 0.2244,
+     "p90_sd": 0.2765,
+     "cov1km": 2.7,
+     "cov1km_aoi": 2.61,
+     "cov2km": 18.01,
+     "cov2km_aoi": 17.705,
+     "cov3km": 29.69,
+     "cov3km_aoi": 28.865,
+     "mean_sd_90range": [
+      0.2161,
+      0.2336
+     ]
+    }
+   },
+   "kmeans": {
+    "1": {
+     "mean_sd": 0.2549,
+     "p90_sd": 0.3019,
+     "cov1km": 1,
+     "cov1km_aoi": 1,
+     "cov2km": 12,
+     "cov2km_aoi": 12,
+     "cov3km": 18,
+     "cov3km_aoi": 18,
+     "sites": [
+      [
+       11.63,
+       8.22
+      ]
+     ]
+    },
+    "2": {
+     "mean_sd": 0.2403,
+     "p90_sd": 0.2856,
+     "cov1km": 2,
+     "cov1km_aoi": 2,
+     "cov2km": 14,
+     "cov2km_aoi": 14,
+     "cov3km": 23,
+     "cov3km_aoi": 23,
+     "sites": [
+      [
+       11.63,
+       8.22
+      ],
+      [
+       -9.24,
+       -4.62
+      ]
+     ]
+    },
+    "3": {
+     "mean_sd": 0.2283,
+     "p90_sd": 0.2674,
+     "cov1km": 2,
+     "cov1km_aoi": 2,
+     "cov2km": 14,
+     "cov2km_aoi": 14,
+     "cov3km": 26,
+     "cov3km_aoi": 26,
+     "sites": [
+      [
+       12.93,
+       -3.98
+      ],
+      [
+       10.6,
+       11.22
+      ],
+      [
+       -9.24,
+       -4.62
+      ]
+     ]
+    },
+    "4": {
+     "mean_sd": 0.2202,
+     "p90_sd": 0.2566,
+     "cov1km": 2,
+     "cov1km_aoi": 2,
+     "cov2km": 15,
+     "cov2km_aoi": 15,
+     "cov3km": 30,
+     "cov3km_aoi": 30,
+     "sites": [
+      [
+       -9.78,
+       12.24
+      ],
+      [
+       -9.24,
+       -4.62
+      ],
+      [
+       12.93,
+       -3.98
+      ],
+      [
+       10.6,
+       11.22
+      ]
+     ]
+    },
+    "5": {
+     "mean_sd": 0.2135,
+     "p90_sd": 0.2491,
+     "cov1km": 3,
+     "cov1km_aoi": 3,
+     "cov2km": 17,
+     "cov2km_aoi": 17,
+     "cov3km": 29,
+     "cov3km_aoi": 29,
+     "sites": [
+      [
+       -9.24,
+       -4.62
+      ],
+      [
+       4.88,
+       12.4
+      ],
+      [
+       -10.23,
+       11.45
+      ],
+      [
+       12.98,
+       -5.51
+      ],
+      [
+       13.52,
+       8.33
+      ]
+     ]
+    },
+    "6": {
+     "mean_sd": 0.2083,
+     "p90_sd": 0.2447,
+     "cov1km": 2,
+     "cov1km_aoi": 2,
+     "cov2km": 18,
+     "cov2km_aoi": 18,
+     "cov3km": 29,
+     "cov3km_aoi": 29,
+     "sites": [
+      [
+       1.11,
+       12.17
+      ],
+      [
+       11.99,
+       12.08
+      ],
+      [
+       -9.24,
+       -4.62
+      ],
+      [
+       -10.67,
+       10.65
+      ],
+      [
+       12.08,
+       -7.1
+      ],
+      [
+       13.2,
+       2.94
+      ]
+     ]
+    }
+   },
+   "greedy_variance": {
+    "1": {
+     "mean_sd": 0.2541,
+     "p90_sd": 0.3007,
+     "cov1km": 1,
+     "cov1km_aoi": 1,
+     "cov2km": 12,
+     "cov2km_aoi": 12,
+     "cov3km": 18,
+     "cov3km_aoi": 18,
+     "sites": [
+      "cell:883d8c395bfffff"
+     ]
+    },
+    "2": {
+     "mean_sd": 0.2396,
+     "p90_sd": 0.2843,
+     "cov1km": 2,
+     "cov1km_aoi": 2,
+     "cov2km": 15,
+     "cov2km_aoi": 15,
+     "cov3km": 21,
+     "cov3km_aoi": 21,
+     "sites": [
+      "cell:883d8c395bfffff",
+      "cell:883d8c726dfffff"
+     ]
+    },
+    "3": {
+     "mean_sd": 0.2283,
+     "p90_sd": 0.2689,
+     "cov1km": 3,
+     "cov1km_aoi": 3,
+     "cov2km": 17,
+     "cov2km_aoi": 17,
+     "cov3km": 25,
+     "cov3km_aoi": 25,
+     "sites": [
+      "cell:883d8c395bfffff",
+      "cell:883d8c726dfffff",
+      "cell:883d8c7423fffff"
+     ]
+    },
+    "4": {
+     "mean_sd": 0.2201,
+     "p90_sd": 0.2534,
+     "cov1km": 4,
+     "cov1km_aoi": 4,
+     "cov2km": 18,
+     "cov2km_aoi": 18,
+     "cov3km": 29,
+     "cov3km_aoi": 29,
+     "sites": [
+      "cell:883d8c395bfffff",
+      "cell:883d8c726dfffff",
+      "cell:883d8c7423fffff",
+      "cell:883d8c01d1fffff"
+     ]
+    },
+    "5": {
+     "mean_sd": 0.2134,
+     "p90_sd": 0.2457,
+     "cov1km": 4,
+     "cov1km_aoi": 4,
+     "cov2km": 18,
+     "cov2km_aoi": 18,
+     "cov3km": 29,
+     "cov3km_aoi": 29,
+     "sites": [
+      "cell:883d8c395bfffff",
+      "cell:883d8c726dfffff",
+      "cell:883d8c7423fffff",
+      "cell:883d8c01d1fffff",
+      "cell:883d8c0ed7fffff"
+     ]
+    },
+    "6": {
+     "mean_sd": 0.2085,
+     "p90_sd": 0.2421,
+     "cov1km": 5,
+     "cov1km_aoi": 5,
+     "cov2km": 20,
+     "cov2km_aoi": 20,
+     "cov3km": 33,
+     "cov3km_aoi": 33,
+     "sites": [
+      "cell:883d8c395bfffff",
+      "cell:883d8c726dfffff",
+      "cell:883d8c7423fffff",
+      "cell:883d8c01d1fffff",
+      "cell:883d8c0ed7fffff",
+      "cell:883d8c08cbfffff"
+     ]
+    }
+   },
+   "greedy_coverage_1km": {
+    "1": {
+     "mean_sd": 0.2711,
+     "p90_sd": 0.3205,
+     "cov1km": 8,
+     "cov1km_aoi": 8,
+     "cov2km": 13,
+     "cov2km_aoi": 13,
+     "cov3km": 20,
+     "cov3km_aoi": 20,
+     "sites": [
+      "site:idss-1204260036"
+     ]
+    },
+    "2": {
+     "mean_sd": 0.2651,
+     "p90_sd": 0.3149,
+     "cov1km": 11,
+     "cov1km_aoi": 11,
+     "cov2km": 16,
+     "cov2km_aoi": 16,
+     "cov3km": 22,
+     "cov3km_aoi": 22,
+     "sites": [
+      "site:idss-1204260036",
+      "cell:883d8c0d99fffff"
+     ]
+    },
+    "3": {
+     "mean_sd": 0.2509,
+     "p90_sd": 0.3022,
+     "cov1km": 13,
+     "cov1km_aoi": 13,
+     "cov2km": 18,
+     "cov2km_aoi": 18,
+     "cov3km": 26,
+     "cov3km_aoi": 26,
+     "sites": [
+      "site:idss-1204260036",
+      "cell:883d8c0d99fffff",
+      "cell:883d8c7469fffff"
+     ]
+    },
+    "4": {
+     "mean_sd": 0.245,
+     "p90_sd": 0.2984,
+     "cov1km": 15,
+     "cov1km_aoi": 15,
+     "cov2km": 20,
+     "cov2km_aoi": 20,
+     "cov3km": 28,
+     "cov3km_aoi": 28,
+     "sites": [
+      "site:idss-1204260036",
+      "cell:883d8c0d99fffff",
+      "cell:883d8c7469fffff",
+      "cell:883d8c0e31fffff"
+     ]
+    },
+    "5": {
+     "mean_sd": 0.2401,
+     "p90_sd": 0.2948,
+     "cov1km": 17,
+     "cov1km_aoi": 17,
+     "cov2km": 24,
+     "cov2km_aoi": 24,
+     "cov3km": 31,
+     "cov3km_aoi": 31,
+     "sites": [
+      "site:idss-1204260036",
+      "cell:883d8c0d99fffff",
+      "cell:883d8c7469fffff",
+      "cell:883d8c0e31fffff",
+      "cell:883d8c0f41fffff"
+     ]
+    },
+    "6": {
+     "mean_sd": 0.2355,
+     "p90_sd": 0.292,
+     "cov1km": 19,
+     "cov1km_aoi": 19,
+     "cov2km": 26,
+     "cov2km_aoi": 26,
+     "cov3km": 36,
+     "cov3km_aoi": 36,
+     "sites": [
+      "site:idss-1204260036",
+      "cell:883d8c0d99fffff",
+      "cell:883d8c7469fffff",
+      "cell:883d8c0e31fffff",
+      "cell:883d8c0f41fffff",
+      "cell:883d8c72d5fffff"
+     ]
+    }
+   },
+   "greedy_coverage_2km": {
+    "1": {
+     "mean_sd": 0.2587,
+     "p90_sd": 0.3051,
+     "cov1km": 1,
+     "cov1km_aoi": 1,
+     "cov2km": 16,
+     "cov2km_aoi": 15,
+     "cov3km": 23,
+     "cov3km_aoi": 21,
+     "sites": [
+      "cell:883d8c75e1fffff"
+     ]
+    },
+    "2": {
+     "mean_sd": 0.249,
+     "p90_sd": 0.2985,
+     "cov1km": 1,
+     "cov1km_aoi": 1,
+     "cov2km": 20,
+     "cov2km_aoi": 19,
+     "cov3km": 28,
+     "cov3km_aoi": 26,
+     "sites": [
+      "cell:883d8c75e1fffff",
+      "cell:883d8c0f4dfffff"
+     ]
+    },
+    "3": {
+     "mean_sd": 0.2418,
+     "p90_sd": 0.2933,
+     "cov1km": 2,
+     "cov1km_aoi": 1,
+     "cov2km": 24,
+     "cov2km_aoi": 21,
+     "cov3km": 32,
+     "cov3km_aoi": 28,
+     "sites": [
+      "cell:883d8c75e1fffff",
+      "cell:883d8c0f4dfffff",
+      "cell:883d8c70edfffff"
+     ]
+    },
+    "4": {
+     "mean_sd": 0.237,
+     "p90_sd": 0.2916,
+     "cov1km": 2,
+     "cov1km_aoi": 1,
+     "cov2km": 28,
+     "cov2km_aoi": 25,
+     "cov3km": 37,
+     "cov3km_aoi": 33,
+     "sites": [
+      "cell:883d8c75e1fffff",
+      "cell:883d8c0f4dfffff",
+      "cell:883d8c70edfffff",
+      "cell:883d8c7739fffff"
+     ]
+    },
+    "5": {
+     "mean_sd": 0.2335,
+     "p90_sd": 0.2911,
+     "cov1km": 2,
+     "cov1km_aoi": 1,
+     "cov2km": 32,
+     "cov2km_aoi": 29,
+     "cov3km": 42,
+     "cov3km_aoi": 38,
+     "sites": [
+      "cell:883d8c75e1fffff",
+      "cell:883d8c0f4dfffff",
+      "cell:883d8c70edfffff",
+      "cell:883d8c7739fffff",
+      "cell:883d8c72c3fffff"
+     ]
+    },
+    "6": {
+     "mean_sd": 0.2308,
+     "p90_sd": 0.2898,
+     "cov1km": 2,
+     "cov1km_aoi": 1,
+     "cov2km": 36,
+     "cov2km_aoi": 33,
+     "cov3km": 45,
+     "cov3km_aoi": 41,
+     "sites": [
+      "cell:883d8c75e1fffff",
+      "cell:883d8c0f4dfffff",
+      "cell:883d8c70edfffff",
+      "cell:883d8c7739fffff",
+      "cell:883d8c72c3fffff",
+      "cell:883d8c0c05fffff"
+     ]
+    }
+   },
+   "greedy_coverage_3km": {
+    "1": {
+     "mean_sd": 0.2587,
+     "p90_sd": 0.3046,
+     "cov1km": 2,
+     "cov1km_aoi": 2,
+     "cov2km": 15,
+     "cov2km_aoi": 14,
+     "cov3km": 24,
+     "cov3km_aoi": 21,
+     "sites": [
+      "cell:883d8c75e3fffff"
+     ]
+    },
+    "2": {
+     "mean_sd": 0.2451,
+     "p90_sd": 0.2959,
+     "cov1km": 2,
+     "cov1km_aoi": 2,
+     "cov2km": 16,
+     "cov2km_aoi": 15,
+     "cov3km": 30,
+     "cov3km_aoi": 27,
+     "sites": [
+      "cell:883d8c75e3fffff",
+      "cell:883d8c7263fffff"
+     ]
+    },
+    "3": {
+     "mean_sd": 0.2384,
+     "p90_sd": 0.2928,
+     "cov1km": 3,
+     "cov1km_aoi": 3,
+     "cov2km": 19,
+     "cov2km_aoi": 18,
+     "cov3km": 36,
+     "cov3km_aoi": 33,
+     "sites": [
+      "cell:883d8c75e3fffff",
+      "cell:883d8c7263fffff",
+      "cell:883d8c7717fffff"
+     ]
+    },
+    "4": {
+     "mean_sd": 0.2358,
+     "p90_sd": 0.2926,
+     "cov1km": 3,
+     "cov1km_aoi": 3,
+     "cov2km": 21,
+     "cov2km_aoi": 20,
+     "cov3km": 42,
+     "cov3km_aoi": 39,
+     "sites": [
+      "cell:883d8c75e3fffff",
+      "cell:883d8c7263fffff",
+      "cell:883d8c7717fffff",
+      "cell:883d8c0d1dfffff"
+     ]
+    },
+    "5": {
+     "mean_sd": 0.2265,
+     "p90_sd": 0.284,
+     "cov1km": 4,
+     "cov1km_aoi": 4,
+     "cov2km": 22,
+     "cov2km_aoi": 21,
+     "cov3km": 47,
+     "cov3km_aoi": 44,
+     "sites": [
+      "cell:883d8c75e3fffff",
+      "cell:883d8c7263fffff",
+      "cell:883d8c7717fffff",
+      "cell:883d8c0d1dfffff",
+      "site:idss-ddjmybh3"
+     ]
+    },
+    "6": {
+     "mean_sd": 0.2212,
+     "p90_sd": 0.2832,
+     "cov1km": 5,
+     "cov1km_aoi": 5,
+     "cov2km": 23,
+     "cov2km_aoi": 22,
+     "cov3km": 52,
+     "cov3km_aoi": 47,
+     "sites": [
+      "cell:883d8c75e3fffff",
+      "cell:883d8c7263fffff",
+      "cell:883d8c7717fffff",
+      "cell:883d8c0d1dfffff",
+      "site:idss-ddjmybh3",
+      "cell:883d8c08cdfffff"
+     ]
+    }
+   }
+  },
+  "sensitivity_L": {
+   "L_lo": {
+    "L_km": 6.18,
+    "k6_sites": [
+     "cell:883d8c395bfffff",
+     "cell:883d8c726dfffff",
+     "cell:883d8c742bfffff",
+     "cell:883d8c01d1fffff",
+     "cell:883d8c0e9dfffff",
+     "cell:883d8c08cbfffff"
+    ],
+    "k6_mean_sd_own": 0.232,
+    "k6_mean_sd_current": 0.2955,
+    "k6_mean_sd_using_central_choice": 0.2322
+   },
+   "L_hi": {
+    "L_km": 13.49,
+    "k6_sites": [
+     "cell:883d8c3953fffff",
+     "cell:883d8c09bbfffff",
+     "cell:883d8c7423fffff",
+     "cell:883d8c01d1fffff",
+     "cell:883d8c0e99fffff",
+     "cell:883d8c7019fffff"
+    ],
+    "k6_mean_sd_own": 0.1792,
+    "k6_mean_sd_current": 0.2495,
+    "k6_mean_sd_using_central_choice": 0.1795
+   }
+  },
+  "note": "unweighted over AOI cells (no population layer in the snapshot); SD in log units of the hourly residual field (x100 ~ %)"
+ },
+ "P3_calibration_measured": {
+  "sensors": [
+   "idss-3c59flib",
+   "idss-8udaxf4b",
+   "idss-ehaej1m3",
+   "idss-orolhdyz",
+   "idss-u0qnqbmy",
+   "idss-zqqzb912"
+  ],
+  "n_sensor_days": 246,
+  "period": [
+   "2026-10-07 00:00:00+00:00",
+   "2026-11-30 00:00:00+00:00"
+  ],
+  "q_per_day_total": 0.0098,
+  "r_obs_total": 0.0301,
+  "q_common": 0.0099,
+  "r_common": 0.0129,
+  "q_individual": 0.0003,
+  "r_individual": 0.0208,
+  "r_obs_1to2km": 0.0208,
+  "r_obs_colocated_airveda16m": 0.0064,
+  "q_airveda16m_oct": 0.0104,
+  "q_individual_per_sensor": {
+   "idss-3c59flib": 0.0001,
+   "idss-8udaxf4b": 0.0001,
+   "idss-ehaej1m3": 0.0009,
+   "idss-orolhdyz": 0.0021,
+   "idss-u0qnqbmy": 0.0001,
+   "idss-zqqzb912": 0.0
+  },
+  "sensor_offsets_alpha": {
+   "idss-3c59flib": 0.409,
+   "idss-8udaxf4b": 0.419,
+   "idss-ehaej1m3": -1.648,
+   "idss-orolhdyz": 0.233,
+   "idss-u0qnqbmy": 0.052,
+   "idss-zqqzb912": 0.359
+  },
+  "step_total_per_sensor": {
+   "idss-3c59flib": 0.504,
+   "idss-8udaxf4b": 0.549,
+   "idss-ehaej1m3": 0.323,
+   "idss-orolhdyz": -0.16,
+   "idss-u0qnqbmy": 0.357,
+   "idss-zqqzb912": 0.447
+  },
+  "step_mean": 0.4306,
+  "step_sd": 0.2183,
+  "between_sensor_gain_sd": 0.8046,
+  "variogram_total": {
+   "1": [
+    0.0446,
+    209
+   ],
+   "2": [
+    0.0851,
+    192
+   ],
+   "3": [
+    0.1124,
+    180
+   ],
+   "4": [
+    0.112,
+    173
+   ],
+   "5": [
+    0.0947,
+    160
+   ],
+   "6": [
+    0.1228,
+    151
+   ],
+   "7": [
+    0.1341,
+    149
+   ],
+   "8": [
+    0.1365,
+    141
+   ],
+   "9": [
+    0.1395,
+    132
+   ],
+   "10": [
+    0.1574,
+    119
+   ],
+   "11": [
+    0.1769,
+    109
+   ],
+   "12": [
+    0.1842,
+    101
+   ],
+   "13": [
+    0.1695,
+    96
+   ],
+   "14": [
+    0.2157,
+    97
+   ]
+  },
+  "variogram_common": {
+   "1": [
+    0.028,
+    49
+   ],
+   "2": [
+    0.0539,
+    47
+   ],
+   "3": [
+    0.0656,
+    45
+   ],
+   "4": [
+    0.0717,
+    43
+   ],
+   "5": [
+    0.0642,
+    41
+   ],
+   "6": [
+    0.0745,
+    39
+   ],
+   "7": [
+    0.0882,
+    38
+   ],
+   "8": [
+    0.107,
+    36
+   ],
+   "9": [
+    0.1206,
+    34
+   ],
+   "10": [
+    0.1278,
+    32
+   ],
+   "11": [
+    0.1358,
+    30
+   ],
+   "12": [
+    0.1329,
+    28
+   ],
+   "13": [
+    0.128,
+    26
+   ],
+   "14": [
+    0.1476,
+    25
+   ]
+  },
+  "variogram_individual": {
+   "1": [
+    0.025,
+    209
+   ],
+   "2": [
+    0.0423,
+    192
+   ],
+   "3": [
+    0.0511,
+    180
+   ],
+   "4": [
+    0.0492,
+    173
+   ],
+   "5": [
+    0.0394,
+    160
+   ],
+   "6": [
+    0.052,
+    151
+   ],
+   "7": [
+    0.056,
+    149
+   ],
+   "8": [
+    0.0474,
+    141
+   ],
+   "9": [
+    0.0366,
+    132
+   ],
+   "10": [
+    0.0334,
+    119
+   ],
+   "11": [
+    0.0382,
+    109
+   ],
+   "12": [
+    0.0435,
+    101
+   ],
+   "13": [
+    0.0422,
+    96
+   ],
+   "14": [
+    0.0506,
+    97
+   ]
+  },
+  "staleness": {
+   "1": {
+    "rmse_all": 0.2372,
+    "rmse_not_spanning_step": 0.2253,
+    "n": 240,
+    "model_rmse": 0.2646
+   },
+   "3": {
+    "rmse_all": 0.3809,
+    "rmse_not_spanning_step": 0.34,
+    "n": 228,
+    "model_rmse": 0.2992
+   },
+   "7": {
+    "rmse_all": 0.4026,
+    "rmse_not_spanning_step": 0.3669,
+    "n": 207,
+    "model_rmse": 0.3585
+   },
+   "14": {
+    "rmse_all": 0.5299,
+    "rmse_not_spanning_step": 0.4515,
+    "n": 175,
+    "model_rmse": 0.4437
+   },
+   "21": {
+    "rmse_all": 0.7474,
+    "rmse_not_spanning_step": 0.5236,
+    "n": 143,
+    "model_rmse": 0.5149
+   }
+  }
+ },
+ "P3_mobile_sim": {
+  "policies": {
+   "fixed_only": {
+    "rmse_day30": 0.2621,
+    "rmse_day60": 0.2957,
+    "rmse_day119": 0.3057,
+    "rmse_mean_days30_119": 0.2882,
+    "rmse_mean_days30_119_90ci": [
+     0.2544,
+     0.3322
+    ],
+    "rmse_day_after_step": 0.2999,
+    "travel_km_total": 0.0
+   },
+   "rotation_daily": {
+    "rmse_day30": 0.2687,
+    "rmse_day60": 0.2479,
+    "rmse_day119": 0.2234,
+    "rmse_mean_days30_119": 0.2375,
+    "rmse_mean_days30_119_90ci": [
+     0.211,
+     0.2753
+    ],
+    "rmse_day_after_step": 0.2595,
+    "travel_km_total": 778.2418
+   },
+   "rotation_weekly": {
+    "rmse_day30": 0.271,
+    "rmse_day60": 0.2731,
+    "rmse_day119": 0.3018,
+    "rmse_mean_days30_119": 0.2808,
+    "rmse_mean_days30_119_90ci": [
+     0.2497,
+     0.3353
+    ],
+    "rmse_day_after_step": 0.2638,
+    "travel_km_total": 148.6713
+   },
+   "targeted_var_daily": {
+    "rmse_day30": 0.2684,
+    "rmse_day60": 0.2449,
+    "rmse_day119": 0.213,
+    "rmse_mean_days30_119": 0.23,
+    "rmse_mean_days30_119_90ci": [
+     0.2066,
+     0.2647
+    ],
+    "rmse_day_after_step": 0.2613,
+    "travel_km_total": 2131.2896
+   },
+   "targeted_drift_daily": {
+    "rmse_day30": 0.2681,
+    "rmse_day60": 0.2342,
+    "rmse_day119": 0.2086,
+    "rmse_mean_days30_119": 0.2245,
+    "rmse_mean_days30_119_90ci": [
+     0.2061,
+     0.2472
+    ],
+    "rmse_day_after_step": 0.2537,
+    "travel_km_total": 2278.4124
+   },
+   "targeted_drift_weekly": {
+    "rmse_day30": 0.275,
+    "rmse_day60": 0.2665,
+    "rmse_day119": 0.2836,
+    "rmse_mean_days30_119": 0.275,
+    "rmse_mean_days30_119_90ci": [
+     0.2472,
+     0.3222
+    ],
+    "rmse_day_after_step": 0.2586,
+    "travel_km_total": 321.2565
+   }
+  },
+  "sensitivity_no_individual_step": {
+   "fixed_only": {
+    "rmse_mean_days30_119": 0.1809,
+    "rmse_day119": 0.2179
+   },
+   "rotation_daily": {
+    "rmse_mean_days30_119": 0.1666,
+    "rmse_day119": 0.1747
+   },
+   "targeted_drift_daily": {
+    "rmse_mean_days30_119": 0.1516,
+    "rmse_day119": 0.1516
+   }
+  },
+  "n_sensors": 112,
+  "n_anchored_within_2km": 12,
+  "days": 120,
+  "step_day": 27,
+  "reps": 30,
+  "assumptions": {
+   "Q_common": 0.0099,
+   "Q_individual_mean": 0.0003,
+   "q_lognormal_sd": 1.7452,
+   "initial_cal_error_sd": 0.05,
+   "drift_evidence_noise_sd": 0.3427,
+   "filter_uses_pooled_q": true
+  }
+ },
+ "P4_loso": {
+  "stations": {
+   "fti_kidwai_nagar": {
+    "hours": 1036,
+    "predict_dropped_from_other2_rmse_ug": 26.2438,
+    "predict_dropped_mae_log": 0.3385,
+    "predict_dropped_bias_log": 0.253,
+    "cams_vs_dropped_mae_log": 0.5582,
+    "city_mean_change_median_abs_pct": 9.856,
+    "city_mean_change_p90_abs_pct": 25.8295,
+    "regional_cal_factor_change_daily_mean_abs_pct": 9.1802,
+    "model_sd_at_dropped_station": 0.3822,
+    "mean_sd": 0.2949,
+    "p90_sd": 0.3397,
+    "cov1km": 0,
+    "cov2km": 10,
+    "cov3km": 15
+   },
+   "nehru_nagar": {
+    "hours": 1036,
+    "predict_dropped_from_other2_rmse_ug": 44.6684,
+    "predict_dropped_mae_log": 0.4018,
+    "predict_dropped_bias_log": -0.3728,
+    "cams_vs_dropped_mae_log": 0.4062,
+    "city_mean_change_median_abs_pct": 11.5684,
+    "city_mean_change_p90_abs_pct": 23.1725,
+    "regional_cal_factor_change_daily_mean_abs_pct": 14.6016,
+    "model_sd_at_dropped_station": 0.3684,
+    "mean_sd": 0.288,
+    "p90_sd": 0.3323,
+    "cov1km": 1,
+    "cov2km": 9,
+    "cov3km": 14
+   },
+   "nsi_kalyanpur": {
+    "hours": 1036,
+    "predict_dropped_from_other2_rmse_ug": 27.498,
+    "predict_dropped_mae_log": 0.2748,
+    "predict_dropped_bias_log": 0.1198,
+    "cams_vs_dropped_mae_log": 0.5133,
+    "city_mean_change_median_abs_pct": 7.3201,
+    "city_mean_change_p90_abs_pct": 20.6267,
+    "regional_cal_factor_change_daily_mean_abs_pct": 6.5705,
+    "model_sd_at_dropped_station": 0.4183,
+    "mean_sd": 0.3085,
+    "p90_sd": 0.3509,
+    "cov1km": 1,
+    "cov2km": 5,
+    "cov3km": 8
+   }
+  },
+  "all_three": {
+   "mean_sd": 0.2773,
+   "p90_sd": 0.3243,
+   "cov1km": 1,
+   "cov1km_aoi": 1,
+   "cov2km": 12,
+   "cov2km_aoi": 12,
+   "cov3km": 18,
+   "cov3km_aoi": 18
+  },
+  "eval_rows": 3108,
+  "eval_hash": "sha256:2da286ec6673874815a3244a19a4141f2a30ddd9dd254fc0031ff9d4b3cbd218",
+  "station_pair_km": {
+   "fti_kidwai_nagar-nehru_nagar": 4.67,
+   "fti_kidwai_nagar-nsi_kalyanpur": 11.88,
+   "nehru_nagar-nsi_kalyanpur": 8.53
+  }
+ },
+ "P5_inspection": {
+  "asof": "2026-11-30 (data < 2026-12-01 UTC)",
+  "window_days": 14,
+  "expected_hours": {
+   "airveda": 329,
+   "aurassure": 296,
+   "atmos": 336
+  },
+  "baseline": "2026-10-01..2026-10-26",
+  "n_scored": 112,
+  "n_offline": 14,
+  "n_with_any_evidence": 65,
+  "top15": [
+   {
+    "rank": 1,
+    "sensor_id": "idss-1203260125",
+    "network": "airveda",
+    "evidence_source": "research workbook (separate source)",
+    "days_since_last_ok": 0.708,
+    "ok_hours_14d": 84,
+    "missing_share_14d": 0.745,
+    "frozen_hours_14d": 209,
+    "deviation_shift_log": -4.575,
+    "daily_jump_log": 0.739,
+    "severity": 1.0,
+    "relevance": 0.337,
+    "info_gain": 0.669,
+    "evidence": "ok",
+    "reason": "74% hours missing/unusable; 209 frozen/repeat h; consensus offset shifted -99% vs own Oct baseline; day-to-day jumps 74%"
+   },
+   {
+    "rank": 2,
+    "sensor_id": "idss-wfmsg5i6",
+    "network": "aurassure",
+    "evidence_source": "registry G2",
+    "days_since_last_ok": 7.25,
+    "ok_hours_14d": 54,
+    "missing_share_14d": 0.818,
+    "frozen_hours_14d": 40,
+    "deviation_shift_log": null,
+    "daily_jump_log": 0.212,
+    "severity": 0.83,
+    "relevance": 0.55,
+    "info_gain": 0.643,
+    "evidence": "low (deviation not computable)",
+    "reason": "82% hours missing/unusable; 40 frozen/repeat h; day-to-day jumps 21%; too little data to judge drift"
+   },
+   {
+    "rank": 3,
+    "sensor_id": "idss-ehaej1m3",
+    "network": "aurassure",
+    "evidence_source": "registry G2",
+    "days_since_last_ok": 0.042,
+    "ok_hours_14d": 132,
+    "missing_share_14d": 0.554,
+    "frozen_hours_14d": 41,
+    "deviation_shift_log": -0.351,
+    "daily_jump_log": 0.098,
+    "severity": 0.642,
+    "relevance": 0.494,
+    "info_gain": 0.48,
+    "evidence": "ok",
+    "reason": "55% hours missing/unusable; 41 frozen/repeat h; consensus offset shifted -30% vs own Oct baseline; day-to-day jumps 10%; calibration anchor (<=2 km of CPCB)"
+   },
+   {
+    "rank": 4,
+    "sensor_id": "idss-ts7v0cbj",
+    "network": "aurassure",
+    "evidence_source": "registry G2",
+    "days_since_last_ok": 14.667,
+    "ok_hours_14d": 0,
+    "missing_share_14d": 1.0,
+    "frozen_hours_14d": 0,
+    "deviation_shift_log": null,
+    "daily_jump_log": null,
+    "severity": 0.6,
+    "relevance": 0.556,
+    "info_gain": 0.467,
+    "evidence": "low (deviation not computable)",
+    "reason": "offline: no usable data in 14 d (last usable reading 15 d ago); confirm feed remotely before visiting"
+   },
+   {
+    "rank": 5,
+    "sensor_id": "idss-ddjmybh3",
+    "network": "aurassure",
+    "evidence_source": "registry G2",
+    "days_since_last_ok": 0.083,
+    "ok_hours_14d": 124,
+    "missing_share_14d": 0.581,
+    "frozen_hours_14d": 18,
+    "deviation_shift_log": 0.166,
+    "daily_jump_log": 0.229,
+    "severity": 0.615,
+    "relevance": 0.512,
+    "info_gain": 0.465,
+    "evidence": "ok",
+    "reason": "58% hours missing/unusable; 18 frozen/repeat h; consensus offset shifted +18% vs own Oct baseline; day-to-day jumps 23%"
+   },
+   {
+    "rank": 6,
+    "sensor_id": "idss-cossst8q",
+    "network": "aurassure",
+    "evidence_source": "registry G2",
+    "days_since_last_ok": 27.583,
+    "ok_hours_14d": 0,
+    "missing_share_14d": 1.0,
+    "frozen_hours_14d": 0,
+    "deviation_shift_log": null,
+    "daily_jump_log": null,
+    "severity": 0.6,
+    "relevance": 0.506,
+    "info_gain": 0.452,
+    "evidence": "low (deviation not computable)",
+    "reason": "offline: no usable data in 14 d (last usable reading 28 d ago); confirm feed remotely before visiting"
+   },
+   {
+    "rank": 7,
+    "sensor_id": "idss-1204260039",
+    "network": "airveda",
+    "evidence_source": "research workbook (separate source)",
+    "days_since_last_ok": 22.333,
+    "ok_hours_14d": 0,
+    "missing_share_14d": 1.0,
+    "frozen_hours_14d": 0,
+    "deviation_shift_log": null,
+    "daily_jump_log": null,
+    "severity": 0.6,
+    "relevance": 0.5,
+    "info_gain": 0.45,
+    "evidence": "low (deviation not computable)",
+    "reason": "offline: no usable data in 14 d (last usable reading 22 d ago); confirm feed remotely before visiting"
+   },
+   {
+    "rank": 8,
+    "sensor_id": "idss-orolhdyz",
+    "network": "aurassure",
+    "evidence_source": "registry G2",
+    "days_since_last_ok": 1.958,
+    "ok_hours_14d": 123,
+    "missing_share_14d": 0.584,
+    "frozen_hours_14d": 20,
+    "deviation_shift_log": -0.224,
+    "daily_jump_log": 0.215,
+    "severity": 0.661,
+    "relevance": 0.356,
+    "info_gain": 0.448,
+    "evidence": "ok",
+    "reason": "58% hours missing/unusable; 20 frozen/repeat h; consensus offset shifted -20% vs own Oct baseline; day-to-day jumps 21%; calibration anchor (<=2 km of CPCB)"
+   },
+   {
+    "rank": 9,
+    "sensor_id": "idss-1203260074",
+    "network": "airveda",
+    "evidence_source": "research workbook (separate source)",
+    "days_since_last_ok": 0.292,
+    "ok_hours_14d": 106,
+    "missing_share_14d": 0.678,
+    "frozen_hours_14d": 0,
+    "deviation_shift_log": null,
+    "daily_jump_log": 0.72,
+    "severity": 0.614,
+    "relevance": 0.444,
+    "info_gain": 0.443,
+    "evidence": "low (deviation not computable)",
+    "reason": "68% hours missing/unusable; day-to-day jumps 72%; too little data to judge drift"
+   },
+   {
+    "rank": 10,
+    "sensor_id": "idss-1203260123",
+    "network": "airveda",
+    "evidence_source": "research workbook (separate source)",
+    "days_since_last_ok": 11.292,
+    "ok_hours_14d": 1,
+    "missing_share_14d": 0.997,
+    "frozen_hours_14d": 0,
+    "deviation_shift_log": null,
+    "daily_jump_log": null,
+    "severity": 0.6,
+    "relevance": 0.469,
+    "info_gain": 0.441,
+    "evidence": "low (deviation not computable)",
+    "reason": "offline: no usable data in 14 d (last usable reading 11 d ago); confirm feed remotely before visiting"
+   },
+   {
+    "rank": 11,
+    "sensor_id": "idss-1203260084",
+    "network": "airveda",
+    "evidence_source": "research workbook (separate source)",
+    "days_since_last_ok": null,
+    "ok_hours_14d": 0,
+    "missing_share_14d": 1.0,
+    "frozen_hours_14d": 0,
+    "deviation_shift_log": null,
+    "daily_jump_log": null,
+    "severity": 0.6,
+    "relevance": 0.406,
+    "info_gain": 0.422,
+    "evidence": "low (deviation not computable)",
+    "reason": "offline: no usable data in 14 d (none since 1 Oct); confirm feed remotely before visiting; calibration anchor (<=2 km of CPCB)"
+   },
+   {
+    "rank": 12,
+    "sensor_id": "idss-1204260010",
+    "network": "airveda",
+    "evidence_source": "research workbook (separate source)",
+    "days_since_last_ok": 23.917,
+    "ok_hours_14d": 0,
+    "missing_share_14d": 1.0,
+    "frozen_hours_14d": 329,
+    "deviation_shift_log": null,
+    "daily_jump_log": null,
+    "severity": 0.6,
+    "relevance": 0.35,
+    "info_gain": 0.405,
+    "evidence": "low (deviation not computable)",
+    "reason": "stuck: 329 h of repeated identical values, no usable data"
+   },
+   {
+    "rank": 13,
+    "sensor_id": "idss-1203260075",
+    "network": "airveda",
+    "evidence_source": "research workbook (separate source)",
+    "days_since_last_ok": 40.375,
+    "ok_hours_14d": 0,
+    "missing_share_14d": 1.0,
+    "frozen_hours_14d": 0,
+    "deviation_shift_log": null,
+    "daily_jump_log": null,
+    "severity": 0.6,
+    "relevance": 0.344,
+    "info_gain": 0.403,
+    "evidence": "low (deviation not computable)",
+    "reason": "offline: no usable data in 14 d (last usable reading 40 d ago); confirm feed remotely before visiting"
+   },
+   {
+    "rank": 14,
+    "sensor_id": "idss-1203260130",
+    "network": "airveda",
+    "evidence_source": "research workbook (separate source)",
+    "days_since_last_ok": 1.5,
+    "ok_hours_14d": 9,
+    "missing_share_14d": 0.973,
+    "frozen_hours_14d": 0,
+    "deviation_shift_log": null,
+    "daily_jump_log": null,
+    "severity": 0.525,
+    "relevance": 0.519,
+    "info_gain": 0.399,
+    "evidence": "low (deviation not computable)",
+    "reason": "97% hours missing/unusable; too little data to judge drift"
+   },
+   {
+    "rank": 15,
+    "sensor_id": "idss-1203260154",
+    "network": "airveda",
+    "evidence_source": "research workbook (separate source)",
+    "days_since_last_ok": 14.75,
+    "ok_hours_14d": 0,
+    "missing_share_14d": 1.0,
+    "frozen_hours_14d": 0,
+    "deviation_shift_log": null,
+    "daily_jump_log": null,
+    "severity": 0.6,
+    "relevance": 0.319,
+    "info_gain": 0.396,
+    "evidence": "low (deviation not computable)",
+    "reason": "offline: no usable data in 14 d (last usable reading 15 d ago); confirm feed remotely before visiting"
+   }
+  ],
+  "routes": [
+   {
+    "day": 1,
+    "sites": [
+     "idss-1203260074",
+     "idss-1203260123",
+     "idss-1203260075",
+     "idss-1203260125",
+     "idss-1204260010"
+    ],
+    "straight_line_km": 31.5,
+    "info_gain_sum": 2.361
+   },
+   {
+    "day": 2,
+    "sites": [
+     "idss-beqbdbtz",
+     "idss-dnyu7sew",
+     "idss-1203260084",
+     "idss-ehaej1m3",
+     "idss-ac0bfbe34cc7"
+    ],
+    "straight_line_km": 19.3,
+    "info_gain_sum": 1.633
+   },
+   {
+    "day": 3,
+    "sites": [
+     "idss-orolhdyz",
+     "idss-1205260017",
+     "idss-ddjmybh3",
+     "idss-1204260039",
+     "idss-1204260056"
+    ],
+    "straight_line_km": 48.5,
+    "info_gain_sum": 1.897
+   }
+  ],
+  "weights": {
+   "severity": "0.30 missing + 0.25 frozen + 0.25 deviation shift + 0.20 instability",
+   "relevance": "0.7 * percentile(observability loss) + 0.3 * calibration anchor",
+   "info_gain": "severity * (0.5 + 0.5 relevance)",
+   "route": "greedy info_gain / (1 km + leg), depot = network centroid, 5 sites/day"
+  },
+  "not_a_probability": true
+ },
+ "record": {
+  "seed": 20261220,
+  "code_version": "sha256:677805e4ca1aa6b1728771f20d217478fa25356efda6180337f6090eb203577b",
+  "datasets": [
+   {
+    "id": "G2_sensor_hour.parquet",
+    "sha256": "sha256:0d3de7973a871ce6e5d1ebb0010550f2d6fc86cbe547d67cec1586cd96a33c20"
+   },
+   {
+    "id": "sensors.parquet",
+    "sha256": "sha256:f9671dc6282e059f647bd7e285f914263ad01aee49b6d1da1b10fe58bb01caca"
+   },
+   {
+    "id": "G3_cell_hour_res8.parquet",
+    "sha256": "sha256:e86c03db318cb3ac70511b82d40b36ebfa518d35972432d8282ae5a7b58f760a"
+   },
+   {
+    "id": "research_readings_ist.parquet",
+    "sha256": "sha256:1bf9493d7331221acd85528b44efcd068a57f8c7ac61ecd1c9e2a8edec0e11f4"
+   }
+  ],
+  "p1_eval_rows_ok_hours": 78325,
+  "p1_eval_hash": "sha256:67822df6b443ddf3ebbaa203aaf0cf023ad5998f3d0b0e2df108591bcf1c14ae"
+ }
+}

@@ -1,0 +1,416 @@
+{
+ "organisation": "platform",
+ "name": "platform-ingestion-0.1",
+ "_note": "PROPOSAL for the platform domain owner (airawatstandards). Gate 4 A4/B4. Generic: any driver writes these through ctx.ingestion_report(); kanpur-idss 0.2.4 already emits the same counts in RESULT.assurance.",
+ "tenants": [],
+ "domains": [],
+ "schemas": [
+  {
+   "schema_id": "platform.ingestion_run",
+   "version": "0.1.0",
+   "sensitivity": "internal",
+   "definition": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "platform.ingestion_run",
+    "type": "object",
+    "x-kind": "event",
+    "x-layer": "L0",
+    "description": "One run of any ingestion driver: what was asked for, what the source returned, what was written, and what is still missing. Generic across drivers; written by the SDK helper ctx.ingestion_report().",
+    "required": [
+     "id",
+     "schema",
+     "driver",
+     "driver_version",
+     "window",
+     "started_at",
+     "status",
+     "totals"
+    ],
+    "additionalProperties": false,
+    "x-indexes": [
+     {
+      "field": "driver",
+      "method": "btree"
+     },
+     {
+      "field": "started_at",
+      "method": "btree"
+     }
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^ds:[a-z0-9-]+:\\S+$"
+     },
+     "schema": {
+      "const": "platform.ingestion_run"
+     },
+     "driver": {
+      "type": "string"
+     },
+     "driver_version": {
+      "type": "string"
+     },
+     "installation": {
+      "type": "string"
+     },
+     "tenant": {
+      "type": "string"
+     },
+     "window": {
+      "type": "object",
+      "required": [
+       "start",
+       "end"
+      ],
+      "properties": {
+       "start": {
+        "type": "string",
+        "format": "date-time"
+       },
+       "end": {
+        "type": "string",
+        "format": "date-time"
+       }
+      },
+      "additionalProperties": false
+     },
+     "started_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "finished_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "partial",
+       "failed"
+      ]
+     },
+     "mode": {
+      "type": "string",
+      "description": "e.g. scheduled, backfill, only_missing, retry_gaps, diag"
+     },
+     "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "expected": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "received": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "new": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "existing": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "missing": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "rejected": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "unplaced": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "duplicates": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "delayed": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "errors": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     },
+     "by_stratum": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "stratum"
+       ],
+       "properties": {
+        "stratum": {
+         "type": "string"
+        },
+        "counts": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "expected": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "received": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "new": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "existing": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "missing": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rejected": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "unplaced": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "duplicates": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "delayed": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "completeness": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0,
+         "maximum": 1
+        }
+       },
+       "additionalProperties": false
+      },
+      "description": "per source / network / entity class; completeness = (new+existing)/expected"
+     },
+     "entities_missing": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 500
+     },
+     "unplaced_entities": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 500
+     },
+     "source_errors": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "properties": {
+        "code": {
+         "type": "string"
+        },
+        "count": {
+         "type": "integer"
+        },
+        "example": {
+         "type": "string"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "gaps_opened": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^ds:[a-z0-9-]+:\\S+$"
+      }
+     },
+     "gaps_closed": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^ds:[a-z0-9-]+:\\S+$"
+      }
+     },
+     "checkpoint": {
+      "type": "string",
+      "description": "opaque resume token printed by the driver"
+     },
+     "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "why observations are missing, kept apart",
+      "properties": {
+       "ingestion_failure": {
+        "type": "integer"
+       },
+       "source_unavailable": {
+        "type": "integer"
+       },
+       "sensor_silent": {
+        "type": "integer"
+       },
+       "unknown": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   },
+   "justification": "Ingestion completeness must be measurable per run and per stratum, separately from source and analytical completeness."
+  },
+  {
+   "schema_id": "platform.ingestion_gap",
+   "version": "0.1.0",
+   "sensitivity": "internal",
+   "definition": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "platform.ingestion_gap",
+    "type": "object",
+    "x-kind": "state",
+    "x-layer": "L0",
+    "description": "A window of expected observations a driver could not ingest, with every recovery attempt and its final state. One record per (driver, stratum, window); versions record each attempt.",
+    "required": [
+     "id",
+     "schema",
+     "driver",
+     "stratum",
+     "window",
+     "status",
+     "reason"
+    ],
+    "additionalProperties": false,
+    "x-indexes": [
+     {
+      "field": "driver",
+      "method": "btree"
+     },
+     {
+      "field": "status",
+      "method": "btree"
+     }
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^ds:[a-z0-9-]+:\\S+$"
+     },
+     "schema": {
+      "const": "platform.ingestion_gap"
+     },
+     "driver": {
+      "type": "string"
+     },
+     "stratum": {
+      "type": "string"
+     },
+     "entity": {
+      "type": "string"
+     },
+     "window": {
+      "type": "object",
+      "required": [
+       "start",
+       "end"
+      ],
+      "properties": {
+       "start": {
+        "type": "string",
+        "format": "date-time"
+       },
+       "end": {
+        "type": "string",
+        "format": "date-time"
+       }
+      },
+      "additionalProperties": false
+     },
+     "expected": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "reason": {
+      "enum": [
+       "source_error",
+       "rate_limited",
+       "timeout",
+       "rejected_values",
+       "unplaced",
+       "source_unavailable",
+       "sensor_silent",
+       "unknown"
+      ]
+     },
+     "status": {
+      "enum": [
+       "open",
+       "recovering",
+       "recovered",
+       "unrecoverable"
+      ]
+     },
+     "unrecoverable_reason": {
+      "type": "string"
+     },
+     "attempts": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "at": {
+         "type": "string",
+         "format": "date-time"
+        },
+        "run": {
+         "type": "string",
+         "pattern": "^ds:[a-z0-9-]+:\\S+$"
+        },
+        "result": {
+         "type": "string"
+        },
+        "recovered": {
+         "type": "integer"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "opened_by_run": {
+      "type": "string",
+      "pattern": "^ds:[a-z0-9-]+:\\S+$"
+     },
+     "closed_by_run": {
+      "type": "string",
+      "pattern": "^ds:[a-z0-9-]+:\\S+$"
+     }
+    }
+   },
+   "justification": "Gaps need an owner-visible ledger with recovery attempts; Gate 3 recovery kept this in an ad hoc file."
+  }
+ ]
+}

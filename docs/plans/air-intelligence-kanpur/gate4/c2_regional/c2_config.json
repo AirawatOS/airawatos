@@ -1,0 +1,48 @@
+{
+ "task_type": "regression",
+ "objective": "regional_pollution",
+ "estimand": "ambient_pm25",
+ "truth_set": "cpcb_reference",
+ "availability": "retrospective",
+ "models": [
+  "R_cams_cal",
+  "R_cams_era5",
+  "R_cams_era5_fire",
+  "R_hybrid_all",
+  "R_hybrid_all_gbm",
+  "O_lc_cal_only",
+  "O_lc_cal_met",
+  "O_lc_cal_met_fire",
+  "O_lc_cal_met_fire_gbm",
+  "O_lc_raw_met_fire",
+  "S_lags_lc_cal_met",
+  "base_climatology",
+  "base_cams_raw",
+  "base_persist_1h",
+  "base_lc_raw"
+ ],
+ "group_by": [
+  "station"
+ ],
+ "ablation_baseline": "base_cams_raw",
+ "dataset_refs": [
+  {
+   "id": "G2_sensor_hour.parquet",
+   "sha256": "sha256:0d3de7973a871ce6e5d1ebb0010550f2d6fc86cbe547d67cec1586cd96a33c20"
+  }
+ ],
+ "split": {
+  "kind": "chronological",
+  "train": [
+   "2026-10-07",
+   "2026-10-31"
+  ],
+  "test": [
+   "2026-11-01",
+   "2026-11-30"
+  ]
+ },
+ "exclusion_policy": "station-level target; CPCB never a feature except S_* own-lag nowcast",
+ "code_version": "run_c2.py@1b5546e11fa1",
+ "seed": 7
+}

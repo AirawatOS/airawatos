@@ -1,0 +1,201 @@
+{
+ "excluded_anchors": [
+  "idss-ehaej1m3"
+ ],
+ "question": "Do calibrated low-cost sensors improve spatial PM2.5 estimation beyond regional and reference-only baselines?",
+ "dataset": {
+  "path": "/Users/manishsv/.claude/jobs/8ad4875a/tmp/aq-snap-v2-post-recovery-20261220",
+  "G2_sha256": "0d3de7973a871ce6e5d1ebb0010550f2d6fc86cbe547d67cec1586cd96a33c20"
+ },
+ "seed": 5,
+ "decorrelation_km_from_C8": 9.0,
+ "truth_A_cpcb_leave_station_out_nov": {
+  "common_rows": 1891,
+  "population_hash": "839d9bf4ae5f2c6f",
+  "overall": {
+   "regional_lc_cal": {
+    "n": 1891,
+    "mae": 26.18,
+    "bias": -0.46,
+    "rmse": 42.83,
+    "coverage": 1.0
+   },
+   "ref_idw_others": {
+    "n": 1891,
+    "mae": 29.52,
+    "bias": 5.42,
+    "rmse": 45.63,
+    "coverage": 0.997
+   },
+   "raw_idw_all": {
+    "n": 1891,
+    "mae": 194.71,
+    "bias": 193.74,
+    "rmse": 224.0,
+    "coverage": 1.0
+   },
+   "raw_idw_screened": {
+    "n": 1891,
+    "mae": 196.89,
+    "bias": 195.88,
+    "rmse": 225.37,
+    "coverage": 1.0
+   },
+   "cal_idw": {
+    "n": 1891,
+    "mae": 26.41,
+    "bias": -4.79,
+    "rmse": 42.13,
+    "coverage": 1.0
+   },
+   "regional_plus_residual": {
+    "n": 1891,
+    "mae": 24.28,
+    "bias": -2.92,
+    "rmse": 40.17,
+    "coverage": 1.0
+   },
+   "hist_station_ratio": {
+    "n": 1891,
+    "mae": 24.93,
+    "bias": 0.18,
+    "rmse": 41.8,
+    "coverage": 1.0
+   },
+   "ml_gbm": {
+    "n": 1891,
+    "mae": 31.82,
+    "bias": -15.03,
+    "rmse": 50.6,
+    "coverage": 1.0
+   },
+   "cams": {
+    "n": 1891,
+    "mae": 46.55,
+    "bias": 29.12,
+    "rmse": 63.35,
+    "coverage": 1.0
+   }
+  },
+  "by_station": {
+   "fti_kidwai_nagar": {
+    "regional_lc_cal": 26.6,
+    "ref_idw_others": 30.14,
+    "raw_idw_all": 235.93,
+    "raw_idw_screened": 234.87,
+    "cal_idw": 23.89,
+    "regional_plus_residual": 23.24,
+    "hist_station_ratio": 21.13,
+    "ml_gbm": 20.42,
+    "cams": 49.22,
+    "n": 612
+   },
+   "nehru_nagar": {
+    "regional_lc_cal": 31.36,
+    "ref_idw_others": 32.53,
+    "raw_idw_all": 138.93,
+    "raw_idw_screened": 146.01,
+    "cal_idw": 38.74,
+    "regional_plus_residual": 31.45,
+    "hist_station_ratio": 31.97,
+    "ml_gbm": 49.82,
+    "cams": 41.44,
+    "n": 638
+   },
+   "nsi_kalyanpur": {
+    "regional_lc_cal": 20.63,
+    "ref_idw_others": 25.93,
+    "raw_idw_all": 210.87,
+    "raw_idw_screened": 211.25,
+    "cal_idw": 16.55,
+    "regional_plus_residual": 18.13,
+    "hist_station_ratio": 21.54,
+    "ml_gbm": 24.78,
+    "cams": 49.09,
+    "n": 641
+   }
+  }
+ },
+ "truth_B_lowcost_leave_sensor_out": {
+  "note": "agreement with held-out low-cost sensors' calibrated values (log); NOT accuracy against a reference",
+  "by_nearest_neighbour_km": {
+   "(0, 1]": {
+    "n": 367,
+    "mae_log_city_only": 0.273,
+    "mae_log_residual_model": 0.277,
+    "mae_log_nearest_neighbour": 0.46
+   },
+   "(1, 2]": {
+    "n": 1563,
+    "mae_log_city_only": 0.311,
+    "mae_log_residual_model": 0.318,
+    "mae_log_nearest_neighbour": 0.41
+   },
+   "(2, 3]": {
+    "n": 2109,
+    "mae_log_city_only": 0.243,
+    "mae_log_residual_model": 0.233,
+    "mae_log_nearest_neighbour": 0.299
+   },
+   "(3, 5]": {
+    "n": 2512,
+    "mae_log_city_only": 0.225,
+    "mae_log_residual_model": 0.22,
+    "mae_log_nearest_neighbour": 0.298
+   },
+   "(5, 10]": {
+    "n": 890,
+    "mae_log_city_only": 0.431,
+    "mae_log_residual_model": 0.414,
+    "mae_log_nearest_neighbour": 0.509
+   },
+   "(10, 50]": {
+    "n": 183,
+    "mae_log_city_only": 0.32,
+    "mae_log_residual_model": 0.287,
+    "mae_log_nearest_neighbour": 0.191
+   }
+  }
+ },
+ "maps": {
+  "day": "2026-11-07",
+  "cells": 1256,
+  "city_calibrated_median": 147.2,
+  "cell_mean": {
+   "raw (all readings)": 445.7,
+   "QA-screened (raw)": 426.4,
+   "calibrated": 141.7,
+   "regional + neighbourhood residual": 138.9,
+   "uncertainty (\u00b1% , 1 sd)": 28.8,
+   "nearest sensor (km)": 4.1
+  },
+  "cell_p10_p90": {
+   "raw (all readings)": [
+    401.1,
+    499.0
+   ],
+   "QA-screened (raw)": [
+    383.1,
+    477.8
+   ],
+   "calibrated": [
+    127.3,
+    158.8
+   ],
+   "regional + neighbourhood residual": [
+    125.5,
+    148.8
+   ],
+   "uncertainty (\u00b1% , 1 sd)": [
+    27.6,
+    30.6
+   ],
+   "nearest sensor (km)": [
+    1.1,
+    9.6
+   ]
+  },
+  "share_cells_nearest_sensor_gt_3km": 0.478
+ },
+ "code_sha": "0bec5e159e8d"
+}

@@ -1,0 +1,630 @@
+{
+ "by_network": [
+  {
+   "network": "airveda",
+   "expected": 150433.0,
+   "registry_pre": 67556.0,
+   "registry_post": 69464.0,
+   "research": 112060.0,
+   "union": 112975.0,
+   "qa_ok": 65312.0,
+   "ingestion_pre(pre/post)": 0.973,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.462,
+   "source_any_upstream(union/expected)": 0.751,
+   "analytical_qa_ok(/expected)": 0.434,
+   "research_only": 43511.0,
+   "registry_only": 915.0
+  },
+  {
+   "network": "atmos",
+   "expected": 2928.0,
+   "registry_pre": 2583.0,
+   "registry_post": 2742.0,
+   "research": 2784.0,
+   "union": 2811.0,
+   "qa_ok": 2736.0,
+   "ingestion_pre(pre/post)": 0.942,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.936,
+   "source_any_upstream(union/expected)": 0.96,
+   "analytical_qa_ok(/expected)": 0.934,
+   "research_only": 69.0,
+   "registry_only": 27.0
+  },
+  {
+   "network": "aurassure",
+   "expected": 137388.0,
+   "registry_pre": 76361.0,
+   "registry_post": 102164.0,
+   "research": 102241.0,
+   "union": 108441.0,
+   "qa_ok": 98821.0,
+   "ingestion_pre(pre/post)": 0.747,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.744,
+   "source_any_upstream(union/expected)": 0.789,
+   "analytical_qa_ok(/expected)": 0.719,
+   "research_only": 6277.0,
+   "registry_only": 6200.0
+  },
+  {
+   "network": "caaqms",
+   "expected": 3926.0,
+   "registry_pre": 3527.0,
+   "registry_post": 3527.0,
+   "research": 3295.0,
+   "union": 3639.0,
+   "qa_ok": 3484.0,
+   "ingestion_pre(pre/post)": 1.0,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.898,
+   "source_any_upstream(union/expected)": 0.927,
+   "analytical_qa_ok(/expected)": 0.887,
+   "research_only": 112.0,
+   "registry_only": 344.0
+  },
+  {
+   "network": "not_in_registry",
+   "expected": 4753.0,
+   "registry_pre": 0.0,
+   "registry_post": 0.0,
+   "research": 2099.0,
+   "union": 2099.0,
+   "qa_ok": 0.0,
+   "ingestion_pre(pre/post)": NaN,
+   "ingestion_post": NaN,
+   "source_live_api(post/expected)": 0.0,
+   "source_any_upstream(union/expected)": 0.442,
+   "analytical_qa_ok(/expected)": 0.0,
+   "research_only": 2099.0,
+   "registry_only": 0.0
+  }
+ ],
+ "by_network_month": [
+  {
+   "network": "airveda",
+   "month": "2026-08",
+   "expected": 35910.0,
+   "registry_pre": 21910.0,
+   "registry_post": 23133.0,
+   "research": 23402.0,
+   "union": 23676.0,
+   "qa_ok": 21763.0,
+   "ingestion_pre(pre/post)": 0.947,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.644,
+   "source_any_upstream(union/expected)": 0.659,
+   "analytical_qa_ok(/expected)": 0.606,
+   "research_only": 543.0,
+   "registry_only": 274.0
+  },
+  {
+   "network": "airveda",
+   "month": "2026-09",
+   "expected": 35172.0,
+   "registry_pre": 24147.0,
+   "registry_post": 24147.0,
+   "research": 25562.0,
+   "union": 25820.0,
+   "qa_ok": 22254.0,
+   "ingestion_pre(pre/post)": 1.0,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.687,
+   "source_any_upstream(union/expected)": 0.734,
+   "analytical_qa_ok(/expected)": 0.633,
+   "research_only": 1673.0,
+   "registry_only": 258.0
+  },
+  {
+   "network": "airveda",
+   "month": "2026-10",
+   "expected": 41101.0,
+   "registry_pre": 21499.0,
+   "registry_post": 22184.0,
+   "research": 32892.0,
+   "union": 33275.0,
+   "qa_ok": 21295.0,
+   "ingestion_pre(pre/post)": 0.969,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.54,
+   "source_any_upstream(union/expected)": 0.81,
+   "analytical_qa_ok(/expected)": 0.518,
+   "research_only": 11091.0,
+   "registry_only": 383.0
+  },
+  {
+   "network": "airveda",
+   "month": "2026-11",
+   "expected": 38250.0,
+   "registry_pre": 0.0,
+   "registry_post": 0.0,
+   "research": 30204.0,
+   "union": 30204.0,
+   "qa_ok": 0.0,
+   "ingestion_pre(pre/post)": NaN,
+   "ingestion_post": NaN,
+   "source_live_api(post/expected)": 0.0,
+   "source_any_upstream(union/expected)": 0.79,
+   "analytical_qa_ok(/expected)": 0.0,
+   "research_only": 30204.0,
+   "registry_only": 0.0
+  },
+  {
+   "network": "atmos",
+   "month": "2026-08",
+   "expected": 744.0,
+   "registry_pre": 555.0,
+   "registry_post": 627.0,
+   "research": 627.0,
+   "union": 633.0,
+   "qa_ok": 626.0,
+   "ingestion_pre(pre/post)": 0.885,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.843,
+   "source_any_upstream(union/expected)": 0.851,
+   "analytical_qa_ok(/expected)": 0.841,
+   "research_only": 6.0,
+   "registry_only": 6.0
+  },
+  {
+   "network": "atmos",
+   "month": "2026-09",
+   "expected": 720.0,
+   "registry_pre": 665.0,
+   "registry_post": 713.0,
+   "research": 720.0,
+   "union": 720.0,
+   "qa_ok": 710.0,
+   "ingestion_pre(pre/post)": 0.933,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.99,
+   "source_any_upstream(union/expected)": 1.0,
+   "analytical_qa_ok(/expected)": 0.986,
+   "research_only": 7.0,
+   "registry_only": 0.0
+  },
+  {
+   "network": "atmos",
+   "month": "2026-10",
+   "expected": 744.0,
+   "registry_pre": 730.0,
+   "registry_post": 730.0,
+   "research": 723.0,
+   "union": 738.0,
+   "qa_ok": 729.0,
+   "ingestion_pre(pre/post)": 1.0,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.981,
+   "source_any_upstream(union/expected)": 0.992,
+   "analytical_qa_ok(/expected)": 0.98,
+   "research_only": 8.0,
+   "registry_only": 15.0
+  },
+  {
+   "network": "atmos",
+   "month": "2026-11",
+   "expected": 720.0,
+   "registry_pre": 633.0,
+   "registry_post": 672.0,
+   "research": 714.0,
+   "union": 720.0,
+   "qa_ok": 671.0,
+   "ingestion_pre(pre/post)": 0.942,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.933,
+   "source_any_upstream(union/expected)": 1.0,
+   "analytical_qa_ok(/expected)": 0.932,
+   "research_only": 48.0,
+   "registry_only": 6.0
+  },
+  {
+   "network": "aurassure",
+   "month": "2026-08",
+   "expected": 32906.0,
+   "registry_pre": 23127.0,
+   "registry_post": 23862.0,
+   "research": 23696.0,
+   "union": 24522.0,
+   "qa_ok": 22893.0,
+   "ingestion_pre(pre/post)": 0.969,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.725,
+   "source_any_upstream(union/expected)": 0.745,
+   "analytical_qa_ok(/expected)": 0.696,
+   "research_only": 660.0,
+   "registry_only": 826.0
+  },
+  {
+   "network": "aurassure",
+   "month": "2026-09",
+   "expected": 33297.0,
+   "registry_pre": 9530.0,
+   "registry_post": 24737.0,
+   "research": 24675.0,
+   "union": 26005.0,
+   "qa_ok": 23782.0,
+   "ingestion_pre(pre/post)": 0.385,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.743,
+   "source_any_upstream(union/expected)": 0.781,
+   "analytical_qa_ok(/expected)": 0.714,
+   "research_only": 1268.0,
+   "registry_only": 1330.0
+  },
+  {
+   "network": "aurassure",
+   "month": "2026-10",
+   "expected": 37399.0,
+   "registry_pre": 23028.0,
+   "registry_post": 27505.0,
+   "research": 26314.0,
+   "union": 29063.0,
+   "qa_ok": 26765.0,
+   "ingestion_pre(pre/post)": 0.837,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.735,
+   "source_any_upstream(union/expected)": 0.777,
+   "analytical_qa_ok(/expected)": 0.716,
+   "research_only": 1558.0,
+   "registry_only": 2749.0
+  },
+  {
+   "network": "aurassure",
+   "month": "2026-11",
+   "expected": 33786.0,
+   "registry_pre": 20676.0,
+   "registry_post": 26060.0,
+   "research": 27556.0,
+   "union": 28851.0,
+   "qa_ok": 25381.0,
+   "ingestion_pre(pre/post)": 0.793,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.771,
+   "source_any_upstream(union/expected)": 0.854,
+   "analytical_qa_ok(/expected)": 0.751,
+   "research_only": 2791.0,
+   "registry_only": 1295.0
+  },
+  {
+   "network": "caaqms",
+   "month": "2026-08",
+   "expected": 0.0,
+   "registry_pre": 0.0,
+   "registry_post": 0.0,
+   "research": 0.0,
+   "union": 0.0,
+   "qa_ok": 0.0,
+   "ingestion_pre(pre/post)": NaN,
+   "ingestion_post": NaN,
+   "source_live_api(post/expected)": NaN,
+   "source_any_upstream(union/expected)": NaN,
+   "analytical_qa_ok(/expected)": NaN,
+   "research_only": 0.0,
+   "registry_only": 0.0
+  },
+  {
+   "network": "caaqms",
+   "month": "2026-09",
+   "expected": 0.0,
+   "registry_pre": 0.0,
+   "registry_post": 0.0,
+   "research": 0.0,
+   "union": 0.0,
+   "qa_ok": 0.0,
+   "ingestion_pre(pre/post)": NaN,
+   "ingestion_post": NaN,
+   "source_live_api(post/expected)": NaN,
+   "source_any_upstream(union/expected)": NaN,
+   "analytical_qa_ok(/expected)": NaN,
+   "research_only": 0.0,
+   "registry_only": 0.0
+  },
+  {
+   "network": "caaqms",
+   "month": "2026-10",
+   "expected": 1767.0,
+   "registry_pre": 1513.0,
+   "registry_post": 1513.0,
+   "research": 1233.0,
+   "union": 1540.0,
+   "qa_ok": 1488.0,
+   "ingestion_pre(pre/post)": 1.0,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.856,
+   "source_any_upstream(union/expected)": 0.872,
+   "analytical_qa_ok(/expected)": 0.842,
+   "research_only": 27.0,
+   "registry_only": 307.0
+  },
+  {
+   "network": "caaqms",
+   "month": "2026-11",
+   "expected": 2159.0,
+   "registry_pre": 2014.0,
+   "registry_post": 2014.0,
+   "research": 2062.0,
+   "union": 2099.0,
+   "qa_ok": 1996.0,
+   "ingestion_pre(pre/post)": 1.0,
+   "ingestion_post": 1.0,
+   "source_live_api(post/expected)": 0.933,
+   "source_any_upstream(union/expected)": 0.972,
+   "analytical_qa_ok(/expected)": 0.925,
+   "research_only": 85.0,
+   "registry_only": 37.0
+  },
+  {
+   "network": "not_in_registry",
+   "month": "2026-08",
+   "expected": 2976.0,
+   "registry_pre": 0.0,
+   "registry_post": 0.0,
+   "research": 1353.0,
+   "union": 1353.0,
+   "qa_ok": 0.0,
+   "ingestion_pre(pre/post)": NaN,
+   "ingestion_post": NaN,
+   "source_live_api(post/expected)": 0.0,
+   "source_any_upstream(union/expected)": 0.455,
+   "analytical_qa_ok(/expected)": 0.0,
+   "research_only": 1353.0,
+   "registry_only": 0.0
+  },
+  {
+   "network": "not_in_registry",
+   "month": "2026-09",
+   "expected": 1579.0,
+   "registry_pre": 0.0,
+   "registry_post": 0.0,
+   "research": 745.0,
+   "union": 745.0,
+   "qa_ok": 0.0,
+   "ingestion_pre(pre/post)": NaN,
+   "ingestion_post": NaN,
+   "source_live_api(post/expected)": 0.0,
+   "source_any_upstream(union/expected)": 0.472,
+   "analytical_qa_ok(/expected)": 0.0,
+   "research_only": 745.0,
+   "registry_only": 0.0
+  },
+  {
+   "network": "not_in_registry",
+   "month": "2026-10",
+   "expected": 198.0,
+   "registry_pre": 0.0,
+   "registry_post": 0.0,
+   "research": 1.0,
+   "union": 1.0,
+   "qa_ok": 0.0,
+   "ingestion_pre(pre/post)": NaN,
+   "ingestion_post": NaN,
+   "source_live_api(post/expected)": 0.0,
+   "source_any_upstream(union/expected)": 0.005,
+   "analytical_qa_ok(/expected)": 0.0,
+   "research_only": 1.0,
+   "registry_only": 0.0
+  },
+  {
+   "network": "not_in_registry",
+   "month": "2026-11",
+   "expected": 0.0,
+   "registry_pre": 0.0,
+   "registry_post": 0.0,
+   "research": 0.0,
+   "union": 0.0,
+   "qa_ok": 0.0,
+   "ingestion_pre(pre/post)": NaN,
+   "ingestion_post": NaN,
+   "source_live_api(post/expected)": NaN,
+   "source_any_upstream(union/expected)": NaN,
+   "analytical_qa_ok(/expected)": NaN,
+   "research_only": 0.0,
+   "registry_only": 0.0
+  }
+ ],
+ "research_only_reasons": [
+  {
+   "network": "airveda",
+   "reason_research_only": "absent from live API (retried during recovery; no gap left) \u2014 snapshot-only",
+   "hours": 6310
+  },
+  {
+   "network": "airveda",
+   "reason_research_only": "upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it",
+   "hours": 36274
+  },
+  {
+   "network": "airveda",
+   "reason_research_only": "window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples)",
+   "hours": 927
+  },
+  {
+   "network": "atmos",
+   "reason_research_only": "absent from live API (retried during recovery; no gap left) \u2014 snapshot-only",
+   "hours": 36
+  },
+  {
+   "network": "atmos",
+   "reason_research_only": "window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples)",
+   "hours": 33
+  },
+  {
+   "network": "aurassure",
+   "reason_research_only": "absent from live API (retried during recovery; no gap left) \u2014 snapshot-only",
+   "hours": 2191
+  },
+  {
+   "network": "aurassure",
+   "reason_research_only": "window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples)",
+   "hours": 4086
+  },
+  {
+   "network": "caaqms",
+   "reason_research_only": "absent from live API (retried during recovery; no gap left) \u2014 snapshot-only",
+   "hours": 71
+  },
+  {
+   "network": "caaqms",
+   "reason_research_only": "window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples)",
+   "hours": 41
+  },
+  {
+   "network": "not_in_registry",
+   "reason_research_only": "unplaced sensor: not listed by /sensors, driver cannot place it (needs air.sensor_reading 0.4.0 / location history)",
+   "hours": 2099
+  }
+ ],
+ "registry_only_reasons": [
+  {
+   "network": "airveda",
+   "reason_registry_only": "absent from research export",
+   "hours": 82
+  },
+  {
+   "network": "airveda",
+   "reason_registry_only": "window offset (research has the neighbouring hour)",
+   "hours": 833
+  },
+  {
+   "network": "atmos",
+   "reason_registry_only": "absent from research export",
+   "hours": 20
+  },
+  {
+   "network": "atmos",
+   "reason_registry_only": "window offset (research has the neighbouring hour)",
+   "hours": 7
+  },
+  {
+   "network": "aurassure",
+   "reason_registry_only": "absent from research export",
+   "hours": 1043
+  },
+  {
+   "network": "aurassure",
+   "reason_registry_only": "window offset (research has the neighbouring hour)",
+   "hours": 5157
+  },
+  {
+   "network": "caaqms",
+   "reason_registry_only": "absent from research export",
+   "hours": 263
+  },
+  {
+   "network": "caaqms",
+   "reason_registry_only": "window offset (research has the neighbouring hour)",
+   "hours": 81
+  }
+ ],
+ "stopped_sensors(last obs before 23 Nov)": [
+  {
+   "sid": "1203260122",
+   "network": "not_in_registry",
+   "last": "2026-09-05 00:00:00+00:00"
+  },
+  {
+   "sid": "5ibeq5hv",
+   "network": "not_in_registry",
+   "last": "2026-09-11 01:00:00+00:00"
+  },
+  {
+   "sid": "znhfrny3",
+   "network": "not_in_registry",
+   "last": "2026-09-16 00:00:00+00:00"
+  },
+  {
+   "sid": "1203260082",
+   "network": "not_in_registry",
+   "last": "2026-09-17 15:00:00+00:00"
+  },
+  {
+   "sid": "1203260084",
+   "network": "airveda",
+   "last": "2026-09-25 09:00:00+00:00"
+  },
+  {
+   "sid": "1204260056",
+   "network": "airveda",
+   "last": "2026-10-08 21:00:00+00:00"
+  },
+  {
+   "sid": "1204260013",
+   "network": "not_in_registry",
+   "last": "2026-10-09 05:00:00+00:00"
+  },
+  {
+   "sid": "dnyu7sew",
+   "network": "aurassure",
+   "last": "2026-10-17 22:00:00+00:00"
+  },
+  {
+   "sid": "1203260075",
+   "network": "airveda",
+   "last": "2026-10-21 15:00:00+00:00"
+  },
+  {
+   "sid": "cossst8q",
+   "network": "aurassure",
+   "last": "2026-11-03 10:00:00+00:00"
+  },
+  {
+   "sid": "rga4w26o",
+   "network": "aurassure",
+   "last": "2026-11-06 16:00:00+00:00"
+  },
+  {
+   "sid": "d5xz0q42",
+   "network": "aurassure",
+   "last": "2026-11-07 22:00:00+00:00"
+  },
+  {
+   "sid": "1204260039",
+   "network": "airveda",
+   "last": "2026-11-08 16:00:00+00:00"
+  },
+  {
+   "sid": "1203260144",
+   "network": "airveda",
+   "last": "2026-11-14 06:00:00+00:00"
+  },
+  {
+   "sid": "1203260154",
+   "network": "airveda",
+   "last": "2026-11-16 06:00:00+00:00"
+  },
+  {
+   "sid": "ts7v0cbj",
+   "network": "aurassure",
+   "last": "2026-11-17 01:00:00+00:00"
+  },
+  {
+   "sid": "kqriilch",
+   "network": "aurassure",
+   "last": "2026-11-18 00:00:00+00:00"
+  },
+  {
+   "sid": "1203260123",
+   "network": "airveda",
+   "last": "2026-11-19 17:00:00+00:00"
+  }
+ ],
+ "analytical_sufficiency": {
+  "city_map_hours_with_>=30_qa_ok_lowcost_sensors": {
+   "2026-08": 0.841,
+   "2026-09": 0.976,
+   "2026-10": 0.97,
+   "2026-11": 0.903
+  },
+  "regional_eval_hours_with_>=2_cpcb_stations": {
+   "2026-10": 0.72,
+   "2026-11": 0.942
+  },
+  "calibration_hours_with_>=1_paired_sensor_and_cpcb": {
+   "2026-10": 0.731,
+   "2026-11": 0.901
+  },
+  "note": "Airveda calibration in November is possible only with the research export (separate source)."
+ },
+ "definitions": "B1 \u2014 Final historical reconciliation (Gate 4): original registry (pre-recovery), recovered registry (post),\nresearch workbook (iDSS port-4001 snapshot export), expected sensor inventory.\nThree measures, kept separate:\n  ingestion completeness  = registry rows / rows the live source returns           (did WE ingest what the source has?)\n  source completeness     = rows any upstream source holds / expected sensor-hours (does the SOURCE have it?)\n  analytical completeness = QA-usable rows / expected, and task-specific sufficiency (is there ENOUGH for a task?)\nExpected = every hour between a sensor's first and last observation in any source (inventory window; conservative:\na sensor that stops reporting for good is not \"expected\" after its last reading \u2014 those are listed separately).\nResearch hours are aligned to registry hours APPROXIMATELY (IST clock hour [h:30,h+1:30) UTC \u2194 UTC hour [h,h+1))."
+}

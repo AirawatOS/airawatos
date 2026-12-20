@@ -1,0 +1,945 @@
+{
+ "task_type": "regression",
+ "objective": "regional_pollution",
+ "truth_set": "cpcb_reference",
+ "estimand": "ambient_pm25",
+ "availability": "retrospective",
+ "evaluation_population": {
+  "rows": 1996,
+  "hash": "sha256:d6af45794a50104c521554ff33d33a17934b2d8887489e1d35b53ad88f34d43f"
+ },
+ "common_population": {
+  "rows": 1655,
+  "hash": "sha256:26009d57b991b6c0700a9bc1c502fa78e6bcaa12cbe077c98babd700e67ed25c"
+ },
+ "models": {
+  "R_cams_cal": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1996,
+    "mae": 33.395,
+    "rmse": 49.822,
+    "bias": 6.175,
+    "r2": 0.0767,
+    "median_abs_pct": 38.4,
+    "interval_coverage": 0.8617,
+    "interval_mean_width": 97.846,
+    "interval_n": 1996
+   },
+   "common": {
+    "n": 1655,
+    "mae": 33.61,
+    "rmse": 49.88,
+    "bias": 5.84,
+    "r2": 0.0666,
+    "median_abs_pct": 37.88,
+    "interval_coverage": 0.8622,
+    "interval_mean_width": 98.65,
+    "interval_n": 1655
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 33.003,
+      "rmse": 49.54,
+      "bias": 13.04,
+      "r2": 0.0489,
+      "median_abs_pct": 44.45,
+      "interval_coverage": 0.9129,
+      "interval_mean_width": 97.858,
+      "interval_n": 528
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 33.583,
+      "rmse": 52.779,
+      "bias": -11.831,
+      "r2": 0.1389,
+      "median_abs_pct": 29.23,
+      "interval_coverage": 0.7627,
+      "interval_mean_width": 97.567,
+      "interval_n": 573
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 34.216,
+      "rmse": 47.037,
+      "bias": 17.254,
+      "r2": -0.293,
+      "median_abs_pct": 45.03,
+      "interval_coverage": 0.917,
+      "interval_mean_width": 100.526,
+      "interval_n": 554
+     }
+    }
+   }
+  },
+  "R_cams_era5": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1996,
+    "mae": 27.843,
+    "rmse": 46.437,
+    "bias": -9.87,
+    "r2": 0.1979,
+    "median_abs_pct": 30.07,
+    "interval_coverage": 0.6197,
+    "interval_mean_width": 61.794,
+    "interval_n": 1996
+   },
+   "common": {
+    "n": 1655,
+    "mae": 27.831,
+    "rmse": 45.961,
+    "bias": -10.754,
+    "r2": 0.2075,
+    "median_abs_pct": 29.86,
+    "interval_coverage": 0.6127,
+    "interval_mean_width": 61.911,
+    "interval_n": 1655
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 23.957,
+      "rmse": 42.603,
+      "bias": -2.766,
+      "r2": 0.2966,
+      "median_abs_pct": 29.4,
+      "interval_coverage": 0.7083,
+      "interval_mean_width": 62.03,
+      "interval_n": 528
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 35.238,
+      "rmse": 56.055,
+      "bias": -28.441,
+      "r2": 0.0287,
+      "median_abs_pct": 29.14,
+      "interval_coverage": 0.4171,
+      "interval_mean_width": 61.045,
+      "interval_n": 573
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 23.862,
+      "rmse": 36.482,
+      "bias": -0.074,
+      "r2": 0.2222,
+      "median_abs_pct": 30.81,
+      "interval_coverage": 0.7238,
+      "interval_mean_width": 62.695,
+      "interval_n": 554
+     }
+    }
+   }
+  },
+  "R_cams_era5_fire": {
+   "coverage": 0.9429,
+   "own": {
+    "n": 1882,
+    "mae": 27.726,
+    "rmse": 46.097,
+    "bias": -7.452,
+    "r2": 0.23,
+    "median_abs_pct": 30.18,
+    "interval_coverage": 0.5186,
+    "interval_mean_width": 56.292,
+    "interval_n": 1882
+   },
+   "common": {
+    "n": 1655,
+    "mae": 27.829,
+    "rmse": 45.18,
+    "bias": -7.202,
+    "r2": 0.2342,
+    "median_abs_pct": 30.38,
+    "interval_coverage": 0.5227,
+    "interval_mean_width": 56.606,
+    "interval_n": 1655
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 24.769,
+      "rmse": 42.445,
+      "bias": 0.855,
+      "r2": 0.3018,
+      "median_abs_pct": 30.35,
+      "interval_coverage": 0.5985,
+      "interval_mean_width": 56.765,
+      "interval_n": 528
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 34.578,
+      "rmse": 54.671,
+      "bias": -24.991,
+      "r2": 0.076,
+      "median_abs_pct": 29.48,
+      "interval_coverage": 0.3298,
+      "interval_mean_width": 55.772,
+      "interval_n": 573
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 23.763,
+      "rmse": 35.911,
+      "bias": 3.517,
+      "r2": 0.2463,
+      "median_abs_pct": 31.84,
+      "interval_coverage": 0.6498,
+      "interval_mean_width": 57.318,
+      "interval_n": 554
+     }
+    }
+   }
+  },
+  "R_hybrid_all": {
+   "coverage": 0.9023,
+   "own": {
+    "n": 1801,
+    "mae": 25.769,
+    "rmse": 45.25,
+    "bias": -13.726,
+    "r2": 0.2713,
+    "median_abs_pct": 25.58,
+    "interval_coverage": 0.9445,
+    "interval_mean_width": 151.243,
+    "interval_n": 1801
+   },
+   "common": {
+    "n": 1655,
+    "mae": 25.137,
+    "rmse": 43.547,
+    "bias": -14.616,
+    "r2": 0.2886,
+    "median_abs_pct": 25.19,
+    "interval_coverage": 0.9553,
+    "interval_mean_width": 147.776,
+    "interval_n": 1655
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 22.704,
+      "rmse": 42.465,
+      "bias": -6.915,
+      "r2": 0.3012,
+      "median_abs_pct": 25.32,
+      "interval_coverage": 0.9318,
+      "interval_mean_width": 147.392,
+      "interval_n": 528
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 36.174,
+      "rmse": 55.12,
+      "bias": -32.124,
+      "r2": 0.0608,
+      "median_abs_pct": 34.1,
+      "interval_coverage": 0.9564,
+      "interval_mean_width": 146.006,
+      "interval_n": 573
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 16.041,
+      "rmse": 28.356,
+      "bias": -3.848,
+      "r2": 0.5301,
+      "median_abs_pct": 19.39,
+      "interval_coverage": 0.9765,
+      "interval_mean_width": 149.972,
+      "interval_n": 554
+     }
+    }
+   }
+  },
+  "R_hybrid_all_gbm": {
+   "coverage": 0.9023,
+   "own": {
+    "n": 1801,
+    "mae": 24.924,
+    "rmse": 45.728,
+    "bias": -13.496,
+    "r2": 0.2558,
+    "median_abs_pct": 24.73,
+    "interval_coverage": 0.5292,
+    "interval_mean_width": 56.426,
+    "interval_n": 1801
+   },
+   "common": {
+    "n": 1655,
+    "mae": 24.441,
+    "rmse": 44.127,
+    "bias": -13.248,
+    "r2": 0.2695,
+    "median_abs_pct": 24.47,
+    "interval_coverage": 0.5305,
+    "interval_mean_width": 56.144,
+    "interval_n": 1655
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 20.672,
+      "rmse": 41.914,
+      "bias": -5.562,
+      "r2": 0.3192,
+      "median_abs_pct": 22.38,
+      "interval_coverage": 0.6799,
+      "interval_mean_width": 55.988,
+      "interval_n": 528
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 34.042,
+      "rmse": 54.504,
+      "bias": -30.759,
+      "r2": 0.0817,
+      "median_abs_pct": 29.84,
+      "interval_coverage": 0.2391,
+      "interval_mean_width": 55.484,
+      "interval_n": 573
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 18.103,
+      "rmse": 32.712,
+      "bias": -2.462,
+      "r2": 0.3746,
+      "median_abs_pct": 20.44,
+      "interval_coverage": 0.6895,
+      "interval_mean_width": 56.976,
+      "interval_n": 554
+     }
+    }
+   }
+  },
+  "O_lc_cal_only": {
+   "coverage": 0.9499,
+   "own": {
+    "n": 1896,
+    "mae": 24.573,
+    "rmse": 43.218,
+    "bias": -10.716,
+    "r2": 0.3171,
+    "median_abs_pct": 25.08,
+    "interval_coverage": 0.8608,
+    "interval_mean_width": 82.082,
+    "interval_n": 1896
+   },
+   "common": {
+    "n": 1655,
+    "mae": 23.885,
+    "rmse": 41.836,
+    "bias": -12.129,
+    "r2": 0.3434,
+    "median_abs_pct": 23.87,
+    "interval_coverage": 0.8659,
+    "interval_mean_width": 80.38,
+    "interval_n": 1655
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 21.518,
+      "rmse": 40.834,
+      "bias": -4.33,
+      "r2": 0.3538,
+      "median_abs_pct": 22.5,
+      "interval_coverage": 0.9053,
+      "interval_mean_width": 80.301,
+      "interval_n": 528
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 33.717,
+      "rmse": 52.666,
+      "bias": -29.904,
+      "r2": 0.1426,
+      "median_abs_pct": 30.81,
+      "interval_coverage": 0.7347,
+      "interval_mean_width": 79.123,
+      "interval_n": 573
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 15.971,
+      "rmse": 27.758,
+      "bias": -1.179,
+      "r2": 0.5497,
+      "median_abs_pct": 17.66,
+      "interval_coverage": 0.9639,
+      "interval_mean_width": 81.756,
+      "interval_n": 554
+     }
+    }
+   }
+  },
+  "O_lc_cal_met": {
+   "coverage": 0.9414,
+   "own": {
+    "n": 1879,
+    "mae": 24.467,
+    "rmse": 44.413,
+    "bias": -15.913,
+    "r2": 0.2827,
+    "median_abs_pct": 24.24,
+    "interval_coverage": 0.9494,
+    "interval_mean_width": 194.062,
+    "interval_n": 1879
+   },
+   "common": {
+    "n": 1655,
+    "mae": 24.215,
+    "rmse": 43.434,
+    "bias": -16.848,
+    "r2": 0.2923,
+    "median_abs_pct": 23.86,
+    "interval_coverage": 0.9607,
+    "interval_mean_width": 190.765,
+    "interval_n": 1655
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 20.509,
+      "rmse": 40.754,
+      "bias": -9.037,
+      "r2": 0.3563,
+      "median_abs_pct": 21.25,
+      "interval_coverage": 0.9299,
+      "interval_mean_width": 190.601,
+      "interval_n": 528
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 36.337,
+      "rmse": 56.122,
+      "bias": -34.465,
+      "r2": 0.0263,
+      "median_abs_pct": 32.31,
+      "interval_coverage": 0.9843,
+      "interval_mean_width": 188.045,
+      "interval_n": 573
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 15.211,
+      "rmse": 28.195,
+      "bias": -6.071,
+      "r2": 0.5354,
+      "median_abs_pct": 16.43,
+      "interval_coverage": 0.9657,
+      "interval_mean_width": 193.734,
+      "interval_n": 554
+     }
+    }
+   }
+  },
+  "O_lc_cal_met_fire": {
+   "coverage": 0.9023,
+   "own": {
+    "n": 1801,
+    "mae": 26.116,
+    "rmse": 45.46,
+    "bias": -14.284,
+    "r2": 0.2645,
+    "median_abs_pct": 26.38,
+    "interval_coverage": 0.9428,
+    "interval_mean_width": 141.482,
+    "interval_n": 1801
+   },
+   "common": {
+    "n": 1655,
+    "mae": 25.461,
+    "rmse": 43.751,
+    "bias": -15.139,
+    "r2": 0.2819,
+    "median_abs_pct": 25.91,
+    "interval_coverage": 0.9517,
+    "interval_mean_width": 138.286,
+    "interval_n": 1655
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 22.834,
+      "rmse": 42.059,
+      "bias": -7.337,
+      "r2": 0.3145,
+      "median_abs_pct": 26.05,
+      "interval_coverage": 0.9356,
+      "interval_mean_width": 138.152,
+      "interval_n": 528
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 36.739,
+      "rmse": 55.817,
+      "bias": -32.708,
+      "r2": 0.0369,
+      "median_abs_pct": 35.64,
+      "interval_coverage": 0.9476,
+      "interval_mean_width": 136.48,
+      "interval_n": 573
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 16.302,
+      "rmse": 28.459,
+      "bias": -4.405,
+      "r2": 0.5267,
+      "median_abs_pct": 19.67,
+      "interval_coverage": 0.9711,
+      "interval_mean_width": 140.281,
+      "interval_n": 554
+     }
+    }
+   }
+  },
+  "O_lc_cal_met_fire_gbm": {
+   "coverage": 0.9023,
+   "own": {
+    "n": 1801,
+    "mae": 25.313,
+    "rmse": 46.735,
+    "bias": -16.384,
+    "r2": 0.2227,
+    "median_abs_pct": 24.13,
+    "interval_coverage": 0.633,
+    "interval_mean_width": 62.194,
+    "interval_n": 1801
+   },
+   "common": {
+    "n": 1655,
+    "mae": 24.834,
+    "rmse": 45.175,
+    "bias": -16.268,
+    "r2": 0.2344,
+    "median_abs_pct": 23.96,
+    "interval_coverage": 0.6296,
+    "interval_mean_width": 61.734,
+    "interval_n": 1655
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 20.648,
+      "rmse": 42.724,
+      "bias": -8.641,
+      "r2": 0.2926,
+      "median_abs_pct": 22.66,
+      "interval_coverage": 0.7481,
+      "interval_mean_width": 61.493,
+      "interval_n": 528
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 36.228,
+      "rmse": 56.666,
+      "bias": -33.68,
+      "r2": 0.0074,
+      "median_abs_pct": 32.22,
+      "interval_coverage": 0.3647,
+      "interval_mean_width": 61.072,
+      "interval_n": 573
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 17.038,
+      "rmse": 32.183,
+      "bias": -5.528,
+      "r2": 0.3947,
+      "median_abs_pct": 19.56,
+      "interval_coverage": 0.7906,
+      "interval_mean_width": 62.648,
+      "interval_n": 554
+     }
+    }
+   }
+  },
+  "O_lc_raw_met_fire": {
+   "coverage": 0.9023,
+   "own": {
+    "n": 1801,
+    "mae": 37.55,
+    "rmse": 50.092,
+    "bias": 23.537,
+    "r2": 0.107,
+    "median_abs_pct": 50.51,
+    "interval_coverage": 0.8784,
+    "interval_mean_width": 130.117,
+    "interval_n": 1801
+   },
+   "common": {
+    "n": 1655,
+    "mae": 36.57,
+    "rmse": 48.314,
+    "bias": 23.05,
+    "r2": 0.1243,
+    "median_abs_pct": 48.85,
+    "interval_coverage": 0.8864,
+    "interval_mean_width": 128.757,
+    "interval_n": 1655
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 40.629,
+      "rmse": 52.881,
+      "bias": 31.313,
+      "r2": -0.0837,
+      "median_abs_pct": 69.11,
+      "interval_coverage": 0.8049,
+      "interval_mean_width": 129.274,
+      "interval_n": 528
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 30.861,
+      "rmse": 45.237,
+      "bias": 4.315,
+      "r2": 0.3674,
+      "median_abs_pct": 26.42,
+      "interval_coverage": 0.9564,
+      "interval_mean_width": 126.213,
+      "interval_n": 573
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 38.607,
+      "rmse": 46.813,
+      "bias": 34.551,
+      "r2": -0.2807,
+      "median_abs_pct": 61.91,
+      "interval_coverage": 0.8917,
+      "interval_mean_width": 130.894,
+      "interval_n": 554
+     }
+    }
+   }
+  },
+  "S_lags_lc_cal_met": {
+   "coverage": 0.8612,
+   "own": {
+    "n": 1719,
+    "mae": 11.451,
+    "rmse": 21.954,
+    "bias": -3.988,
+    "r2": 0.8159,
+    "median_abs_pct": 10.58,
+    "interval_coverage": 0.9436,
+    "interval_mean_width": 56.437,
+    "interval_n": 1719
+   },
+   "common": {
+    "n": 1655,
+    "mae": 11.543,
+    "rmse": 22.213,
+    "bias": -3.99,
+    "r2": 0.8149,
+    "median_abs_pct": 10.62,
+    "interval_coverage": 0.9432,
+    "interval_mean_width": 56.845,
+    "interval_n": 1655
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 11.1,
+      "rmse": 20.653,
+      "bias": -2.037,
+      "r2": 0.8347,
+      "median_abs_pct": 12.05,
+      "interval_coverage": 0.9261,
+      "interval_mean_width": 52.223,
+      "interval_n": 528
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 16.024,
+      "rmse": 28.734,
+      "bias": -9.112,
+      "r2": 0.7448,
+      "median_abs_pct": 12.43,
+      "interval_coverage": 0.9162,
+      "interval_mean_width": 65.951,
+      "interval_n": 573
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 7.331,
+      "rmse": 14.613,
+      "bias": -0.554,
+      "r2": 0.8752,
+      "median_abs_pct": 8.24,
+      "interval_coverage": 0.9874,
+      "interval_mean_width": 51.832,
+      "interval_n": 554
+     }
+    }
+   }
+  },
+  "base_climatology": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1996,
+    "mae": 35.395,
+    "rmse": 56.677,
+    "bias": -22.664,
+    "r2": -0.1949,
+    "median_abs_pct": 38.81
+   },
+   "common": {
+    "n": 1655,
+    "mae": 35.939,
+    "rmse": 56.904,
+    "bias": -23.514,
+    "r2": -0.2148,
+    "median_abs_pct": 38.84
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 32.076,
+      "rmse": 53.511,
+      "bias": -15.692,
+      "r2": -0.1097,
+      "median_abs_pct": 38.4
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 47.407,
+      "rmse": 69.921,
+      "bias": -40.241,
+      "r2": -0.5113,
+      "median_abs_pct": 43.4
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 27.758,
+      "rmse": 43.446,
+      "bias": -13.667,
+      "r2": -0.1031,
+      "median_abs_pct": 33.55
+     }
+    }
+   }
+  },
+  "base_cams_raw": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1996,
+    "mae": 46.567,
+    "rmse": 62.907,
+    "bias": 29.486,
+    "r2": -0.472,
+    "median_abs_pct": 55.58
+   },
+   "common": {
+    "n": 1655,
+    "mae": 47.087,
+    "rmse": 63.77,
+    "bias": 29.619,
+    "r2": -0.5257,
+    "median_abs_pct": 55.04
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 49.378,
+      "rmse": 65.679,
+      "bias": 36.548,
+      "r2": -0.6717,
+      "median_abs_pct": 72.95
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 41.031,
+      "rmse": 57.843,
+      "bias": 11.576,
+      "r2": -0.0343,
+      "median_abs_pct": 37.03
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 51.168,
+      "rmse": 67.651,
+      "bias": 41.675,
+      "r2": -1.6747,
+      "median_abs_pct": 74.34
+     }
+    }
+   }
+  },
+  "base_persist_1h": {
+   "coverage": 0.9875,
+   "own": {
+    "n": 1971,
+    "mae": 11.758,
+    "rmse": 23.103,
+    "bias": -0.108,
+    "r2": 0.7974,
+    "median_abs_pct": 9.95
+   },
+   "common": {
+    "n": 1655,
+    "mae": 11.999,
+    "rmse": 23.211,
+    "bias": -0.129,
+    "r2": 0.7979,
+    "median_abs_pct": 9.75
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 11.655,
+      "rmse": 21.409,
+      "bias": -0.323,
+      "r2": 0.8224,
+      "median_abs_pct": 11.17
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 16.503,
+      "rmse": 29.848,
+      "bias": -0.143,
+      "r2": 0.7246,
+      "median_abs_pct": 11.41
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 7.669,
+      "rmse": 15.849,
+      "bias": 0.069,
+      "r2": 0.8532,
+      "median_abs_pct": 7.67
+     }
+    }
+   }
+  },
+  "base_lc_raw": {
+   "coverage": 0.9499,
+   "own": {
+    "n": 1896,
+    "mae": 210.748,
+    "rmse": 236.178,
+    "bias": 210.055,
+    "r2": -19.3953,
+    "median_abs_pct": 303.52
+   },
+   "common": {
+    "n": 1655,
+    "mae": 207.084,
+    "rmse": 230.908,
+    "bias": 206.601,
+    "r2": -19.0033,
+    "median_abs_pct": 301.59
+   },
+   "by_group": {
+    "station": {
+     "fti_kidwai_nagar": {
+      "n": 528,
+      "mae": 215.973,
+      "rmse": 239.402,
+      "bias": 215.829,
+      "r2": -21.2112,
+      "median_abs_pct": 362.27
+     },
+     "nehru_nagar": {
+      "n": 573,
+      "mae": 184.312,
+      "rmse": 209.131,
+      "bias": 183.055,
+      "r2": -12.52,
+      "median_abs_pct": 238.51
+     },
+     "nsi_kalyanpur": {
+      "n": 554,
+      "mae": 222.167,
+      "rmse": 243.767,
+      "bias": 222.159,
+      "r2": -33.7277,
+      "median_abs_pct": 380.11
+     }
+    }
+   }
+  }
+ },
+ "ablation": {
+  "R_cams_cal": {
+   "delta_mae": -13.477,
+   "delta_rmse": -13.89
+  },
+  "R_cams_era5": {
+   "delta_mae": -19.256,
+   "delta_rmse": -17.809
+  },
+  "R_cams_era5_fire": {
+   "delta_mae": -19.258,
+   "delta_rmse": -18.59
+  },
+  "R_hybrid_all": {
+   "delta_mae": -21.95,
+   "delta_rmse": -20.223
+  },
+  "R_hybrid_all_gbm": {
+   "delta_mae": -22.646,
+   "delta_rmse": -19.643
+  },
+  "O_lc_cal_only": {
+   "delta_mae": -23.202,
+   "delta_rmse": -21.934
+  },
+  "O_lc_cal_met": {
+   "delta_mae": -22.872,
+   "delta_rmse": -20.336
+  },
+  "O_lc_cal_met_fire": {
+   "delta_mae": -21.626,
+   "delta_rmse": -20.019
+  },
+  "O_lc_cal_met_fire_gbm": {
+   "delta_mae": -22.253,
+   "delta_rmse": -18.595
+  },
+  "O_lc_raw_met_fire": {
+   "delta_mae": -10.517,
+   "delta_rmse": -15.456
+  },
+  "S_lags_lc_cal_met": {
+   "delta_mae": -35.544,
+   "delta_rmse": -41.557
+  },
+  "base_climatology": {
+   "delta_mae": -11.148,
+   "delta_rmse": -6.866
+  },
+  "base_persist_1h": {
+   "delta_mae": -35.088,
+   "delta_rmse": -40.559
+  },
+  "base_lc_raw": {
+   "delta_mae": 159.997,
+   "delta_rmse": 167.138
+  }
+ }
+}
