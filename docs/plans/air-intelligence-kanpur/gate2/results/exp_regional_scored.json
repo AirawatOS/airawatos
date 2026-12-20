@@ -1,0 +1,474 @@
+{
+ "task_type": "regression",
+ "objective": "regional_pollution",
+ "truth_set": "cpcb_reference",
+ "estimand": "ambient_pm25",
+ "availability": "retrospective",
+ "evaluation_population": {
+  "rows": 1996,
+  "hash": "sha256:c537a177b9cb134f56ad383c1df5e84cda7dac53d173f7f145c1d3c9e72908d9"
+ },
+ "common_population": {
+  "rows": 1366,
+  "hash": "sha256:f32c2542b4da5a1521dc35fff37b5a843a613c222b25fe35463645a8ebba4019"
+ },
+ "models": {
+  "persist_1h": {
+   "coverage": 0.9875,
+   "own": {
+    "n": 1971,
+    "mae": 11.758,
+    "rmse": 23.103,
+    "bias": -0.108,
+    "r2": 0.7974,
+    "median_abs_pct": 9.95
+   },
+   "common": {
+    "n": 1366,
+    "mae": 11.525,
+    "rmse": 22.436,
+    "bias": 0.173,
+    "r2": 0.802,
+    "median_abs_pct": 9.98
+   },
+   "by_group": {
+    "station": {
+     "idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": {
+      "n": 441,
+      "mae": 11.817,
+      "rmse": 22.406,
+      "bias": -0.126,
+      "r2": 0.821,
+      "median_abs_pct": 12.21
+     },
+     "idss-caaqms_nehru_nagar_kanpur_uppcb": {
+      "n": 473,
+      "mae": 14.896,
+      "rmse": 26.796,
+      "bias": 0.174,
+      "r2": 0.736,
+      "median_abs_pct": 11.39
+     },
+     "idss-caaqms_nsi_kalyanpur_kanpur_uppcb": {
+      "n": 452,
+      "mae": 7.713,
+      "rmse": 16.736,
+      "bias": 0.465,
+      "r2": 0.8351,
+      "median_abs_pct": 7.68
+     }
+    }
+   }
+  },
+  "persist_24h": {
+   "coverage": 0.9178,
+   "own": {
+    "n": 1832,
+    "mae": 27.888,
+    "rmse": 45.583,
+    "bias": -0.945,
+    "r2": 0.2112,
+    "median_abs_pct": 27.2
+   },
+   "common": {
+    "n": 1366,
+    "mae": 26.567,
+    "rmse": 43.235,
+    "bias": 2.705,
+    "r2": 0.2647,
+    "median_abs_pct": 27.2
+   },
+   "by_group": {
+    "station": {
+     "idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": {
+      "n": 441,
+      "mae": 22.662,
+      "rmse": 36.055,
+      "bias": -0.128,
+      "r2": 0.5366,
+      "median_abs_pct": 30.14
+     },
+     "idss-caaqms_nehru_nagar_kanpur_uppcb": {
+      "n": 473,
+      "mae": 34.389,
+      "rmse": 52.273,
+      "bias": 3.887,
+      "r2": -0.0047,
+      "median_abs_pct": 29.87
+     },
+     "idss-caaqms_nsi_kalyanpur_kanpur_uppcb": {
+      "n": 452,
+      "mae": 22.193,
+      "rmse": 39.005,
+      "bias": 4.233,
+      "r2": 0.1043,
+      "median_abs_pct": 21.39
+     }
+    }
+   }
+  },
+  "climatology": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1996,
+    "mae": 31.303,
+    "rmse": 51.172,
+    "bias": -22.773,
+    "r2": 0.026,
+    "median_abs_pct": 34.22
+   },
+   "common": {
+    "n": 1366,
+    "mae": 29.254,
+    "rmse": 48.877,
+    "bias": -19.449,
+    "r2": 0.0603,
+    "median_abs_pct": 32.46
+   },
+   "by_group": {
+    "station": {
+     "idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": {
+      "n": 441,
+      "mae": 29.721,
+      "rmse": 53.555,
+      "bias": -21.993,
+      "r2": -0.0224,
+      "median_abs_pct": 35.52
+     },
+     "idss-caaqms_nehru_nagar_kanpur_uppcb": {
+      "n": 473,
+      "mae": 34.6,
+      "rmse": 52.443,
+      "bias": -25.544,
+      "r2": -0.0113,
+      "median_abs_pct": 32.25
+     },
+     "idss-caaqms_nsi_kalyanpur_kanpur_uppcb": {
+      "n": 452,
+      "mae": 23.204,
+      "rmse": 39.287,
+      "bias": -10.59,
+      "r2": 0.0912,
+      "median_abs_pct": 29.64
+     }
+    }
+   }
+  },
+  "cams_raw": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1996,
+    "mae": 46.567,
+    "rmse": 62.907,
+    "bias": 29.486,
+    "r2": -0.472,
+    "median_abs_pct": 55.58
+   },
+   "common": {
+    "n": 1366,
+    "mae": 48.199,
+    "rmse": 65.644,
+    "bias": 33.587,
+    "r2": -0.695,
+    "median_abs_pct": 58.64
+   },
+   "by_group": {
+    "station": {
+     "idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": {
+      "n": 441,
+      "mae": 52.01,
+      "rmse": 69.463,
+      "bias": 38.589,
+      "r2": -0.72,
+      "median_abs_pct": 77.02
+     },
+     "idss-caaqms_nehru_nagar_kanpur_uppcb": {
+      "n": 473,
+      "mae": 38.127,
+      "rmse": 54.873,
+      "bias": 16.726,
+      "r2": -0.1072,
+      "median_abs_pct": 35.67
+     },
+     "idss-caaqms_nsi_kalyanpur_kanpur_uppcb": {
+      "n": 452,
+      "mae": 55.019,
+      "rmse": 71.861,
+      "bias": 46.352,
+      "r2": -2.0404,
+      "median_abs_pct": 84.13
+     }
+    }
+   }
+  },
+  "cams_cal": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1996,
+    "mae": 38.236,
+    "rmse": 53.731,
+    "bias": 16.505,
+    "r2": -0.0739,
+    "median_abs_pct": 46.44
+   },
+   "common": {
+    "n": 1366,
+    "mae": 38.747,
+    "rmse": 54.564,
+    "bias": 20.325,
+    "r2": -0.1711,
+    "median_abs_pct": 48.08
+   },
+   "by_group": {
+    "station": {
+     "idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": {
+      "n": 441,
+      "mae": 41.843,
+      "rmse": 58.299,
+      "bias": 25.804,
+      "r2": -0.2116,
+      "median_abs_pct": 64.73
+     },
+     "idss-caaqms_nehru_nagar_kanpur_uppcb": {
+      "n": 473,
+      "mae": 31.361,
+      "rmse": 47.607,
+      "bias": 3.727,
+      "r2": 0.1666,
+      "median_abs_pct": 28.1
+     },
+     "idss-caaqms_nsi_kalyanpur_kanpur_uppcb": {
+      "n": 452,
+      "mae": 43.457,
+      "rmse": 57.53,
+      "bias": 32.348,
+      "r2": -0.9486,
+      "median_abs_pct": 65.65
+     }
+    }
+   }
+  },
+  "cams_era5": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1996,
+    "mae": 28.503,
+    "rmse": 48.288,
+    "bias": -18.343,
+    "r2": 0.1327,
+    "median_abs_pct": 30.39
+   },
+   "common": {
+    "n": 1366,
+    "mae": 26.714,
+    "rmse": 46.108,
+    "bias": -16.409,
+    "r2": 0.1637,
+    "median_abs_pct": 29.37
+   },
+   "by_group": {
+    "station": {
+     "idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": {
+      "n": 441,
+      "mae": 23.918,
+      "rmse": 45.45,
+      "bias": -9.451,
+      "r2": 0.2636,
+      "median_abs_pct": 29.66
+     },
+     "idss-caaqms_nehru_nagar_kanpur_uppcb": {
+      "n": 473,
+      "mae": 35.934,
+      "rmse": 54.751,
+      "bias": -32.973,
+      "r2": -0.1023,
+      "median_abs_pct": 32.72
+     },
+     "idss-caaqms_nsi_kalyanpur_kanpur_uppcb": {
+      "n": 452,
+      "mae": 19.793,
+      "rmse": 35.67,
+      "bias": -5.865,
+      "r2": 0.2509,
+      "median_abs_pct": 23.2
+     }
+    }
+   }
+  },
+  "cams_era5_fire": {
+   "coverage": 1.0,
+   "own": {
+    "n": 1996,
+    "mae": 28.269,
+    "rmse": 47.865,
+    "bias": -18.043,
+    "r2": 0.1478,
+    "median_abs_pct": 29.64
+   },
+   "common": {
+    "n": 1366,
+    "mae": 26.699,
+    "rmse": 45.901,
+    "bias": -16.04,
+    "r2": 0.1712,
+    "median_abs_pct": 28.99
+   },
+   "by_group": {
+    "station": {
+     "idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": {
+      "n": 441,
+      "mae": 23.976,
+      "rmse": 45.182,
+      "bias": -9.051,
+      "r2": 0.2723,
+      "median_abs_pct": 30.01
+     },
+     "idss-caaqms_nehru_nagar_kanpur_uppcb": {
+      "n": 473,
+      "mae": 35.909,
+      "rmse": 54.559,
+      "bias": -32.616,
+      "r2": -0.0945,
+      "median_abs_pct": 32.65
+     },
+     "idss-caaqms_nsi_kalyanpur_kanpur_uppcb": {
+      "n": 452,
+      "mae": 19.718,
+      "rmse": 35.505,
+      "bias": -5.512,
+      "r2": 0.2578,
+      "median_abs_pct": 23.53
+     }
+    }
+   }
+  },
+  "lc_cohort_raw": {
+   "coverage": 0.9684,
+   "own": {
+    "n": 1933,
+    "mae": 170.29,
+    "rmse": 202.559,
+    "bias": 164.189,
+    "r2": -14.1432,
+    "median_abs_pct": 252.5
+   },
+   "common": {
+    "n": 1366,
+    "mae": 198.115,
+    "rmse": 220.744,
+    "bias": 197.831,
+    "r2": -18.1679,
+    "median_abs_pct": 300.49
+   },
+   "by_group": {
+    "station": {
+     "idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": {
+      "n": 441,
+      "mae": 202.977,
+      "rmse": 226.71,
+      "bias": 202.728,
+      "r2": -17.3217,
+      "median_abs_pct": 374.92
+     },
+     "idss-caaqms_nehru_nagar_kanpur_uppcb": {
+      "n": 473,
+      "mae": 176.979,
+      "rmse": 200.043,
+      "bias": 176.39,
+      "r2": -13.7144,
+      "median_abs_pct": 226.27
+     },
+     "idss-caaqms_nsi_kalyanpur_kanpur_uppcb": {
+      "n": 452,
+      "mae": 215.489,
+      "rmse": 235.03,
+      "bias": 215.489,
+      "r2": -31.5225,
+      "median_abs_pct": 397.69
+     }
+    }
+   }
+  },
+  "lc_cohort_cal": {
+   "coverage": 0.7495,
+   "own": {
+    "n": 1496,
+    "mae": 38.1,
+    "rmse": 49.758,
+    "bias": 24.446,
+    "r2": 0.0973,
+    "median_abs_pct": 59.82
+   },
+   "common": {
+    "n": 1366,
+    "mae": 37.209,
+    "rmse": 47.468,
+    "bias": 24.364,
+    "r2": 0.1137,
+    "median_abs_pct": 59.48
+   },
+   "by_group": {
+    "station": {
+     "idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": {
+      "n": 441,
+      "mae": 42.764,
+      "rmse": 53.346,
+      "bias": 30.838,
+      "r2": -0.0144,
+      "median_abs_pct": 76.71
+     },
+     "idss-caaqms_nehru_nagar_kanpur_uppcb": {
+      "n": 473,
+      "mae": 27.689,
+      "rmse": 40.192,
+      "bias": 7.323,
+      "r2": 0.406,
+      "median_abs_pct": 30.08
+     },
+     "idss-caaqms_nsi_kalyanpur_kanpur_uppcb": {
+      "n": 452,
+      "mae": 41.753,
+      "rmse": 48.399,
+      "bias": 35.88,
+      "r2": -0.3791,
+      "median_abs_pct": 87.23
+     }
+    }
+   }
+  }
+ },
+ "ablation": {
+  "persist_1h": {
+   "delta_mae": -27.222,
+   "delta_rmse": -32.128
+  },
+  "persist_24h": {
+   "delta_mae": -12.18,
+   "delta_rmse": -11.329
+  },
+  "climatology": {
+   "delta_mae": -9.493,
+   "delta_rmse": -5.687
+  },
+  "cams_raw": {
+   "delta_mae": 9.452,
+   "delta_rmse": 11.08
+  },
+  "cams_era5": {
+   "delta_mae": -12.033,
+   "delta_rmse": -8.456
+  },
+  "cams_era5_fire": {
+   "delta_mae": -12.048,
+   "delta_rmse": -8.663
+  },
+  "lc_cohort_raw": {
+   "delta_mae": 159.368,
+   "delta_rmse": 166.18
+  },
+  "lc_cohort_cal": {
+   "delta_mae": -1.538,
+   "delta_rmse": -7.096
+  }
+ }
+}
