@@ -18,22 +18,23 @@ IN="$P1_HOME/in/$TS"; mkdir -p "$IN"
 chmod -R a+rX "$IN"                                    # readable by the container user (mounted read-only)
 
 NAME="p1-run-$TS"
-docker run --rm --name "$NAME" \
+# create → inspect → start: the isolation settings are recorded for EVERY run, however short (a sub-second run used
+# to finish before the sampler looked, leaving an empty inspect line that the isolation check flagged)
+docker create --rm --name "$NAME" \
   --network none --read-only --tmpfs /tmp:rw,size=64m \
   --memory 2g --memory-swap 2g --cpus 1 --pids-limit 256 \
   --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges \
   -e P1_PROTOCOL_COMMIT="$P1_PROTOCOL_COMMIT" -e P1_START_HOUR="${P1_START_HOUR:-}" \
   -v "$IN":/in:ro -v "$P1_OUT":/out \
-  "p1-runner:$P1_IMAGE_TAG" > "$OPS/last_run.out" 2> "$OPS/last_run.err" &
+  "p1-runner:$P1_IMAGE_TAG" > /dev/null
+docker inspect "$NAME" > "$OPS/last_inspect.json"
+docker inspect -f 'NetworkMode={{.HostConfig.NetworkMode}} ReadonlyRootfs={{.HostConfig.ReadonlyRootfs}} User={{.Config.User}} Memory={{.HostConfig.Memory}} NanoCpus={{.HostConfig.NanoCpus}} CapDrop={{.HostConfig.CapDrop}} Image={{.Config.Image}}' "$NAME" > "$OPS/last_inspect.txt"
+docker start -a "$NAME" > "$OPS/last_run.out" 2> "$OPS/last_run.err" &
 PID=$!
 
-# while it runs: record its isolation settings once, and sample memory (peak = max over 1 s samples)
-peak=0; inspected=0
+# while it runs: sample memory (peak = max over 1 s samples; a sub-second run may record 0)
+peak=0
 while kill -0 "$PID" 2>/dev/null; do
-  if [[ $inspected -eq 0 ]] && docker inspect "$NAME" > "$OPS/last_inspect.json" 2>/dev/null; then
-    docker inspect -f 'NetworkMode={{.HostConfig.NetworkMode}} ReadonlyRootfs={{.HostConfig.ReadonlyRootfs}} User={{.Config.User}} Memory={{.HostConfig.Memory}} NanoCpus={{.HostConfig.NanoCpus}} CapDrop={{.HostConfig.CapDrop}} Image={{.Config.Image}}' "$NAME" > "$OPS/last_inspect.txt" 2>/dev/null || true
-    inspected=1
-  fi
   m="$( { docker stats --no-stream --format '{{.MemUsage}}' "$NAME" 2>/dev/null || true; } | awk '{v=$1; u=v; gsub(/[0-9.]/,"",u); gsub(/[^0-9.]/,"",v); f=(u=="GiB")?1024:(u=="MiB")?1:(u=="KiB")?1/1024:(u=="B")?1/1048576:0; printf "%d", v*f}' || true)"
   [[ -n "$m" && "$m" -gt "$peak" ]] && peak="$m"
   sleep 1
