@@ -1,0 +1,16 @@
+[Unit]
+Description=P1 shadow validation: hourly extract (read-only) and isolated runner
+Requires=docker.service
+After=docker.service
+OnFailure=p1-alert@%n.service
+
+[Service]
+Type=oneshot
+User=p1ops
+Group=p1ops
+EnvironmentFile=/etc/p1/p1.env
+ExecStart=/opt/p1/tools/p1-hourly.sh
+TimeoutStartSec=45min
+Nice=10
+NoNewPrivileges=yes
+PrivateTmp=yes

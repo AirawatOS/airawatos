@@ -1,9 +1,10 @@
 # P1 prospective shadow-validation runner. No network at runtime: run with --network none.
 FROM python:3.12-slim
 
-# Pinned to the versions the replay and tests were run with. If a pin has no wheel for 3.12 when the image is built,
-# change it only by a dated protocol note and rerun tests/ inside the image before P1 starts.
-RUN pip install --no-cache-dir numpy==2.5.5 pandas==3.1.2 \
+# Pinned (requirements.txt) to the cp312 stack verified by tools/compat_check.py. Binary wheels only, nothing built.
+# Changing a pin needs a dated protocol note and a rerun of tests/ and tools/compat_check.py before P1 starts.
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir --only-binary=:all: -r /tmp/requirements.txt && rm /tmp/requirements.txt \
  && groupadd --gid 10001 p1 && useradd --uid 10001 --gid p1 --no-create-home --shell /usr/sbin/nologin p1
 
 WORKDIR /app

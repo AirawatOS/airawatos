@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Test double for `docker exec -i airawat-postgres psql ...` used by tests/test_ops_tools.py: answers the COPY
+# queries of tools/extract.sh from fixture CSVs (seq-filtered), so the extraction pipeline is tested offline.
+sql="$(cat)"
+echo "$sql" >> "$FAKE_PG_LOG"
+cur="$(echo "$sql" | sed -nE 's/.*AND seq > ([0-9]+).*/\1/p')"; cur="${cur:-0}"
+for s in "air.sensor_reading:readings" "cell.cams:cams"; do
+  if echo "$sql" | grep -q "= '${s%%:*}'"; then awk -F, -v c="$cur" '$1+0 > c' "$FAKE_PG_DIR/${s##*:}.csv"; fi
+done
