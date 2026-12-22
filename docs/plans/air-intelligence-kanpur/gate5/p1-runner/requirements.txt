@@ -1,0 +1,7 @@
+# Runtime deps of the P1 runner (python 3.12). Exactly the stack verified by tools/compat_check.py
+# (identical outputs to the python 3.14 / pandas 3.1.2 / numpy 2.5.5 development venv). cp312 manylinux wheels.
+numpy==2.3.5
+pandas==2.2.3
+python-dateutil==4.0.0
+pytz==2026.6
+tzdata==2026.6

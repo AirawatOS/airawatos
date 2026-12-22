@@ -140,7 +140,7 @@ class Runner:
         self.mc, self.rc, self.fs = self.cfgs["p1_models.json"], self.cfgs["p1_runner_config.json"], self.cfgs["fault_schedule.json"]
         self.commit = os.environ.get("P1_PROTOCOL_COMMIT", "UNSET")
         self.state_dir = os.path.join(self.out, "state")
-        for d in ("predictions", "eligibility", "faults", "state", "runs"):
+        for d in ("predictions", "estimates", "eligibility", "faults", "state", "runs"):
             os.makedirs(os.path.join(self.out, d), exist_ok=True)
 
     # --------------------------------------------------------------------------------------------- state
@@ -171,6 +171,8 @@ class Runner:
     # --------------------------------------------------------------------------------------------- data
     def ingest(self):
         r, c, self.input_stats = read_inputs(self.in_dir, self.now)
+        al = self.rc["origin_aliases"]
+        r["origin"] = r.origin.map(lambda o: next((v for k, v in al.items() if k in str(o).lower()), str(o).lower()))
         keep_from = self.now - pd.Timedelta(days=self.rc["archive_days"])
         if self.archive is None:
             self.archive = {"readings": r.iloc[:0].copy(), "cams": c.iloc[:0].copy()}
@@ -523,6 +525,18 @@ class Runner:
                         vs.append(lv[0]); ws.append(1 / dk ** 2); used[o] = iso(lv[1]); sts.append(lv[2])
                 per["M1"] = ((float(np.dot(vs, ws) / np.sum(ws)), {"cpcb_used": used}, max(sts), None) if vs else (None, {}, None, "no other station value in the last 24 h"))
             truth_known = bool(H in self.CPraw.index and np.isfinite(self.CPraw.at[H, s]))
+            lc_present = bool(len(raw) > 0)
+            present = {"M3": lc_present, "M4": lc_present, "M5": lc_present, "M6": lc_present, "M7": lc_present, "M8": lc_present}
+            if not fault:
+                cams_ok = per["M2"][0] is not None
+                present.update({"M0": per["M0"][0] is not None, "M1": per["M1"][0] is not None, "M2": cams_ok, "M2c": cams_ok})
+                # robustness strata (protocol 4): anchors in use, hours since the last anchor pair, reference ages
+                g7 = per["M7"][1].get("gains", {})
+                per["M7"][1]["n_anchors_weighted"] = int(sum(1 for g in g7.values() for w in g["anchors"].values() if w and w > 0))
+                per["M7"][1]["hours_since_anchor_pair"] = self.hours_since_pair(H, s, g7)
+                ages = {o: self.cpcb_age(H, o) for o in self.rc["stations"] if o != s}
+                per["M1"][1]["other_station_age_h"] = ages
+                per["M1"][1]["stations_offline"] = int(sum(1 for v in ages.values() if v is None or v > self.rc["freshness"]["reference_offline_h"]))
             models = ["M6", "M7"] if fault else ["M0"] + LSO_MODELS
             for m in models:
                 y, inp, mst, why = per[m]
@@ -530,11 +544,14 @@ class Runner:
                 inp["excluded_origins"] = self.rc["excluded_origins"]
                 if m in ("M3", "M4", "M5", "M6", "M7", "M8"):
                     inp["lc_hour"] = iso(lc_hour)
+                    if not lc_present:
+                        why = f"low-cost hour {iso(lc_hour)} not stored at issuance"
                 rec = {"target_hour": iso(H), "station": s, "model": m + ("_fault" if fault else ""),
                        "instance": "at_station" if m == "M0" else f"lso:{s}", "y_pred": num(y, 3),
                        "null_reason": None if y is not None else why, "inputs": inp,
                        "inputs_max_stored_at": iso(EPOCH + pd.Timedelta(seconds=mst)) if mst is not None else None,
-                       "truth_known_at_prediction": truth_known}
+                       "truth_known_at_prediction": truth_known, "inputs_present": present.get(m, True),
+                       "target_definition": "CPCB label hour"}
                 if m in self.rc["conformal_models"] and not fault:
                     q = self.conformal_for(H, s, m)
                     if y is not None and q:
@@ -545,6 +562,80 @@ class Runner:
                 self.guard(rec, H, s)
                 out.append(rec)
         return out
+
+    def hours_since_pair(self, H, station, gains):
+        """Hours between target H and the label of the newest QA-ok (LC_t, CPCB_t+1) pair of any weighted anchor,
+        pair label <= H-1 and stored by the data cut (CP holds as-of values only)."""
+        best = None
+        for g in gains.values():
+            for a, w in g.get("anchors", {}).items():
+                if not w or a not in self.X.columns:
+                    continue
+                ref = self.meta.at[a, "ref"]
+                if ref == station or ref not in self.CP.columns:
+                    continue
+                m = self.okX[a] & self.CP[ref].shift(-1).notna()
+                m = m[m.index <= H - pd.Timedelta(hours=2)]
+                idx = m.index[m.to_numpy()]
+                if len(idx) and (best is None or idx[-1] > best):
+                    best = idx[-1]
+        return None if best is None else float((H - best - pd.Timedelta(hours=1)) / pd.Timedelta(hours=1))
+
+    def cpcb_age(self, H, station):
+        """Age (h) at target H of the station's newest QA-ok CPCB label <= H-1 (None if none within 24 h)."""
+        if station not in self.CP.columns:
+            return None
+        v = self.CP[station]
+        v = v[(v.index <= H - pd.Timedelta(hours=1)) & (v.index >= H - pd.Timedelta(hours=self.rc["cpcb_last_value_max_age_h"]))].dropna()
+        return None if not len(v) else float((H - v.index[-1]) / pd.Timedelta(hours=1))
+
+    def sources(self, H):
+        """Per-stream presence and freshness at issuance for target H (source availability, protocol 4/AM-3)."""
+        lc_hour = H - pd.Timedelta(hours=1)
+        have = self.X.index[self.X.notna().any(axis=1) & (self.X.index <= lc_hour)] if len(self.X.columns) else []
+        n_ok = int(self.okX.loc[lc_hour].sum()) if lc_hour in self.okX.index else 0
+        cm = self.cams[(self.cams.index <= H)].dropna(subset=["pm25"])
+        return {"lowcost": {"hour": iso(lc_hour), "present": bool(len(have) and have[-1] == lc_hour), "n_qa_ok": n_ok,
+                            "newest_hour_age_h": float((H - have[-1]) / pd.Timedelta(hours=1)) if len(have) else None},
+                "cpcb_age_h": {s: self.cpcb_age(H, s) for s in self.rc["stations"]},
+                "cams_age_h": float((H - cm.index[-1]) / pd.Timedelta(hours=1)) if len(cm) else None,
+                "data_age_at_issuance_h": {"lowcost_hour_end": float((self.now - H) / pd.Timedelta(hours=1)),
+                                           "note": "predicted_at minus the end of low-cost hour H-1"}}
+
+    def build_E(self, H, station, recs, src):
+        """The fallback estimate E for (station, H) from the model lines available now. Never replaces them."""
+        fb = self.rc["fallback_E"]
+        by = {r["model"]: r for r in recs if r["station"] == station}
+        unavailable = {}
+        chosen = None
+        for rank, m in enumerate(fb["order"], 1):
+            r = by.get(m)
+            if r is None:
+                unavailable[m] = "not issued at this time (low-cost hour H-1 not stored yet)"
+                continue
+            if r["y_pred"] is None:
+                unavailable[m] = r["null_reason"]
+                continue
+            if m == "M0":
+                age = (H - ts(r["inputs"]["cpcb_label"])) / pd.Timedelta(hours=1)
+                if age > fb["persistence_max_age_h"]:
+                    unavailable[m] = f"persistence value {age:.0f} h old (> {fb['persistence_max_age_h']} h)"
+                    continue
+            chosen = (rank, m, r)
+            break
+        e = {"target_hour": iso(H), "station": station, "model": "E", "instance": "operational_fallback",
+             "label": fb["label"], "higher_levels_unavailable": unavailable, "input_freshness": src,
+             "target_definition": "CPCB label hour"}
+        if chosen is None:
+            e.update(method=None, method_rank=None, y_pred=None, validity_limits=None, null_reason="no level of the hierarchy available",
+                     inputs_max_stored_at=None, truth_known_at_prediction=any(r["truth_known_at_prediction"] for r in by.values()))
+            return e
+        rank, m, r = chosen
+        e.update(method=m, method_rank=rank, y_pred=r["y_pred"], validity_limits=fb["validity_limits"][m], null_reason=None,
+                 inputs_max_stored_at=r["inputs_max_stored_at"],
+                 truth_known_at_prediction=r["truth_known_at_prediction"],
+                 pred_lo=r.get("pred_lo"), pred_hi=r.get("pred_hi"))
+        return e
 
     def guard(self, rec, H, station):
         """Leakage guard: raises LeakageError; called for every line before it can be committed."""
@@ -580,6 +671,7 @@ class Runner:
         key = lambda r: (r["target_hour"], r["station"], r["model"], r["instance"])
         self.pred_ledger = L.Ledger(os.path.join(self.out, "predictions"), key)
         self.fault_ledger = L.Ledger(os.path.join(self.out, "faults"), key)
+        self.est_ledger = L.Ledger(os.path.join(self.out, "estimates"), key)
         self.elig_ledger = L.Ledger(os.path.join(self.out, "eligibility"), lambda r: (r["day"], r["instance"], r["sensor_id"]))
         self.load_state()
         sched = os.path.join(self.out, "faults", "schedule.json")
@@ -599,17 +691,39 @@ class Runner:
             start = iso(ts(env)) if env else iso(now.floor("h"))
             self.state["first_target_hour"] = start
         lower = max(ts(start), now.floor("h") - pd.Timedelta(hours=self.rc["max_catchup_hours"]))
-        avail = self.X.index[self.X.notna().any(axis=1)] + pd.Timedelta(hours=1) if len(self.X.columns) else []
-        targets = [H for H in avail if lower <= H <= now.floor("h")]
-        written = 0; wf = 0
+        lc_avail = set(self.X.index[self.X.notna().any(axis=1)] + pd.Timedelta(hours=1)) if len(self.X.columns) else set()
+        hours = pd.date_range(lower, now.floor("h"), freq="h") if lower <= now.floor("h") else []
+        base_m, lc_m = self.rc["targets"]["baseline_models"], self.rc["targets"]["lowcost_models"]
+        st = self.rc["stations"]
+        k = lambda H, s, m: (iso(H), s, m, "at_station" if m == "M0" else f"lso:{s}")
+        targets = []
+        written = 0; wf = 0; we = 0
         meta_fields = {"predicted_at": iso(now), "data_cut": iso(now), "protocol_commit": self.commit, "config_sha256": self.config_sha,
                        "code_sha256": self.code_sha, "eligibility_version": V.VERSION, "runner_version": self.rc["runner_version"],
                        "schema": "p1-prediction-1"}
         fname = now.strftime("%Y-%m-%d") + ".ndjson"
-        for H in targets:
-            recs = [dict(r, **meta_fields, written_at=_dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
-                    for r in self.predict_target(H)]
-            written += self.pred_ledger.append(fname, recs)
+        for H in hours:
+            need_base = any(k(H, s, m) not in self.pred_ledger.keys for s in st for m in base_m)
+            need_e = any((iso(H), s, "E", "operational_fallback") not in self.est_ledger.keys for s in st)
+            lc_ready = H in lc_avail or now >= H + pd.Timedelta(hours=self.rc["lc_wait_hours"])
+            need_lc = lc_ready and any(k(H, s, m) not in self.pred_ledger.keys for s in st for m in lc_m)
+            if not (need_base or need_lc or need_e):
+                continue
+            targets.append(H)
+            stamp = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            allrecs = [dict(r, **meta_fields, written_at=stamp) for r in self.predict_target(H)]
+            issue = [r for r in allrecs if r["model"] in base_m or (lc_ready and r["model"] in lc_m)]
+            written += self.pred_ledger.append(fname, issue)
+            if need_e:
+                committed = [r for r in issue if self.pred_ledger.keys and (r["target_hour"], r["station"], r["model"], r["instance"]) in self.pred_ledger.keys]
+                src = self.sources(H)
+                erecs = [dict(self.build_E(H, s, committed, src), **dict(meta_fields, schema="p1-estimate-E-1"), written_at=stamp) for s in st]
+                for e in erecs:
+                    if e["inputs_max_stored_at"] is not None and ts(e["inputs_max_stored_at"]) > now:
+                        raise LeakageError(f"E {e['target_hour']} {e['station']}: input stored after predicted_at")
+                we += self.est_ledger.append(fname, erecs)
+            if not lc_ready:
+                continue
             w = self.fault_week(H)
             if w and self.gains.get(H.floor("D").strftime("%Y-%m-%d"), {}).get("fault", {}).get("anchor"):
                 fr = self.gains[H.floor("D").strftime("%Y-%m-%d")]["fault"]
@@ -623,6 +737,7 @@ class Runner:
         self.state["runs"] = self.state.get("runs", 0) + 1
         self.save_state()
         summary = {"now": iso(now), "targets": [iso(t) for t in targets], "lines_written": written, "fault_lines_written": wf,
+                   "estimate_lines_written": we,
                    "refitted": refitted, "input": self.input_stats, "excluded_rows": self.excluded_rows,
                    "chain_head": self.pred_ledger.head, "config_sha256": self.config_sha, "protocol_commit": self.commit}
         with open(os.path.join(self.out, "runs", now.strftime("%Y-%m") + ".log"), "a") as fh:

@@ -1,0 +1,11 @@
+[Unit]
+Description=P1 shadow validation, hourly at :50 UTC
+
+[Timer]
+OnCalendar=*-*-* *:50:00 UTC
+Persistent=true
+AccuracySec=30s
+Unit=p1-runner.service
+
+[Install]
+WantedBy=timers.target

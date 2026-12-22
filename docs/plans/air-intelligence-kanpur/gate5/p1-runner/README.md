@@ -1,190 +1,233 @@
 # P1 shadow-validation runner (Air Intelligence, Kanpur)
 
-The runner records prospective PM2.5 predictions at the three CPCB stations **before** their reference values exist. It follows `gate5/p1-protocol.md` and amendments AM-1 and AM-2 (in `p1runner/config/p1_runner_config.json`).
+The runner records prospective PM2.5 predictions at the three CPCB stations **before** their reference values exist.
+- **Protocol:** `gate5/p1-protocol.md`, plus amendments AM-1 to AM-3 in `p1runner/config/p1_runner_config.json`.
+- **Isolation:** it reads one input folder (read-only), writes one output folder (append-only), and has no network, no credentials and no registry writes.
 
-What it does and does not do:
-- reads one input folder, read-only;
-- writes one output folder, append-only;
-- has no network access, credentials or registry writes, and emits nothing actionable.
+| Document | Content |
+|---|---|
+| `timestamp_policy.md` | observation time, aggregation window, label, availability (`stored_at`) and issuance; the leakage guard; the atmos exclusion |
+| `stats_methodology.md` | paired comparisons, 24 h / 168 h block bootstrap, strata, episodes, M8-vs-M7 threshold, power, availability |
+| `interpretations_for_approval.md` | the five open choices, with alternatives, consequences and recommendations, **for approval before the freeze** |
 
-## Operator: one hourly run
+## Staging operation (hourly, at :50 UTC)
 
-Run this every hour at about HH:30 UTC. Low-cost hour *t* is stored by t+1:25 and CAMS by :10, so the run at HH:30 can predict the target hour HH:00.
+```
+systemd timer (:50) -> tools/p1-hourly.sh -> tools/extract.sh   (read-only SQL via docker exec psql)
+                                          -> docker run --network none --read-only --memory 2g --cpus 1 --user 10001
+                                               -v IN:/in:ro -v /data/p1:/out p1-runner:<tag>
+               OnFailure -> p1-alert@.service -> tools/p1-alert.sh (journal + optional host alert command)
+weekly + before start: tools/isolation_check.sh
+```
 
-1. **Extract**, read-only, from the registry into a fresh `IN` folder:
+### Install
 
-   | File | Columns | Content |
-   |---|---|---|
-   | `readings.csv` | `sensor_id, origin, lat, lon, observed_at, pm25, stored_at` | `air.sensor_reading`, last 21 days. Origins `airveda`, `aurassure`, `atmos`, `caaqms`. ISO UTC times. `pm25` is empty when missing. `stored_at` is the registry's `tx_from`. |
-   | `cams.csv` | `hour, pm25, stored_at` | the CAMS city value per hour |
-   | `now.txt` | one ISO UTC time | the extraction time. This is the data cut and `predicted_at`. |
+1. Build the image: `docker build -t p1-runner:<frozen-commit-short> .`
+   - Dependencies are pinned in `requirements.txt`: numpy 2.3.5 and pandas 2.2.3, cp312 wheels only.
+2. Copy the tools to the host:
+   - `tools/` to `/opt/p1/tools/`;
+   - `tools/systemd/*` to `/etc/systemd/system/`;
+   - `tools/systemd/p1.env.example` to `/etc/p1/p1.env`, then fill it in.
+3. Create the service user `p1ops` in the `docker` group.
+4. Create the folders:
+   - `/data/p1` owned by uid 10001;
+   - `/data/p1-ops` owned by `p1ops`.
+5. Record the isolation baseline: `sudo -u p1ops /opt/p1/tools/isolation_check.sh --init`.
+6. Enable the timer: `systemctl enable --now p1-runner.timer`.
 
-   Keep every stored version of a value. The runner reads, for each value, the latest version stored at or before `now`. It drops anything stored after `now` and counts it in the run log.
+### `tools/extract.sh <IN_DIR>`: what each hour reads
 
-2. **Run:**
+The extraction is a read-only transaction with `statement_timeout = 60s`. It uses only index-friendly filters:
 
-   ```sh
-   docker build -t p1-runner:<protocol-commit> .
-   docker run --rm --network none --read-only --tmpfs /tmp \
-     -e P1_PROTOCOL_COMMIT=<frozen protocol commit> \
-     -e P1_START_HOUR=2026-12-21T00:00Z \
-     -v "$IN":/in:ro -v /data/p1:/out \
-     p1-runner:<protocol-commit>
-   ```
+```sql
+(object #>> '{schema}') = 'air.sensor_reading' | 'cell.cams'   -- rv_live_schema_id
+AND id LIKE 'ds:kmc:...%'  AND tx_to IS NULL  AND NOT retracted
+AND seq > <cursor - overlap>                                    -- primary key
+```
 
-   - The container runs as uid 10001, so `/data/p1` must be writable by that uid.
-   - `P1_START_HOUR` is read on the **first** run only. It is then kept in `state/`.
-   - `run.sh` refuses to run without `P1_PROTOCOL_COMMIT`.
+- **Cursor:** stored in `extract/<stream>.cursor`. Each run pulls only new rows, re-reading a small seq overlap (deduplicated by seq) so a late-committing transaction isn't missed.
+- **First run:** bounded by `observed_at` instead of the cursor, with one longer timeout (`BOOTSTRAP_TIMEOUT`).
+- **`stored_at`** = `tx_from`. All times are normalised to UTC `Z`.
+- **`now.txt`** is captured **before** the queries.
+- **Rolling store:** 22 days are kept in `extract/`. `readings.csv` is the last 21 days.
+- **`cams.csv`** is the mean over the CAMS sample cells per hour. Its `stored_at` is when the last cell was stored.
 
-3. **If a run was missed:** the next run catches up every hour of the last 48 h that has no prediction yet. If a target's reference was already stored when it was predicted, the line carries `truth_known_at_prediction: true` and is excluded from primary scoring. Hours older than 48 h stay unavailable and count against A6. Re-running the same hour writes nothing.
+Origins are normalised by the runner, e.g. `idss-aurassure` becomes `aurassure` and `cpcb` becomes `caaqms`.
 
-## Outputs (`/out`)
+> **Check on the first staging run:** the field paths for origin and position are coalesced over the known shapes: `origin` / `source` / `prov.origin`, and `space.point.{lat,lon}` / `space.{lat,lon}` / `space.centroid`. Confirm that `readings.csv` has the expected origins and positions.
+
+### `tools/p1-hourly.sh`
+
+1. Takes a lock.
+2. Extracts into `in/<timestamp>/`.
+3. Runs the container with `--rm --network none --read-only --memory 2g --cpus 1 --user 10001 --cap-drop ALL`.
+4. While the container runs, records `docker inspect` (to `ops/last_inspect.{json,txt}`) and samples memory once a second for the peak (to `ops/last_run.json` and `ops/runs.ndjson`).
+5. Keeps the last 48 input folders as audit evidence.
+6. Exits with the runner's exit code. A non-zero code triggers the `OnFailure` alert.
+
+### `tools/isolation_check.sh`
+
+It reports, and exits 1 on any violation:
+- registry writes by any agent containing `p1` since the baseline (must be 0);
+- kmc `platform.case`, `platform.task` and `platform.inbox_item` deltas, plus new ones mentioning P1 or air outputs (must be 0);
+- the kmc `platform.subscription` count (must be unchanged);
+- the last container's `NetworkMode=none`, `ReadonlyRootfs=true` and `User=10001`;
+- peak memory.
+
+### Manual run (any host)
+
+```sh
+docker run --rm --network none --read-only --tmpfs /tmp -e P1_PROTOCOL_COMMIT=<commit> -e P1_START_HOUR=2026-12-21T00:00Z \
+  -v "$IN":/in:ro -v /data/p1:/out p1-runner:<tag>
+```
+
+`P1_START_HOUR` is read on the first run only. `run.sh` refuses to run without `P1_PROTOCOL_COMMIT`.
+
+## What the runner does each hour
+
+Inputs (in `IN`):
+- `readings.csv`: `sensor_id, origin, lat, lon, observed_at, pm25, stored_at`;
+- `cams.csv`: `hour, pm25, stored_at`;
+- `now.txt`.
+
+Rows stored after `now` are dropped and counted.
+
+**Targets** are CPCB label hours H, using low-cost hour H−1 (AM-3).
+- Every H up to `now` (within 48 h) gets the baselines M0, M1, M2 and M2c at its first run.
+- M3–M8 are issued once low-cost hour H−1 is stored. If it is still missing 2 h after H, they are issued as null lines that give the reason.
+- Re-running an hour writes nothing.
+
+**Fallback estimate E.** A separate output gives one line per (station, hour), issued with that hour's baselines.
+- It uses the first available level of M8 → M7 → M1 → M2c → M0 (M0 only if ≤ 3 h old).
+- Each line records the method, why each higher level was unavailable, input freshness, validity limits and any interval.
+- It never replaces a model line and is never scored as if it were M8.
+
+### Outputs (`/out`)
 
 | Path | Content |
 |---|---|
-| `predictions/YYYY-MM-DD.ndjson` | One line per (target hour, station, model, instance), filed by write date. Models: M0 (`at_station`), M1–M8 (`lso:<station>`). |
-| `eligibility/YYYY-MM-DD.ndjson` | The daily v1.1 assessments, written at the first run at or after 00:30 UTC. One set at network level (`network`) and one per leave-station-out instance (`lso:<station>`). |
-| `faults/YYYY-Www.ndjson`, `faults/schedule.json` | The §7 shadow copies (`M6_fault`, `M7_fault`) and the pre-generated schedule. **Never mixed into `predictions/`.** |
-| `state/` | The archive of as-stored readings (56 days; detector baselines need more than the 21-day input), daily gains, conformal quantiles, fault-anchor draws and first target hour. Writes are atomic. |
-| `runs/YYYY-MM.log` | One JSON line per run: targets, lines written, rows dropped for being stored after the cut, chain head. |
+| `predictions/YYYY-MM-DD.ndjson` | one line per (target hour, station, model, instance): M0 `at_station`, M1–M8 `lso:<station>` |
+| `estimates/YYYY-MM-DD.ndjson` | the fallback estimate E (`model: "E"`, `instance: "operational_fallback"`) |
+| `eligibility/YYYY-MM-DD.ndjson` | daily v1.1 assessments at the first run at or after 00:30 UTC: network level and per leave-station-out instance |
+| `faults/YYYY-Www.ndjson`, `faults/schedule.json` | the §7 shadow copies `M6_fault` and `M7_fault`, plus the pre-generated schedule; never mixed into `predictions/` |
+| `state/` | the 56-day as-stored archive, daily gains, conformal quantiles, fault-anchor draws and first target hour; atomic writes |
+| `runs/YYYY-MM.log` | one JSON line per run |
 
 Each prediction line carries:
-- `y_pred`;
-- `pred_lo` and `pred_hi` (M6–M8, 80%);
-- `null_reason`;
-- `inputs`: number of sensors, low-cost hour, CPCB labels or CAMS hour used, and per-network gains with their anchors and weights (M6: pairs per anchor; M7: reliability weights and gated-out anchors). Every line also records `excluded_origins: {"atmos": "atmos_timestamp_offset_unresolved"}`;
+- `y_pred`, `pred_lo` and `pred_hi` (M6–M8, 80%) and `null_reason`;
+- `inputs_present`;
+- `inputs`: sensors, low-cost hour, CPCB labels and ages, CAMS hour, gains with anchors and weights, anchors in use, hours since the last anchor pair, references offline, and `excluded_origins: {"atmos": "atmos_timestamp_offset_unresolved"}`;
 - `inputs_max_stored_at`, `predicted_at`, `written_at` and `truth_known_at_prediction`;
-- `protocol_commit`, `config_sha256` (over `p1_models.json`, `p1_runner_config.json` and `fault_schedule.json`), `code_sha256` and `eligibility_version` (`eligibility-rules-1.1.0`);
-- `prev` and `chain`: `chain = sha256(prev + "\n" + canonical JSON of the line without chain)`.
+- `target_definition`, `protocol_commit`, `config_sha256`, `code_sha256` and `eligibility_version`;
+- the sha256 chain fields `prev` and `chain`.
 
-The chain runs across files in name order, so an edited, deleted, inserted or reordered line breaks it. The runner verifies the whole chain on every start and refuses to append to a broken log. To verify it yourself:
+Verify a log with `python -c "from p1runner import ledger; print(ledger.verify('/data/p1/predictions'))"`. The runner verifies every log on start and refuses to append to a broken one. Every line passes the leakage guard (`timestamp_policy.md`).
 
-```sh
-python -c "from p1runner import ledger; print(ledger.verify('/data/p1/predictions'))"
-```
-
-**Leakage guard.** Each line is checked before it is committed. The runner raises `LeakageError` if:
-- any input was stored after `predicted_at`;
-- a CPCB label at or after the target was used;
-- a gain was fitted after `predicted_at`;
-- a leave-station-out instance used its held-out station's CPCB or a calibration pair whose nearest reference is that station.
-
-The held-out station's CPCB column is removed before the instance's eligibility rules and gains run.
-
-## Scoring (weekly and at the end of P1)
+## Scoring
 
 ```sh
-python score.py --out /data/p1 --truth later_extract/readings.csv \
-  --from 2026-12-21T00:00Z --to 2027-02-15T00:00Z --emit reports/week08 [--fire fire.csv]
+python score.py --out /data/p1 --truth later_extract/readings.csv --from 2026-12-21T00:00Z --to 2027-02-15T00:00Z \
+  --emit reports/week08 [--fire fire.csv]
 ```
 
-- `--truth` is a **later** extract in the `readings.csv` format.
-- A reference's availability is the earliest `stored_at` of its (station, hour).
-- A row is scored only if the prediction was committed before that time. `committed_at = max(predicted_at, written_at)`; `--replay` uses `predicted_at`.
-
-score.py emits:
-- `<name>_config.json`, `<name>_truth.ndjson` and `<name>_predictions.ndjson` for the Model Lab experiment scorer (vendored unchanged);
+The scoring rules are in `stats_methodology.md`. score.py emits:
+- Model Lab bundles `<name>_{config,truth,predictions}` for the models and `<name>_E_*` for E (by method);
 - `<name>_report.json`, containing:
-  - metrics on the common and own populations;
-  - strata: station, ISO week, regime, reference availability (gain age), network, and fire tertile (needs a `fire.csv` with `hour, upwind_index`);
-  - SD of daily bias and worst week;
-  - weekly block-bootstrap CIs for H1–H4 and H6;
-  - A1–A6;
-  - the fault-injection contamination results;
-  - a retrospective-only same-hour M1 diagnostic, which is never used in a criterion.
+  - metrics and strata;
+  - paired comparisons with 24 h and 168 h block CIs;
+  - the M8-vs-M7 conclusion and a power note;
+  - episodes and intervals;
+  - availability (a) source, (b) conditional model, (c) end-to-end E, plus latency and staleness;
+  - A1–A6 and the fault shadow.
 
-## Frozen choices (documented, not tuned)
-
-The configs are frozen: `p1_models.json` (vendored unchanged) and `p1_runner_config.json` (amendments AM-1 and AM-2, and the interpretations below).
-
-**Inputs and QA**
-- **Low-cost inputs:** `airveda` and `aurassure` only (AM-2: `atmos` excluded, reason `atmos_timestamp_offset_unresolved`).
-- **QA:** qa-basic 0.1.0 as frozen (PM2.5 in [0.5, 999]; ≥ 6 identical consecutive hours are frozen), plus the AM-1 hour-level clip flag. For Aurassure, an hour is flagged if it is exactly 700.0, or part of ≥ 3 consecutive hours all ≥ 650 with max/min ≤ 1.02.
-
-**Eligibility v1.1 (AM-1)**
-- It is `eligibility_v11.py` on top of the unchanged vendored v1.0 rules.
-- The clipping restriction rule is off, because clipped hours are now QA-flagged.
-- M7 gain: the reliability-weighted median of the pooled pairs of anchors not classed `suspected_faulty` or `restricted`.
-- M8 spatial inputs are all QA-ok sensors.
-
-**Models**
-- **M0 and M1:** the last QA-ok CPCB value with label ≤ H−1, at most 24 h old. M1 is inverse-distance-squared weighting of the other two stations.
-- **M2:** the CAMS value for hour H, otherwise the latest stored value within 6 h. M2c = exp(a + b·log CAMS).
-- **Intervals:** split-conformal on the instance's own out-of-sample log residuals over the previous 14 days, with at least 3 days needed. Truth must be stored after the prediction and before the refit.
-
-  An instance's residuals are measured at its held-out station. So interval *widths* use that station's past truth, as protocol §3 specifies. Point predictions, gains and eligibility never do.
-- **Fault shadow:** one fault per ISO week, as scheduled in `config/fault_schedule.json` (seeds pre-generated). The anchor is drawn with the week's seed from the anchors that are `anchor_eligible` at network level at the week's first refit. Injected values keep their original QA mask.
-
-## Tests
-
-The tests need the local venv and the snapshot; the container does not need pytest.
+## Tests and checks
 
 ```sh
 python tools/replay.py --snap <snapshot> --work tests/_work/replay --out tests/_work/replay/out \
-  --runs-from 2026-10-15T00:30Z --runs-to 2026-11-30T23:30Z --start-hour 2026-10-15T00:00Z   # ~25 min
-python -m pytest -q -W ignore tests/
+  --runs-from 2026-10-15T00:30Z --runs-to 2026-11-30T23:30Z --start-hour 2026-10-15T00:00Z      # ~30 min
+python -m pytest -q -W ignore tests/                                                             # 27 tests
+# cross-version: same inputs through python 3.12 + pandas 2.2.3 + numpy 2.3.5 must give identical outputs
+python tools/compat_check.py run <inputs_root> <out_a>; python3.12 tools/compat_check.py run <inputs_root> <out_b>
+python tools/compat_check.py diff <out_a> <out_b>
 ```
 
-| Test file | What it checks |
+| Test file | Checks |
 |---|---|
-| `test_replay.py` | Chain intact; one line per key; no input stored after `predicted_at` (checked independently from the simulated stream); truth-known flags match the stream; every primary row's truth is stored after `predicted_at`; leave-station-out holds in predictions, eligibility files and gains; the leakage guard raises on a future input and on a held-out calibration pair; score.py metrics equal the upstream Model Lab scorer's. |
-| `test_isolation.py` | Static scan for networking and process imports; only numpy and pandas are third-party; an audit-hooked run writes only under OUT and opens no socket; the hash chain detects an edited line, a deleted line, and an edited line whose own hash was recomputed. |
-| `test_idempotence.py` | A same-hour re-run writes nothing; a restart, even with `state/` wiped, matches a continuous run exactly; missed runs are caught up; a partial line from a crash is quarantined. |
+| `test_replay.py` | intact chains; 30 lines for each of the 720 November hours; null low-cost lines in ingestion gaps while CPCB baselines continue; E consistent with its source lines and the hierarchy; no input stored after `predicted_at` (checked independently); truth-known flags; leave-station-out; the leakage guard raises; atmos excluded; score.py matches the upstream Model Lab scorer |
+| `test_isolation.py` | no networking or process imports; only numpy and pandas; an audit-hooked run writes only under OUT and opens no socket; tamper detection |
+| `test_idempotence.py` | re-runs, restart with lost state, catch-up, partial line |
+| `test_ops_tools.py` | `extract.sh` against a fake `docker exec psql`: read-only, index-friendly SQL, cursor and overlap dedupe, the runner accepts the output; static checks of container flags, the timer and `OnFailure` |
+
+`tools/compat_check.py` gave a maximum relative difference of 0.0 over 1,089 values. That run covered 30 hourly runs, including two daily refits and the fault shadow. score.py reports were also identical across both stacks.
 
 ## Replay validation (1–30 Nov 2026; not a P1 result)
 
 **How the replay was run**
 - Source: the snapshot `aq-snap-v2-post-recovery-20261220`.
 - Stored-at delays: sensors +1:25, CPCB +1:20, CAMS +0:10.
-- The stream starts 7 Oct. Hourly runs go from 15 Oct 00:30 to 30 Nov 23:30.
-- Outputs: `tests/_work/replay/out`. Scoring: `tests/_work/replay/score/replay_nov_*` (`score.py --replay`).
+- The stream starts 7 Oct; runs go from 15 Oct.
 - No parameter was changed after seeing these numbers.
 
-**Population**
-- 2,014 QA-ok CPCB station-hours.
-- 0 were excluded because truth was already known when they were predicted.
-- 1,906 rows are common to all models.
+**Population:** 2,014 QA-ok station-hours, 0 excluded, 1,906 common to all models.
 
-**Common-population MAE (µg/m³) and offline references**
+**Common-population MAE (µg/m³)**
 
-| Model | Replay MAE | Bias | 80% coverage | Offline reference (Gate 5 elig., Nov) | Replay on the offline 1,434 rows |
+| Model | MAE | Bias | 80% coverage / width | By station (FTI / Nehru / NSI) | Offline reference |
 |---|---|---|---|---|---|
-| M0 at-station persistence | 12.0 | −0.1 | | — | |
-| M1 reference IDW | 30.7 | +5.1 | | 28.9 (same-hour CPCB) | 29.9 |
-| M2 / M2c CAMS | 47.0 / 30.7 | +28.0 / −8.7 | | — | — / 29.0 |
-| M3 / M4 raw low-cost median | 212 / 209 | ≈ +208 | | — (uncalibrated, ×≈2.7) | |
-| M5 static gain | 42.7 | +25.9 | | — | 40.7 |
-| M6 adaptive, all anchors | 43.6 | +18.4 | 0.835 | 37.1 regional (34.9 with residual) | **37.0** |
-| M7 eligibility v1.1 | **26.9** | −4.7 | 0.836 | 28.8 (v1.0 gate), 27.4 (hand exclusion) | **27.4** |
-| M8 = M7 + residual | **25.3** | −7.9 | 0.843 | 26.7 (v1.0 gate), 25.6 (reliability-weighted mean, 1,602 rows) | **26.2** (26.0 on the 1,602 rows) |
+| M0 | 12.0 | −0.1 | | 11.4 / 17.1 / 7.5 | |
+| M1 | 30.7 | +5.1 | | 29.7 / 36.3 / 25.9 | 28.9 (same-hour CPCB; replay same-hour diagnostic 30.1) |
+| M2 / M2c | 47.0 / 30.7 | +28.0 / −8.7 | | | |
+| M5 | 42.7 | +25.9 | | | |
+| M6 | 43.6 | +18.4 | 0.835 / 93 | 35.7 / 34.7 / 60.2 | 37.1 regional; **37.0 on the offline rows** |
+| M7 | **26.9** | −4.7 | 0.836 / 86 | 24.9 / 35.9 / 19.7 | 28.8 (v1.0 gate); 27.4 on the offline rows |
+| M8 | **25.3** | −7.9 | 0.843 / 79 | 21.2 / 37.1 / 17.1 | 26.7 (v1.0 gate), 25.6 (weighted mean); 26.2 on the offline rows |
 
-**Why the replay differs from the offline numbers.** Nothing was tuned; each difference has a cause:
-1. **Population.** The offline common populations (1,434 and 1,602 rows) were cut down by the hard-gated arms' missing gains. The replay keeps every QA-ok hour (1,906 common rows), including hours where NSI's all-anchor M6 gain is dominated by `ehaej1m3`. On exactly the offline rows, M6 matches offline (37.0 against 37.1), and M7 and M8 improve slightly on the v1.0-gated offline arms.
-2. **M1 uses operational latency.** The other stations' same-hour values are not stored at prediction time, so M1 uses their H−1 values. On the same rows, the retrospective same-hour M1 is 30.1 against 30.7 operational.
-3. **QA is recomputed from the as-stored readings**, following the frozen string: range plus ≥ 6 h frozen. The registry also flags 3–5 h repeats, after-gap hours and PM2.5 > PM10, and readings.csv carries no PM10. In November this changes 574 low-cost hours and adds 18 CPCB hours as ok. The AM-1 clip flag removes 583 Aurassure hours.
-4. **Detector history starts 7 Oct**, not 1 Aug. Eligibility classes match the offline assessments, apart from occasional one-day shifts.
-5. **M5 and M2c are in-sample here.** Their frozen fit period (7 Oct – 30 Nov) includes November.
+Why the replay differs from offline:
+- the population is larger;
+- M1 uses previous-hour values (operational latency);
+- QA is recomputed from the as-stored readings, and AM-1 adds clip flags (583 hours);
+- detector history starts 7 Oct;
+- M5 and M2c are in-sample (their fit period includes November).
 
-**Acceptance criteria (replay only):**
+**Paired differences, 24 h-block 95% CIs** (168 h-block CIs are in the report)
 
-| Criterion | Result | Values |
-|---|---|---|
-| A1 | pass | M7 26.9 against M1 30.7; M7 better at 3 of 3 stations |
-| A2 | pass | coverage M7 0.836, M8 0.843 |
-| A3 | pass | M7 MAE 26.9, bias −4.7 |
-| A4 | pass | worst week M7 45.0 against M6 97.0, both in W45 (the 3 Nov step) |
-| A5 | pass | worst ratio M7/M1 = 1.11, in W45 |
-| A6 | pass, but read the note | 663 of 720 hours |
-
-The 57 missing hours in A6 are exactly the snapshot's low-cost ingestion gaps. Targets need low-cost hour H−1, so those hours have no prediction from any model.
-
-**Weekly block bootstrap 95% CI** (only about 5 weeks, so these are wide):
-
-| Difference | 95% CI |
+| Comparison | Difference [95% CI] |
 |---|---|
-| M7 − M1 | [−7.8, +1.7] |
-| M7 − M6 | [−37.3, −2.8] |
-| M8 − M7 | [−3.4, −0.25] |
-| M2 − M7 | [+6.5, +39.0] |
+| H1 M7 − M1 | −3.8 [−7.0, −0.1] |
+| H2 M6 − M5 | +0.9 [−10.4, +13.2] |
+| H3 M7 − M6 | −16.7 [−27.2, −7.8] |
+| H4 M8 − M7 | −1.7 [−2.9, −0.6] |
+| H6 M2 − M7 | +20.1 [+11.8, +29.7] |
+| M2c − M7 | +3.8 [+0.9, +6.7] |
 
-**Fault shadow.** Each week a single anchor received a gain ×0.4 or ×2, frozen, timing +1 h or drift fault. The weekly MAE moved by ≤ 1 µg/m³ for M6 and M7, consistent with the offline single-anchor result. In W44 the drawn anchor was an Airveda sensor with no November data, so the fault had no effect.
+**M8 against M7 is inconclusive.** M8 is significantly better than M7, but the CI spans the 2 µg/m³ practical threshold.
+
+**Power at 8 weeks** (approximate minimum detectable difference): about 3.8 µg/m³ for M7 − M1 and about 1.2 µg/m³ for M8 − M7.
+
+**Episodes.** 35 episodes (CPCB ≥ 120 for ≥ 3 h). Every spatial method under-predicts the peaks:
+
+| Model | Episode MAE | Mean peak error |
+|---|---|---|
+| M8 | 74 | −118 |
+| M7 | 76 | −117 |
+| M1 | 64 | −79 |
+| M0 (ceiling) | 33 | −42 |
+
+This is the main weakness to watch in winter.
+
+**Availability**
+
+| Kind | Result |
+|---|---|
+| (a) Source, present and fresh at issuance | low-cost 0.921; CAMS 0.971; CPCB 0.90 / 0.95 / 0.94 |
+| (b) Conditional model | M3–M8 0.9985 given low-cost present; baselines 1.0 |
+| (c) End-to-end E | 1.0 of station-hours, all issued before truth was stored. Methods: M8 1,986, M1 173, M2c 1. E MAE by method: M8 25.2, M1 30.2 |
+| Latency | issued 30 min before the label hour ends (median); low-cost null lines up to 90 min after it |
+
+**Acceptance (replay):** A1–A6 all pass.
+- A1: M7 is better than M1 at 3 of 3 stations.
+- A2: coverage M7 0.836, M8 0.843.
+- A3: M7 MAE 26.9, bias −4.7.
+- A4: worst week M7 45.0 against M6 97.0.
+- A5: the worst M7/M1 week ratio is 1.11.
+- A6: 720 of 720 hours.
