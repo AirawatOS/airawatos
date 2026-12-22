@@ -1,0 +1,287 @@
+network,sid,reason_research_only,hours,first,last
+not_in_registry,znhfrny3,"unplaced sensor: not listed by /sensors, driver cannot place it (needs air.sensor_reading 0.4.0 / location history)",982,2026-08-01 00:00:00+00:00,2026-09-16 00:00:00+00:00
+airveda,1203260125,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,855,2026-10-26 00:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1204260014,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1204260033,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1202260194,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260085,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260086,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260126,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1204260010,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1204260057,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1204260004,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260143,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260157,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260155,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260146,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260147,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260078,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260081,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260016,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,850,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1205260017,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,849,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260023,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,849,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1204260036,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,849,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1202260196,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,848,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260017,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,847,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1205260005,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,847,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260156,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,847,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260066,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,844,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260067,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,842,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260079,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,838,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1204260005,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,821,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1204260035,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,816,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+not_in_registry,1203260082,"unplaced sensor: not listed by /sensors, driver cannot place it (needs air.sensor_reading 0.4.0 / location history)",813,2026-08-01 00:00:00+00:00,2026-09-17 15:00:00+00:00
+airveda,1203260148,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,808,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1204260027,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,808,2026-10-26 00:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260129,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,789,2026-10-26 06:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1203260159,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,706,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1204260016,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,672,2026-10-26 08:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1204260025,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,641,2026-10-26 02:00:00+00:00,2026-11-30 16:00:00+00:00
+airveda,1203260145,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,615,2026-10-26 01:00:00+00:00,2026-11-30 15:00:00+00:00
+airveda,1203260058,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,612,2026-10-26 06:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,7hzbuu8b,absent from live API (retried during recovery; no gap left) — snapshot-only,610,2026-09-11 12:00:00+00:00,2026-11-26 14:00:00+00:00
+airveda,1204260059,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,575,2026-10-26 06:00:00+00:00,2026-11-30 14:00:00+00:00
+airveda,1204260051,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,544,2026-10-26 06:00:00+00:00,2026-11-30 06:00:00+00:00
+airveda,1203260160,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,508,2026-10-26 06:00:00+00:00,2026-11-30 11:00:00+00:00
+airveda,1203260031,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,500,2026-10-26 05:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260063,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,490,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1203260068,absent from live API (retried during recovery; no gap left) — snapshot-only,489,2026-08-10 05:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260151,absent from live API (retried during recovery; no gap left) — snapshot-only,476,2026-09-05 01:00:00+00:00,2026-09-28 07:00:00+00:00
+airveda,1203260074,absent from live API (retried during recovery; no gap left) — snapshot-only,379,2026-09-09 16:00:00+00:00,2026-09-28 05:00:00+00:00
+airveda,1203260152,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,368,2026-10-26 06:00:00+00:00,2026-11-30 11:00:00+00:00
+aurassure,lkhj938c,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),368,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1203260125,absent from live API (retried during recovery; no gap left) — snapshot-only,335,2026-10-08 17:00:00+00:00,2026-10-25 23:00:00+00:00
+aurassure,6w8a8at0,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),328,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1204260039,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,321,2026-10-26 06:00:00+00:00,2026-11-08 16:00:00+00:00
+airveda,1204260032,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,280,2026-10-26 06:00:00+00:00,2026-11-30 09:00:00+00:00
+airveda,1204260012,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,270,2026-10-26 06:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1203260149,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,247,2026-10-26 06:00:00+00:00,2026-11-30 17:00:00+00:00
+aurassure,ehaej1m3,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),240,2026-08-03 08:00:00+00:00,2026-11-30 14:00:00+00:00
+airveda,1204260025,absent from live API (retried during recovery; no gap left) — snapshot-only,240,2026-08-22 05:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260128,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,239,2026-10-26 06:00:00+00:00,2026-11-30 08:00:00+00:00
+airveda,1203260130,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,227,2026-10-26 06:00:00+00:00,2026-11-29 12:00:00+00:00
+aurassure,ehaej1m3,absent from live API (retried during recovery; no gap left) — snapshot-only,221,2026-08-03 15:00:00+00:00,2026-11-30 09:00:00+00:00
+airveda,1203260154,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,205,2026-10-26 06:00:00+00:00,2026-11-16 06:00:00+00:00
+not_in_registry,1203260122,"unplaced sensor: not listed by /sensors, driver cannot place it (needs air.sensor_reading 0.4.0 / location history)",197,2026-08-01 00:00:00+00:00,2026-09-05 00:00:00+00:00
+aurassure,kqriilch,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),193,2026-08-10 04:00:00+00:00,2026-11-16 11:00:00+00:00
+airveda,1203260144,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,182,2026-10-26 05:00:00+00:00,2026-11-14 06:00:00+00:00
+aurassure,orolhdyz,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),172,2026-08-10 04:00:00+00:00,2026-11-28 21:00:00+00:00
+aurassure,7hzbuu8b,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),168,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,rzgvbsnc,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),165,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1204260027,absent from live API (retried during recovery; no gap left) — snapshot-only,160,2026-09-24 21:00:00+00:00,2026-10-25 23:00:00+00:00
+aurassure,gncwm91s,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),157,2026-09-21 01:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,kgcpt1vw,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),155,2026-08-01 01:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1203260151,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,138,2026-11-17 03:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1204260039,absent from live API (retried during recovery; no gap left) — snapshot-only,117,2026-08-30 22:00:00+00:00,2026-10-23 08:00:00+00:00
+aurassure,6x1e50x4,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),117,2026-08-03 03:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1203260143,absent from live API (retried during recovery; no gap left) — snapshot-only,114,2026-09-24 08:00:00+00:00,2026-10-23 08:00:00+00:00
+aurassure,0xpuendt,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),110,2026-08-01 01:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1204260004,absent from live API (retried during recovery; no gap left) — snapshot-only,107,2026-09-24 14:00:00+00:00,2026-10-23 08:00:00+00:00
+not_in_registry,1204260013,"unplaced sensor: not listed by /sensors, driver cannot place it (needs air.sensor_reading 0.4.0 / location history)",106,2026-08-01 00:00:00+00:00,2026-10-09 05:00:00+00:00
+airveda,1203260074,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,106,2026-11-18 03:00:00+00:00,2026-11-30 17:00:00+00:00
+airveda,1204260005,absent from live API (retried during recovery; no gap left) — snapshot-only,103,2026-08-03 23:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1204260032,absent from live API (retried during recovery; no gap left) — snapshot-only,103,2026-09-24 19:00:00+00:00,2026-10-23 08:00:00+00:00
+aurassure,ddjmybh3,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),102,2026-08-03 23:00:00+00:00,2026-11-30 13:00:00+00:00
+airveda,1203260126,absent from live API (retried during recovery; no gap left) — snapshot-only,100,2026-09-24 10:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260081,absent from live API (retried during recovery; no gap left) — snapshot-only,99,2026-09-24 19:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260155,absent from live API (retried during recovery; no gap left) — snapshot-only,97,2026-09-24 14:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260086,absent from live API (retried during recovery; no gap left) — snapshot-only,97,2026-09-24 14:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260063,absent from live API (retried during recovery; no gap left) — snapshot-only,96,2026-09-25 08:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260147,absent from live API (retried during recovery; no gap left) — snapshot-only,95,2026-09-24 13:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1204260035,absent from live API (retried during recovery; no gap left) — snapshot-only,94,2026-09-24 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1204260033,absent from live API (retried during recovery; no gap left) — snapshot-only,93,2026-09-25 00:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260066,absent from live API (retried during recovery; no gap left) — snapshot-only,93,2026-09-25 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1204260014,absent from live API (retried during recovery; no gap left) — snapshot-only,92,2026-09-25 21:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1204260057,absent from live API (retried during recovery; no gap left) — snapshot-only,91,2026-09-25 22:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260148,absent from live API (retried during recovery; no gap left) — snapshot-only,90,2026-09-25 09:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260058,absent from live API (retried during recovery; no gap left) — snapshot-only,90,2026-09-24 14:00:00+00:00,2026-10-23 08:00:00+00:00
+aurassure,cossst8q,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),90,2026-08-11 03:00:00+00:00,2026-11-03 04:00:00+00:00
+airveda,1203260159,absent from live API (retried during recovery; no gap left) — snapshot-only,90,2026-09-25 08:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1202260194,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260157,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260017,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260023,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260016,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260031,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260085,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260079,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1204260036,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260129,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1204260010,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260078,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1204260051,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260146,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260067,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1204260059,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1205260005,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1205260017,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1202260196,absent from live API (retried during recovery; no gap left) — snapshot-only,89,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260152,absent from live API (retried during recovery; no gap left) — snapshot-only,85,2026-09-24 18:00:00+00:00,2026-10-23 08:00:00+00:00
+aurassure,9ogerb2p,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),84,2026-08-10 04:00:00+00:00,2026-11-30 13:00:00+00:00
+airveda,1203260145,absent from live API (retried during recovery; no gap left) — snapshot-only,83,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+aurassure,rga4w26o,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),83,2026-09-25 00:00:00+00:00,2026-11-04 18:00:00+00:00
+aurassure,04tgtkis,absent from live API (retried during recovery; no gap left) — snapshot-only,81,2026-09-02 02:00:00+00:00,2026-11-26 14:00:00+00:00
+airveda,1204260016,absent from live API (retried during recovery; no gap left) — snapshot-only,80,2026-09-25 21:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1204260025,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),78,2026-08-22 04:00:00+00:00,2026-10-23 09:00:00+00:00
+aurassure,wfmsg5i6,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),75,2026-08-10 04:00:00+00:00,2026-11-23 14:00:00+00:00
+aurassure,e5ueb8bd,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),74,2026-08-10 04:00:00+00:00,2026-11-30 11:00:00+00:00
+aurassure,oekphs8x,absent from live API (retried during recovery; no gap left) — snapshot-only,74,2026-09-24 15:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,8qhdh37g,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),73,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,utcmvkct,absent from live API (retried during recovery; no gap left) — snapshot-only,70,2026-09-24 18:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,0xpuendt,absent from live API (retried during recovery; no gap left) — snapshot-only,70,2026-09-26 03:00:00+00:00,2026-11-27 07:00:00+00:00
+aurassure,utcmvkct,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),69,2026-08-04 00:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1203260130,absent from live API (retried during recovery; no gap left) — snapshot-only,63,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+aurassure,i18ngihk,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),60,2026-08-03 23:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,04tgtkis,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),59,2026-08-03 23:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,c7x23c3j,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),59,2026-08-10 04:00:00+00:00,2026-11-30 16:00:00+00:00
+aurassure,ui2wkrur,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),57,2026-08-03 23:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1203260160,absent from live API (retried during recovery; no gap left) — snapshot-only,57,2026-08-19 05:00:00+00:00,2026-10-23 08:00:00+00:00
+airveda,1203260156,absent from live API (retried during recovery; no gap left) — snapshot-only,56,2026-10-19 14:00:00+00:00,2026-10-23 08:00:00+00:00
+aurassure,ts7v0cbj,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),55,2026-08-10 04:00:00+00:00,2026-11-16 09:00:00+00:00
+aurassure,i18ngihk,absent from live API (retried during recovery; no gap left) — snapshot-only,53,2026-09-24 19:00:00+00:00,2026-11-26 14:00:00+00:00
+airveda,1204260027,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),52,2026-09-24 15:00:00+00:00,2026-10-25 04:00:00+00:00
+airveda,1204260039,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),52,2026-08-03 22:00:00+00:00,2026-10-23 09:00:00+00:00
+aurassure,oekphs8x,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),49,2026-08-10 04:00:00+00:00,2026-11-30 14:00:00+00:00
+aurassure,tuobzvj0,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),49,2026-08-04 21:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1203260075,absent from live API (retried during recovery; no gap left) — snapshot-only,48,2026-10-19 15:00:00+00:00,2026-10-21 15:00:00+00:00
+airveda,1203260125,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),46,2026-08-12 05:00:00+00:00,2026-10-25 09:00:00+00:00
+aurassure,01dqw5qe,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),46,2026-08-05 06:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1203260144,absent from live API (retried during recovery; no gap left) — snapshot-only,45,2026-09-24 16:00:00+00:00,2026-10-23 08:00:00+00:00
+aurassure,lkhj938c,absent from live API (retried during recovery; no gap left) — snapshot-only,45,2026-09-25 01:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,wcno6knp,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),44,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,0o95sgif,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),43,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,o57wblnb,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),43,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,tuobzvj0,absent from live API (retried during recovery; no gap left) — snapshot-only,43,2026-09-25 14:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,ctu30pgt,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),43,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,2tukqgkk,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),42,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,zqqzb912,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),42,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,beqbdbtz,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),41,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1203260128,absent from live API (retried during recovery; no gap left) — snapshot-only,41,2026-09-24 19:00:00+00:00,2026-10-23 08:00:00+00:00
+aurassure,0vl3ua8a,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),40,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,kns0bu61,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),39,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,u8apqdbx,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),39,2026-08-03 06:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,0o95sgif,absent from live API (retried during recovery; no gap left) — snapshot-only,39,2026-09-25 11:00:00+00:00,2026-11-26 14:00:00+00:00
+airveda,1203260154,absent from live API (retried during recovery; no gap left) — snapshot-only,39,2026-10-19 15:00:00+00:00,2026-10-23 08:00:00+00:00
+aurassure,o57wblnb,absent from live API (retried during recovery; no gap left) — snapshot-only,38,2026-09-25 15:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,uxzo74li,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),38,2026-10-14 13:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,7zrgmdxu,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),38,2026-08-03 23:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1204260012,absent from live API (retried during recovery; no gap left) — snapshot-only,37,2026-10-20 04:00:00+00:00,2026-10-23 08:00:00+00:00
+aurassure,01dqw5qe,absent from live API (retried during recovery; no gap left) — snapshot-only,36,2026-09-24 15:00:00+00:00,2026-11-26 14:00:00+00:00
+atmos,ac0bfbe34cc7,absent from live API (retried during recovery; no gap left) — snapshot-only,36,2026-08-09 23:00:00+00:00,2026-11-26 13:00:00+00:00
+aurassure,kmluzk9z,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),35,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,bpvcuq5w,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),35,2026-08-10 04:00:00+00:00,2026-11-30 14:00:00+00:00
+aurassure,ugyzawr7,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),35,2026-08-10 04:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1203260149,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),35,2026-08-05 03:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260126,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),35,2026-08-14 01:00:00+00:00,2026-10-24 14:00:00+00:00
+airveda,1203260086,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),35,2026-08-03 22:00:00+00:00,2026-10-23 09:00:00+00:00
+aurassure,chonf440,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),34,2026-08-10 04:00:00+00:00,2026-11-30 14:00:00+00:00
+aurassure,chonf440,absent from live API (retried during recovery; no gap left) — snapshot-only,34,2026-09-25 01:00:00+00:00,2026-11-26 13:00:00+00:00
+aurassure,8udaxf4b,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),34,2026-10-29 17:00:00+00:00,2026-11-30 10:00:00+00:00
+atmos,ac0bfbe34cc7,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),33,2026-08-10 04:00:00+00:00,2026-11-27 07:00:00+00:00
+aurassure,3c59flib,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),32,2026-10-24 09:00:00+00:00,2026-11-30 10:00:00+00:00
+aurassure,ui2wkrur,absent from live API (retried during recovery; no gap left) — snapshot-only,32,2026-09-25 08:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,u0qnqbmy,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),31,2026-10-31 13:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1203260149,absent from live API (retried during recovery; no gap left) — snapshot-only,31,2026-10-20 05:00:00+00:00,2026-10-23 08:00:00+00:00
+aurassure,w5ckh4h9,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),30,2026-11-12 12:00:00+00:00,2026-11-30 14:00:00+00:00
+aurassure,rzgvbsnc,absent from live API (retried during recovery; no gap left) — snapshot-only,28,2026-09-25 20:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,6w8a8at0,absent from live API (retried during recovery; no gap left) — snapshot-only,28,2026-10-31 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,kqriilch,absent from live API (retried during recovery; no gap left) — snapshot-only,27,2026-09-26 12:00:00+00:00,2026-11-17 07:00:00+00:00
+aurassure,gncwm91s,absent from live API (retried during recovery; no gap left) — snapshot-only,27,2026-10-14 14:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,3c59flib,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,kmluzk9z,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,bpvcuq5w,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,w5ckh4h9,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,0vl3ua8a,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,beqbdbtz,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,uxzo74li,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,ctu30pgt,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,8udaxf4b,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+caaqms,caaqms_nsi_kalyanpur_kanpur_uppcb,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-03 10:00:00+00:00,2026-11-17 06:00:00+00:00
+aurassure,8qhdh37g,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,ugyzawr7,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,7zrgmdxu,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,kns0bu61,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,6x1e50x4,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,u0qnqbmy,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,2tukqgkk,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,zqqzb912,absent from live API (retried during recovery; no gap left) — snapshot-only,26,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,e5ueb8bd,absent from live API (retried during recovery; no gap left) — snapshot-only,25,2026-11-16 12:00:00+00:00,2026-11-26 14:00:00+00:00
+airveda,1203260143,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),25,2026-09-23 03:00:00+00:00,2026-10-23 09:00:00+00:00
+aurassure,ddjmybh3,absent from live API (retried during recovery; no gap left) — snapshot-only,25,2026-09-25 08:00:00+00:00,2026-11-27 10:00:00+00:00
+aurassure,u8apqdbx,absent from live API (retried during recovery; no gap left) — snapshot-only,24,2026-11-16 14:00:00+00:00,2026-11-26 14:00:00+00:00
+aurassure,efjmps9m,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),24,2026-08-10 04:00:00+00:00,2026-11-26 01:00:00+00:00
+aurassure,wcno6knp,absent from live API (retried during recovery; no gap left) — snapshot-only,24,2026-11-16 14:00:00+00:00,2026-11-26 14:00:00+00:00
+airveda,1203260160,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),24,2026-08-11 11:00:00+00:00,2026-10-24 02:00:00+00:00
+caaqms,caaqms_fti_kidwai_nagar_kanpur_uppcb,absent from live API (retried during recovery; no gap left) — snapshot-only,24,2026-11-03 10:00:00+00:00,2026-11-17 06:00:00+00:00
+airveda,1203260081,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),23,2026-08-03 23:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260155,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),22,2026-09-24 13:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260151,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),22,2026-09-02 00:00:00+00:00,2026-09-18 10:00:00+00:00
+aurassure,efjmps9m,absent from live API (retried during recovery; no gap left) — snapshot-only,22,2026-11-16 12:00:00+00:00,2026-11-25 09:00:00+00:00
+caaqms,caaqms_nehru_nagar_kanpur_uppcb,absent from live API (retried during recovery; no gap left) — snapshot-only,21,2026-11-03 14:00:00+00:00,2026-11-17 06:00:00+00:00
+airveda,1204260004,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),21,2026-08-03 22:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1204260032,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),21,2026-09-24 15:00:00+00:00,2026-10-23 09:00:00+00:00
+caaqms,caaqms_fti_kidwai_nagar_kanpur_uppcb,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),20,2026-10-12 10:00:00+00:00,2026-11-29 09:00:00+00:00
+aurassure,bla8yw00,absent from live API (retried during recovery; no gap left) — snapshot-only,20,2026-11-16 12:00:00+00:00,2026-11-17 07:00:00+00:00
+airveda,1203260068,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,20,2026-10-26 06:00:00+00:00,2026-11-30 06:00:00+00:00
+airveda,1204260016,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),19,2026-08-10 05:00:00+00:00,2026-10-25 08:00:00+00:00
+aurassure,gk7ygs5g,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),19,2026-08-03 23:00:00+00:00,2026-11-25 07:00:00+00:00
+airveda,1204260033,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),18,2026-09-06 23:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260144,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),18,2026-08-28 05:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260157,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),16,2026-09-24 11:00:00+00:00,2026-10-25 12:00:00+00:00
+airveda,1203260146,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),16,2026-09-24 20:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1204260005,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),16,2026-08-03 22:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260148,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),15,2026-09-09 09:00:00+00:00,2026-10-23 23:00:00+00:00
+airveda,1203260078,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),15,2026-09-25 00:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260145,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),15,2026-08-18 03:00:00+00:00,2026-10-25 01:00:00+00:00
+airveda,1204260035,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),15,2026-08-17 04:00:00+00:00,2026-10-23 09:00:00+00:00
+aurassure,bla8yw00,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),15,2026-08-30 05:00:00+00:00,2026-11-30 10:00:00+00:00
+airveda,1204260051,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),15,2026-08-30 02:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260156,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),14,2026-09-30 11:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260063,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),14,2026-09-24 15:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1204260056,absent from live API (retried during recovery; no gap left) — snapshot-only,14,2026-08-19 05:00:00+00:00,2026-08-31 11:00:00+00:00
+airveda,1204260010,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),13,2026-09-24 23:00:00+00:00,2026-10-23 09:00:00+00:00
+caaqms,caaqms_nsi_kalyanpur_kanpur_uppcb,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),13,2026-10-12 17:00:00+00:00,2026-11-25 15:00:00+00:00
+airveda,1203260152,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),13,2026-09-24 14:00:00+00:00,2026-10-25 03:00:00+00:00
+aurassure,orolhdyz,absent from live API (retried during recovery; no gap left) — snapshot-only,13,2026-11-16 14:00:00+00:00,2026-11-26 12:00:00+00:00
+airveda,1203260147,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),13,2026-09-24 12:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260058,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),12,2026-09-06 22:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260129,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),11,2026-08-04 10:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260066,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),11,2026-09-24 14:00:00+00:00,2026-10-23 09:00:00+00:00
+aurassure,wfmsg5i6,absent from live API (retried during recovery; no gap left) — snapshot-only,10,2026-11-16 10:00:00+00:00,2026-11-18 19:00:00+00:00
+airveda,1203260159,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),10,2026-08-03 22:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1204260014,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),10,2026-08-03 23:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260075,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),10,2026-08-13 14:00:00+00:00,2026-10-19 14:00:00+00:00
+airveda,1204260012,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),10,2026-08-13 02:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260079,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),10,2026-09-24 13:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1204260057,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),10,2026-09-24 14:00:00+00:00,2026-10-23 09:00:00+00:00
+aurassure,d5xz0q42,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),10,2026-08-19 06:00:00+00:00,2026-11-04 18:00:00+00:00
+airveda,1203260067,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),9,2026-09-24 20:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260128,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),9,2026-09-24 16:00:00+00:00,2026-10-23 09:00:00+00:00
+caaqms,caaqms_nehru_nagar_kanpur_uppcb,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),8,2026-10-11 12:00:00+00:00,2026-11-16 10:00:00+00:00
+airveda,1203260085,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),8,2026-08-04 00:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260154,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),7,2026-08-17 09:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260023,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),6,2026-10-01 23:00:00+00:00,2026-10-23 09:00:00+00:00
+aurassure,9ogerb2p,absent from live API (retried during recovery; no gap left) — snapshot-only,6,2026-11-17 04:00:00+00:00,2026-11-25 09:00:00+00:00
+airveda,1204260059,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),6,2026-09-27 04:00:00+00:00,2026-10-23 09:00:00+00:00
+aurassure,ts7v0cbj,absent from live API (retried during recovery; no gap left) — snapshot-only,6,2026-11-16 12:00:00+00:00,2026-11-17 01:00:00+00:00
+airveda,1203260130,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),6,2026-08-19 03:00:00+00:00,2026-10-23 09:00:00+00:00
+aurassure,kgcpt1vw,absent from live API (retried during recovery; no gap left) — snapshot-only,6,2026-10-14 14:00:00+00:00,2026-11-25 09:00:00+00:00
+airveda,1203260017,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),5,2026-10-01 23:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260031,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),5,2026-10-14 13:00:00+00:00,2026-10-24 05:00:00+00:00
+airveda,1202260196,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),5,2026-10-01 23:00:00+00:00,2026-10-23 09:00:00+00:00
+aurassure,gk7ygs5g,absent from live API (retried during recovery; no gap left) — snapshot-only,4,2026-11-17 04:00:00+00:00,2026-11-17 07:00:00+00:00
+airveda,1202260194,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),4,2026-10-14 13:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1204260036,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),4,2026-10-14 13:00:00+00:00,2026-10-23 09:00:00+00:00
+aurassure,rga4w26o,absent from live API (retried during recovery; no gap left) — snapshot-only,4,2026-09-25 01:00:00+00:00,2026-09-26 00:00:00+00:00
+airveda,1203260016,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),4,2026-10-14 13:00:00+00:00,2026-10-23 09:00:00+00:00
+aurassure,c7x23c3j,absent from live API (retried during recovery; no gap left) — snapshot-only,4,2026-11-26 07:00:00+00:00,2026-11-26 13:00:00+00:00
+airveda,1205260017,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),4,2026-10-14 13:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260074,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),4,2026-08-19 02:00:00+00:00,2026-09-09 15:00:00+00:00
+airveda,1205260005,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),4,2026-10-14 13:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1203260084,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),3,2026-08-02 07:00:00+00:00,2026-09-24 20:00:00+00:00
+aurassure,dnyu7sew,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),3,2026-08-10 04:00:00+00:00,2026-10-17 10:00:00+00:00
+airveda,1203260068,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),2,2026-10-05 03:00:00+00:00,2026-10-23 09:00:00+00:00
+airveda,1204260056,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),1,2026-09-01 03:00:00+00:00,2026-09-01 03:00:00+00:00
+airveda,1203260123,window offset: registry has the neighbouring UTC hour (IST half-hour alignment / sparse sub-hourly samples),1,2026-08-03 22:00:00+00:00,2026-08-03 22:00:00+00:00
+not_in_registry,5ibeq5hv,"unplaced sensor: not listed by /sensors, driver cannot place it (needs air.sensor_reading 0.4.0 / location history)",1,2026-09-11 01:00:00+00:00,2026-09-11 01:00:00+00:00
+airveda,1203260123,upstream: live API has no Airveda PM after ~26 Oct; only the 4001 snapshot holds it,1,2026-11-19 17:00:00+00:00,2026-11-19 17:00:00+00:00

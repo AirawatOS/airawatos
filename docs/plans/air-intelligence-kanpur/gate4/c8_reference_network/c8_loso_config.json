@@ -1,0 +1,44 @@
+{
+ "code_version": "sha256:677805e4ca1aa6b1728771f20d217478fa25356efda6180337f6090eb203577b",
+ "seed": 20261220,
+ "dataset_refs": [
+  {
+   "id": "G2_sensor_hour.parquet",
+   "sha256": "sha256:0d3de7973a871ce6e5d1ebb0010550f2d6fc86cbe547d67cec1586cd96a33c20"
+  },
+  {
+   "id": "sensors.parquet",
+   "sha256": "sha256:f9671dc6282e059f647bd7e285f914263ad01aee49b6d1da1b10fe58bb01caca"
+  },
+  {
+   "id": "G3_cell_hour_res8.parquet",
+   "sha256": "sha256:e86c03db318cb3ac70511b82d40b36ebfa518d35972432d8282ae5a7b58f760a"
+  },
+  {
+   "id": "research_readings_ist.parquet",
+   "sha256": "sha256:1bf9493d7331221acd85528b44efcd068a57f8c7ac61ecd1c9e2a8edec0e11f4"
+  }
+ ],
+ "availability": "retrospective",
+ "task_type": "regression",
+ "objective": "regional_pollution",
+ "estimand": "ambient_pm25",
+ "truth_set": "cpcb_reference",
+ "split": {
+  "kind": "leave_one_station_out",
+  "period": [
+   "2026-10-07",
+   "2026-11-30"
+  ]
+ },
+ "exclusion_policy": "hours where all 3 CPCB stations are qa ok",
+ "models": [
+  "other_two_geomean",
+  "nearest_other_station",
+  "cams_raw"
+ ],
+ "group_by": [
+  "station"
+ ],
+ "ablation_baseline": "cams_raw"
+}

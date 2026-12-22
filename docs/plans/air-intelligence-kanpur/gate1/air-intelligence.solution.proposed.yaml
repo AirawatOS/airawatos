@@ -1,0 +1,80 @@
+# PROPOSAL — canonical Air Intelligence solution definition (replaces meta.yaml 0.1.0 + solution.yaml 0.2.0).
+# Not filed, not published. Ids and "exists" versions checked against the monorepo (main 3a33a69c) and staging installs
+# on 2026-12-20. "proposed" = to be built/changed in the stage named; nothing proposed is installed by this file.
+solution: air-intelligence
+component_id: ds:airawatdeveloper:solution/air-intelligence
+version: 0.3.0
+provider: ds:airawatdeveloper:developer
+display_name: Air Intelligence
+summary: "Observed, modelled and verified air quality for a city — sensor assurance, source hypotheses and officer actions, with evidence."
+
+members:
+  sense:
+    - {id: ds:airawatdeveloper:driver/kanpur-idss,     version: 0.2.2, status: exists}            # 0.2.3 proposed: skip ids already present (re-backfill)
+    - {id: ds:airawatdeveloper:driver/era5-pblh,       version: 0.3.0, status: exists, live_mode: forbidden}   # backfill/series only (PQ-084)
+    - {id: ds:airawatdeveloper:driver/cams-regional,   version: 0.3.0, status: exists, live_mode: forbidden}
+    - {id: ds:airawatdeveloper:driver/firms-fire,      version: 0.3.1, status: exists}
+  integrate:
+    - {id: ds:airawatdeveloper:engine/air-features,    version: 0.9.0, status: proposed, stage: 1, from: engine/pm25-features}
+  estimate:
+    - {id: ds:airawatdeveloper:engine/air-estimator,   version: 0.1.0, status: proposed, stage: 3, estimands: [ambient_concentration, network_consensus]}
+    - {id: ds:airawatdeveloper:engine/pm25-model,      version: 0.7.0, status: proposed, stage: 3, runtime: modeling}
+  assure:
+    - {id: ds:airawatdeveloper:engine/air-sensor-assurance, version: 0.1.0, status: proposed, stage: 4, estimands: [sensor_response]}
+  diagnose:
+    - {id: ds:airawatdeveloper:engine/air-diagnosis,   version: 0.2.0, status: proposed, stage: 5, note: "rewrite; re-homed from ds:airawat; no source percentages"}
+    - {id: ds:airawatdeveloper:engine/hotspot-detection, version: 0.3.0, status: proposed, stage: 5, note: "averaging window; ambient estimates only"}
+  recommend:
+    - {id: ds:airawatdeveloper:engine/air-recommendation-expert, version: 0.2.0, status: proposed, stage: 5}
+    - {id: ds:airawatdeveloper:skill/air-quality-advisory, version: 0.2.2, status: proposed, stage: 5, note: "latest hour per AOI"}
+    - {id: ds:airawatdeveloper:agent/air-quality-expert, version: 0.1.0, status: exists}
+  route_act_verify:
+    - {id: ds:airawatdeveloper:engine/decision-router, version: 0.5.2, status: proposed, stage: 5, note: "filter kind+status; timestamps"}
+    - {id: ds:airawatdeveloper:app/field-report,       version: 0.3.0, status: proposed, stage: 6, note: "per-type form config → air.field_report"}
+    - {id: ds:airawatdeveloper:engine/effectiveness-engine-aos, version: 0.2.0, status: proposed, stage: 6, note: "target measure from config"}
+  see:
+    - {id: ds:airawatdeveloper:app/city-scan,          version: 0.4.9, status: exists}          # Visualize; viz.layer per output
+    - {id: ds:airawatdeveloper:app/inbox,              version: 0.9.5, status: exists}          # Tasks
+    - {id: ds:airawatdeveloper:app/air-explorer,       version: 0.3.0, status: proposed, stage: 3}
+    - {id: ds:airawatdeveloper:app/ward-air-board,     version: 0.2.0, status: proposed, stage: 5}
+    - {id: ds:airawatdeveloper:app/sensor-network,     version: 0.2.0, status: proposed, stage: 4, from: app/air-admin}
+    - {id: ds:airawatdeveloper:app/model-lab,          version: 0.2.0, status: proposed, stage: 3, note: "generic (see 09-model-lab-proposal.md)"}
+
+record_types:
+  exists:    [air.sensor_reading@0.3.0, cell.boundary_layer@0.2.0, cell.cams@0.1.0, signal.fire@0.1.0, geo.ward@0.1.0, governance.recommendation@0.1.0, air.hotspot@0.1.0]
+  proposed:  [air.quality@0.2.0, air.sensor@0.1.0, air.sensor_assessment@0.1.0, air.sensor_profile@0.1.0, air.diagnosis@0.1.0, air.field_report@0.1.0,
+              intelligence.dataset@0.1.0, intelligence.model@0.1.0, intelligence.eval_run@0.3.0, intelligence.eval_result@0.3.0]
+  retired_for_this_solution: [air.source_apportionment, air.source_mix, air.feature_matrix, air.model]   # kept for New Delhi history; superseded by intelligence.*
+
+roles:
+  - {id: air.enforcement-officer,  decides: [air.hotspot, air.local_source, air.regional_episode]}
+  - {id: air.sensor-maintainer,    decides: [air.sensor_fault, air.calibration]}
+  - {id: air.analyst,              reviews: [air.diagnosis, air.verification_needed]}
+
+recommendation_kinds:                       # governance.recommendation.kind values used by this solution
+  - air.hotspot
+  - air.regional_episode
+  - air.local_source
+  - air.sensor_fault
+  - air.calibration
+  - air.verification_needed
+
+automations:
+  - {on: {schema: air.hotspot, where: {evidence_class: modelled_ambient}}, do: air.recommend}
+  - on: {schema: governance.recommendation, where: {kind: {prefix: "air."}, status: {ne: shadow}}}
+    do: decision.route
+    config: {decider_by_kind: {air.hotspot: air.enforcement-officer, air.regional_episode: air.enforcement-officer, air.local_source: air.enforcement-officer,
+                               air.sensor_fault: air.sensor-maintainer, air.calibration: air.sensor-maintainer, air.verification_needed: air.analyst}}
+  # The router ALSO refuses status=shadow (defence in depth). Shadow is the default until the owner approves Stage 6.
+
+defaults:
+  recommendation_status: shadow
+  grid: {h3_res_operational: 9, h3_res_history: 8}
+  retention: {air.quality_live_hours: 48, history: daily_parquet}
+
+viz_layers:
+  - {source_schema: air.quality, value_field: pm25, filter: {evidence_class: modelled_ambient}, label: "PM2.5 (modelled, ambient)"}
+  - {source_schema: air.sensor_reading, value_field: pm25, label: "PM2.5 (reported by sensors — not calibrated)"}
+  - {source_schema: air.hotspot, value_field: value}
+  - {source_schema: air.sensor_profile, value_field: reliability_band, label: "Sensor reliability"}
+  - {source_schema: air.field_report, value_field: verdict}

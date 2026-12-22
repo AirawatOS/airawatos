@@ -1,0 +1,232 @@
+{
+ "organisation": "platform",
+ "name": "air-sensor-reading-0.4",
+ "_note": "PROPOSAL for the air domain owner (airawatstandards by default). Gate 4 A4. File with bootstrap.sh only after the owner approves.",
+ "tenants": [],
+ "domains": [],
+ "schemas": [
+  {
+   "schema_id": "air.sensor_reading",
+   "version": "0.4.0",
+   "sensitivity": "sensitive",
+   "justification": "Gate 3/4: 2,099 valid Kanpur readings from 6 sensors the source no longer lists were dropped because `space` was required; timestamp semantics (IST end-labelled vs UTC start-labelled windows, sub-hourly samples) must be recorded per reading.",
+   "definition": {
+    "$id": "https://airawat.org/domain/air/0001/air.sensor_reading.schema.json",
+    "type": "object",
+    "title": "air.sensor_reading",
+    "x-kind": "measure",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "x-layer": "L1",
+    "required": [
+     "id",
+     "observed_at",
+     "prov",
+     "schema"
+    ],
+    "x-indexes": [
+     {
+      "field": "sensor_id",
+      "method": "btree"
+     },
+     {
+      "field": "observed_at",
+      "method": "btree"
+     },
+     {
+      "field": "space.h3",
+      "method": "btree"
+     }
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^ds:[a-z0-9-]+:\\S+$",
+      "description": "resolvable id ds:<steward>:<kind>/<local>"
+     },
+     "o3": {
+      "type": "number"
+     },
+     "no2": {
+      "type": "number"
+     },
+     "pm25": {
+      "type": "number"
+     },
+     "prov": {
+      "type": "object"
+     },
+     "space": {
+      "type": "object",
+      "description": "point:{lat,lon} + optional {h3,res}. OPTIONAL from 0.4.0: absent only when no location valid at observed_at is known for the sensor; then quality.unplaced = true. A location is never invented."
+     },
+     "schema": {
+      "const": "air.sensor_reading"
+     },
+     "source": {
+      "type": "string",
+      "x-ref": "ref.source"
+     },
+     "sensor_id": {
+      "type": "string"
+     },
+     "observed_at": {
+      "type": "string",
+      "description": "ISO8601 observation time (valid-time)"
+     },
+     "pm1": {
+      "type": "number",
+      "description": "PM1 (hourly mean, as reported by the source; \u00b5g/m\u00b3 expected)"
+     },
+     "pm10": {
+      "type": "number",
+      "description": "PM10 (hourly mean, as reported; \u00b5g/m\u00b3 expected)"
+     },
+     "co": {
+      "type": "number",
+      "description": "Carbon monoxide (hourly mean, as reported; mg/m\u00b3 expected)"
+     },
+     "so2": {
+      "type": "number",
+      "description": "Sulphur dioxide (hourly mean, as reported; \u00b5g/m\u00b3 expected)"
+     },
+     "nh3": {
+      "type": "number",
+      "description": "Ammonia (hourly mean, as reported; \u00b5g/m\u00b3 expected)"
+     },
+     "temperature": {
+      "type": "number",
+      "description": "Air temperature (hourly mean, as reported; \u00b0C expected)"
+     },
+     "humidity": {
+      "type": "number",
+      "description": "Relative humidity (hourly mean, as reported; % expected)"
+     },
+     "pressure": {
+      "type": "number",
+      "description": "Air pressure (hourly mean, as reported; hPa expected)"
+     },
+     "wind_speed": {
+      "type": "number",
+      "description": "Wind speed (hourly mean, as reported; m/s expected)"
+     },
+     "wind_dir": {
+      "type": "number",
+      "description": "Wind direction in degrees (hourly circular mean)"
+     },
+     "origin": {
+      "type": "string",
+      "description": "The measuring network within the source (e.g. caaqms, aurassure, atmos) \u2014 tells reference stations from low-cost sensors"
+     },
+     "ward": {
+      "type": "string",
+      "description": "The ward the sensor sits in, as the source names it"
+     },
+     "zone": {
+      "type": "string",
+      "description": "The zone the sensor sits in, as the source names it"
+     },
+     "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Ingestion-time facts about this observation (not an assessment of the sensor).",
+      "properties": {
+       "unplaced": {
+        "type": "boolean",
+        "description": "true = no location valid at observed_at; the value is kept, not dropped"
+       },
+       "flags": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "source flags as reported (e.g. 'capped', 'interpolated')"
+       }
+      }
+     },
+     "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The observation window the value represents, as far as the source documents it. Distinct from the request window.",
+      "properties": {
+       "start": {
+        "type": "string",
+        "format": "date-time"
+       },
+       "end": {
+        "type": "string",
+        "format": "date-time"
+       },
+       "label": {
+        "enum": [
+         "start",
+         "end",
+         "centre",
+         "instant",
+         "unknown"
+        ],
+        "description": "which point of the window observed_at labels"
+       },
+       "timezone_of_label": {
+        "type": "string",
+        "description": "IANA zone the source used for its labels (e.g. Asia/Kolkata, UTC)"
+       },
+       "aggregation": {
+        "type": "string",
+        "description": "e.g. 'mean of samples', 'single sample', 'as reported (method not stated)'"
+       },
+       "samples": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0,
+        "description": "underlying measurements; null = not stated"
+       },
+       "basis": {
+        "type": "string",
+        "description": "how the window was established: 'source documentation' | 'raw timestamps' | 'request window (unverified)'"
+       }
+      }
+     },
+     "available_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "when the source first made this value available (for nowcast/forecast honesty)"
+     },
+     "location_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "which air.sensor location_history entry placed this reading",
+      "properties": {
+       "sensor_record": {
+        "type": "string"
+       },
+       "valid_from": {
+        "type": "string",
+        "format": "date-time"
+       },
+       "source": {
+        "type": "string"
+       },
+       "verified": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "description": "A POINT air-quality observation from a physical sensor/station \u2014 raw, as ingested. Spatial addressing lives in the `space` block (a point, optionally the enclosing H3 cell); it is a point measure, not a cell measure. Valid-time is `observed_at`. 0.3.0: adds PM1, PM10, CO, SO2, NH3, temperature, humidity, pressure, wind speed and direction (values as the source reports them), and origin / ward / zone \u2014 all optional. 0.4.0: `space` becomes optional with quality.unplaced = true when no location valid at the observation time is known (the value is kept, never dropped or given an invented location); adds `window` (observation window, label convention, aggregation, sample count), `available_at` and `location_ref`. All additions optional; nothing removed or retyped. Retention hint changes from 90 days to indefinite: raw observations are authoritative (the hint was never enforced).",
+    "x-timeseries": {
+     "chunk": "1 day",
+     "retain": "indefinite",
+     "segment_by": [
+      "sensor_id"
+     ],
+     "time_column": "observed_at",
+     "compress_after": "3 days"
+    },
+    "additionalProperties": false
+   },
+   "compatibility": "Writers: compatible (0.3.0 records validate). Readers: any consumer that assumes `space` must filter `quality.unplaced != true` \u2014 air-interpolation, hotspot and the aq-build dataset builder are the known readers; each already skips rows without space.h3."
+  }
+ ]
+}

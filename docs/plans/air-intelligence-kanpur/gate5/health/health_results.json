@@ -1,0 +1,4906 @@
+{
+ "experiment": "Gate 5 health: observation model, extended drift, aggregator/vendor anomalies",
+ "questions": [
+  "How do drift detectors behave across rate/shape/kind/onset/prevalence, and how much do adaptive calibrations hide?",
+  "Can we tell aggregator-wide (iDSS) from vendor-wide from physical changes, and what happened on 2026-10-26 and 2026-11-03?"
+ ],
+ "dataset": [
+  {
+   "id": "G2_sensor_hour.parquet",
+   "sha256": "0d3de7973a871ce6e5d1ebb0010550f2d6fc86cbe547d67cec1586cd96a33c20",
+   "sha256_verified": true
+  },
+  {
+   "id": "research_readings_ist.parquet",
+   "sha256": "1bf9493d7331221acd85528b44efcd068a57f8c7ac61ecd1c9e2a8edec0e11f4",
+   "sha256_verified": true
+  },
+  {
+   "id": "qa_readings.parquet",
+   "sha256": "ec24590d84b31146ab560886442dc51c467db2518c7d2dd0cdc7297986d63423",
+   "sha256_verified": true
+  },
+  {
+   "id": "sensors.parquet",
+   "sha256": "f9671dc6282e059f647bd7e285f914263ad01aee49b6d1da1b10fe58bb01caca",
+   "sha256_verified": true
+  }
+ ],
+ "seed": 20261220,
+ "code_sha256": "2496210f793eebd6b6c44265988b0cba8123490b8eabc5a42b38386729ba2bf2",
+ "copied_from_gate4": {
+  "files": {
+   "detectors.py": "520147b37f79b4c5e8521f4f3fc56948468d958646a9839f6c581ba302bc406c",
+   "c6_data.py": "9c49b74c3061d5713217236dcaf5a48be94ca025f858be1dd15a7e80d50d42b2"
+  },
+  "originals": {
+   "detectors.py": "520147b37f79b4c5e8521f4f3fc56948468d958646a9839f6c581ba302bc406c",
+   "c6_data.py": "9c49b74c3061d5713217236dcaf5a48be94ca025f858be1dd15a7e80d50d42b2"
+  },
+  "identical": true
+ },
+ "reference_alignment": "low-cost t <-> CPCB t+1 (lag 0 = sensitivity)",
+ "score_semantics": "deviation statistics (log ratios, robust z, correlations, evidence = drop in squared z); NOT probabilities of fault, not calibrated",
+ "drift": {
+  "setup": {
+   "paired": [
+    "idss-04tgtkis",
+    "idss-3c59flib",
+    "idss-8udaxf4b",
+    "idss-u0qnqbmy",
+    "idss-uxzo74li",
+    "idss-zqqzb912"
+   ],
+   "eligible": [
+    "idss-01dqw5qe",
+    "idss-04tgtkis",
+    "idss-0o95sgif",
+    "idss-0vl3ua8a",
+    "idss-3c59flib",
+    "idss-6w8a8at0",
+    "idss-6x1e50x4",
+    "idss-7hzbuu8b",
+    "idss-7zrgmdxu",
+    "idss-8qhdh37g",
+    "idss-8udaxf4b",
+    "idss-beqbdbtz",
+    "idss-bpvcuq5w",
+    "idss-c7x23c3j",
+    "idss-ctu30pgt",
+    "idss-ddjmybh3",
+    "idss-e5ueb8bd",
+    "idss-efjmps9m",
+    "idss-ehaej1m3",
+    "idss-gncwm91s",
+    "idss-i18ngihk",
+    "idss-kmluzk9z",
+    "idss-kns0bu61",
+    "idss-kqriilch",
+    "idss-lkhj938c",
+    "idss-o57wblnb",
+    "idss-oekphs8x",
+    "idss-orolhdyz",
+    "idss-rzgvbsnc",
+    "idss-ts7v0cbj",
+    "idss-tuobzvj0",
+    "idss-u0qnqbmy",
+    "idss-u8apqdbx",
+    "idss-ugyzawr7",
+    "idss-ui2wkrur",
+    "idss-utcmvkct",
+    "idss-uxzo74li",
+    "idss-wcno6knp",
+    "idss-wfmsg5i6",
+    "idss-zqqzb912"
+   ],
+   "targets": {
+    "1_sensor": [
+     [
+      "idss-04tgtkis"
+     ],
+     [
+      "idss-3c59flib"
+     ],
+     [
+      "idss-8udaxf4b"
+     ],
+     [
+      "idss-u0qnqbmy"
+     ],
+     [
+      "idss-uxzo74li"
+     ],
+     [
+      "idss-zqqzb912"
+     ]
+    ],
+    "10pct": [
+     [
+      "idss-04tgtkis",
+      "idss-0o95sgif",
+      "idss-ehaej1m3",
+      "idss-ui2wkrur",
+      "idss-bpvcuq5w"
+     ],
+     [
+      "idss-8udaxf4b",
+      "idss-kqriilch",
+      "idss-ugyzawr7",
+      "idss-6w8a8at0",
+      "idss-kmluzk9z"
+     ],
+     [
+      "idss-uxzo74li",
+      "idss-oekphs8x",
+      "idss-0vl3ua8a",
+      "idss-01dqw5qe",
+      "idss-gncwm91s"
+     ]
+    ],
+    "30pct": [
+     [
+      "idss-04tgtkis",
+      "idss-3c59flib",
+      "idss-kqriilch",
+      "idss-wfmsg5i6",
+      "idss-0o95sgif",
+      "idss-ctu30pgt",
+      "idss-orolhdyz",
+      "idss-i18ngihk",
+      "idss-beqbdbtz",
+      "idss-ddjmybh3",
+      "idss-6x1e50x4",
+      "idss-e5ueb8bd",
+      "idss-utcmvkct",
+      "idss-u8apqdbx",
+      "idss-wcno6knp",
+      "idss-kmluzk9z"
+     ],
+     [
+      "idss-8udaxf4b",
+      "idss-u0qnqbmy",
+      "idss-oekphs8x",
+      "idss-8qhdh37g",
+      "idss-rzgvbsnc",
+      "idss-01dqw5qe",
+      "idss-i18ngihk",
+      "idss-ddjmybh3",
+      "idss-6w8a8at0",
+      "idss-6x1e50x4",
+      "idss-7hzbuu8b",
+      "idss-beqbdbtz",
+      "idss-wcno6knp",
+      "idss-7zrgmdxu",
+      "idss-0vl3ua8a",
+      "idss-tuobzvj0"
+     ],
+     [
+      "idss-uxzo74li",
+      "idss-zqqzb912",
+      "idss-ui2wkrur",
+      "idss-oekphs8x",
+      "idss-beqbdbtz",
+      "idss-kqriilch",
+      "idss-ugyzawr7",
+      "idss-kns0bu61",
+      "idss-7hzbuu8b",
+      "idss-tuobzvj0",
+      "idss-ctu30pgt",
+      "idss-ts7v0cbj",
+      "idss-kmluzk9z",
+      "idss-orolhdyz",
+      "idss-6w8a8at0",
+      "idss-7zrgmdxu"
+     ]
+    ]
+   },
+   "tuning": {
+    "1": {
+     "kalman_gain_monitor": {
+      "thr_log": 0.61,
+      "clean_rate": 0.0182,
+      "sensor_days": 330
+     },
+     "reference_discrepancy": {
+      "thr_log": 0.56,
+      "clean_rate": 0.0182,
+      "sensor_days": 330
+     }
+    },
+    "0": {
+     "kalman_gain_monitor": {
+      "thr_log": 0.64,
+      "clean_rate": 0.0182,
+      "sensor_days": 330
+     },
+     "reference_discrepancy": {
+      "thr_log": 0.54,
+      "clean_rate": 0.0182,
+      "sensor_days": 330
+     }
+    }
+   },
+   "vendor_size": 52
+  },
+  "a_all_targets_by_rate": {
+   "0.25": {
+    "n_targets": 552,
+    "det_ttd_a": 0.647,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.257,
+    "median_latency_d_ttd_a_attr": 23.0
+   },
+   "0.5": {
+    "n_targets": 552,
+    "det_ttd_a": 0.652,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.402,
+    "median_latency_d_ttd_a_attr": 21.0
+   },
+   "1.0": {
+    "n_targets": 552,
+    "det_ttd_a": 0.748,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.587,
+    "median_latency_d_ttd_a_attr": 21.0
+   },
+   "2.0": {
+    "n_targets": 552,
+    "det_ttd_a": 0.873,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.793,
+    "median_latency_d_ttd_a_attr": 18.0
+   },
+   "4.0": {
+    "n_targets": 552,
+    "det_ttd_a": 0.944,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.895,
+    "median_latency_d_ttd_a_attr": 17.0
+   }
+  },
+  "a_by_prevalence_rate": {
+   "10pct|0.25": {
+    "n_targets": 120,
+    "det_ttd_a": 0.667,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.275,
+    "median_latency_d_ttd_a_attr": 22.0
+   },
+   "10pct|0.5": {
+    "n_targets": 120,
+    "det_ttd_a": 0.617,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.4,
+    "median_latency_d_ttd_a_attr": 21.0
+   },
+   "10pct|1.0": {
+    "n_targets": 120,
+    "det_ttd_a": 0.742,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.642,
+    "median_latency_d_ttd_a_attr": 19.0
+   },
+   "10pct|2.0": {
+    "n_targets": 120,
+    "det_ttd_a": 0.917,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.875,
+    "median_latency_d_ttd_a_attr": 18.0
+   },
+   "10pct|4.0": {
+    "n_targets": 120,
+    "det_ttd_a": 0.958,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.942,
+    "median_latency_d_ttd_a_attr": 17.0
+   },
+   "1_sensor|0.25": {
+    "n_targets": 48,
+    "det_ttd_a": 0.604,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.312,
+    "median_latency_d_ttd_a_attr": 22.0
+   },
+   "1_sensor|0.5": {
+    "n_targets": 48,
+    "det_ttd_a": 0.667,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.5,
+    "median_latency_d_ttd_a_attr": 21.0
+   },
+   "1_sensor|1.0": {
+    "n_targets": 48,
+    "det_ttd_a": 0.688,
+    "median_latency_d_ttd_a": 20.0,
+    "det_ttd_a_attr": 0.625,
+    "median_latency_d_ttd_a_attr": 21.0
+   },
+   "1_sensor|2.0": {
+    "n_targets": 48,
+    "det_ttd_a": 0.896,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.875,
+    "median_latency_d_ttd_a_attr": 19.0
+   },
+   "1_sensor|4.0": {
+    "n_targets": 48,
+    "det_ttd_a": 1.0,
+    "median_latency_d_ttd_a": 14.0,
+    "det_ttd_a_attr": 0.979,
+    "median_latency_d_ttd_a_attr": 18.0
+   },
+   "30pct|0.25": {
+    "n_targets": 384,
+    "det_ttd_a": 0.646,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.245,
+    "median_latency_d_ttd_a_attr": 23.0
+   },
+   "30pct|0.5": {
+    "n_targets": 384,
+    "det_ttd_a": 0.661,
+    "median_latency_d_ttd_a": 18.0,
+    "det_ttd_a_attr": 0.391,
+    "median_latency_d_ttd_a_attr": 21.0
+   },
+   "30pct|1.0": {
+    "n_targets": 384,
+    "det_ttd_a": 0.758,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.565,
+    "median_latency_d_ttd_a_attr": 21.0
+   },
+   "30pct|2.0": {
+    "n_targets": 384,
+    "det_ttd_a": 0.857,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.758,
+    "median_latency_d_ttd_a_attr": 18.0
+   },
+   "30pct|4.0": {
+    "n_targets": 384,
+    "det_ttd_a": 0.932,
+    "median_latency_d_ttd_a": 16.0,
+    "det_ttd_a_attr": 0.87,
+    "median_latency_d_ttd_a_attr": 17.0
+   }
+  },
+  "a_by_onset_kind_shape": {
+   "2026-10-15|additive|accelerating": {
+    "n_targets": 345,
+    "det_ttd_a": 0.899,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.652,
+    "median_latency_d_ttd_a_attr": 18.0
+   },
+   "2026-10-15|additive|linear": {
+    "n_targets": 345,
+    "det_ttd_a": 0.872,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.551,
+    "median_latency_d_ttd_a_attr": 18.0
+   },
+   "2026-10-15|multiplicative|accelerating": {
+    "n_targets": 345,
+    "det_ttd_a": 0.957,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.884,
+    "median_latency_d_ttd_a_attr": 21.0
+   },
+   "2026-10-15|multiplicative|linear": {
+    "n_targets": 345,
+    "det_ttd_a": 0.87,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.672,
+    "median_latency_d_ttd_a_attr": 21.0
+   },
+   "2026-11-08|additive|accelerating": {
+    "n_targets": 345,
+    "det_ttd_a": 0.638,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.452,
+    "median_latency_d_ttd_a_attr": 18.0
+   },
+   "2026-11-08|additive|linear": {
+    "n_targets": 345,
+    "det_ttd_a": 0.586,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.362,
+    "median_latency_d_ttd_a_attr": 16.0
+   },
+   "2026-11-08|multiplicative|accelerating": {
+    "n_targets": 345,
+    "det_ttd_a": 0.701,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.591,
+    "median_latency_d_ttd_a_attr": 18.0
+   },
+   "2026-11-08|multiplicative|linear": {
+    "n_targets": 345,
+    "det_ttd_a": 0.661,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.53,
+    "median_latency_d_ttd_a_attr": 18.0
+   }
+  },
+  "a_by_onset_rate": {
+   "2026-10-15|0.25": {
+    "n_targets": 276,
+    "det_ttd_a": 0.79,
+    "median_latency_d_ttd_a": 18.0,
+    "det_ttd_a_attr": 0.373,
+    "median_latency_d_ttd_a_attr": 38.0
+   },
+   "2026-10-15|0.5": {
+    "n_targets": 276,
+    "det_ttd_a": 0.826,
+    "median_latency_d_ttd_a": 18.0,
+    "det_ttd_a_attr": 0.504,
+    "median_latency_d_ttd_a_attr": 22.0
+   },
+   "2026-10-15|1.0": {
+    "n_targets": 276,
+    "det_ttd_a": 0.924,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.732,
+    "median_latency_d_ttd_a_attr": 21.0
+   },
+   "2026-10-15|2.0": {
+    "n_targets": 276,
+    "det_ttd_a": 0.967,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.895,
+    "median_latency_d_ttd_a_attr": 18.0
+   },
+   "2026-10-15|4.0": {
+    "n_targets": 276,
+    "det_ttd_a": 0.989,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.946,
+    "median_latency_d_ttd_a_attr": 17.0
+   },
+   "2026-11-08|0.25": {
+    "n_targets": 276,
+    "det_ttd_a": 0.504,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.141,
+    "median_latency_d_ttd_a_attr": 23.0
+   },
+   "2026-11-08|0.5": {
+    "n_targets": 276,
+    "det_ttd_a": 0.478,
+    "median_latency_d_ttd_a": 16.0,
+    "det_ttd_a_attr": 0.301,
+    "median_latency_d_ttd_a_attr": 21.0
+   },
+   "2026-11-08|1.0": {
+    "n_targets": 276,
+    "det_ttd_a": 0.572,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.442,
+    "median_latency_d_ttd_a_attr": 20.0
+   },
+   "2026-11-08|2.0": {
+    "n_targets": 276,
+    "det_ttd_a": 0.779,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.692,
+    "median_latency_d_ttd_a_attr": 17.0
+   },
+   "2026-11-08|4.0": {
+    "n_targets": 276,
+    "det_ttd_a": 0.899,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.844,
+    "median_latency_d_ttd_a_attr": 15.0
+   }
+  },
+  "paired_targets_by_rate": {
+   "0.25": {
+    "n_targets": 120,
+    "det_ttd_a": 0.65,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.267,
+    "median_latency_d_ttd_a_attr": 22.0,
+    "det_ttd_b": 0.2,
+    "median_latency_d_ttd_b": 14.5,
+    "det_ttd_b_attr": 0.125,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.233,
+    "median_latency_d_ttd_c": 17.0,
+    "det_ttd_c_attr": 0.175,
+    "median_latency_d_ttd_c_attr": 19.0,
+    "det_ttd_d": 0.65,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.358,
+    "median_latency_d_ttd_d_attr": 21.0
+   },
+   "0.5": {
+    "n_targets": 120,
+    "det_ttd_a": 0.675,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.417,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.217,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.167,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.233,
+    "median_latency_d_ttd_c": 17.0,
+    "det_ttd_c_attr": 0.175,
+    "median_latency_d_ttd_c_attr": 13.0,
+    "det_ttd_d": 0.675,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.483,
+    "median_latency_d_ttd_d_attr": 21.0
+   },
+   "1.0": {
+    "n_targets": 120,
+    "det_ttd_a": 0.675,
+    "median_latency_d_ttd_a": 20.0,
+    "det_ttd_a_attr": 0.575,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.258,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.258,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.25,
+    "median_latency_d_ttd_c": 18.0,
+    "det_ttd_c_attr": 0.225,
+    "median_latency_d_ttd_c_attr": 18.0,
+    "det_ttd_d": 0.675,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.608,
+    "median_latency_d_ttd_d_attr": 20.0
+   },
+   "2.0": {
+    "n_targets": 120,
+    "det_ttd_a": 0.833,
+    "median_latency_d_ttd_a": 18.0,
+    "det_ttd_a_attr": 0.8,
+    "median_latency_d_ttd_a_attr": 19.0,
+    "det_ttd_b": 0.367,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.367,
+    "median_latency_d_ttd_b_attr": 20.0,
+    "det_ttd_c": 0.417,
+    "median_latency_d_ttd_c": 20.0,
+    "det_ttd_c_attr": 0.417,
+    "median_latency_d_ttd_c_attr": 20.0,
+    "det_ttd_d": 0.833,
+    "median_latency_d_ttd_d": 17.0,
+    "det_ttd_d_attr": 0.833,
+    "median_latency_d_ttd_d_attr": 18.0
+   },
+   "4.0": {
+    "n_targets": 120,
+    "det_ttd_a": 0.983,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.967,
+    "median_latency_d_ttd_a_attr": 18.0,
+    "det_ttd_b": 0.492,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.492,
+    "median_latency_d_ttd_b_attr": 19.0,
+    "det_ttd_c": 0.592,
+    "median_latency_d_ttd_c": 19.0,
+    "det_ttd_c_attr": 0.567,
+    "median_latency_d_ttd_c_attr": 18.0,
+    "det_ttd_d": 0.983,
+    "median_latency_d_ttd_d": 15.0,
+    "det_ttd_d_attr": 0.983,
+    "median_latency_d_ttd_d_attr": 16.0
+   }
+  },
+  "paired_by_prevalence_rate": {
+   "10pct|0.25": {
+    "n_targets": 24,
+    "det_ttd_a": 0.833,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.333,
+    "median_latency_d_ttd_a_attr": 22.5,
+    "det_ttd_b": 0.333,
+    "median_latency_d_ttd_b": 14.5,
+    "det_ttd_b_attr": 0.208,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.333,
+    "median_latency_d_ttd_c": 25.5,
+    "det_ttd_c_attr": 0.292,
+    "median_latency_d_ttd_c_attr": 19.0,
+    "det_ttd_d": 0.833,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.458,
+    "median_latency_d_ttd_d_attr": 19.0
+   },
+   "10pct|0.5": {
+    "n_targets": 24,
+    "det_ttd_a": 0.75,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.417,
+    "median_latency_d_ttd_a_attr": 22.5,
+    "det_ttd_b": 0.333,
+    "median_latency_d_ttd_b": 14.5,
+    "det_ttd_b_attr": 0.25,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.333,
+    "median_latency_d_ttd_c": 24.5,
+    "det_ttd_c_attr": 0.292,
+    "median_latency_d_ttd_c_attr": 13.0,
+    "det_ttd_d": 0.75,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.5,
+    "median_latency_d_ttd_d_attr": 20.0
+   },
+   "10pct|1.0": {
+    "n_targets": 24,
+    "det_ttd_a": 0.667,
+    "median_latency_d_ttd_a": 16.0,
+    "det_ttd_a_attr": 0.542,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.375,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.375,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.375,
+    "median_latency_d_ttd_c": 18.0,
+    "det_ttd_c_attr": 0.333,
+    "median_latency_d_ttd_c_attr": 15.5,
+    "det_ttd_d": 0.667,
+    "median_latency_d_ttd_d": 14.5,
+    "det_ttd_d_attr": 0.583,
+    "median_latency_d_ttd_d_attr": 18.5
+   },
+   "10pct|2.0": {
+    "n_targets": 24,
+    "det_ttd_a": 0.917,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.875,
+    "median_latency_d_ttd_a_attr": 18.0,
+    "det_ttd_b": 0.458,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.458,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.5,
+    "median_latency_d_ttd_c": 19.5,
+    "det_ttd_c_attr": 0.5,
+    "median_latency_d_ttd_c_attr": 19.5,
+    "det_ttd_d": 0.917,
+    "median_latency_d_ttd_d": 15.0,
+    "det_ttd_d_attr": 0.917,
+    "median_latency_d_ttd_d_attr": 17.0
+   },
+   "10pct|4.0": {
+    "n_targets": 24,
+    "det_ttd_a": 1.0,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 1.0,
+    "median_latency_d_ttd_a_attr": 17.0,
+    "det_ttd_b": 0.542,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.542,
+    "median_latency_d_ttd_b_attr": 19.0,
+    "det_ttd_c": 0.625,
+    "median_latency_d_ttd_c": 18.0,
+    "det_ttd_c_attr": 0.583,
+    "median_latency_d_ttd_c_attr": 17.5,
+    "det_ttd_d": 1.0,
+    "median_latency_d_ttd_d": 15.0,
+    "det_ttd_d_attr": 1.0,
+    "median_latency_d_ttd_d_attr": 15.5
+   },
+   "1_sensor|0.25": {
+    "n_targets": 48,
+    "det_ttd_a": 0.604,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.312,
+    "median_latency_d_ttd_a_attr": 22.0,
+    "det_ttd_b": 0.167,
+    "median_latency_d_ttd_b": 14.5,
+    "det_ttd_b_attr": 0.104,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.208,
+    "median_latency_d_ttd_c": 17.0,
+    "det_ttd_c_attr": 0.146,
+    "median_latency_d_ttd_c_attr": 19.0,
+    "det_ttd_d": 0.604,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.375,
+    "median_latency_d_ttd_d_attr": 21.0
+   },
+   "1_sensor|0.5": {
+    "n_targets": 48,
+    "det_ttd_a": 0.667,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.5,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.188,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.146,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.208,
+    "median_latency_d_ttd_c": 17.0,
+    "det_ttd_c_attr": 0.146,
+    "median_latency_d_ttd_c_attr": 13.0,
+    "det_ttd_d": 0.667,
+    "median_latency_d_ttd_d": 19.0,
+    "det_ttd_d_attr": 0.521,
+    "median_latency_d_ttd_d_attr": 21.0
+   },
+   "1_sensor|1.0": {
+    "n_targets": 48,
+    "det_ttd_a": 0.688,
+    "median_latency_d_ttd_a": 20.0,
+    "det_ttd_a_attr": 0.625,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.229,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.229,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.229,
+    "median_latency_d_ttd_c": 18.0,
+    "det_ttd_c_attr": 0.208,
+    "median_latency_d_ttd_c_attr": 18.0,
+    "det_ttd_d": 0.688,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.646,
+    "median_latency_d_ttd_d_attr": 20.0
+   },
+   "1_sensor|2.0": {
+    "n_targets": 48,
+    "det_ttd_a": 0.896,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.875,
+    "median_latency_d_ttd_a_attr": 19.0,
+    "det_ttd_b": 0.354,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.354,
+    "median_latency_d_ttd_b_attr": 20.0,
+    "det_ttd_c": 0.417,
+    "median_latency_d_ttd_c": 18.5,
+    "det_ttd_c_attr": 0.417,
+    "median_latency_d_ttd_c_attr": 18.5,
+    "det_ttd_d": 0.896,
+    "median_latency_d_ttd_d": 16.0,
+    "det_ttd_d_attr": 0.896,
+    "median_latency_d_ttd_d_attr": 17.0
+   },
+   "1_sensor|4.0": {
+    "n_targets": 48,
+    "det_ttd_a": 1.0,
+    "median_latency_d_ttd_a": 14.0,
+    "det_ttd_a_attr": 0.979,
+    "median_latency_d_ttd_a_attr": 18.0,
+    "det_ttd_b": 0.479,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.479,
+    "median_latency_d_ttd_b_attr": 19.0,
+    "det_ttd_c": 0.583,
+    "median_latency_d_ttd_c": 18.5,
+    "det_ttd_c_attr": 0.562,
+    "median_latency_d_ttd_c_attr": 18.0,
+    "det_ttd_d": 1.0,
+    "median_latency_d_ttd_d": 14.0,
+    "det_ttd_d_attr": 1.0,
+    "median_latency_d_ttd_d_attr": 16.0
+   },
+   "30pct|0.25": {
+    "n_targets": 48,
+    "det_ttd_a": 0.604,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.188,
+    "median_latency_d_ttd_a_attr": 22.0,
+    "det_ttd_b": 0.167,
+    "median_latency_d_ttd_b": 14.5,
+    "det_ttd_b_attr": 0.104,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.208,
+    "median_latency_d_ttd_c": 17.0,
+    "det_ttd_c_attr": 0.146,
+    "median_latency_d_ttd_c_attr": 19.0,
+    "det_ttd_d": 0.604,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.292,
+    "median_latency_d_ttd_d_attr": 21.0
+   },
+   "30pct|0.5": {
+    "n_targets": 48,
+    "det_ttd_a": 0.646,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.333,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.188,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.146,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.208,
+    "median_latency_d_ttd_c": 17.0,
+    "det_ttd_c_attr": 0.146,
+    "median_latency_d_ttd_c_attr": 13.0,
+    "det_ttd_d": 0.646,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.438,
+    "median_latency_d_ttd_d_attr": 21.0
+   },
+   "30pct|1.0": {
+    "n_targets": 48,
+    "det_ttd_a": 0.667,
+    "median_latency_d_ttd_a": 20.5,
+    "det_ttd_a_attr": 0.542,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.229,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.229,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.208,
+    "median_latency_d_ttd_c": 19.0,
+    "det_ttd_c_attr": 0.188,
+    "median_latency_d_ttd_c_attr": 18.0,
+    "det_ttd_d": 0.667,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.583,
+    "median_latency_d_ttd_d_attr": 21.0
+   },
+   "30pct|2.0": {
+    "n_targets": 48,
+    "det_ttd_a": 0.729,
+    "median_latency_d_ttd_a": 19.0,
+    "det_ttd_a_attr": 0.688,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.333,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.333,
+    "median_latency_d_ttd_b_attr": 20.0,
+    "det_ttd_c": 0.375,
+    "median_latency_d_ttd_c": 20.0,
+    "det_ttd_c_attr": 0.375,
+    "median_latency_d_ttd_c_attr": 20.0,
+    "det_ttd_d": 0.729,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.729,
+    "median_latency_d_ttd_d_attr": 19.0
+   },
+   "30pct|4.0": {
+    "n_targets": 48,
+    "det_ttd_a": 0.958,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.938,
+    "median_latency_d_ttd_a_attr": 18.0,
+    "det_ttd_b": 0.479,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.479,
+    "median_latency_d_ttd_b_attr": 19.0,
+    "det_ttd_c": 0.583,
+    "median_latency_d_ttd_c": 19.0,
+    "det_ttd_c_attr": 0.562,
+    "median_latency_d_ttd_c_attr": 19.0,
+    "det_ttd_d": 0.958,
+    "median_latency_d_ttd_d": 15.0,
+    "det_ttd_d_attr": 0.958,
+    "median_latency_d_ttd_d_attr": 16.0
+   }
+  },
+  "paired_by_onset_rate": {
+   "2026-10-15|0.25": {
+    "n_targets": 60,
+    "det_ttd_a": 0.883,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.433,
+    "median_latency_d_ttd_a_attr": 22.0,
+    "det_ttd_b": 0.2,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.15,
+    "median_latency_d_ttd_b_attr": 19.0,
+    "det_ttd_c": 0.267,
+    "median_latency_d_ttd_c": 37.0,
+    "det_ttd_c_attr": 0.15,
+    "median_latency_d_ttd_c_attr": 37.0,
+    "det_ttd_d": 0.883,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.5,
+    "median_latency_d_ttd_d_attr": 22.0
+   },
+   "2026-10-15|0.5": {
+    "n_targets": 60,
+    "det_ttd_a": 0.983,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.65,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.233,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.183,
+    "median_latency_d_ttd_b_attr": 19.0,
+    "det_ttd_c": 0.267,
+    "median_latency_d_ttd_c": 37.0,
+    "det_ttd_c_attr": 0.15,
+    "median_latency_d_ttd_c_attr": 37.0,
+    "det_ttd_d": 0.983,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.7,
+    "median_latency_d_ttd_d_attr": 21.0
+   },
+   "2026-10-15|1.0": {
+    "n_targets": 60,
+    "det_ttd_a": 1.0,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.883,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.317,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.317,
+    "median_latency_d_ttd_b_attr": 28.0,
+    "det_ttd_c": 0.3,
+    "median_latency_d_ttd_c": 36.5,
+    "det_ttd_c_attr": 0.25,
+    "median_latency_d_ttd_c_attr": 36.0,
+    "det_ttd_d": 1.0,
+    "median_latency_d_ttd_d": 18.0,
+    "det_ttd_d_attr": 0.883,
+    "median_latency_d_ttd_d_attr": 21.0
+   },
+   "2026-10-15|2.0": {
+    "n_targets": 60,
+    "det_ttd_a": 1.0,
+    "median_latency_d_ttd_a": 18.5,
+    "det_ttd_a_attr": 1.0,
+    "median_latency_d_ttd_a_attr": 20.5,
+    "det_ttd_b": 0.467,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.467,
+    "median_latency_d_ttd_b_attr": 25.0,
+    "det_ttd_c": 0.633,
+    "median_latency_d_ttd_c": 22.0,
+    "det_ttd_c_attr": 0.633,
+    "median_latency_d_ttd_c_attr": 22.0,
+    "det_ttd_d": 1.0,
+    "median_latency_d_ttd_d": 17.0,
+    "det_ttd_d_attr": 1.0,
+    "median_latency_d_ttd_d_attr": 18.0
+   },
+   "2026-10-15|4.0": {
+    "n_targets": 60,
+    "det_ttd_a": 1.0,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 1.0,
+    "median_latency_d_ttd_a_attr": 20.0,
+    "det_ttd_b": 0.517,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.517,
+    "median_latency_d_ttd_b_attr": 20.0,
+    "det_ttd_c": 0.783,
+    "median_latency_d_ttd_c": 19.0,
+    "det_ttd_c_attr": 0.733,
+    "median_latency_d_ttd_c_attr": 18.0,
+    "det_ttd_d": 1.0,
+    "median_latency_d_ttd_d": 16.0,
+    "det_ttd_d_attr": 1.0,
+    "median_latency_d_ttd_d_attr": 17.0
+   },
+   "2026-11-08|0.25": {
+    "n_targets": 60,
+    "det_ttd_a": 0.417,
+    "median_latency_d_ttd_a": 21.0,
+    "det_ttd_a_attr": 0.1,
+    "median_latency_d_ttd_a_attr": 23.0,
+    "det_ttd_b": 0.2,
+    "median_latency_d_ttd_b": 11.0,
+    "det_ttd_b_attr": 0.1,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.2,
+    "median_latency_d_ttd_c": 13.5,
+    "det_ttd_c_attr": 0.2,
+    "median_latency_d_ttd_c_attr": 16.0,
+    "det_ttd_d": 0.417,
+    "median_latency_d_ttd_d": 21.0,
+    "det_ttd_d_attr": 0.217,
+    "median_latency_d_ttd_d_attr": 19.0
+   },
+   "2026-11-08|0.5": {
+    "n_targets": 60,
+    "det_ttd_a": 0.367,
+    "median_latency_d_ttd_a": 14.0,
+    "det_ttd_a_attr": 0.183,
+    "median_latency_d_ttd_a_attr": 23.0,
+    "det_ttd_b": 0.2,
+    "median_latency_d_ttd_b": 11.0,
+    "det_ttd_b_attr": 0.15,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.2,
+    "median_latency_d_ttd_c": 13.0,
+    "det_ttd_c_attr": 0.2,
+    "median_latency_d_ttd_c_attr": 13.0,
+    "det_ttd_d": 0.367,
+    "median_latency_d_ttd_d": 11.0,
+    "det_ttd_d_attr": 0.267,
+    "median_latency_d_ttd_d_attr": 13.0
+   },
+   "2026-11-08|1.0": {
+    "n_targets": 60,
+    "det_ttd_a": 0.35,
+    "median_latency_d_ttd_a": 14.0,
+    "det_ttd_a_attr": 0.267,
+    "median_latency_d_ttd_a_attr": 22.0,
+    "det_ttd_b": 0.2,
+    "median_latency_d_ttd_b": 11.0,
+    "det_ttd_b_attr": 0.2,
+    "median_latency_d_ttd_b_attr": 21.0,
+    "det_ttd_c": 0.2,
+    "median_latency_d_ttd_c": 13.0,
+    "det_ttd_c_attr": 0.2,
+    "median_latency_d_ttd_c_attr": 13.0,
+    "det_ttd_d": 0.35,
+    "median_latency_d_ttd_d": 11.0,
+    "det_ttd_d_attr": 0.333,
+    "median_latency_d_ttd_d_attr": 13.0
+   },
+   "2026-11-08|2.0": {
+    "n_targets": 60,
+    "det_ttd_a": 0.667,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.6,
+    "median_latency_d_ttd_a_attr": 19.0,
+    "det_ttd_b": 0.267,
+    "median_latency_d_ttd_b": 11.0,
+    "det_ttd_b_attr": 0.267,
+    "median_latency_d_ttd_b_attr": 16.0,
+    "det_ttd_c": 0.2,
+    "median_latency_d_ttd_c": 12.5,
+    "det_ttd_c_attr": 0.2,
+    "median_latency_d_ttd_c_attr": 12.5,
+    "det_ttd_d": 0.667,
+    "median_latency_d_ttd_d": 14.0,
+    "det_ttd_d_attr": 0.667,
+    "median_latency_d_ttd_d_attr": 14.0
+   },
+   "2026-11-08|4.0": {
+    "n_targets": 60,
+    "det_ttd_a": 0.967,
+    "median_latency_d_ttd_a": 15.0,
+    "det_ttd_a_attr": 0.933,
+    "median_latency_d_ttd_a_attr": 15.0,
+    "det_ttd_b": 0.467,
+    "median_latency_d_ttd_b": 11.0,
+    "det_ttd_b_attr": 0.467,
+    "median_latency_d_ttd_b_attr": 18.5,
+    "det_ttd_c": 0.4,
+    "median_latency_d_ttd_c": 16.0,
+    "det_ttd_c_attr": 0.4,
+    "median_latency_d_ttd_c_attr": 16.0,
+    "det_ttd_d": 0.967,
+    "median_latency_d_ttd_d": 14.0,
+    "det_ttd_d_attr": 0.967,
+    "median_latency_d_ttd_d_attr": 14.5
+   }
+  },
+  "paired_by_kind_shape": {
+   "additive|accelerating": {
+    "n_targets": 150,
+    "det_ttd_a": 0.747,
+    "median_latency_d_ttd_a": 18.0,
+    "det_ttd_a_attr": 0.553,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.2,
+    "median_latency_d_ttd_b": 14.5,
+    "det_ttd_b_attr": 0.18,
+    "median_latency_d_ttd_b_attr": 45.0,
+    "det_ttd_c": 0.327,
+    "median_latency_d_ttd_c": 17.0,
+    "det_ttd_c_attr": 0.327,
+    "median_latency_d_ttd_c_attr": 17.0,
+    "det_ttd_d": 0.747,
+    "median_latency_d_ttd_d": 16.0,
+    "det_ttd_d_attr": 0.627,
+    "median_latency_d_ttd_d_attr": 18.0
+   },
+   "additive|linear": {
+    "n_targets": 150,
+    "det_ttd_a": 0.76,
+    "median_latency_d_ttd_a": 18.0,
+    "det_ttd_a_attr": 0.46,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.2,
+    "median_latency_d_ttd_b": 14.5,
+    "det_ttd_b_attr": 0.12,
+    "median_latency_d_ttd_b_attr": 33.0,
+    "det_ttd_c": 0.287,
+    "median_latency_d_ttd_c": 17.0,
+    "det_ttd_c_attr": 0.207,
+    "median_latency_d_ttd_c_attr": 16.0,
+    "det_ttd_d": 0.76,
+    "median_latency_d_ttd_d": 16.0,
+    "det_ttd_d_attr": 0.553,
+    "median_latency_d_ttd_d_attr": 17.0
+   },
+   "multiplicative|accelerating": {
+    "n_targets": 150,
+    "det_ttd_a": 0.8,
+    "median_latency_d_ttd_a": 17.0,
+    "det_ttd_a_attr": 0.767,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.513,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.513,
+    "median_latency_d_ttd_b_attr": 19.0,
+    "det_ttd_c": 0.48,
+    "median_latency_d_ttd_c": 20.0,
+    "det_ttd_c_attr": 0.453,
+    "median_latency_d_ttd_c_attr": 20.0,
+    "det_ttd_d": 0.8,
+    "median_latency_d_ttd_d": 17.0,
+    "det_ttd_d_attr": 0.767,
+    "median_latency_d_ttd_d_attr": 19.0
+   },
+   "multiplicative|linear": {
+    "n_targets": 150,
+    "det_ttd_a": 0.747,
+    "median_latency_d_ttd_a": 15.5,
+    "det_ttd_a_attr": 0.64,
+    "median_latency_d_ttd_a_attr": 21.0,
+    "det_ttd_b": 0.313,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.313,
+    "median_latency_d_ttd_b_attr": 19.0,
+    "det_ttd_c": 0.287,
+    "median_latency_d_ttd_c": 18.0,
+    "det_ttd_c_attr": 0.26,
+    "median_latency_d_ttd_c_attr": 20.0,
+    "det_ttd_d": 0.747,
+    "median_latency_d_ttd_d": 15.0,
+    "det_ttd_d_attr": 0.667,
+    "median_latency_d_ttd_d_attr": 19.0
+   }
+  },
+  "lag0_sensitivity_1sensor_mult_linear": {
+   "0.25": {
+    "n_targets": 12,
+    "det_ttd_b": 0.167,
+    "median_latency_d_ttd_b": 14.5,
+    "det_ttd_b_attr": 0.167,
+    "median_latency_d_ttd_b_attr": 20.0,
+    "det_ttd_b_lag0": 0.25,
+    "median_latency_d_ttd_b_lag0": 18.0,
+    "det_ttd_b_lag0_attr": 0.25,
+    "median_latency_d_ttd_b_lag0_attr": 18.0,
+    "det_ttd_c": 0.25,
+    "median_latency_d_ttd_c": 17.0,
+    "det_ttd_c_attr": 0.167,
+    "median_latency_d_ttd_c_attr": 25.0,
+    "det_ttd_c_lag0": 0.25,
+    "median_latency_d_ttd_c_lag0": 17.0,
+    "det_ttd_c_lag0_attr": 0.167,
+    "median_latency_d_ttd_c_lag0_attr": 26.0
+   },
+   "0.5": {
+    "n_targets": 12,
+    "det_ttd_b": 0.167,
+    "median_latency_d_ttd_b": 14.5,
+    "det_ttd_b_attr": 0.167,
+    "median_latency_d_ttd_b_attr": 20.0,
+    "det_ttd_b_lag0": 0.25,
+    "median_latency_d_ttd_b_lag0": 18.0,
+    "det_ttd_b_lag0_attr": 0.25,
+    "median_latency_d_ttd_b_lag0_attr": 18.0,
+    "det_ttd_c": 0.25,
+    "median_latency_d_ttd_c": 17.0,
+    "det_ttd_c_attr": 0.167,
+    "median_latency_d_ttd_c_attr": 25.0,
+    "det_ttd_c_lag0": 0.25,
+    "median_latency_d_ttd_c_lag0": 17.0,
+    "det_ttd_c_lag0_attr": 0.167,
+    "median_latency_d_ttd_c_lag0_attr": 25.0
+   },
+   "1.0": {
+    "n_targets": 12,
+    "det_ttd_b": 0.167,
+    "median_latency_d_ttd_b": 14.5,
+    "det_ttd_b_attr": 0.167,
+    "median_latency_d_ttd_b_attr": 20.0,
+    "det_ttd_b_lag0": 0.25,
+    "median_latency_d_ttd_b_lag0": 18.0,
+    "det_ttd_b_lag0_attr": 0.25,
+    "median_latency_d_ttd_b_lag0_attr": 18.0,
+    "det_ttd_c": 0.167,
+    "median_latency_d_ttd_c": 25.0,
+    "det_ttd_c_attr": 0.167,
+    "median_latency_d_ttd_c_attr": 25.0,
+    "det_ttd_c_lag0": 0.167,
+    "median_latency_d_ttd_c_lag0": 25.0,
+    "det_ttd_c_lag0_attr": 0.167,
+    "median_latency_d_ttd_c_lag0_attr": 25.0
+   },
+   "2.0": {
+    "n_targets": 12,
+    "det_ttd_b": 0.417,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.417,
+    "median_latency_d_ttd_b_attr": 18.0,
+    "det_ttd_b_lag0": 0.25,
+    "median_latency_d_ttd_b_lag0": 18.0,
+    "det_ttd_b_lag0_attr": 0.25,
+    "median_latency_d_ttd_b_lag0_attr": 18.0,
+    "det_ttd_c": 0.25,
+    "median_latency_d_ttd_c": 20.0,
+    "det_ttd_c_attr": 0.25,
+    "median_latency_d_ttd_c_attr": 20.0,
+    "det_ttd_c_lag0": 0.25,
+    "median_latency_d_ttd_c_lag0": 20.0,
+    "det_ttd_c_lag0_attr": 0.25,
+    "median_latency_d_ttd_c_lag0_attr": 20.0
+   },
+   "4.0": {
+    "n_targets": 12,
+    "det_ttd_b": 0.583,
+    "median_latency_d_ttd_b": 18.0,
+    "det_ttd_b_attr": 0.583,
+    "median_latency_d_ttd_b_attr": 19.0,
+    "det_ttd_b_lag0": 0.583,
+    "median_latency_d_ttd_b_lag0": 18.0,
+    "det_ttd_b_lag0_attr": 0.583,
+    "median_latency_d_ttd_b_lag0_attr": 19.0,
+    "det_ttd_c": 0.417,
+    "median_latency_d_ttd_c": 20.0,
+    "det_ttd_c_attr": 0.417,
+    "median_latency_d_ttd_c_attr": 20.0,
+    "det_ttd_c_lag0": 0.667,
+    "median_latency_d_ttd_c_lag0": 20.5,
+    "det_ttd_c_lag0_attr": 0.667,
+    "median_latency_d_ttd_c_lag0_attr": 20.5
+   }
+  },
+  "unchanged_sensor_alarm_rates": {
+   "by_prevalence": {
+    "10pct": {
+     "a_rate": 0.0897,
+     "a_rate_unmodified": 0.0819,
+     "b_rate": 0.023,
+     "b_rate_unmodified": 0.023,
+     "c_rate": 0.024,
+     "c_rate_unmodified": 0.0237,
+     "d_rate_paired": 0.1223,
+     "d_rate_paired_unmodified": 0.1214
+    },
+    "1_sensor": {
+     "a_rate": 0.0846,
+     "a_rate_unmodified": 0.0822,
+     "b_rate": 0.0288,
+     "b_rate_unmodified": 0.0288,
+     "c_rate": 0.0292,
+     "c_rate_unmodified": 0.0288,
+     "d_rate_paired": 0.1293,
+     "d_rate_paired_unmodified": 0.1293
+    },
+    "30pct": {
+     "a_rate": 0.1434,
+     "a_rate_unmodified": 0.0813,
+     "b_rate": 0.0311,
+     "b_rate_unmodified": 0.0288,
+     "c_rate": 0.0331,
+     "c_rate_unmodified": 0.0288,
+     "d_rate_paired": 0.2001,
+     "d_rate_paired_unmodified": 0.1293
+    }
+   },
+   "a_by_prevalence_rate": {
+    "10pct|0.25": 0.0872,
+    "10pct|0.5": 0.0876,
+    "10pct|1.0": 0.0889,
+    "10pct|2.0": 0.0921,
+    "10pct|4.0": 0.0927,
+    "1_sensor|0.25": 0.0833,
+    "1_sensor|0.5": 0.0842,
+    "1_sensor|1.0": 0.0845,
+    "1_sensor|2.0": 0.0852,
+    "1_sensor|4.0": 0.0859,
+    "30pct|0.25": 0.0979,
+    "30pct|0.5": 0.1109,
+    "30pct|1.0": 0.1378,
+    "30pct|2.0": 0.173,
+    "30pct|4.0": 0.1976
+   },
+   "a_unmodified_by_onset": {
+    "2026-10-15": 0.0802,
+    "2026-11-08": 0.0836
+   }
+  },
+  "concealment_paired_targets": {
+   "2026-10-15|additive|0.25": {
+    "n": 30,
+    "injected_excess_pct": 2.0,
+    "visible_kalman_pct": 0.0,
+    "visible_rolling7d_pct": 0.3,
+    "injected_excess_last7d_pct": 3.1,
+    "visible_kalman_last7d_pct": 0.0,
+    "visible_rolling7d_last7d_pct": 0.4,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.0,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 0.2
+   },
+   "2026-10-15|additive|0.5": {
+    "n": 30,
+    "injected_excess_pct": 3.9,
+    "visible_kalman_pct": 0.1,
+    "visible_rolling7d_pct": 0.7,
+    "injected_excess_last7d_pct": 6.2,
+    "visible_kalman_last7d_pct": 0.1,
+    "visible_rolling7d_last7d_pct": 0.8,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.0,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 0.4
+   },
+   "2026-10-15|additive|1.0": {
+    "n": 30,
+    "injected_excess_pct": 7.8,
+    "visible_kalman_pct": 0.1,
+    "visible_rolling7d_pct": 1.3,
+    "injected_excess_last7d_pct": 12.4,
+    "visible_kalman_last7d_pct": 0.1,
+    "visible_rolling7d_last7d_pct": 1.7,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.1,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 0.9
+   },
+   "2026-10-15|additive|2.0": {
+    "n": 30,
+    "injected_excess_pct": 15.7,
+    "visible_kalman_pct": 0.2,
+    "visible_rolling7d_pct": 2.6,
+    "injected_excess_last7d_pct": 24.7,
+    "visible_kalman_last7d_pct": 0.2,
+    "visible_rolling7d_last7d_pct": 3.5,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.1,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 1.8
+   },
+   "2026-10-15|additive|4.0": {
+    "n": 30,
+    "injected_excess_pct": 31.3,
+    "visible_kalman_pct": 0.5,
+    "visible_rolling7d_pct": 5.1,
+    "injected_excess_last7d_pct": 49.4,
+    "visible_kalman_last7d_pct": 0.4,
+    "visible_rolling7d_last7d_pct": 7.1,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.2,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 3.5
+   },
+   "2026-10-15|multiplicative|0.25": {
+    "n": 30,
+    "injected_excess_pct": 7.3,
+    "visible_kalman_pct": 0.1,
+    "visible_rolling7d_pct": 0.9,
+    "injected_excess_last7d_pct": 22.6,
+    "visible_kalman_last7d_pct": 0.1,
+    "visible_rolling7d_last7d_pct": 2.0,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.1,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 0.9
+   },
+   "2026-10-15|multiplicative|0.5": {
+    "n": 30,
+    "injected_excess_pct": 14.6,
+    "visible_kalman_pct": 0.1,
+    "visible_rolling7d_pct": 1.8,
+    "injected_excess_last7d_pct": 45.2,
+    "visible_kalman_last7d_pct": 0.2,
+    "visible_rolling7d_last7d_pct": 3.4,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.1,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 1.5
+   },
+   "2026-10-15|multiplicative|1.0": {
+    "n": 30,
+    "injected_excess_pct": 29.2,
+    "visible_kalman_pct": 0.2,
+    "visible_rolling7d_pct": 3.2,
+    "injected_excess_last7d_pct": 90.3,
+    "visible_kalman_last7d_pct": 0.2,
+    "visible_rolling7d_last7d_pct": 5.2,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.2,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 2.6
+   },
+   "2026-10-15|multiplicative|2.0": {
+    "n": 30,
+    "injected_excess_pct": 58.3,
+    "visible_kalman_pct": 0.3,
+    "visible_rolling7d_pct": 5.5,
+    "injected_excess_last7d_pct": 180.6,
+    "visible_kalman_last7d_pct": 0.3,
+    "visible_rolling7d_last7d_pct": 7.2,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.2,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 4.1
+   },
+   "2026-10-15|multiplicative|4.0": {
+    "n": 30,
+    "injected_excess_pct": 116.6,
+    "visible_kalman_pct": 0.5,
+    "visible_rolling7d_pct": 8.8,
+    "injected_excess_last7d_pct": 361.2,
+    "visible_kalman_last7d_pct": 0.2,
+    "visible_rolling7d_last7d_pct": 9.2,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.3,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 6.0
+   },
+   "2026-11-08|additive|0.25": {
+    "n": 30,
+    "injected_excess_pct": 1.7,
+    "visible_kalman_pct": 0.0,
+    "visible_rolling7d_pct": 0.5,
+    "injected_excess_last7d_pct": 2.6,
+    "visible_kalman_last7d_pct": 0.0,
+    "visible_rolling7d_last7d_pct": 0.5,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.0,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 0.2
+   },
+   "2026-11-08|additive|0.5": {
+    "n": 30,
+    "injected_excess_pct": 3.3,
+    "visible_kalman_pct": 0.1,
+    "visible_rolling7d_pct": 0.9,
+    "injected_excess_last7d_pct": 5.3,
+    "visible_kalman_last7d_pct": 0.1,
+    "visible_rolling7d_last7d_pct": 1.1,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.0,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 0.5
+   },
+   "2026-11-08|additive|1.0": {
+    "n": 30,
+    "injected_excess_pct": 6.6,
+    "visible_kalman_pct": 0.1,
+    "visible_rolling7d_pct": 1.8,
+    "injected_excess_last7d_pct": 10.6,
+    "visible_kalman_last7d_pct": 0.2,
+    "visible_rolling7d_last7d_pct": 2.2,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.1,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 1.0
+   },
+   "2026-11-08|additive|2.0": {
+    "n": 30,
+    "injected_excess_pct": 13.2,
+    "visible_kalman_pct": 0.2,
+    "visible_rolling7d_pct": 3.6,
+    "injected_excess_last7d_pct": 21.2,
+    "visible_kalman_last7d_pct": 0.3,
+    "visible_rolling7d_last7d_pct": 4.5,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.1,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 1.9
+   },
+   "2026-11-08|additive|4.0": {
+    "n": 30,
+    "injected_excess_pct": 26.5,
+    "visible_kalman_pct": 0.4,
+    "visible_rolling7d_pct": 6.9,
+    "injected_excess_last7d_pct": 42.4,
+    "visible_kalman_last7d_pct": 0.5,
+    "visible_rolling7d_last7d_pct": 8.8,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.2,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 3.7
+   },
+   "2026-11-08|multiplicative|0.25": {
+    "n": 30,
+    "injected_excess_pct": 2.6,
+    "visible_kalman_pct": 0.0,
+    "visible_rolling7d_pct": 0.8,
+    "injected_excess_last7d_pct": 6.0,
+    "visible_kalman_last7d_pct": 0.1,
+    "visible_rolling7d_last7d_pct": 1.3,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.0,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 0.5
+   },
+   "2026-11-08|multiplicative|0.5": {
+    "n": 30,
+    "injected_excess_pct": 5.3,
+    "visible_kalman_pct": 0.1,
+    "visible_rolling7d_pct": 1.5,
+    "injected_excess_last7d_pct": 12.0,
+    "visible_kalman_last7d_pct": 0.1,
+    "visible_rolling7d_last7d_pct": 2.4,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.1,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 0.9
+   },
+   "2026-11-08|multiplicative|1.0": {
+    "n": 30,
+    "injected_excess_pct": 10.5,
+    "visible_kalman_pct": 0.1,
+    "visible_rolling7d_pct": 2.8,
+    "injected_excess_last7d_pct": 23.9,
+    "visible_kalman_last7d_pct": 0.2,
+    "visible_rolling7d_last7d_pct": 4.6,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.1,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 1.8
+   },
+   "2026-11-08|multiplicative|2.0": {
+    "n": 30,
+    "injected_excess_pct": 21.0,
+    "visible_kalman_pct": 0.2,
+    "visible_rolling7d_pct": 5.1,
+    "injected_excess_last7d_pct": 47.8,
+    "visible_kalman_last7d_pct": 0.4,
+    "visible_rolling7d_last7d_pct": 8.2,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.2,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 3.3
+   },
+   "2026-11-08|multiplicative|4.0": {
+    "n": 30,
+    "injected_excess_pct": 42.0,
+    "visible_kalman_pct": 0.3,
+    "visible_rolling7d_pct": 8.8,
+    "injected_excess_last7d_pct": 95.6,
+    "visible_kalman_last7d_pct": 0.4,
+    "visible_rolling7d_last7d_pct": 12.8,
+    "bias_change_vs_cpcb_kalman_ugm3": 0.4,
+    "bias_change_vs_cpcb_rolling7d_ugm3": 5.7
+   }
+  },
+  "absorbed_share_multiplicative": {
+   "kalman": 0.992,
+   "rolling7d": 0.848,
+   "kalman_last7d": 0.995,
+   "rolling7d_last7d": 0.902
+  },
+  "chance_detection_a": {
+   "2026-10-15": {
+    "unmodified_sensor_day_rate": 0.0802,
+    "window_days": 47,
+    "chance_any_alarm": 0.98
+   },
+   "2026-11-08": {
+    "unmodified_sensor_day_rate": 0.0836,
+    "window_days": 23,
+    "chance_any_alarm": 0.866
+   }
+  }
+ },
+ "aggregator": {
+  "timing": {
+   "convention": "corr of hourly log-differences, a(t) vs b(t+L); L>0 means a's label is earlier than b's for the same air",
+   "registry": {
+    "aurassure_vs_cpcb": {
+     "-3": -0.016,
+     "-2": 0.078,
+     "-1": 0.255,
+     "0": 0.482,
+     "1": 0.552,
+     "2": 0.405,
+     "3": 0.235
+    },
+    "airveda_vs_cpcb": {
+     "-3": -0.034,
+     "-2": 0.044,
+     "-1": 0.106,
+     "0": 0.26,
+     "1": 0.452,
+     "2": 0.396,
+     "3": 0.188
+    },
+    "airveda_vs_aurassure": {
+     "-3": -0.05,
+     "-2": -0.024,
+     "-1": 0.128,
+     "0": 0.57,
+     "1": 0.529,
+     "2": 0.088,
+     "3": -0.004
+    },
+    "atmos_vs_aurassure_wide": {
+     "-8": 0.089,
+     "-7": 0.242,
+     "-6": 0.483,
+     "-5": 0.408,
+     "-4": 0.149,
+     "-3": 0.017,
+     "-2": -0.062,
+     "-1": -0.091,
+     "0": -0.062,
+     "1": -0.079,
+     "2": -0.092,
+     "3": -0.048
+    },
+    "atmos_vs_cpcb_wide": {
+     "-8": 0.11,
+     "-7": 0.18,
+     "-6": 0.379,
+     "-5": 0.448,
+     "-4": 0.376,
+     "-3": 0.169,
+     "-2": 0.053,
+     "-1": -0.077,
+     "0": -0.122,
+     "1": -0.17,
+     "2": -0.181,
+     "3": -0.208
+    },
+    "cpcb_vs_cams": {
+     "-3": 0.104,
+     "-2": 0.243,
+     "-1": 0.358,
+     "0": 0.349,
+     "1": 0.222,
+     "2": 0.157,
+     "3": 0.114
+    },
+    "aurassure_vs_cams": {
+     "-3": -0.018,
+     "-2": 0.093,
+     "-1": 0.231,
+     "0": 0.326,
+     "1": 0.275,
+     "2": 0.196,
+     "3": 0.124
+    }
+   },
+   "workbook": {
+    "aurassure_vs_cpcb": {
+     "-3": -0.019,
+     "-2": 0.114,
+     "-1": 0.297,
+     "0": 0.474,
+     "1": 0.494,
+     "2": 0.319,
+     "3": 0.199
+    },
+    "airveda_vs_cpcb_from_27oct": {
+     "-3": 0.023,
+     "-2": 0.142,
+     "-1": 0.313,
+     "0": 0.487,
+     "1": 0.542,
+     "2": 0.39,
+     "3": 0.206
+    },
+    "atmos_vs_aurassure_wide": {
+     "-8": -0.112,
+     "-7": -0.132,
+     "-6": -0.101,
+     "-5": -0.067,
+     "-4": -0.013,
+     "-3": 0.065,
+     "-2": 0.125,
+     "-1": 0.306,
+     "0": 0.524,
+     "1": 0.327,
+     "2": 0.119,
+     "3": 0.014
+    }
+   },
+   "atmos_registry_vs_workbook_same_device": {
+    "-8": -0.025,
+    "-7": -0.037,
+    "-6": -0.032,
+    "-5": -0.05,
+    "-4": -0.055,
+    "-3": -0.035,
+    "-2": -0.059,
+    "-1": -0.088,
+    "0": -0.054,
+    "1": -0.085,
+    "2": -0.076,
+    "3": -0.035,
+    "4": -0.014,
+    "5": 0.17,
+    "6": 0.975,
+    "7": 0.162,
+    "8": -0.014
+   },
+   "atmos_exact_match_fraction_wb_t_vs_registry_t_minus_off": {
+    "-7": 0.183,
+    "-6": 0.74,
+    "-5": 0.181,
+    "-4": 0.125,
+    "-3": 0.085,
+    "-2": 0.075,
+    "-1": 0.07,
+    "0": 0.059,
+    "1": 0.054,
+    "2": 0.049,
+    "3": 0.05,
+    "4": 0.059,
+    "5": 0.049,
+    "6": 0.044,
+    "7": 0.05
+   },
+   "atmos_monthly_best_lag_vs_aurassure_registry": {
+    "2026-08": {
+     "best_lag_h": -5,
+     "corr": 0.474
+    },
+    "2026-09": {
+     "best_lag_h": -6,
+     "corr": 0.457
+    },
+    "2026-10": {
+     "best_lag_h": -6,
+     "corr": 0.516
+    },
+    "2026-11": {
+     "best_lag_h": -6,
+     "corr": 0.595
+    }
+   },
+   "registry_vs_workbook_equality": {
+    "airveda": {
+     "sensors": 59,
+     "median_fraction_hours_equal_within_0.5": 0.903,
+     "p10": 0.597
+    },
+    "aurassure": {
+     "sensors": 52,
+     "median_fraction_hours_equal_within_0.5": 0.521,
+     "p10": 0.32
+    },
+    "cpcb_by_station_offset": {
+     "idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": {
+      "0": {
+       "equal_frac": 0.209,
+       "corr_diff": 0.631
+      },
+      "1": {
+       "equal_frac": 0.212,
+       "corr_diff": 0.537
+      }
+     },
+     "idss-caaqms_nehru_nagar_kanpur_uppcb": {
+      "0": {
+       "equal_frac": 0.317,
+       "corr_diff": 0.784
+      },
+      "1": {
+       "equal_frac": 0.152,
+       "corr_diff": 0.513
+      }
+     },
+     "idss-caaqms_nsi_kalyanpur_kanpur_uppcb": {
+      "0": {
+       "equal_frac": 0.164,
+       "corr_diff": 0.749
+      },
+      "1": {
+       "equal_frac": 0.217,
+       "corr_diff": 0.729
+      }
+     }
+    }
+   },
+   "near_cpcb_sensors": {
+    "idss-04tgtkis": {
+     "network": "aurassure",
+     "km": 2.19,
+     "best_lag_vs_cpcb": 1,
+     "vs_cpcb": {
+      "-3": 0.067,
+      "-2": 0.078,
+      "-1": 0.158,
+      "0": 0.425,
+      "1": 0.596,
+      "2": 0.371,
+      "3": 0.143
+     },
+     "vs_own_consensus": {
+      "-3": 0.076,
+      "-2": 0.152,
+      "-1": 0.35,
+      "0": 0.532,
+      "1": 0.263,
+      "2": 0.051,
+      "3": -0.045
+     }
+    },
+    "idss-0vl3ua8a": {
+     "network": "aurassure",
+     "km": 2.79,
+     "best_lag_vs_cpcb": 1,
+     "vs_cpcb": {
+      "-3": 0.029,
+      "-2": 0.065,
+      "-1": 0.147,
+      "0": 0.387,
+      "1": 0.612,
+      "2": 0.392,
+      "3": 0.21
+     },
+     "vs_own_consensus": {
+      "-3": 0.03,
+      "-2": 0.104,
+      "-1": 0.305,
+      "0": 0.549,
+      "1": 0.307,
+      "2": 0.119,
+      "3": -0.01
+     }
+    },
+    "idss-1203260023": {
+     "network": "airveda",
+     "km": 1.67,
+     "best_lag_vs_cpcb": 1,
+     "vs_cpcb": {
+      "-3": -0.019,
+      "-2": 0.029,
+      "-1": -0.019,
+      "0": 0.016,
+      "1": 0.424,
+      "2": 0.119,
+      "3": -0.022
+     },
+     "vs_own_consensus": {
+      "-3": -0.013,
+      "-2": 0.088,
+      "-1": 0.221,
+      "0": 0.332,
+      "1": 0.264,
+      "2": 0.157,
+      "3": 0.089
+     }
+    },
+    "idss-1203260031": {
+     "network": "airveda",
+     "km": 0.02,
+     "best_lag_vs_cpcb": 2,
+     "vs_cpcb": {
+      "-3": -0.01,
+      "-2": -0.009,
+      "-1": 0.101,
+      "0": 0.072,
+      "1": 0.177,
+      "2": 0.315,
+      "3": 0.031
+     },
+     "vs_own_consensus": {
+      "-3": 0.084,
+      "-2": 0.307,
+      "-1": 0.402,
+      "0": 0.617,
+      "1": 0.347,
+      "2": 0.098,
+      "3": 0.065
+     }
+    },
+    "idss-1203260078": {
+     "network": "airveda",
+     "km": 2.78,
+     "best_lag_vs_cpcb": 2,
+     "vs_cpcb": {
+      "-3": -0.017,
+      "-2": -0.001,
+      "-1": 0.099,
+      "0": 0.076,
+      "1": 0.159,
+      "2": 0.161,
+      "3": -0.104
+     },
+     "vs_own_consensus": {
+      "-3": -0.023,
+      "-2": 0.067,
+      "-1": 0.135,
+      "0": 0.433,
+      "1": 0.141,
+      "2": -0.042,
+      "3": -0.099
+     }
+    },
+    "idss-1203260148": {
+     "network": "airveda",
+     "km": 2.64,
+     "best_lag_vs_cpcb": 1,
+     "vs_cpcb": {
+      "-3": -0.126,
+      "-2": -0.043,
+      "-1": 0.07,
+      "0": 0.067,
+      "1": 0.331,
+      "2": 0.296,
+      "3": 0.121
+     },
+     "vs_own_consensus": {
+      "-3": -0.046,
+      "-2": -0.006,
+      "-1": 0.182,
+      "0": 0.364,
+      "1": 0.158,
+      "2": -0.005,
+      "3": -0.039
+     }
+    },
+    "idss-1204260036": {
+     "network": "airveda",
+     "km": 1.67,
+     "best_lag_vs_cpcb": 1,
+     "vs_cpcb": {
+      "-3": 0.047,
+      "-2": 0.029,
+      "-1": 0.003,
+      "0": 0.132,
+      "1": 0.422,
+      "2": 0.363,
+      "3": 0.132
+     },
+     "vs_own_consensus": {
+      "-3": 0.058,
+      "-2": 0.164,
+      "-1": 0.344,
+      "0": 0.576,
+      "1": 0.305,
+      "2": 0.223,
+      "3": 0.105
+     }
+    },
+    "idss-1205260005": {
+     "network": "airveda",
+     "km": 1.67,
+     "best_lag_vs_cpcb": 1,
+     "vs_cpcb": {
+      "-3": 0.131,
+      "-2": -0.06,
+      "-1": -0.08,
+      "0": 0.195,
+      "1": 0.429,
+      "2": 0.328,
+      "3": 0.099
+     },
+     "vs_own_consensus": {
+      "-3": 0.042,
+      "-2": 0.13,
+      "-1": 0.309,
+      "0": 0.52,
+      "1": 0.291,
+      "2": 0.208,
+      "3": 0.105
+     }
+    },
+    "idss-1205260017": {
+     "network": "airveda",
+     "km": 1.67,
+     "best_lag_vs_cpcb": 1,
+     "vs_cpcb": {
+      "-3": 0.06,
+      "-2": 0.018,
+      "-1": -0.023,
+      "0": 0.152,
+      "1": 0.4,
+      "2": 0.322,
+      "3": 0.107
+     },
+     "vs_own_consensus": {
+      "-3": 0.064,
+      "-2": 0.149,
+      "-1": 0.327,
+      "0": 0.531,
+      "1": 0.294,
+      "2": 0.217,
+      "3": 0.096
+     }
+    },
+    "idss-3c59flib": {
+     "network": "aurassure",
+     "km": 1.67,
+     "best_lag_vs_cpcb": 1,
+     "vs_cpcb": {
+      "-3": 0.028,
+      "-2": 0.105,
+      "-1": 0.194,
+      "0": 0.479,
+      "1": 0.654,
+      "2": 0.469,
+      "3": 0.191
+     },
+     "vs_own_consensus": {
+      "-3": 0.189,
+      "-2": 0.34,
+      "-1": 0.528,
+      "0": 0.67,
+      "1": 0.446,
+      "2": 0.212,
+      "3": 0.085
+     }
+    },
+    "idss-8udaxf4b": {
+     "network": "aurassure",
+     "km": 1.67,
+     "best_lag_vs_cpcb": 1,
+     "vs_cpcb": {
+      "-3": 0.028,
+      "-2": 0.091,
+      "-1": 0.195,
+      "0": 0.48,
+      "1": 0.654,
+      "2": 0.47,
+      "3": 0.197
+     },
+     "vs_own_consensus": {
+      "-3": 0.178,
+      "-2": 0.327,
+      "-1": 0.527,
+      "0": 0.669,
+      "1": 0.453,
+      "2": 0.228,
+      "3": 0.091
+     }
+    },
+    "idss-ehaej1m3": {
+     "network": "aurassure",
+     "km": 1.75,
+     "best_lag_vs_cpcb": 0,
+     "vs_cpcb": {
+      "-3": 0.009,
+      "-2": 0.0,
+      "-1": 0.013,
+      "0": 0.147,
+      "1": 0.058,
+      "2": -0.052,
+      "3": -0.175
+     },
+     "vs_own_consensus": {
+      "-3": 0.016,
+      "-2": 0.041,
+      "-1": 0.063,
+      "0": 0.086,
+      "1": -0.013,
+      "2": -0.125,
+      "3": -0.109
+     }
+    },
+    "idss-orolhdyz": {
+     "network": "aurassure",
+     "km": 1.35,
+     "best_lag_vs_cpcb": 1,
+     "vs_cpcb": {
+      "-3": 0.022,
+      "-2": -0.017,
+      "-1": 0.106,
+      "0": 0.42,
+      "1": 0.564,
+      "2": 0.22,
+      "3": 0.031
+     },
+     "vs_own_consensus": {
+      "-3": 0.026,
+      "-2": 0.088,
+      "-1": 0.21,
+      "0": 0.435,
+      "1": 0.186,
+      "2": 0.014,
+      "3": -0.037
+     }
+    },
+    "idss-u0qnqbmy": {
+     "network": "aurassure",
+     "km": 1.67,
+     "best_lag_vs_cpcb": 1,
+     "vs_cpcb": {
+      "-3": 0.063,
+      "-2": 0.129,
+      "-1": 0.196,
+      "0": 0.454,
+      "1": 0.615,
+      "2": 0.431,
+      "3": 0.128
+     },
+     "vs_own_consensus": {
+      "-3": 0.204,
+      "-2": 0.324,
+      "-1": 0.469,
+      "0": 0.616,
+      "1": 0.38,
+      "2": 0.169,
+      "3": 0.052
+     }
+    },
+    "idss-uxzo74li": {
+     "network": "aurassure",
+     "km": 2.38,
+     "best_lag_vs_cpcb": 1,
+     "vs_cpcb": {
+      "-3": 0.013,
+      "-2": -0.012,
+      "-1": 0.1,
+      "0": 0.129,
+      "1": 0.284,
+      "2": 0.198,
+      "3": 0.131
+     },
+     "vs_own_consensus": {
+      "-3": 0.116,
+      "-2": 0.194,
+      "-1": 0.341,
+      "0": 0.441,
+      "1": 0.292,
+      "2": 0.127,
+      "3": 0.002
+     }
+    },
+    "idss-zqqzb912": {
+     "network": "aurassure",
+     "km": 1.21,
+     "best_lag_vs_cpcb": 2,
+     "vs_cpcb": {
+      "-3": -0.033,
+      "-2": 0.03,
+      "-1": 0.096,
+      "0": 0.156,
+      "1": 0.289,
+      "2": 0.309,
+      "3": 0.204
+     },
+     "vs_own_consensus": {
+      "-3": 0.011,
+      "-2": 0.065,
+      "-1": 0.241,
+      "0": 0.478,
+      "1": 0.325,
+      "2": 0.131,
+      "3": 0.029
+     }
+    }
+   },
+   "verification_case_ehaej1m3": {
+    "monthly": {
+     "2026-10": {
+      "vs_cpcb": {
+       "-3": 0.001,
+       "-2": -0.009,
+       "-1": -0.021,
+       "0": 0.127,
+       "1": 0.056,
+       "2": -0.051,
+       "3": -0.178
+      },
+      "vs_consensus": {
+       "-3": 0.012,
+       "-2": -0.014,
+       "-1": 0.011,
+       "0": 0.086,
+       "1": -0.113,
+       "2": -0.194,
+       "3": -0.158
+      },
+      "level_corr_log_vs_cpcb_t+1": 0.325,
+      "hours": 539
+     },
+     "2026-11": {
+      "vs_cpcb": {
+       "-3": 0.03,
+       "-2": 0.027,
+       "-1": 0.11,
+       "0": 0.206,
+       "1": 0.056,
+       "2": -0.054,
+       "3": -0.174
+      },
+      "vs_consensus": {
+       "-3": 0.138,
+       "-2": 0.136,
+       "-1": 0.193,
+       "0": 0.114,
+       "1": -0.013,
+       "2": -0.145,
+       "3": -0.211
+      },
+      "level_corr_log_vs_cpcb_t+1": 0.341,
+      "hours": 374
+     }
+    },
+    "workbook_vs_cpcb_wb": {
+     "-3": 0.013,
+     "-2": -0.009,
+     "-1": 0.049,
+     "0": 0.169,
+     "1": 0.023,
+     "2": -0.178,
+     "3": -0.177
+    },
+    "qa": {
+     "n": 1831.0,
+     "bad": 0.11518324607329843,
+     "frozen": 6.0,
+     "oor": 92.0,
+     "pm10cap": 0.0,
+     "rhcap": 383.0,
+     "repeat": 52.0
+    },
+    "corr_diff_with_nearby_aurassure_lag0": {},
+    "daily_lag_profile_vs_cpcb": [
+     {
+      "day": "2026-10-14 00:00:00+00:00",
+      "best": 1,
+      "cbest": 0.142
+     },
+     {
+      "day": "2026-10-15 00:00:00+00:00",
+      "best": -3,
+      "cbest": 0.046
+     },
+     {
+      "day": "2026-10-16 00:00:00+00:00",
+      "best": 1,
+      "cbest": 0.091
+     },
+     {
+      "day": "2026-10-17 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.091
+     },
+     {
+      "day": "2026-10-18 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.061
+     },
+     {
+      "day": "2026-10-19 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.18
+     },
+     {
+      "day": "2026-10-20 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.172
+     },
+     {
+      "day": "2026-10-21 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.172
+     },
+     {
+      "day": "2026-10-22 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.187
+     },
+     {
+      "day": "2026-10-23 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.148
+     },
+     {
+      "day": "2026-10-24 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.158
+     },
+     {
+      "day": "2026-10-25 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.198
+     },
+     {
+      "day": "2026-10-26 00:00:00+00:00",
+      "best": -3,
+      "cbest": 0.137
+     },
+     {
+      "day": "2026-10-27 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.108
+     },
+     {
+      "day": "2026-10-28 00:00:00+00:00",
+      "best": -1,
+      "cbest": 0.099
+     },
+     {
+      "day": "2026-10-29 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.147
+     },
+     {
+      "day": "2026-10-30 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.186
+     },
+     {
+      "day": "2026-10-31 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.189
+     },
+     {
+      "day": "2026-11-01 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.145
+     },
+     {
+      "day": "2026-11-02 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.256
+     },
+     {
+      "day": "2026-11-03 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.277
+     },
+     {
+      "day": "2026-11-04 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.306
+     },
+     {
+      "day": "2026-11-05 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.251
+     },
+     {
+      "day": "2026-11-06 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.224
+     },
+     {
+      "day": "2026-11-07 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.247
+     },
+     {
+      "day": "2026-11-08 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.31
+     },
+     {
+      "day": "2026-11-09 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.27
+     },
+     {
+      "day": "2026-11-10 00:00:00+00:00",
+      "best": 0,
+      "cbest": 0.276
+     }
+    ]
+   }
+  },
+  "real_events_registry": {
+   "thresholds": {
+    "z": 3.0,
+    "min_change_log": 0.15,
+    "rule": "fixed a priori, not tuned"
+   },
+   "day_label_counts": {
+    "none": 83,
+    "not_assessable": 25,
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 10,
+    "vendor_wide:airveda": 3,
+    "aggregator_wide_lowcost": 1
+   },
+   "events": [
+    {
+     "start": "2026-09-06",
+     "end": "2026-09-06",
+     "n_days": 1,
+     "labels": [
+      "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     ],
+     "evidence_first_day": {
+      "L1_physical": {
+       "cams_level_change_log": -0.186,
+       "cpcb_level_change_log": null
+      },
+      "L2_environment": {
+       "sensor_rh_pct": 86.8,
+       "sensor_rh_prev7_pct": 90.2,
+       "era5_rh_pct": 91.0
+      },
+      "L3_L8_attribution": {
+       "pairs_z": {
+        "airveda/cams": -2.3,
+        "aurassure/cams": -1.58,
+        "atmos/cams": -1.38,
+        "airveda/aurassure": -1.02,
+        "airveda/atmos": -1.85,
+        "aurassure/atmos": -0.56
+       },
+       "best": "context_side:cams",
+       "evidence": 9.34,
+       "delta_log": 0.22,
+       "runner_up": "aggregator_wide_lowcost",
+       "runner_up_evidence": 9.34,
+       "streams": [
+        "airveda",
+        "atmos",
+        "aurassure",
+        "cams"
+       ]
+      },
+      "L8_reference": {
+       "cpcb_station_spread_log": null
+      },
+      "label": "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     },
+     "L3_breadth_vs_cams": {
+      "aurassure": {
+       "sensors": 33,
+       "fraction_moving_same_direction": 0.06
+      },
+      "airveda": {
+       "sensors": 25,
+       "fraction_moving_same_direction": 0.12
+      }
+     },
+     "workbook_label_same_day": "ambiguous:context_side:cams|aggregator_wide_lowcost"
+    },
+    {
+     "start": "2026-09-12",
+     "end": "2026-09-15",
+     "n_days": 4,
+     "labels": [
+      "ambiguous:context_side:cams|aggregator_wide_lowcost",
+      "ambiguous:context_side:cams|aggregator_wide_lowcost",
+      "ambiguous:context_side:cams|aggregator_wide_lowcost",
+      "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     ],
+     "evidence_first_day": {
+      "L1_physical": {
+       "cams_level_change_log": -0.14,
+       "cpcb_level_change_log": null
+      },
+      "L2_environment": {
+       "sensor_rh_pct": 83.2,
+       "sensor_rh_prev7_pct": 84.7,
+       "era5_rh_pct": 80.0
+      },
+      "L3_L8_attribution": {
+       "pairs_z": {
+        "airveda/cams": 2.06,
+        "aurassure/cams": 2.07,
+        "atmos/cams": 2.04,
+        "airveda/aurassure": -0.66,
+        "airveda/atmos": 0.02,
+        "aurassure/atmos": 0.18
+       },
+       "best": "context_side:cams",
+       "evidence": 12.46,
+       "delta_log": -0.259,
+       "runner_up": "aggregator_wide_lowcost",
+       "runner_up_evidence": 12.46,
+       "streams": [
+        "airveda",
+        "atmos",
+        "aurassure",
+        "cams"
+       ]
+      },
+      "L8_reference": {
+       "cpcb_station_spread_log": null
+      },
+      "label": "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     },
+     "L3_breadth_vs_cams": {
+      "aurassure": {
+       "sensors": 34,
+       "fraction_moving_same_direction": 0.03
+      },
+      "airveda": {
+       "sensors": 36,
+       "fraction_moving_same_direction": 0.03
+      }
+     },
+     "workbook_label_same_day": "ambiguous:context_side:cams|aggregator_wide_lowcost"
+    },
+    {
+     "start": "2026-09-24",
+     "end": "2026-09-28",
+     "n_days": 5,
+     "labels": [
+      "vendor_wide:airveda",
+      "vendor_wide:airveda",
+      "vendor_wide:airveda",
+      "ambiguous:context_side:cams|aggregator_wide_lowcost",
+      "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     ],
+     "evidence_first_day": {
+      "L1_physical": {
+       "cams_level_change_log": -0.802,
+       "cpcb_level_change_log": null
+      },
+      "L2_environment": {
+       "sensor_rh_pct": 91.1,
+       "sensor_rh_prev7_pct": 82.6,
+       "era5_rh_pct": 80.0
+      },
+      "L3_L8_attribution": {
+       "pairs_z": {
+        "airveda/cams": -2.88,
+        "aurassure/cams": -1.62,
+        "atmos/cams": -2.8,
+        "airveda/aurassure": -4.47,
+        "airveda/atmos": -2.52,
+        "aurassure/atmos": 0.53
+       },
+       "best": "vendor_wide:airveda",
+       "evidence": 33.17,
+       "delta_log": -0.193,
+       "runner_up": "context_side:cams",
+       "runner_up_evidence": 18.15,
+       "streams": [
+        "airveda",
+        "atmos",
+        "aurassure",
+        "cams"
+       ]
+      },
+      "L8_reference": {
+       "cpcb_station_spread_log": null
+      },
+      "label": "vendor_wide:airveda"
+     },
+     "L3_breadth_vs_cams": {
+      "aurassure": {
+       "sensors": 31,
+       "fraction_moving_same_direction": 0.97
+      },
+      "airveda": {
+       "sensors": 32,
+       "fraction_moving_same_direction": 1.0
+      }
+     },
+     "workbook_label_same_day": "vendor_wide:airveda"
+    },
+    {
+     "start": "2026-10-12",
+     "end": "2026-10-13",
+     "n_days": 2,
+     "labels": [
+      "ambiguous:context_side:cams|aggregator_wide_lowcost",
+      "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     ],
+     "evidence_first_day": {
+      "L1_physical": {
+       "cams_level_change_log": -0.254,
+       "cpcb_level_change_log": 0.248
+      },
+      "L2_environment": {
+       "sensor_rh_pct": 78.7,
+       "sensor_rh_prev7_pct": 80.8,
+       "era5_rh_pct": 82.0
+      },
+      "L3_L8_attribution": {
+       "pairs_z": {
+        "airveda/cams": 3.25,
+        "aurassure/cams": 2.44,
+        "atmos/cams": 1.39,
+        "airveda/aurassure": -1.22,
+        "airveda/atmos": 1.68,
+        "aurassure/atmos": 2.37
+       },
+       "best": "context_side:cams",
+       "evidence": 17.03,
+       "delta_log": -0.403,
+       "runner_up": "aggregator_wide_lowcost",
+       "runner_up_evidence": 17.03,
+       "streams": [
+        "airveda",
+        "atmos",
+        "aurassure",
+        "cams"
+       ]
+      },
+      "L8_reference": {
+       "cpcb_station_spread_log": 1.001
+      },
+      "label": "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     },
+     "L3_breadth_vs_cams": {
+      "aurassure": {
+       "sensors": 36,
+       "fraction_moving_same_direction": 0.06
+      },
+      "airveda": {
+       "sensors": 39,
+       "fraction_moving_same_direction": 0.0
+      }
+     },
+     "workbook_label_same_day": "ambiguous:context_side:cams|aggregator_wide_lowcost"
+    },
+    {
+     "start": "2026-10-17",
+     "end": "2026-10-17",
+     "n_days": 1,
+     "labels": [
+      "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     ],
+     "evidence_first_day": {
+      "L1_physical": {
+       "cams_level_change_log": 0.562,
+       "cpcb_level_change_log": 0.4
+      },
+      "L2_environment": {
+       "sensor_rh_pct": 78.7,
+       "sensor_rh_prev7_pct": 76.5,
+       "era5_rh_pct": 76.5
+      },
+      "L3_L8_attribution": {
+       "pairs_z": {
+        "airveda/cams": 2.07,
+        "aurassure/cams": 1.82,
+        "atmos/cams": 1.38,
+        "airveda/aurassure": -0.19,
+        "airveda/atmos": 1.27,
+        "aurassure/atmos": 1.59
+       },
+       "best": "context_side:cams",
+       "evidence": 9.14,
+       "delta_log": -0.403,
+       "runner_up": "aggregator_wide_lowcost",
+       "runner_up_evidence": 9.14,
+       "streams": [
+        "airveda",
+        "atmos",
+        "aurassure",
+        "cams"
+       ]
+      },
+      "L8_reference": {
+       "cpcb_station_spread_log": 0.664
+      },
+      "label": "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     },
+     "L3_breadth_vs_cams": {
+      "aurassure": {
+       "sensors": 40,
+       "fraction_moving_same_direction": 0.07
+      },
+      "airveda": {
+       "sensors": 41,
+       "fraction_moving_same_direction": 0.0
+      }
+     },
+     "workbook_label_same_day": "ambiguous:context_side:cams|aggregator_wide_lowcost"
+    },
+    {
+     "start": "2026-10-31",
+     "end": "2026-10-31",
+     "n_days": 1,
+     "labels": [
+      "aggregator_wide_lowcost"
+     ],
+     "evidence_first_day": {
+      "L1_physical": {
+       "cams_level_change_log": -1.092,
+       "cpcb_level_change_log": -0.821
+      },
+      "L2_environment": {
+       "sensor_rh_pct": 89.1,
+       "sensor_rh_prev7_pct": 69.2,
+       "era5_rh_pct": 88.0
+      },
+      "L3_L8_attribution": {
+       "pairs_z": {
+        "aurassure/cams": -1.4,
+        "atmos/cams": -1.64,
+        "aurassure/cpcb": -1.46,
+        "atmos/cpcb": -2.16,
+        "cpcb/cams": -1.19,
+        "aurassure/atmos": -1.75
+       },
+       "best": "aggregator_wide_lowcost",
+       "evidence": 11.18,
+       "delta_log": -0.423,
+       "runner_up": "vendor_wide:aurassure",
+       "runner_up_evidence": 6.14,
+       "streams": [
+        "atmos",
+        "aurassure",
+        "cams",
+        "cpcb"
+       ]
+      },
+      "L8_reference": {
+       "cpcb_station_spread_log": 0.411
+      },
+      "label": "aggregator_wide_lowcost"
+     },
+     "L3_breadth_vs_cams": {
+      "aurassure": {
+       "sensors": 38,
+       "fraction_moving_same_direction": 0.55
+      }
+     },
+     "workbook_label_same_day": "none"
+    }
+   ]
+  },
+  "real_events_workbook_labels": {
+   "day_label_counts": {
+    "none": 77,
+    "not_assessable": 25,
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 10,
+    "vendor_wide:airveda": 7,
+    "vendor_wide:atmos": 2,
+    "vendor_wide:aurassure": 1
+   },
+   "events": [
+    {
+     "start": "2026-09-06",
+     "end": "2026-09-06",
+     "labels": [
+      "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     ],
+     "pairs_first_day": {
+      "pairs_z": {
+       "airveda/cams": -2.64,
+       "aurassure/cams": -1.43,
+       "atmos/cams": -1.43,
+       "airveda/aurassure": -0.97,
+       "airveda/atmos": -2.05,
+       "aurassure/atmos": -0.81
+      },
+      "best": "context_side:cams",
+      "evidence": 10.65,
+      "delta_log": 0.226,
+      "runner_up": "aggregator_wide_lowcost",
+      "runner_up_evidence": 10.65,
+      "streams": [
+       "airveda",
+       "atmos",
+       "aurassure",
+       "cams"
+      ]
+     }
+    },
+    {
+     "start": "2026-09-12",
+     "end": "2026-09-15",
+     "labels": [
+      "ambiguous:context_side:cams|aggregator_wide_lowcost",
+      "ambiguous:context_side:cams|aggregator_wide_lowcost",
+      "ambiguous:context_side:cams|aggregator_wide_lowcost",
+      "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     ],
+     "pairs_first_day": {
+      "pairs_z": {
+       "airveda/cams": 2.24,
+       "aurassure/cams": 1.68,
+       "atmos/cams": 2.17,
+       "airveda/aurassure": -0.6,
+       "airveda/atmos": -0.14,
+       "aurassure/atmos": 0.07
+      },
+      "best": "context_side:cams",
+      "evidence": 12.28,
+      "delta_log": -0.255,
+      "runner_up": "aggregator_wide_lowcost",
+      "runner_up_evidence": 12.28,
+      "streams": [
+       "airveda",
+       "atmos",
+       "aurassure",
+       "cams"
+      ]
+     }
+    },
+    {
+     "start": "2026-09-24",
+     "end": "2026-09-28",
+     "labels": [
+      "vendor_wide:airveda",
+      "vendor_wide:airveda",
+      "vendor_wide:airveda",
+      "ambiguous:context_side:cams|aggregator_wide_lowcost",
+      "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     ],
+     "pairs_first_day": {
+      "pairs_z": {
+       "airveda/cams": -3.13,
+       "aurassure/cams": -1.7,
+       "atmos/cams": -2.74,
+       "airveda/aurassure": -4.77,
+       "airveda/atmos": -3.3,
+       "aurassure/atmos": 0.13
+      },
+      "best": "vendor_wide:airveda",
+      "evidence": 42.56,
+      "delta_log": -0.236,
+      "runner_up": "context_side:cams",
+      "runner_up_evidence": 19.9,
+      "streams": [
+       "airveda",
+       "atmos",
+       "aurassure",
+       "cams"
+      ]
+     }
+    },
+    {
+     "start": "2026-10-12",
+     "end": "2026-10-13",
+     "labels": [
+      "ambiguous:context_side:cams|aggregator_wide_lowcost",
+      "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     ],
+     "pairs_first_day": {
+      "pairs_z": {
+       "airveda/cams": 3.02,
+       "aurassure/cams": 2.61,
+       "atmos/cams": 1.39,
+       "airveda/aurassure": -1.48,
+       "airveda/atmos": 1.95,
+       "aurassure/atmos": 2.1
+      },
+      "best": "context_side:cams",
+      "evidence": 16.44,
+      "delta_log": -0.413,
+      "runner_up": "aggregator_wide_lowcost",
+      "runner_up_evidence": 16.44,
+      "streams": [
+       "airveda",
+       "atmos",
+       "aurassure",
+       "cams"
+      ]
+     }
+    },
+    {
+     "start": "2026-10-17",
+     "end": "2026-10-17",
+     "labels": [
+      "ambiguous:context_side:cams|aggregator_wide_lowcost"
+     ],
+     "pairs_first_day": {
+      "pairs_z": {
+       "airveda/cams": 2.17,
+       "aurassure/cams": 2.09,
+       "atmos/cams": 1.18,
+       "airveda/aurassure": -0.05,
+       "airveda/atmos": 1.34,
+       "aurassure/atmos": 1.52
+      },
+      "best": "context_side:cams",
+      "evidence": 9.8,
+      "delta_log": -0.401,
+      "runner_up": "aggregator_wide_lowcost",
+      "runner_up_evidence": 9.8,
+      "streams": [
+       "airveda",
+       "atmos",
+       "aurassure",
+       "cams"
+      ]
+     }
+    },
+    {
+     "start": "2026-11-05",
+     "end": "2026-11-08",
+     "labels": [
+      "vendor_wide:airveda",
+      "vendor_wide:airveda",
+      "vendor_wide:airveda",
+      "vendor_wide:airveda"
+     ],
+     "pairs_first_day": {
+      "pairs_z": {
+       "airveda/cams": 1.0,
+       "aurassure/cams": 0.4,
+       "atmos/cams": 1.08,
+       "airveda/cpcb": 1.92,
+       "aurassure/cpcb": 1.07,
+       "atmos/cpcb": 1.52,
+       "cpcb/cams": -0.88,
+       "airveda/aurassure": 3.8,
+       "airveda/atmos": 0.59,
+       "aurassure/atmos": -0.39
+      },
+      "best": "vendor_wide:airveda",
+      "evidence": 16.3,
+      "delta_log": 0.215,
+      "runner_up": "vendor_wide:aurassure",
+      "runner_up_evidence": 10.96,
+      "streams": [
+       "airveda",
+       "atmos",
+       "aurassure",
+       "cams",
+       "cpcb"
+      ]
+     }
+    },
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "labels": [
+      "vendor_wide:aurassure"
+     ],
+     "pairs_first_day": {
+      "pairs_z": {
+       "airveda/cams": -0.56,
+       "aurassure/cams": 0.02,
+       "atmos/cams": -0.97,
+       "airveda/cpcb": 0.29,
+       "aurassure/cpcb": 0.47,
+       "atmos/cpcb": 0.16,
+       "cpcb/cams": -1.78,
+       "airveda/aurassure": -2.87,
+       "airveda/atmos": 0.15,
+       "aurassure/atmos": 1.52
+      },
+      "best": "vendor_wide:aurassure",
+      "evidence": 10.62,
+      "delta_log": 0.18,
+      "runner_up": "vendor_wide:airveda",
+      "runner_up_evidence": 5.72,
+      "streams": [
+       "airveda",
+       "atmos",
+       "aurassure",
+       "cams",
+       "cpcb"
+      ]
+     }
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-30",
+     "labels": [
+      "vendor_wide:atmos",
+      "vendor_wide:atmos"
+     ],
+     "pairs_first_day": {
+      "pairs_z": {
+       "airveda/cams": -0.77,
+       "aurassure/cams": -0.68,
+       "atmos/cams": -1.16,
+       "airveda/cpcb": -0.29,
+       "aurassure/cpcb": 0.01,
+       "atmos/cpcb": -0.61,
+       "cpcb/cams": -0.53,
+       "airveda/aurassure": -0.86,
+       "airveda/atmos": 2.13,
+       "aurassure/atmos": 2.79
+      },
+      "best": "vendor_wide:atmos",
+      "evidence": 13.46,
+      "delta_log": -0.218,
+      "runner_up": "vendor_wide:aurassure",
+      "runner_up_evidence": 4.7,
+      "streams": [
+       "airveda",
+       "atmos",
+       "aurassure",
+       "cams",
+       "cpcb"
+      ]
+     }
+    }
+   ]
+  },
+  "event_2026_10_26": {
+   "registry_last_airveda_hour_utc": "2026-10-26 05:00:00+00:00",
+   "sensors_whose_last_hour_is_that_hour": 51,
+   "airveda_sensors_in_registry": 59,
+   "sensors_reporting_in_final_hour": 51,
+   "median_sensors_per_hour_25oct": 47.5,
+   "channels_after_cut_in_registry": {
+    "pm25": 49,
+    "pm10": 49,
+    "temperature": 51,
+    "humidity": 51
+   },
+   "note_channels": "all Airveda channels (PM2.5, PM10, T, RH) end in the same hour in the registry",
+   "workbook_airveda_sensors_per_day": {
+    "2026-10-22": 53,
+    "2026-10-23": 53,
+    "2026-10-24": 53,
+    "2026-10-25": 53,
+    "2026-10-26": 53,
+    "2026-10-27": 52,
+    "2026-10-28": 52,
+    "2026-10-29": 52,
+    "2026-10-30": 49,
+    "2026-10-31": 51,
+    "2026-11-01": 51,
+    "2026-11-02": 52,
+    "2026-11-03": 51,
+    "2026-11-04": 52,
+    "2026-11-05": 52
+   },
+   "workbook_vs_registry_equal_before_cut": {
+    "sensors": 59,
+    "median_fraction_hours_equal_within_0.5": 0.903,
+    "p10": 0.597
+   },
+   "other_streams_hours_26oct": {
+    "aurassure": 994,
+    "atmos": 24,
+    "caaqms": 59
+   },
+   "other_streams_hours_25oct": {
+    "aurassure": 965,
+    "atmos": 24,
+    "caaqms": 72
+   },
+   "workbook_airveda_minus_aurassure_daily_log": {
+    "2026-10-19": -0.208,
+    "2026-10-20": -0.112,
+    "2026-10-21": -0.223,
+    "2026-10-22": -0.247,
+    "2026-10-23": -0.267,
+    "2026-10-24": -0.315,
+    "2026-10-25": -0.311,
+    "2026-10-26": -0.32,
+    "2026-10-27": -0.319,
+    "2026-10-28": -0.282,
+    "2026-10-29": 0.017,
+    "2026-10-30": -0.086,
+    "2026-10-31": -0.009,
+    "2026-11-01": -0.051,
+    "2026-11-02": -0.152
+   }
+  },
+  "event_2026_11_03": {
+   "streams_vs_cpcb_t+1": {
+    "aurassure_registry": {
+     "step_hour_utc": "2026-11-03 03:00:00+00:00",
+     "step_log": 0.606,
+     "var_explained": 0.466
+    },
+    "aurassure_workbook": {
+     "step_hour_utc": "2026-11-03 03:00:00+00:00",
+     "step_log": 0.622,
+     "var_explained": 0.466
+    },
+    "airveda_workbook": {
+     "step_hour_utc": "2026-11-03 02:00:00+00:00",
+     "step_log": 0.547,
+     "var_explained": 0.408
+    },
+    "atmos_registry_time_corrected": {
+     "step_hour_utc": "2026-11-03 16:00:00+00:00",
+     "step_log": 0.289,
+     "var_explained": 0.23
+    },
+    "atmos_workbook": {
+     "step_hour_utc": "2026-11-03 07:00:00+00:00",
+     "step_log": 0.295,
+     "var_explained": 0.213
+    }
+   },
+   "streams_vs_cams": {
+    "aurassure_registry": {
+     "step_hour_utc": "2026-11-02 20:00:00+00:00",
+     "step_log": 0.522,
+     "var_explained": 0.287
+    },
+    "airveda_workbook": {
+     "step_hour_utc": "2026-11-02 20:00:00+00:00",
+     "step_log": 0.473,
+     "var_explained": 0.214
+    },
+    "cpcb_registry": {
+     "step_hour_utc": "2026-11-03 22:00:00+00:00",
+     "step_log": -0.125,
+     "var_explained": 0.026
+    },
+    "cpcb_workbook": {
+     "step_hour_utc": "2026-10-31 07:00:00+00:00",
+     "step_log": 0.129,
+     "var_explained": 0.022
+    },
+    "airveda_over_aurassure_workbook": {
+     "step_hour_utc": "2026-11-08 04:00:00+00:00",
+     "step_log": -0.139,
+     "var_explained": 0.118
+    }
+   },
+   "per_sensor_step_timing": {
+    "airveda": {
+     "sensors_with_clear_step": 43,
+     "median_step_hour": "2026-11-03 08:00:00+00:00",
+     "iqr_hours": 14.5,
+     "fraction_within_6h_of_median": 0.51,
+     "median_step_log": 0.509
+    },
+    "aurassure": {
+     "sensors_with_clear_step": 44,
+     "median_step_hour": "2026-11-03 15:00:00+00:00",
+     "iqr_hours": 14.5,
+     "fraction_within_6h_of_median": 0.48,
+     "median_step_log": 0.577
+    }
+   },
+   "ratio_aur_over_cpcb_by_cpcb_band": {
+    "20-60": {
+     "pre": 2.1,
+     "post": 3.71,
+     "hours_pre": 125,
+     "hours_post": 76
+    },
+    "60-110": {
+     "pre": 2.1,
+     "post": 3.94,
+     "hours_pre": 112,
+     "hours_post": 142
+    },
+    "110-200": {
+     "pre": 1.33,
+     "post": 2.85,
+     "hours_pre": 14,
+     "hours_post": 63
+    },
+    "200-400": {
+     "pre": NaN,
+     "post": 1.48,
+     "hours_pre": 0,
+     "hours_post": 11
+    }
+   },
+   "ratio_airveda_wb_over_cpcb_wb_by_band": {
+    "20-60": {
+     "pre": 1.64,
+     "post": 2.57
+    },
+    "60-110": {
+     "pre": 1.44,
+     "post": 3.28
+    },
+    "110-200": {
+     "pre": 1.02,
+     "post": 2.68
+    },
+    "200-400": {
+     "pre": NaN,
+     "post": 1.37
+    }
+   },
+   "step_log_by_utc_hour_block": {
+    "00-02": 0.596,
+    "03-05": 0.728,
+    "06-08": 0.574,
+    "09-11": 0.5,
+    "12-14": 0.508,
+    "15-17": 0.343,
+    "18-20": 0.284,
+    "21-23": 0.667
+   },
+   "pm25_over_pm10": {
+    "aurassure_pre": 0.554,
+    "aurassure_post": 0.544,
+    "cpcb_pre": 0.564,
+    "cpcb_post": 0.502
+   },
+   "sensor_rh_pct": {
+    "pre": 74.2,
+    "post": 71.9
+   },
+   "registry_label_by_day": {
+    "2026-10-31": "aggregator_wide_lowcost",
+    "2026-11-01": "none",
+    "2026-11-02": "none",
+    "2026-11-03": "none",
+    "2026-11-04": "none",
+    "2026-11-05": "none",
+    "2026-11-06": "none",
+    "2026-11-07": "none",
+    "2026-11-08": "none"
+   },
+   "workbook_label_by_day": {
+    "2026-10-31": "none",
+    "2026-11-01": "none",
+    "2026-11-02": "none",
+    "2026-11-03": "none",
+    "2026-11-04": "none",
+    "2026-11-05": "vendor_wide:airveda",
+    "2026-11-06": "vendor_wide:airveda",
+    "2026-11-07": "vendor_wide:airveda",
+    "2026-11-08": "vendor_wide:airveda"
+   },
+   "pairs_2026_11_03_workbook": {
+    "pairs_z": {
+     "airveda/cams": 0.52,
+     "aurassure/cams": 0.31,
+     "atmos/cams": 0.53,
+     "cpcb/cams": 1.43,
+     "airveda/aurassure": 1.92,
+     "airveda/atmos": 0.53,
+     "aurassure/atmos": -0.24
+    },
+    "best": "vendor_wide:airveda",
+    "evidence": 3.95,
+    "delta_log": 0.112,
+    "runner_up": "vendor_wide:aurassure",
+    "runner_up_evidence": 3.15,
+    "streams": [
+     "airveda",
+     "atmos",
+     "aurassure",
+     "cams",
+     "cpcb"
+    ]
+   },
+   "pairs_2026_11_03_registry": {
+    "pairs_z": {
+     "aurassure/cams": 0.3,
+     "atmos/cams": 0.48,
+     "aurassure/cpcb": -0.54,
+     "atmos/cpcb": -0.0,
+     "cpcb/cams": 0.45,
+     "aurassure/atmos": -0.28
+    },
+    "best": "context_side:cams",
+    "evidence": 0.5,
+    "delta_log": -0.152,
+    "runner_up": "aggregator_wide_incl_ref",
+    "runner_up_evidence": 0.5,
+    "streams": [
+     "atmos",
+     "aurassure",
+     "cams",
+     "cpcb"
+    ]
+   },
+   "pairs_2026_11_04_workbook": {
+    "pairs_z": {
+     "airveda/cams": 0.73,
+     "aurassure/cams": 0.39,
+     "atmos/cams": 0.84,
+     "airveda/cpcb": 1.28,
+     "aurassure/cpcb": 0.77,
+     "atmos/cpcb": 1.0,
+     "cpcb/cams": 0.22,
+     "airveda/aurassure": 2.74,
+     "airveda/atmos": 0.2,
+     "aurassure/atmos": -0.43
+    },
+    "best": "vendor_wide:airveda",
+    "evidence": 7.77,
+    "delta_log": 0.148,
+    "runner_up": "vendor_wide:aurassure",
+    "runner_up_evidence": 6.02,
+    "streams": [
+     "airveda",
+     "atmos",
+     "aurassure",
+     "cams",
+     "cpcb"
+    ]
+   },
+   "fire_vs_lowcost_over_cpcb_daily": {
+    "aurassure_registry_2026-10-08..11-30": {
+     "rho": 0.787,
+     "p": 0.0,
+     "days": 53
+    },
+    "aurassure_registry_post_2026-11-03_only": {
+     "rho": 0.308,
+     "p": 0.1113,
+     "days": 28
+    },
+    "aurassure_registry_pre_2026-11-02_only": {
+     "rho": 0.598,
+     "p": 0.0016,
+     "days": 25
+    },
+    "airveda_workbook_post_2026-11-03_only": {
+     "rho": -0.001,
+     "p": 0.9956,
+     "days": 28
+    },
+    "daily_table": {
+     "2026-10-28": {
+      "aur_over_cpcb_log": 0.727,
+      "frp_50_150km_24h": 38.0
+     },
+     "2026-10-29": {
+      "aur_over_cpcb_log": 0.546,
+      "frp_50_150km_24h": 2.8
+     },
+     "2026-10-30": {
+      "aur_over_cpcb_log": 0.354,
+      "frp_50_150km_24h": 0.0
+     },
+     "2026-10-31": {
+      "aur_over_cpcb_log": 0.241,
+      "frp_50_150km_24h": 0.0
+     },
+     "2026-11-01": {
+      "aur_over_cpcb_log": 0.317,
+      "frp_50_150km_24h": 0.0
+     },
+     "2026-11-02": {
+      "aur_over_cpcb_log": 0.276,
+      "frp_50_150km_24h": 6.1
+     },
+     "2026-11-03": {
+      "aur_over_cpcb_log": 0.928,
+      "frp_50_150km_24h": 78.7
+     },
+     "2026-11-04": {
+      "aur_over_cpcb_log": 1.051,
+      "frp_50_150km_24h": 182.2
+     },
+     "2026-11-05": {
+      "aur_over_cpcb_log": 1.04,
+      "frp_50_150km_24h": 216.7
+     },
+     "2026-11-06": {
+      "aur_over_cpcb_log": 1.261,
+      "frp_50_150km_24h": 174.2
+     },
+     "2026-11-07": {
+      "aur_over_cpcb_log": 1.298,
+      "frp_50_150km_24h": 159.1
+     },
+     "2026-11-08": {
+      "aur_over_cpcb_log": 1.131,
+      "frp_50_150km_24h": 80.9
+     },
+     "2026-11-09": {
+      "aur_over_cpcb_log": 1.108,
+      "frp_50_150km_24h": 282.2
+     },
+     "2026-11-10": {
+      "aur_over_cpcb_log": 1.072,
+      "frp_50_150km_24h": 353.1
+     },
+     "2026-11-11": {
+      "aur_over_cpcb_log": 1.164,
+      "frp_50_150km_24h": 250.3
+     },
+     "2026-11-12": {
+      "aur_over_cpcb_log": 1.063,
+      "frp_50_150km_24h": 125.6
+     }
+    }
+   },
+   "hourly_ratio_2026-11-02T12..11-03T18": {
+    "2026-11-02 12:00:00+00:00": {
+     "aur_over_cpcb_t+1": 1.58,
+     "airveda_wb_over_aurassure_wb": 0.67
+    },
+    "2026-11-02 13:00:00+00:00": {
+     "aur_over_cpcb_t+1": 1.29,
+     "airveda_wb_over_aurassure_wb": 0.64
+    },
+    "2026-11-02 14:00:00+00:00": {
+     "aur_over_cpcb_t+1": 0.96,
+     "airveda_wb_over_aurassure_wb": 0.66
+    },
+    "2026-11-02 15:00:00+00:00": {
+     "aur_over_cpcb_t+1": 1.22,
+     "airveda_wb_over_aurassure_wb": 0.73
+    },
+    "2026-11-02 16:00:00+00:00": {
+     "aur_over_cpcb_t+1": 1.53,
+     "airveda_wb_over_aurassure_wb": 0.84
+    },
+    "2026-11-02 17:00:00+00:00": {
+     "aur_over_cpcb_t+1": 1.5,
+     "airveda_wb_over_aurassure_wb": 0.86
+    },
+    "2026-11-02 18:00:00+00:00": {
+     "aur_over_cpcb_t+1": 1.57,
+     "airveda_wb_over_aurassure_wb": 0.81
+    },
+    "2026-11-02 19:00:00+00:00": {
+     "aur_over_cpcb_t+1": 1.59,
+     "airveda_wb_over_aurassure_wb": 0.83
+    },
+    "2026-11-02 20:00:00+00:00": {
+     "aur_over_cpcb_t+1": 1.72,
+     "airveda_wb_over_aurassure_wb": 0.89
+    },
+    "2026-11-02 21:00:00+00:00": {
+     "aur_over_cpcb_t+1": 1.78,
+     "airveda_wb_over_aurassure_wb": 0.95
+    },
+    "2026-11-02 22:00:00+00:00": {
+     "aur_over_cpcb_t+1": 1.96,
+     "airveda_wb_over_aurassure_wb": 0.94
+    },
+    "2026-11-02 23:00:00+00:00": {
+     "aur_over_cpcb_t+1": 2.12,
+     "airveda_wb_over_aurassure_wb": 0.9
+    },
+    "2026-11-03 00:00:00+00:00": {
+     "aur_over_cpcb_t+1": 2.12,
+     "airveda_wb_over_aurassure_wb": 0.9
+    },
+    "2026-11-03 01:00:00+00:00": {
+     "aur_over_cpcb_t+1": 2.19,
+     "airveda_wb_over_aurassure_wb": 0.88
+    },
+    "2026-11-03 02:00:00+00:00": {
+     "aur_over_cpcb_t+1": 2.21,
+     "airveda_wb_over_aurassure_wb": 0.9
+    },
+    "2026-11-03 03:00:00+00:00": {
+     "aur_over_cpcb_t+1": 2.94,
+     "airveda_wb_over_aurassure_wb": 0.85
+    },
+    "2026-11-03 04:00:00+00:00": {
+     "aur_over_cpcb_t+1": 2.75,
+     "airveda_wb_over_aurassure_wb": 0.77
+    },
+    "2026-11-03 05:00:00+00:00": {
+     "aur_over_cpcb_t+1": 2.48,
+     "airveda_wb_over_aurassure_wb": 0.74
+    },
+    "2026-11-03 06:00:00+00:00": {
+     "aur_over_cpcb_t+1": 2.59,
+     "airveda_wb_over_aurassure_wb": 0.68
+    },
+    "2026-11-03 07:00:00+00:00": {
+     "aur_over_cpcb_t+1": 2.56,
+     "airveda_wb_over_aurassure_wb": 0.7
+    },
+    "2026-11-03 08:00:00+00:00": {
+     "aur_over_cpcb_t+1": 2.86,
+     "airveda_wb_over_aurassure_wb": 0.68
+    },
+    "2026-11-03 09:00:00+00:00": {
+     "aur_over_cpcb_t+1": 2.44,
+     "airveda_wb_over_aurassure_wb": 0.65
+    },
+    "2026-11-03 10:00:00+00:00": {
+     "aur_over_cpcb_t+1": 1.73,
+     "airveda_wb_over_aurassure_wb": 0.73
+    },
+    "2026-11-03 11:00:00+00:00": {
+     "aur_over_cpcb_t+1": 1.76,
+     "airveda_wb_over_aurassure_wb": 0.82
+    },
+    "2026-11-03 12:00:00+00:00": {
+     "aur_over_cpcb_t+1": null,
+     "airveda_wb_over_aurassure_wb": 0.85
+    },
+    "2026-11-03 13:00:00+00:00": {
+     "aur_over_cpcb_t+1": null,
+     "airveda_wb_over_aurassure_wb": 0.86
+    },
+    "2026-11-03 14:00:00+00:00": {
+     "aur_over_cpcb_t+1": null,
+     "airveda_wb_over_aurassure_wb": 0.92
+    },
+    "2026-11-03 15:00:00+00:00": {
+     "aur_over_cpcb_t+1": 2.07,
+     "airveda_wb_over_aurassure_wb": 1.01
+    },
+    "2026-11-03 16:00:00+00:00": {
+     "aur_over_cpcb_t+1": null,
+     "airveda_wb_over_aurassure_wb": 0.94
+    },
+    "2026-11-03 17:00:00+00:00": {
+     "aur_over_cpcb_t+1": 3.16,
+     "airveda_wb_over_aurassure_wb": 0.91
+    },
+    "2026-11-03 18:00:00+00:00": {
+     "aur_over_cpcb_t+1": 3.36,
+     "airveda_wb_over_aurassure_wb": 0.87
+    }
+   }
+  },
+  "timing_monitor_real_data": {
+   "aurassure_vs_cpcb": {
+    "days_assessed": 44,
+    "alarm_days": 3,
+    "alarm_dates": [
+     "2026-10-19",
+     "2026-10-20",
+     "2026-10-21"
+    ],
+    "best_lag_counts": {
+     "1": 45,
+     "0": 7
+    }
+   },
+   "airveda_vs_cpcb": {
+    "days_assessed": 8,
+    "alarm_days": 0,
+    "alarm_dates": [],
+    "best_lag_counts": {
+     "1": 13,
+     "2": 3
+    }
+   },
+   "airveda_vs_aurassure": {
+    "days_assessed": 74,
+    "alarm_days": 8,
+    "alarm_dates": [
+     "2026-08-27",
+     "2026-08-28",
+     "2026-08-29",
+     "2026-08-30",
+     "2026-08-31",
+     "2026-09-01",
+     "2026-09-02",
+     "2026-09-03"
+    ],
+    "best_lag_counts": {
+     "0": 57,
+     "1": 22
+    }
+   },
+   "aurassure_vs_cams": {
+    "days_assessed": 110,
+    "alarm_days": 30,
+    "alarm_dates": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-08-17",
+     "2026-08-18",
+     "2026-08-19",
+     "2026-08-20",
+     "2026-08-21",
+     "2026-08-24",
+     "2026-09-08",
+     "2026-09-09",
+     "2026-09-10",
+     "2026-09-11",
+     "2026-09-12",
+     "2026-09-15",
+     "2026-09-16",
+     "2026-09-17",
+     "2026-09-20",
+     "2026-10-05",
+     "2026-10-06",
+     "2026-10-07",
+     "2026-10-08",
+     "2026-10-12",
+     "2026-10-19",
+     "2026-10-20",
+     "2026-10-21",
+     "2026-10-22",
+     "2026-10-23",
+     "2026-10-24",
+     "2026-10-25",
+     "2026-10-26"
+    ],
+    "best_lag_counts": {
+     "0": 65,
+     "1": 20,
+     "2": 14,
+     "-1": 11,
+     "3": 4,
+     "-3": 1
+    }
+   },
+   "wb_airveda_vs_wb_aurassure": {
+    "days_assessed": 110,
+    "alarm_days": 0,
+    "alarm_dates": [],
+    "best_lag_counts": {
+     "0": 113,
+     "1": 2
+    }
+   },
+   "wb_aurassure_vs_wb_cpcb": {
+    "days_assessed": 38,
+    "alarm_days": 5,
+    "alarm_dates": [
+     "2026-11-01",
+     "2026-11-02",
+     "2026-11-05",
+     "2026-11-08",
+     "2026-11-13"
+    ],
+    "best_lag_counts": {
+     "1": 33,
+     "0": 13
+    }
+   },
+   "wb_airveda_vs_wb_cpcb": {
+    "days_assessed": 38,
+    "alarm_days": 3,
+    "alarm_dates": [
+     "2026-11-06",
+     "2026-11-17",
+     "2026-11-18"
+    ],
+    "best_lag_counts": {
+     "1": 39,
+     "0": 7
+    }
+   }
+  },
+  "event_2026_08_25_timing": {
+   "pre_2026-08-10..08-24": {
+    "reg_airveda_vs_reg_aurassure": {
+     "-3": 0.036,
+     "-2": -0.046,
+     "-1": 0.019,
+     "0": 0.314,
+     "1": 0.647,
+     "2": 0.058,
+     "3": 0.007
+    },
+    "wb_airveda_vs_wb_aurassure": {
+     "-3": -0.032,
+     "-2": 0.005,
+     "-1": 0.28,
+     "0": 0.678,
+     "1": 0.071,
+     "2": -0.006,
+     "3": 0.048
+    },
+    "reg_airveda_vs_wb_atmos": {
+     "-3": -0.031,
+     "-2": 0.045,
+     "-1": 0.131,
+     "0": 0.488,
+     "1": 0.042,
+     "2": 0.049,
+     "3": 0.043
+    },
+    "reg_aurassure_vs_wb_atmos": {
+     "-3": 0.082,
+     "-2": 0.008,
+     "-1": 0.486,
+     "0": 0.182,
+     "1": 0.071,
+     "2": 0.082,
+     "3": -0.071
+    },
+    "reg_airveda_vs_cams": {
+     "-3": 0.014,
+     "-2": 0.003,
+     "-1": 0.031,
+     "0": 0.03,
+     "1": 0.04,
+     "2": 0.082,
+     "3": 0.099
+    },
+    "reg_aurassure_vs_cams": {
+     "-3": -0.041,
+     "-2": 0.0,
+     "-1": -0.006,
+     "0": 0.065,
+     "1": 0.08,
+     "2": 0.09,
+     "3": -0.061
+    }
+   },
+   "post_2026-08-27..09-10": {
+    "reg_airveda_vs_reg_aurassure": {
+     "-3": -0.1,
+     "-2": -0.07,
+     "-1": 0.144,
+     "0": 0.647,
+     "1": 0.463,
+     "2": 0.057,
+     "3": -0.04
+    },
+    "wb_airveda_vs_wb_aurassure": {
+     "-3": -0.124,
+     "-2": -0.026,
+     "-1": 0.15,
+     "0": 0.664,
+     "1": 0.487,
+     "2": 0.065,
+     "3": -0.08
+    },
+    "reg_airveda_vs_wb_atmos": {
+     "-3": -0.211,
+     "-2": -0.049,
+     "-1": 0.308,
+     "0": 0.479,
+     "1": 0.174,
+     "2": 0.048,
+     "3": -0.078
+    },
+    "reg_aurassure_vs_wb_atmos": {
+     "-3": -0.16,
+     "-2": 0.073,
+     "-1": 0.41,
+     "0": 0.546,
+     "1": 0.242,
+     "2": 0.016,
+     "3": -0.088
+    },
+    "reg_airveda_vs_cams": {
+     "-3": 0.014,
+     "-2": 0.041,
+     "-1": 0.063,
+     "0": 0.232,
+     "1": 0.114,
+     "2": 0.075,
+     "3": 0.042
+    },
+    "reg_aurassure_vs_cams": {
+     "-3": 0.027,
+     "-2": 0.036,
+     "-1": 0.164,
+     "0": 0.171,
+     "1": 0.135,
+     "2": 0.112,
+     "3": 0.04
+    }
+   },
+   "daily_best_lag_airveda_vs_aurassure": {
+    "2026-08-15": 1,
+    "2026-08-16": 1,
+    "2026-08-17": 1,
+    "2026-08-18": 1,
+    "2026-08-19": 1,
+    "2026-08-20": 1,
+    "2026-08-21": 1,
+    "2026-08-22": 1,
+    "2026-08-23": 1,
+    "2026-08-24": 1,
+    "2026-08-25": 1,
+    "2026-08-26": 0,
+    "2026-08-27": 0,
+    "2026-08-28": 0,
+    "2026-08-29": 0,
+    "2026-08-30": 0,
+    "2026-08-31": 0,
+    "2026-09-01": 0,
+    "2026-09-02": 0,
+    "2026-09-03": 0,
+    "2026-09-04": 0,
+    "2026-09-05": 0
+   }
+  },
+  "event_2026_10_14_path_divergence": {
+   "daily_fraction_equal_registry_vs_workbook": {
+    "aurassure": {
+     "2026-10-06": 0.995,
+     "2026-10-07": 0.953,
+     "2026-10-08": 0.97,
+     "2026-10-09": 0.989,
+     "2026-10-10": 0.966,
+     "2026-10-11": 0.989,
+     "2026-10-12": 0.99,
+     "2026-10-13": 0.853,
+     "2026-10-14": 0.342,
+     "2026-10-15": 0.258,
+     "2026-10-16": 0.324,
+     "2026-10-17": 0.248,
+     "2026-10-18": 0.221,
+     "2026-10-19": 0.214,
+     "2026-10-20": 0.247,
+     "2026-10-21": 0.165,
+     "2026-10-22": 0.246,
+     "2026-10-23": 0.187,
+     "2026-10-24": 0.219
+    },
+    "airveda": {
+     "2026-10-06": 0.989,
+     "2026-10-07": 0.981,
+     "2026-10-08": 0.965,
+     "2026-10-09": 0.992,
+     "2026-10-10": 0.992,
+     "2026-10-11": 0.978,
+     "2026-10-12": 0.962,
+     "2026-10-13": 0.931,
+     "2026-10-14": 0.921,
+     "2026-10-15": 0.211,
+     "2026-10-16": 0.161,
+     "2026-10-17": 0.128,
+     "2026-10-18": 0.179,
+     "2026-10-19": 0.151,
+     "2026-10-23": 0.115,
+     "2026-10-24": 0.116,
+     "2026-10-25": 0.151,
+     "2026-10-26": 0.095
+    }
+   },
+   "first_day_below_0.6": {
+    "aurassure": "2026-10-14",
+    "airveda": "2026-10-15"
+   },
+   "mean_equal_fraction": {
+    "aurassure_pre_2026-10-12": 0.978,
+    "aurassure_post_2026-10-16": 0.212,
+    "airveda_pre_2026-10-12": 0.98,
+    "airveda_post_2026-10-16": 0.137
+   },
+   "hourly_noise_ratio_registry_over_workbook": {
+    "aurassure_pre": 0.995,
+    "aurassure_post": 0.998,
+    "airveda_pre": 1.0,
+    "airveda_post": 1.094
+   },
+   "pre_vs_post_recovery_registry_identical": "checked in exploration: >=93.6 % of shared sensor-hours identical in every network-month (aq-out2 vs v2)"
+  },
+  "meta": {
+   "dataset_refs": [
+    {
+     "id": "G2_sensor_hour.parquet",
+     "sha256": "0d3de7973a871ce6e5d1ebb0010550f2d6fc86cbe547d67cec1586cd96a33c20",
+     "sha256_verified": true
+    },
+    {
+     "id": "research_readings_ist.parquet",
+     "sha256": "1bf9493d7331221acd85528b44efcd068a57f8c7ac61ecd1c9e2a8edec0e11f4",
+     "sha256_verified": true
+    },
+    {
+     "id": "qa_readings.parquet",
+     "sha256": "ec24590d84b31146ab560886442dc51c467db2518c7d2dd0cdc7297986d63423",
+     "sha256_verified": true
+    },
+    {
+     "id": "sensors.parquet",
+     "sha256": "f9671dc6282e059f647bd7e285f914263ad01aee49b6d1da1b10fe58bb01caca",
+     "sha256_verified": true
+    }
+   ],
+   "seed": 20261220,
+   "detector_version": "g5-health-1.1.0",
+   "c6_detector_version": "c6-detectors-1.0.0",
+   "code_sha256": "eb206d9412333b64816f8747d0950bce5b4244f4f927d5700d6d8a2728bbd583",
+   "score_semantics": "deviation statistics (log ratios, robust z, correlations); NOT probabilities of fault"
+  }
+ },
+ "aggregator_injection_summary": {
+  "registry|aggregator_lowcost_x1.3|all_onsets": {
+   "n": 12,
+   "any_alarm": 0.75,
+   "correct_first_label": 0.08,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 7,
+    "none": 3,
+    "ambiguous:aggregator_wide_lowcost|reference_side:cpcb": 1,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|aggregator_lowcost_x1.3|unconfounded": {
+   "n": 6,
+   "any_alarm": 0.5,
+   "correct_first_label": 0.17,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "none": 3,
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 2,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|aggregator_lowcost_x1.3|with_cpcb": {
+   "n": 5,
+   "any_alarm": 0.4,
+   "correct_first_label": 0.2,
+   "median_first_alarm_day": 3.0,
+   "first_labels": {
+    "none": 3,
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 1,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|aggregator_lowcost_x1.3|before_cpcb": {
+   "n": 1,
+   "any_alarm": 1.0,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|aggregator_lowcost_x1.6|all_onsets": {
+   "n": 12,
+   "any_alarm": 0.92,
+   "correct_first_label": 0.25,
+   "median_first_alarm_day": 1.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 8,
+    "aggregator_wide_lowcost": 3,
+    "none": 1
+   }
+  },
+  "registry|aggregator_lowcost_x1.6|unconfounded": {
+   "n": 6,
+   "any_alarm": 0.83,
+   "correct_first_label": 0.33,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 3,
+    "aggregator_wide_lowcost": 2,
+    "none": 1
+   }
+  },
+  "registry|aggregator_lowcost_x1.6|with_cpcb": {
+   "n": 5,
+   "any_alarm": 0.8,
+   "correct_first_label": 0.4,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 2,
+    "aggregator_wide_lowcost": 2,
+    "none": 1
+   }
+  },
+  "registry|aggregator_lowcost_x1.6|before_cpcb": {
+   "n": 1,
+   "any_alarm": 1.0,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 1.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|aggregator_incl_cpcb_x1.3|all_onsets": {
+   "n": 12,
+   "any_alarm": 0.67,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 7,
+    "none": 4,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|aggregator_incl_cpcb_x1.3|unconfounded": {
+   "n": 6,
+   "any_alarm": 0.5,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "none": 3,
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 2,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|aggregator_incl_cpcb_x1.3|with_cpcb": {
+   "n": 5,
+   "any_alarm": 0.4,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 3.5,
+   "first_labels": {
+    "none": 3,
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 1,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|aggregator_incl_cpcb_x1.3|before_cpcb": {
+   "n": 1,
+   "any_alarm": 1.0,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|aggregator_incl_cpcb_x1.6|all_onsets": {
+   "n": 12,
+   "any_alarm": 0.75,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 1.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 8,
+    "none": 3,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|aggregator_incl_cpcb_x1.6|unconfounded": {
+   "n": 6,
+   "any_alarm": 0.67,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 3,
+    "none": 2,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|aggregator_incl_cpcb_x1.6|with_cpcb": {
+   "n": 5,
+   "any_alarm": 0.6,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 2,
+    "none": 2,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|aggregator_incl_cpcb_x1.6|before_cpcb": {
+   "n": 1,
+   "any_alarm": 1.0,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 1.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|vendor_aurassure_x1.3|all_onsets": {
+   "n": 12,
+   "any_alarm": 1.0,
+   "correct_first_label": 0.58,
+   "median_first_alarm_day": 1.5,
+   "first_labels": {
+    "vendor_wide:aurassure": 7,
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 2,
+    "aggregator_wide_lowcost": 2,
+    "vendor_wide:airveda": 1
+   }
+  },
+  "registry|vendor_aurassure_x1.3|unconfounded": {
+   "n": 6,
+   "any_alarm": 1.0,
+   "correct_first_label": 0.83,
+   "median_first_alarm_day": 1.5,
+   "first_labels": {
+    "vendor_wide:aurassure": 5,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|vendor_aurassure_x1.3|with_cpcb": {
+   "n": 5,
+   "any_alarm": 1.0,
+   "correct_first_label": 0.8,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "vendor_wide:aurassure": 4,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|vendor_aurassure_x1.3|before_cpcb": {
+   "n": 1,
+   "any_alarm": 1.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": 1.0,
+   "first_labels": {
+    "vendor_wide:aurassure": 1
+   }
+  },
+  "registry|vendor_aurassure_x1.6|all_onsets": {
+   "n": 12,
+   "any_alarm": 1.0,
+   "correct_first_label": 0.83,
+   "median_first_alarm_day": 1.0,
+   "first_labels": {
+    "vendor_wide:aurassure": 10,
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 2
+   }
+  },
+  "registry|vendor_aurassure_x1.6|unconfounded": {
+   "n": 6,
+   "any_alarm": 1.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": 1.0,
+   "first_labels": {
+    "vendor_wide:aurassure": 6
+   }
+  },
+  "registry|vendor_aurassure_x1.6|with_cpcb": {
+   "n": 5,
+   "any_alarm": 1.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": 1.0,
+   "first_labels": {
+    "vendor_wide:aurassure": 5
+   }
+  },
+  "registry|vendor_aurassure_x1.6|before_cpcb": {
+   "n": 1,
+   "any_alarm": 1.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": 1.0,
+   "first_labels": {
+    "vendor_wide:aurassure": 1
+   }
+  },
+  "registry|physical_all_streams_x1.6|all_onsets": {
+   "n": 12,
+   "any_alarm": 0.67,
+   "correct_first_label": 0.33,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 7,
+    "none": 4,
+    "ambiguous:aggregator_wide_lowcost|reference_side:cpcb": 1
+   }
+  },
+  "registry|physical_all_streams_x1.6|unconfounded": {
+   "n": 6,
+   "any_alarm": 0.5,
+   "correct_first_label": 0.5,
+   "median_first_alarm_day": 4.0,
+   "first_labels": {
+    "none": 3,
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 2,
+    "ambiguous:aggregator_wide_lowcost|reference_side:cpcb": 1
+   }
+  },
+  "registry|physical_all_streams_x1.6|with_cpcb": {
+   "n": 5,
+   "any_alarm": 0.4,
+   "correct_first_label": 0.6,
+   "median_first_alarm_day": 3.5,
+   "first_labels": {
+    "none": 3,
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 1,
+    "ambiguous:aggregator_wide_lowcost|reference_side:cpcb": 1
+   }
+  },
+  "registry|physical_all_streams_x1.6|before_cpcb": {
+   "n": 1,
+   "any_alarm": 1.0,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 4.0,
+   "first_labels": {
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|none|all_onsets": {
+   "n": 12,
+   "any_alarm": 0.5,
+   "correct_first_label": 0.5,
+   "median_first_alarm_day": 3.0,
+   "first_labels": {
+    "none": 6,
+    "ambiguous:context_side:cams|aggregator_wide_lowcost": 4,
+    "vendor_wide:airveda": 1,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "registry|none|unconfounded": {
+   "n": 6,
+   "any_alarm": 0.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": null,
+   "first_labels": {
+    "none": 6
+   }
+  },
+  "registry|none|with_cpcb": {
+   "n": 5,
+   "any_alarm": 0.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": null,
+   "first_labels": {
+    "none": 5
+   }
+  },
+  "registry|none|before_cpcb": {
+   "n": 1,
+   "any_alarm": 0.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": null,
+   "first_labels": {
+    "none": 1
+   }
+  },
+  "workbook|aggregator_lowcost_x1.3|all_onsets": {
+   "n": 4,
+   "any_alarm": 0.75,
+   "correct_first_label": 0.25,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "none": 1,
+    "aggregator_wide_lowcost": 1,
+    "reference_side:cpcb": 1,
+    "vendor_wide:aurassure": 1
+   }
+  },
+  "workbook|aggregator_lowcost_x1.3|unconfounded": {
+   "n": 2,
+   "any_alarm": 0.5,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 3.0,
+   "first_labels": {
+    "none": 1,
+    "reference_side:cpcb": 1
+   }
+  },
+  "workbook|aggregator_lowcost_x1.3|with_cpcb": {
+   "n": 2,
+   "any_alarm": 0.5,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 3.0,
+   "first_labels": {
+    "none": 1,
+    "reference_side:cpcb": 1
+   }
+  },
+  "workbook|aggregator_lowcost_x1.3|before_cpcb": {
+   "n": 0,
+   "any_alarm": null,
+   "correct_first_label": null,
+   "median_first_alarm_day": null,
+   "first_labels": {}
+  },
+  "workbook|aggregator_lowcost_x1.6|all_onsets": {
+   "n": 4,
+   "any_alarm": 0.75,
+   "correct_first_label": 0.5,
+   "median_first_alarm_day": 1.0,
+   "first_labels": {
+    "aggregator_wide_lowcost": 2,
+    "none": 1,
+    "vendor_wide:aurassure": 1
+   }
+  },
+  "workbook|aggregator_lowcost_x1.6|unconfounded": {
+   "n": 2,
+   "any_alarm": 0.5,
+   "correct_first_label": 0.5,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "none": 1,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "workbook|aggregator_lowcost_x1.6|with_cpcb": {
+   "n": 2,
+   "any_alarm": 0.5,
+   "correct_first_label": 0.5,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "none": 1,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "workbook|aggregator_lowcost_x1.6|before_cpcb": {
+   "n": 0,
+   "any_alarm": null,
+   "correct_first_label": null,
+   "median_first_alarm_day": null,
+   "first_labels": {}
+  },
+  "workbook|aggregator_incl_cpcb_x1.3|all_onsets": {
+   "n": 4,
+   "any_alarm": 0.5,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "none": 2,
+    "vendor_wide:airveda": 1,
+    "vendor_wide:aurassure": 1
+   }
+  },
+  "workbook|aggregator_incl_cpcb_x1.3|unconfounded": {
+   "n": 2,
+   "any_alarm": 0.0,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": null,
+   "first_labels": {
+    "none": 2
+   }
+  },
+  "workbook|aggregator_incl_cpcb_x1.3|with_cpcb": {
+   "n": 2,
+   "any_alarm": 0.0,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": null,
+   "first_labels": {
+    "none": 2
+   }
+  },
+  "workbook|aggregator_incl_cpcb_x1.3|before_cpcb": {
+   "n": 0,
+   "any_alarm": null,
+   "correct_first_label": null,
+   "median_first_alarm_day": null,
+   "first_labels": {}
+  },
+  "workbook|aggregator_incl_cpcb_x1.6|all_onsets": {
+   "n": 4,
+   "any_alarm": 0.5,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": 1.0,
+   "first_labels": {
+    "none": 2,
+    "ambiguous:aggregator_wide_lowcost|context_side:cams": 1,
+    "vendor_wide:aurassure": 1
+   }
+  },
+  "workbook|aggregator_incl_cpcb_x1.6|unconfounded": {
+   "n": 2,
+   "any_alarm": 0.0,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": null,
+   "first_labels": {
+    "none": 2
+   }
+  },
+  "workbook|aggregator_incl_cpcb_x1.6|with_cpcb": {
+   "n": 2,
+   "any_alarm": 0.0,
+   "correct_first_label": 0.0,
+   "median_first_alarm_day": null,
+   "first_labels": {
+    "none": 2
+   }
+  },
+  "workbook|aggregator_incl_cpcb_x1.6|before_cpcb": {
+   "n": 0,
+   "any_alarm": null,
+   "correct_first_label": null,
+   "median_first_alarm_day": null,
+   "first_labels": {}
+  },
+  "workbook|vendor_aurassure_x1.3|all_onsets": {
+   "n": 4,
+   "any_alarm": 1.0,
+   "correct_first_label": 0.75,
+   "median_first_alarm_day": 1.0,
+   "first_labels": {
+    "vendor_wide:aurassure": 3,
+    "aggregator_wide_lowcost": 1
+   }
+  },
+  "workbook|vendor_aurassure_x1.3|unconfounded": {
+   "n": 2,
+   "any_alarm": 1.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": 0.5,
+   "first_labels": {
+    "vendor_wide:aurassure": 2
+   }
+  },
+  "workbook|vendor_aurassure_x1.3|with_cpcb": {
+   "n": 2,
+   "any_alarm": 1.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": 0.5,
+   "first_labels": {
+    "vendor_wide:aurassure": 2
+   }
+  },
+  "workbook|vendor_aurassure_x1.3|before_cpcb": {
+   "n": 0,
+   "any_alarm": null,
+   "correct_first_label": null,
+   "median_first_alarm_day": null,
+   "first_labels": {}
+  },
+  "workbook|vendor_aurassure_x1.6|all_onsets": {
+   "n": 4,
+   "any_alarm": 1.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": 1.0,
+   "first_labels": {
+    "vendor_wide:aurassure": 4
+   }
+  },
+  "workbook|vendor_aurassure_x1.6|unconfounded": {
+   "n": 2,
+   "any_alarm": 1.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": 0.5,
+   "first_labels": {
+    "vendor_wide:aurassure": 2
+   }
+  },
+  "workbook|vendor_aurassure_x1.6|with_cpcb": {
+   "n": 2,
+   "any_alarm": 1.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": 0.5,
+   "first_labels": {
+    "vendor_wide:aurassure": 2
+   }
+  },
+  "workbook|vendor_aurassure_x1.6|before_cpcb": {
+   "n": 0,
+   "any_alarm": null,
+   "correct_first_label": null,
+   "median_first_alarm_day": null,
+   "first_labels": {}
+  },
+  "workbook|physical_all_streams_x1.6|all_onsets": {
+   "n": 4,
+   "any_alarm": 0.5,
+   "correct_first_label": 0.5,
+   "median_first_alarm_day": 1.5,
+   "first_labels": {
+    "none": 2,
+    "ambiguous:vendor_wide:aurassure|vendor_wide:airveda": 1,
+    "vendor_wide:aurassure": 1
+   }
+  },
+  "workbook|physical_all_streams_x1.6|unconfounded": {
+   "n": 2,
+   "any_alarm": 0.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": null,
+   "first_labels": {
+    "none": 2
+   }
+  },
+  "workbook|physical_all_streams_x1.6|with_cpcb": {
+   "n": 2,
+   "any_alarm": 0.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": null,
+   "first_labels": {
+    "none": 2
+   }
+  },
+  "workbook|physical_all_streams_x1.6|before_cpcb": {
+   "n": 0,
+   "any_alarm": null,
+   "correct_first_label": null,
+   "median_first_alarm_day": null,
+   "first_labels": {}
+  },
+  "workbook|none|all_onsets": {
+   "n": 4,
+   "any_alarm": 0.5,
+   "correct_first_label": 0.5,
+   "median_first_alarm_day": 2.0,
+   "first_labels": {
+    "none": 2,
+    "vendor_wide:airveda": 1,
+    "vendor_wide:aurassure": 1
+   }
+  },
+  "workbook|none|unconfounded": {
+   "n": 2,
+   "any_alarm": 0.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": null,
+   "first_labels": {
+    "none": 2
+   }
+  },
+  "workbook|none|with_cpcb": {
+   "n": 2,
+   "any_alarm": 0.0,
+   "correct_first_label": 1.0,
+   "median_first_alarm_day": null,
+   "first_labels": {
+    "none": 2
+   }
+  },
+  "workbook|none|before_cpcb": {
+   "n": 0,
+   "any_alarm": null,
+   "correct_first_label": null,
+   "median_first_alarm_day": null,
+   "first_labels": {}
+  }
+ },
+ "timestamp_shift_injection": [
+  {
+   "variant": "registry",
+   "onset": "2026-09-10",
+   "scenario": "aggregator_lowcost_shift_1h",
+   "pairs": {
+    "aurassure/cpcb": "not assessable",
+    "airveda/cpcb": "not assessable",
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 6,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 2,
+     "first_alarm_day": 0,
+     "expected_lag_at_onset": 2.0,
+     "best_lag_day7": -1.0
+    }
+   },
+   "attribution": "only the CAMS pair moved"
+  },
+  {
+   "variant": "registry",
+   "onset": "2026-09-10",
+   "scenario": "aggregator_incl_cpcb_shift_1h",
+   "pairs": {
+    "aurassure/cpcb": "not assessable",
+    "airveda/cpcb": "not assessable",
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 6,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 2,
+     "first_alarm_day": 0,
+     "expected_lag_at_onset": 2.0,
+     "best_lag_day7": -1.0
+    }
+   },
+   "attribution": "only the CAMS pair moved"
+  },
+  {
+   "variant": "registry",
+   "onset": "2026-09-10",
+   "scenario": "vendor_aurassure_shift_1h",
+   "pairs": {
+    "aurassure/cpcb": "not assessable",
+    "airveda/cpcb": "not assessable",
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 6,
+     "first_alarm_day": 2,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 1.0
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 2,
+     "first_alarm_day": 0,
+     "expected_lag_at_onset": 2.0,
+     "best_lag_day7": -1.0
+    }
+   },
+   "attribution": "vendor-specific timing change"
+  },
+  {
+   "variant": "registry",
+   "onset": "2026-09-10",
+   "scenario": "none",
+   "pairs": {
+    "aurassure/cpcb": "not assessable",
+    "airveda/cpcb": "not assessable",
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 6,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 2,
+     "first_alarm_day": 0,
+     "expected_lag_at_onset": 2.0,
+     "best_lag_day7": 1.0
+    }
+   },
+   "attribution": "only the CAMS pair moved"
+  },
+  {
+   "variant": "registry",
+   "onset": "2026-10-19",
+   "scenario": "aggregator_lowcost_shift_1h",
+   "pairs": {
+    "aurassure/cpcb": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    },
+    "airveda/cpcb": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": null
+    },
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": null
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 3,
+     "first_alarm_day": 0,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": -1.0
+    }
+   },
+   "attribution": "only the CAMS pair moved"
+  },
+  {
+   "variant": "registry",
+   "onset": "2026-10-19",
+   "scenario": "aggregator_incl_cpcb_shift_1h",
+   "pairs": {
+    "aurassure/cpcb": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": 0,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 1.0
+    },
+    "airveda/cpcb": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": null
+    },
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": null
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 3,
+     "first_alarm_day": 0,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": -1.0
+    }
+   },
+   "attribution": "partial (some vendor/CPCB pairs moved)"
+  },
+  {
+   "variant": "registry",
+   "onset": "2026-10-19",
+   "scenario": "vendor_aurassure_shift_1h",
+   "pairs": {
+    "aurassure/cpcb": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    },
+    "airveda/cpcb": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": null
+    },
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": 3,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": null
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 3,
+     "first_alarm_day": 0,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": -1.0
+    }
+   },
+   "attribution": "vendor-specific timing change"
+  },
+  {
+   "variant": "registry",
+   "onset": "2026-10-19",
+   "scenario": "none",
+   "pairs": {
+    "aurassure/cpcb": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": 0,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 1.0
+    },
+    "airveda/cpcb": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": null
+    },
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": null
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 3,
+     "first_alarm_day": 0,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": 0.0
+    }
+   },
+   "attribution": "partial (some vendor/CPCB pairs moved)"
+  },
+  {
+   "variant": "workbook",
+   "onset": "2026-11-12",
+   "scenario": "aggregator_lowcost_shift_1h",
+   "pairs": {
+    "aurassure/cpcb": {
+     "alarm_days_before_onset": 4,
+     "first_alarm_day": 5,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": -1.0
+    },
+    "airveda/cpcb": {
+     "alarm_days_before_onset": 1,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": 0.0
+    },
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 1,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    }
+   },
+   "attribution": "partial (some vendor/CPCB pairs moved)"
+  },
+  {
+   "variant": "workbook",
+   "onset": "2026-11-12",
+   "scenario": "aggregator_incl_cpcb_shift_1h",
+   "pairs": {
+    "aurassure/cpcb": {
+     "alarm_days_before_onset": 4,
+     "first_alarm_day": 1,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    },
+    "airveda/cpcb": {
+     "alarm_days_before_onset": 1,
+     "first_alarm_day": 5,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": 1.0
+    },
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 1,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    }
+   },
+   "attribution": "aggregator-wide timing change (every vendor vs CPCB moved; vendors still agree)"
+  },
+  {
+   "variant": "workbook",
+   "onset": "2026-11-12",
+   "scenario": "vendor_aurassure_shift_1h",
+   "pairs": {
+    "aurassure/cpcb": {
+     "alarm_days_before_onset": 4,
+     "first_alarm_day": 5,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": -1.0
+    },
+    "airveda/cpcb": {
+     "alarm_days_before_onset": 1,
+     "first_alarm_day": 5,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": 1.0
+    },
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": 4,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 1.0
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 1,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    }
+   },
+   "attribution": "vendor-specific timing change"
+  },
+  {
+   "variant": "workbook",
+   "onset": "2026-11-12",
+   "scenario": "none",
+   "pairs": {
+    "aurassure/cpcb": {
+     "alarm_days_before_onset": 4,
+     "first_alarm_day": 1,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    },
+    "airveda/cpcb": {
+     "alarm_days_before_onset": 1,
+     "first_alarm_day": 5,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": 1.0
+    },
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 1,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 1.0
+    }
+   },
+   "attribution": "aggregator-wide timing change (every vendor vs CPCB moved; vendors still agree)"
+  },
+  {
+   "variant": "workbook",
+   "onset": "2026-11-19",
+   "scenario": "aggregator_lowcost_shift_1h",
+   "pairs": {
+    "aurassure/cpcb": {
+     "alarm_days_before_onset": 2,
+     "first_alarm_day": 1,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": 0.0
+    },
+    "airveda/cpcb": {
+     "alarm_days_before_onset": 2,
+     "first_alarm_day": 5,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": 0.0
+    },
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": -1.0
+    }
+   },
+   "attribution": "aggregator-wide timing change (every vendor vs CPCB moved; vendors still agree)"
+  },
+  {
+   "variant": "workbook",
+   "onset": "2026-11-19",
+   "scenario": "aggregator_incl_cpcb_shift_1h",
+   "pairs": {
+    "aurassure/cpcb": {
+     "alarm_days_before_onset": 2,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": 1.0
+    },
+    "airveda/cpcb": {
+     "alarm_days_before_onset": 2,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": 1.0
+    },
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": -1.0
+    }
+   },
+   "attribution": "no timing alarm"
+  },
+  {
+   "variant": "workbook",
+   "onset": "2026-11-19",
+   "scenario": "vendor_aurassure_shift_1h",
+   "pairs": {
+    "aurassure/cpcb": {
+     "alarm_days_before_onset": 2,
+     "first_alarm_day": 1,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": 0.0
+    },
+    "airveda/cpcb": {
+     "alarm_days_before_onset": 2,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": 1.0
+    },
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": 5,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 1.0
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": -1.0
+    }
+   },
+   "attribution": "vendor-specific timing change"
+  },
+  {
+   "variant": "workbook",
+   "onset": "2026-11-19",
+   "scenario": "none",
+   "pairs": {
+    "aurassure/cpcb": {
+     "alarm_days_before_onset": 2,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": 1.0
+    },
+    "airveda/cpcb": {
+     "alarm_days_before_onset": 2,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 1.0,
+     "best_lag_day7": 1.0
+    },
+    "airveda/aurassure": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": null,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    },
+    "aurassure/cams": {
+     "alarm_days_before_onset": 0,
+     "first_alarm_day": 5,
+     "expected_lag_at_onset": 0.0,
+     "best_lag_day7": 0.0
+    }
+   },
+   "attribution": "only the CAMS pair moved"
+  }
+ ],
+ "configs": [
+  "g5_drift_detection",
+  "g5_aggregator_vendor_attribution",
+  "g5_timing_monitor"
+ ]
+}

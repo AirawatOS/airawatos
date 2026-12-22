@@ -1,0 +1,79 @@
+{
+ "name": "g5_drift_detection",
+ "task_type": "anomaly_detection",
+ "objective": "sensor_drift_detection_and_calibration_concealment",
+ "estimand": "per injected drifting sensor: detected or not between onset and 2026-11-30 and days to first alarm; attributable detection counts only alarms the unmodified data did not raise; per unchanged sensor-day: alarm rate; per paired sensor: drift visible after Kalman / rolling-7d calibration vs the no-fault counterfactual",
+ "truth_set": "synthetic drift injected into an in-memory copy of G2 Aurassure PM2.5 (no physical truth); unchanged sensors = eligible Aurassure sensors not drifted in the run",
+ "split": {
+  "threshold_tuning": "(a) C6 thresholds (tuned Aug-Sep 2026); (b),(c) <=2 % sensor-day alarms on the 6 unmodified paired sensors 2026-10-07..11-30 (the only CPCB period: tuning and evaluation overlap)",
+  "onsets": [
+   "2026-10-15",
+   "2026-11-08"
+  ],
+  "window": "onset .. 2026-11-30"
+ },
+ "exclusion_policy": "Aurassure only (Airveda has no registry data after 2026-10-26); eligible = >=50 % QA-ok hours from 2026-10-01 and <15 % suspect/reject; paired = <=2.5 km from a CPCB station, <10 % suspect/reject, >=600 paired hours",
+ "models": [
+  "a:residual_drift@c6-detectors-1.0.0",
+  "b:kalman_gain_trajectory_monitor@g5-health-1.1.0",
+  "c:reference_discrepancy_monitor@g5-health-1.1.0",
+  "d:any_of_a_b_c"
+ ],
+ "grid": {
+  "rate_pct_per_day": [
+   0.25,
+   0.5,
+   1,
+   2,
+   4
+  ],
+  "kind": [
+   "multiplicative",
+   "additive (% of the sensor's 14-day pre-onset median)"
+  ],
+  "shape": [
+   "linear",
+   "accelerating (excess = r*d^2/14, equal to linear at day 14)"
+  ],
+  "prevalence": {
+   "1_sensor": "each of 6 paired sensors",
+   "10pct": "5 sensors incl. 1 paired, 3 draws",
+   "30pct": "16 sensors incl. 2 paired, 3 draws"
+  }
+ },
+ "availability": "causal; (a) alarm at 23:00 UTC of the day; (b),(c) need the CPCB hour labelled t+1, so the day's alarm is available at 00:00 next day",
+ "reference_alignment": "low-cost hour t <-> CPCB hour t+1 (lag 0 run as sensitivity for 1-sensor multiplicative linear)",
+ "group_by": [
+  "rate_pct_day",
+  "kind",
+  "shape",
+  "onset",
+  "prevalence",
+  "paired"
+ ],
+ "evaluation_population": {
+  "injected_target_rows": 2760,
+  "hash": "sha256:1bdf032afaa0bb6bc1f778eacaef8b25f8be2e92337058474ef5164b37b814bd"
+ },
+ "dataset_refs": [
+  {
+   "id": "G2_sensor_hour.parquet",
+   "sha256": "0d3de7973a871ce6e5d1ebb0010550f2d6fc86cbe547d67cec1586cd96a33c20"
+  },
+  {
+   "id": "research_readings_ist.parquet",
+   "sha256": "1bf9493d7331221acd85528b44efcd068a57f8c7ac61ecd1c9e2a8edec0e11f4"
+  },
+  {
+   "id": "qa_readings.parquet",
+   "sha256": "ec24590d84b31146ab560886442dc51c467db2518c7d2dd0cdc7297986d63423"
+  },
+  {
+   "id": "sensors.parquet",
+   "sha256": "f9671dc6282e059f647bd7e285f914263ad01aee49b6d1da1b10fe58bb01caca"
+  }
+ ],
+ "code_version": "g5-health-1.1.0+c6-detectors-1.0.0+sha256:2496210f793eebd6",
+ "seed": 20261220,
+ "score_semantics": "deviation statistics (log ratios, robust z, correlations, evidence = drop in squared z); NOT probabilities of fault, not calibrated"
+}

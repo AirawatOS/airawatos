@@ -1,0 +1,264 @@
+{
+ "builder": "aq-build 0.2.0",
+ "code_sha256": "8a48515d07e49ede57df165ce4b373f9d9f904462896eb646b26b5624b131faf",
+ "built_at": "2026-12-20T07:06:20+00:00",
+ "inputs": {
+  "air.sensor_reading": {
+   "file": "air.sensor_reading.jsonl.gz",
+   "sha256": "5c8f86d6bee106747356e70284ce3cdcc0581f276d24f8332ead75c8b5e6d3b8"
+  },
+  "cell.boundary_layer": {
+   "file": "cell.boundary_layer.jsonl.gz",
+   "sha256": "55f3048fae376d975dd9e4f9c0dc7885fa9f4c79406c3657cf47486a3b36fadf"
+  },
+  "cell.cams": {
+   "file": "cell.cams.jsonl.gz",
+   "sha256": "83d530570e03f6b2221741cf1a9c23fb958d892f519f992b7ce740e909559bfa"
+  },
+  "signal.fire": {
+   "file": "signal.fire.jsonl.gz",
+   "sha256": "576a1293616362ce63d94def8700c3f06e10d967c011876ba8aa1f212c365dff"
+  },
+  "geo.ward": {
+   "file": "geo.ward.jsonl.gz",
+   "sha256": "1acadc22728aeb7549f0392f7b68a9b553e8a7448dbaf0c5aa6e4890c9fe12a3"
+  }
+ },
+ "aoi": "ds:kmc:space/aoi/kanpur-core",
+ "aoi_bbox": [
+  80.15,
+  26.35,
+  80.48,
+  26.6
+ ],
+ "period_utc": [
+  "2026-08-01 00:00:00+00:00",
+  "2026-11-30 23:00:00+00:00"
+ ],
+ "excluded": {
+  "readings_demo_test": [],
+  "fires_test_sets": 0,
+  "wards": [
+   "ds:kmc:geo/ward/test-x"
+  ]
+ },
+ "qa_spec": {
+  "version": "qa-basic 0.1.0",
+  "range": {
+   "pm25": [
+    0.5,
+    999.0
+   ],
+   "pm10": [
+    1.0,
+    1999.0
+   ],
+   "pm1": [
+    0.5,
+    999.0
+   ],
+   "temperature": [
+    -5,
+    50
+   ],
+   "humidity": [
+    1,
+    100
+   ]
+  },
+  "caps": {
+   "aurassure:pm10": 1000.0,
+   "airveda:humidity": 98.0,
+   "aurassure:humidity": 100.0
+  },
+  "network_unusable": {
+   "atmos": [
+    "no2",
+    "o3",
+    "so2",
+    "co",
+    "temperature",
+    "pressure"
+   ]
+  },
+  "repeat_hours": 3,
+  "frozen_hours": 6,
+  "spike_ratio": 3.0,
+  "spike_abs": 150.0,
+  "gap_hours": 6
+ },
+ "fire_config": {
+  "bands_km": [
+   50,
+   150,
+   400,
+   900
+  ],
+  "lag_hours": [
+   24,
+   48,
+   72
+  ],
+  "L_km": 300.0,
+  "tau_h": 24.0
+ },
+ "leave_out_policies": [
+  "leave_self_out",
+  "leave_location_out",
+  "leave_group_out",
+  "leave_network_out"
+ ],
+ "g3_res": 8,
+ "g3_cells": 1256,
+ "feature_groups_g2": {
+  "reg": [
+   "reg_cams_native_km",
+   "reg_cams_no2",
+   "reg_cams_o3",
+   "reg_cams_pm10",
+   "reg_cams_pm25",
+   "reg_cams_pm25_lag1",
+   "reg_cams_pm25_lag24",
+   "reg_cams_pm25_lag3",
+   "reg_cams_pm25_lag6",
+   "reg_cams_pm25_mean24",
+   "reg_cams_so2"
+  ],
+  "atm": [
+   "atm_native_km",
+   "atm_pblh_m",
+   "atm_pblh_m_lag24",
+   "atm_pblh_m_lag3",
+   "atm_pblh_m_mean24",
+   "atm_rh2m_pct",
+   "atm_t2m_c",
+   "atm_ventilation_proxy",
+   "atm_wind_from_deg",
+   "atm_wind_n_sensors",
+   "atm_wind_speed_ms"
+  ],
+  "nbr": [
+   "nbr_city_median__lo_group",
+   "nbr_city_median__lo_location",
+   "nbr_city_median__lo_network",
+   "nbr_city_median__lo_self",
+   "nbr_cohort_median__lo_group",
+   "nbr_cohort_median__lo_location",
+   "nbr_cohort_median__lo_network",
+   "nbr_cohort_median__lo_self",
+   "nbr_idw__lo_group",
+   "nbr_idw__lo_location",
+   "nbr_idw__lo_network",
+   "nbr_idw__lo_self",
+   "nbr_n__lo_group",
+   "nbr_n__lo_location",
+   "nbr_n__lo_network",
+   "nbr_n__lo_self",
+   "nbr_near3_mean__lo_group",
+   "nbr_near3_mean__lo_location",
+   "nbr_near3_mean__lo_network",
+   "nbr_near3_mean__lo_self"
+  ],
+  "loc": [
+   "loc_in_aoi",
+   "loc_ward_mismatch",
+   "loc_ward_no",
+   "loc_ward_text"
+  ],
+  "emi": [
+   "emi_fire_frp_0_50km_0_24h",
+   "emi_fire_frp_0_50km_24_48h",
+   "emi_fire_frp_0_50km_48_72h",
+   "emi_fire_frp_150_400km_0_24h",
+   "emi_fire_frp_150_400km_24_48h",
+   "emi_fire_frp_150_400km_48_72h",
+   "emi_fire_frp_400_900km_0_24h",
+   "emi_fire_frp_400_900km_24_48h",
+   "emi_fire_frp_400_900km_48_72h",
+   "emi_fire_frp_50_150km_0_24h",
+   "emi_fire_frp_50_150km_24_48h",
+   "emi_fire_frp_50_150km_48_72h",
+   "emi_fire_index",
+   "emi_fire_index_upwind",
+   "emi_fire_obs_status",
+   "emi_fire_satellite",
+   "emi_fire_satellite_switch"
+  ],
+  "sen": [
+   "sen_colocation_group",
+   "sen_humidity_pct",
+   "sen_location_key",
+   "sen_nearest_ref",
+   "sen_nearest_ref_km",
+   "sen_network",
+   "sen_reference_grade",
+   "sen_temperature_c"
+  ],
+  "qa": [
+   "qa_flags",
+   "qa_pm25",
+   "qa_weight"
+  ],
+  "cal": [
+   "cal_diwali_window",
+   "cal_dow_ist",
+   "cal_hour_ist"
+  ],
+  "y": [
+   "y_pm10",
+   "y_pm25"
+  ],
+  "obs": [
+   "obs_aggregation",
+   "obs_sample_count",
+   "obs_source_system",
+   "obs_window_basis",
+   "obs_window_end",
+   "obs_window_start",
+   "obs_window_stated"
+  ]
+ },
+ "rows": {
+  "qa_readings": 154236,
+  "sensors": 115,
+  "G1": 26352,
+  "G2": 154236,
+  "G3": 3456512
+ },
+ "files": {
+  "G1_context.parquet": {
+   "bytes": 827096,
+   "sha256": "aae67d5740d814484f88e6e81e60aba77e72320277b7e6c77f644a3181b652f3"
+  },
+  "G2_sensor_hour.parquet": {
+   "bytes": 15056309,
+   "sha256": "6cce31b6d8bf5a84172275131f6973b77df0e65cbbc6ac4e5a5b26fec8d0227a"
+  },
+  "G3_cell_hour_res8.parquet": {
+   "bytes": 32758945,
+   "sha256": "71fa30ef043f7bc90cf67b9f31c080c9682fe8caa65490e41bc1b224ab3965a3"
+  },
+  "qa_readings.parquet": {
+   "bytes": 2464601,
+   "sha256": "683a4bd826429fe865c85c70a56904de415268b8fd34736eb6db9c0083905541"
+  },
+  "research_readings_ist.parquet": {
+   "bytes": 1221460,
+   "sha256": "1bf9493d7331221acd85528b44efcd068a57f8c7ac61ecd1c9e2a8edec0e11f4"
+  },
+  "sensors.parquet": {
+   "bytes": 17222,
+   "sha256": "2b796ee2f6f20661248523c8b95a127d471fec0555e4b3f28739918eebaecefe"
+  }
+ },
+ "timings_s": {
+  "load_readings_s": 1.2,
+  "qa_s": 0.1,
+  "g1_s": 4.6,
+  "g2_join_s": 0.0,
+  "g2_neighbourhood_s": 27.5,
+  "g3_s": 3.4,
+  "total": 37.2
+ },
+ "peak_rss_mb": 1395
+}

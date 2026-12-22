@@ -1,0 +1,46 @@
+{
+ "task_type": "regression",
+ "objective": "regional_pollution",
+ "estimand": "ambient_pm25",
+ "truth_set": "cpcb_reference",
+ "availability": "retrospective",
+ "models": [
+  "persist_1h",
+  "persist_24h",
+  "climatology",
+  "cams_raw",
+  "cams_cal",
+  "cams_era5",
+  "cams_era5_fire",
+  "lc_cohort_raw",
+  "lc_cohort_cal"
+ ],
+ "group_by": [
+  "station"
+ ],
+ "ablation_baseline": "cams_cal",
+ "dataset_refs": [
+  {
+   "id": "G1_context.parquet",
+   "sha256": "sha256:aae67d5740d814484f88e6e81e60aba77e72320277b7e6c77f644a3181b652f3"
+  },
+  {
+   "id": "G2_sensor_hour.parquet",
+   "sha256": "sha256:6cce31b6d8bf5a84172275131f6973b77df0e65cbbc6ac4e5a5b26fec8d0227a"
+  }
+ ],
+ "split": {
+  "kind": "chronological",
+  "train": [
+   "2026-10-07",
+   "2026-10-31"
+  ],
+  "test": [
+   "2026-11-01",
+   "2026-11-30"
+  ]
+ },
+ "exclusion_policy": "none (station-level target)",
+ "code_version": "calib_regional.py@c43d380bc4ae",
+ "seed": 0
+}

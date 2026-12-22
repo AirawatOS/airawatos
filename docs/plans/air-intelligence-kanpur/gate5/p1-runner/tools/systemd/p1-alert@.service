@@ -1,0 +1,7 @@
+[Unit]
+Description=P1 runner failure alert for %i
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/p1/p1.env
+ExecStart=/opt/p1/tools/p1-alert.sh %i

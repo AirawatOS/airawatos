@@ -1,0 +1,53 @@
+{
+ "task_type": "regression",
+ "objective": "spatial_pollution",
+ "estimand": "ambient_pm25_at_location (CPCB-equivalent hourly PM2.5)",
+ "truth_set": "cpcb_reference_leave_station_out",
+ "availability": "operational",
+ "dataset_refs": [
+  {
+   "id": "G2_sensor_hour.parquet",
+   "sha256": "sha256:0d3de7973a871ce6e5d1ebb0010550f2d6fc86cbe547d67cec1586cd96a33c20"
+  },
+  {
+   "id": "sensors.parquet",
+   "sha256": "sha256:f9671dc6282e059f647bd7e285f914263ad01aee49b6d1da1b10fe58bb01caca"
+  }
+ ],
+ "split": {
+  "kind": "leave-station-out + chronological",
+  "rules_tuning_period": {
+   "health_and_peer_rules": [
+    "2026-08-01",
+    "2026-10-31"
+   ],
+   "reference_rules (CPCB exists only from 7 Oct)": [
+    "2026-10-07",
+    "2026-10-31"
+   ],
+   "frozen_on": "2026-10-31 (no November data or November metric inspected while setting a threshold)"
+  },
+  "test": [
+   "2026-11-01",
+   "2026-11-30"
+  ]
+ },
+ "exclusion_policy": "held-out station's CPCB and every anchor near it excluded from rules and gains; no CPCB from day D used for day D",
+ "models": [
+  "all_anchors_pooled_median(C5)|regional_plus_residual",
+  "c5_hand_exclusion|regional_plus_residual",
+  "eligibility_gain_only|regional_plus_residual",
+  "eligibility_aware(gain+spatial)|regional_plus_residual",
+  "all_anchors_pooled_median(C5)|regional_lc_cal",
+  "c5_hand_exclusion|regional_lc_cal",
+  "eligibility_gain_only|regional_lc_cal",
+  "eligibility_aware(gain+spatial)|regional_lc_cal",
+  "reference_only_idw|ref"
+ ],
+ "code_version": "eligibility.py@380a012c572e+run_experiments.py@8753c14408e4 (eligibility-rules-1.0.0)",
+ "seed": 20261220,
+ "group_by": [
+  "station"
+ ],
+ "ablation_baseline": "all_anchors_pooled_median(C5)|regional_plus_residual"
+}

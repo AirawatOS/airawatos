@@ -1,0 +1,6 @@
+{
+ "detectors.py": {"upstream": "gate4/c6_sensor_health/detectors.py", "upstream_sha256": "520147b37f79b4c5e8521f4f3fc56948468d958646a9839f6c581ba302bc406c", "changes": "none (byte-identical)"},
+ "eligibility.py": {"upstream": "gate5/eligibility/eligibility.py", "upstream_sha256": "380a012c572ed627b7ff79f2c5a0eae37ce6083b0591a4b70a0561aa52f3480e", "changes": "the detectors import only (sys.path insert -> package-relative import); rules untouched"},
+ "modellab_scorer.py": {"upstream": "mono-imp/components/system/engines/experiment-scorer/scorer.py", "upstream_sha256": "e44e5edd6dfc8e0fb62cbaf7c5152acad90917c018f0f080b1a6d148d56dd627", "changes": "none (byte-identical)"},
+ "config/p1_models.json": {"upstream": "gate5/p1-configs/p1_models.json", "upstream_sha256": "7568a86cfab51fcf1ab3ecae8974f56d03267db62b29aea21e650730505bd679", "changes": "none (byte-identical)"}
+}

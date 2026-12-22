@@ -1,0 +1,40 @@
+{
+ "name": "g5_aggregator_vendor_attribution",
+ "task_type": "anomaly_detection",
+ "objective": "attribute a level change to vendor / aggregator (iDSS) / reference / context / physical",
+ "estimand": "per day: label of the best-explaining hypothesis (which streams shifted) from 3-day pair-step statistics; per injected scenario: any alarm within days 0-5 and correct first label",
+ "truth_set": "synthetic multiplicative steps injected into in-memory stream copies (aggregator low-cost x1.3/x1.6, aggregator incl. CPCB, vendor Aurassure, physical all streams x1.6, none); 12 weekly onsets 2026-09-01..11-17 on the registry, 4 on the workbook (from 2026-10-27)",
+ "split": "no tuning: thresholds fixed a priori (robust z>3, |step|>0.15 log); robust scale = trailing 42-day median |S| ending k days before",
+ "exclusion_policy": "windows where the unmodified streams already alarm in days 0-5 are reported separately ('confounded'); Atmos registry corrected by -6 h (timing finding); workbook never pooled with registry",
+ "models": [
+  "pair_step(k=3,fit=14d)+attribute_day@g5-health-1.1.0",
+  "rolling_best_lag+timing_monitor_auto@g5-health-1.1.0"
+ ],
+ "availability": "causal; day d available 00:00 d+1 (CPCB t+1)",
+ "group_by": [
+  "variant",
+  "scenario",
+  "cpcb_present"
+ ],
+ "dataset_refs": [
+  {
+   "id": "G2_sensor_hour.parquet",
+   "sha256": "0d3de7973a871ce6e5d1ebb0010550f2d6fc86cbe547d67cec1586cd96a33c20"
+  },
+  {
+   "id": "research_readings_ist.parquet",
+   "sha256": "1bf9493d7331221acd85528b44efcd068a57f8c7ac61ecd1c9e2a8edec0e11f4"
+  },
+  {
+   "id": "qa_readings.parquet",
+   "sha256": "ec24590d84b31146ab560886442dc51c467db2518c7d2dd0cdc7297986d63423"
+  },
+  {
+   "id": "sensors.parquet",
+   "sha256": "f9671dc6282e059f647bd7e285f914263ad01aee49b6d1da1b10fe58bb01caca"
+  }
+ ],
+ "code_version": "g5-health-1.1.0+c6-detectors-1.0.0+sha256:2496210f793eebd6",
+ "seed": 20261220,
+ "score_semantics": "deviation statistics (log ratios, robust z, correlations, evidence = drop in squared z); NOT probabilities of fault, not calibrated"
+}

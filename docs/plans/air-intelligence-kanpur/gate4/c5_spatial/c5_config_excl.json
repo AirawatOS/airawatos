@@ -1,0 +1,42 @@
+{
+ "task_type": "regression",
+ "objective": "spatial_pollution",
+ "estimand": "ambient_pm25_at_location",
+ "truth_set": "cpcb_reference_leave_station_out",
+ "availability": "operational",
+ "models": [
+  "regional_lc_cal",
+  "ref_idw_others",
+  "raw_idw_all",
+  "raw_idw_screened",
+  "cal_idw",
+  "regional_plus_residual",
+  "hist_station_ratio",
+  "ml_gbm",
+  "cams"
+ ],
+ "group_by": [
+  "station"
+ ],
+ "ablation_baseline": "regional_lc_cal",
+ "dataset_refs": [
+  {
+   "id": "G2_sensor_hour.parquet",
+   "sha256": "sha256:0d3de7973a871ce6e5d1ebb0010550f2d6fc86cbe547d67cec1586cd96a33c20"
+  }
+ ],
+ "split": {
+  "kind": "leave-station-out + chronological",
+  "train": [
+   "2026-10-07",
+   "2026-10-31"
+  ],
+  "test": [
+   "2026-11-01",
+   "2026-11-30"
+  ]
+ },
+ "exclusion_policy": "held-out station and all calibration pairs near it excluded",
+ "code_version": "run_c5.py@0bec5e159e8d",
+ "seed": 5
+}

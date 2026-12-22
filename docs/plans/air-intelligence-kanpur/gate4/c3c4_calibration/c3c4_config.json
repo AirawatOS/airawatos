@@ -1,0 +1,44 @@
+{
+ "task_type": "regression",
+ "objective": "sensor_calibration",
+ "estimand": "reference_pm25_at_sensor_hour",
+ "truth_set": "cpcb_reference_nearest",
+ "availability": "operational (out-of-sample, reference values used only after being scored)",
+ "models": [
+  "static_gain",
+  "static_linear",
+  "rolling7_linear",
+  "rolling14_linear",
+  "ewm3_linear",
+  "ewm7_linear",
+  "rolling14_rh",
+  "rolling14_temp",
+  "rolling14_rh_temp",
+  "static_power",
+  "rolling14_power",
+  "rolling7_gain",
+  "kalman_linear",
+  "kalman_log",
+  "changepoint_linear"
+ ],
+ "group_by": [
+  "sensor",
+  "src"
+ ],
+ "dataset_refs": [
+  {
+   "id": "G2_sensor_hour.parquet",
+   "sha256": "sha256:0d3de7973a871ce6e5d1ebb0010550f2d6fc86cbe547d67cec1586cd96a33c20"
+  },
+  {
+   "id": "research_readings_ist.parquet",
+   "sha256": "sha256:1bf9493d7331221acd85528b44efcd068a57f8c7ac61ecd1c9e2a8edec0e11f4"
+  }
+ ],
+ "split": {
+  "kind": "online/daily refit, prequential"
+ },
+ "exclusion_policy": "QA ok both sides; sources never pooled within a pair",
+ "code_version": "run_c3c4.py@dde9413dba66",
+ "seed": 11
+}

@@ -1,0 +1,1426 @@
+{
+ "sources": {
+  "G": "registry air.sensor_reading, UTC clock-hour windows",
+  "R": "iDSS research workbook, IST clock-hour windows (approximate alignment to ERA5 by window start \u221230 min)"
+ },
+ "calibration": {
+  "fti_pair_G": {
+   "period": [
+    "2026-10-07 11:00:00+00:00",
+    "2026-10-26 02:00:00+00:00"
+   ],
+   "train": [
+    "2026-10-07 11:00:00+00:00",
+    "2026-10-17 02:00:00+00:00",
+    153
+   ],
+   "test": [
+    "2026-10-17 04:00:00+00:00",
+    "2026-10-26 02:00:00+00:00",
+    102
+   ],
+   "raw_test": {
+    "n": 102,
+    "mae": 90.9,
+    "rmse": 108.4,
+    "bias": 88.8,
+    "r2": -18.238
+   },
+   "rh_source_share_sensor": 0.996,
+   "gain": {
+    "n": 102,
+    "mae": 18.4,
+    "rmse": 27.5,
+    "bias": 2.5,
+    "r2": -0.238,
+    "interval80_coverage": 0.559,
+    "outside_validated_range_share": 0.5,
+    "mae_inside": 10.9,
+    "mae_outside": 25.9,
+    "coef": [
+     0.4355
+    ]
+   },
+   "linear": {
+    "n": 102,
+    "mae": 22.6,
+    "rmse": 32.9,
+    "bias": 8.9,
+    "r2": -0.776,
+    "interval80_coverage": 0.5,
+    "outside_validated_range_share": 0.5,
+    "mae_inside": 10.2,
+    "mae_outside": 35.0,
+    "coef": [
+     -6.5405,
+     0.5202
+    ]
+   },
+   "rh": {
+    "n": 102,
+    "mae": 23.0,
+    "rmse": 34.7,
+    "bias": -8.8,
+    "r2": -0.969,
+    "interval80_coverage": 0.539,
+    "outside_validated_range_share": 0.5,
+    "mae_inside": 10.2,
+    "mae_outside": 35.7,
+    "coef": [
+     -8.1314,
+     0.6089,
+     -0.0178
+    ]
+   },
+   "temp": {
+    "n": 102,
+    "mae": 18.5,
+    "rmse": 26.9,
+    "bias": 5.4,
+    "r2": -0.189,
+    "interval80_coverage": 0.48,
+    "outside_validated_range_share": 0.5,
+    "mae_inside": 11.9,
+    "mae_outside": 25.0,
+    "coef": [
+     -15.1838,
+     -0.0444,
+     0.0247
+    ]
+   },
+   "rh_temp": {
+    "n": 102,
+    "mae": 16.4,
+    "rmse": 24.9,
+    "bias": -0.0,
+    "r2": -0.014,
+    "interval80_coverage": 0.529,
+    "outside_validated_range_share": 0.5,
+    "mae_inside": 11.8,
+    "mae_outside": 21.0,
+    "coef": [
+     -14.6447,
+     0.0543,
+     -0.0059,
+     0.0216
+    ]
+   },
+   "loglog": {
+    "n": 102,
+    "mae": 23.2,
+    "rmse": 34.7,
+    "bias": 7.0,
+    "r2": -0.972,
+    "interval80_coverage": 0.49,
+    "outside_validated_range_share": 0.5,
+    "mae_inside": 11.3,
+    "mae_outside": 35.2,
+    "coef": [
+     -1.7688,
+     1.1944
+    ]
+   },
+   "loglog_rh": {
+    "n": 102,
+    "mae": 18.3,
+    "rmse": 28.7,
+    "bias": -3.3,
+    "r2": -0.347,
+    "interval80_coverage": 0.549,
+    "outside_validated_range_share": 0.5,
+    "mae_inside": 10.5,
+    "mae_outside": 26.1,
+    "coef": [
+     -1.9285,
+     1.2637,
+     -0.0369
+    ]
+   }
+  },
+  "fti_pair_R": {
+   "period": [
+    "2026-10-11 07:30:00+00:00",
+    "2026-11-30 17:30:00+00:00"
+   ],
+   "train": [
+    "2026-10-11 07:30:00+00:00",
+    "2026-11-08 17:30:00+00:00",
+    437
+   ],
+   "test": [
+    "2026-11-08 18:30:00+00:00",
+    "2026-11-30 17:30:00+00:00",
+    292
+   ],
+   "raw_test": {
+    "n": 292,
+    "mae": 260.5,
+    "rmse": 317.2,
+    "bias": 260.5,
+    "r2": -36.866
+   },
+   "rh_source_share_sensor": 0.0,
+   "gain": {
+    "n": 292,
+    "mae": 29.6,
+    "rmse": 39.7,
+    "bias": 20.0,
+    "r2": 0.408,
+    "interval80_coverage": 0.318,
+    "outside_validated_range_share": 0.051,
+    "mae_inside": 30.5,
+    "mae_outside": 12.6,
+    "coef": [
+     0.2586
+    ]
+   },
+   "linear": {
+    "n": 292,
+    "mae": 30.0,
+    "rmse": 37.4,
+    "bias": 21.4,
+    "r2": 0.473,
+    "interval80_coverage": 0.377,
+    "outside_validated_range_share": 0.051,
+    "mae_inside": 30.4,
+    "mae_outside": 23.5,
+    "coef": [
+     27.8773,
+     0.177
+    ]
+   },
+   "rh": {
+    "n": 292,
+    "mae": 30.0,
+    "rmse": 37.6,
+    "bias": 21.3,
+    "r2": 0.469,
+    "interval80_coverage": 0.39,
+    "outside_validated_range_share": 0.051,
+    "mae_inside": 30.3,
+    "mae_outside": 24.9,
+    "coef": [
+     27.8465,
+     0.1657,
+     0.0042
+    ]
+   },
+   "temp": {
+    "n": 292,
+    "mae": 34.7,
+    "rmse": 42.6,
+    "bias": 26.2,
+    "r2": 0.318,
+    "interval80_coverage": 0.342,
+    "outside_validated_range_share": 0.051,
+    "mae_inside": 35.1,
+    "mae_outside": 26.1,
+    "coef": [
+     29.8027,
+     0.2766,
+     -0.0045
+    ]
+   },
+   "rh_temp": {
+    "n": 292,
+    "mae": 34.2,
+    "rmse": 42.1,
+    "bias": 25.6,
+    "r2": 0.334,
+    "interval80_coverage": 0.353,
+    "outside_validated_range_share": 0.051,
+    "mae_inside": 34.6,
+    "mae_outside": 26.1,
+    "coef": [
+     29.5987,
+     0.2639,
+     0.0009,
+     -0.004
+    ]
+   },
+   "loglog": {
+    "n": 292,
+    "mae": 37.7,
+    "rmse": 45.9,
+    "bias": 31.0,
+    "r2": 0.207,
+    "interval80_coverage": 0.315,
+    "outside_validated_range_share": 0.051,
+    "mae_inside": 38.6,
+    "mae_outside": 21.6,
+    "coef": [
+     0.034,
+     0.7882
+    ]
+   },
+   "loglog_rh": {
+    "n": 292,
+    "mae": 37.7,
+    "rmse": 45.9,
+    "bias": 31.1,
+    "r2": 0.207,
+    "interval80_coverage": 0.315,
+    "outside_validated_range_share": 0.051,
+    "mae_inside": 38.6,
+    "mae_outside": 21.5,
+    "coef": [
+     0.0341,
+     0.7885,
+     -0.0005
+    ]
+   }
+  },
+  "vendor_models_G": {
+   "pairs": {
+    "idss-1203260023\u2192idss-caaqms_nehru_nagar_kanpur_uppcb": 266,
+    "idss-1203260031\u2192idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": 255,
+    "idss-1204260036\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 176,
+    "idss-1205260005\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 182,
+    "idss-1205260017\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 183,
+    "idss-3c59flib\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 777,
+    "idss-8udaxf4b\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 780,
+    "idss-ehaej1m3\u2192idss-caaqms_nehru_nagar_kanpur_uppcb": 679,
+    "idss-orolhdyz\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 455,
+    "idss-u0qnqbmy\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 787,
+    "idss-zqqzb912\u2192idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": 902
+   },
+   "airveda": {
+    "leave_station_out": [
+     {
+      "held_out_station": "fti_kidwai_nagar_kanpur_uppcb",
+      "train_n": 807,
+      "test_n": 255,
+      "raw": {
+       "n": 255,
+       "mae": 60.0,
+       "rmse": 76.1,
+       "bias": 59.1,
+       "r2": -7.032
+      },
+      "vendor_gain": {
+       "n": 255,
+       "mae": 27.1,
+       "rmse": 36.9,
+       "bias": 23.6,
+       "r2": -0.886,
+       "interval80_coverage": 0.616,
+       "outside_validated_range_share": 0.114,
+       "mae_inside": 20.2,
+       "mae_outside": 80.5
+      },
+      "vendor_linear": {
+       "n": 255,
+       "mae": 29.8,
+       "rmse": 32.5,
+       "bias": 27.0,
+       "r2": -0.468,
+       "interval80_coverage": 0.18,
+       "outside_validated_range_share": 0.114,
+       "mae_inside": 27.8,
+       "mae_outside": 45.0
+      },
+      "vendor_rh": {
+       "n": 255,
+       "mae": 26.9,
+       "rmse": 29.8,
+       "bias": 24.1,
+       "r2": -0.231,
+       "interval80_coverage": 0.255,
+       "outside_validated_range_share": 0.114,
+       "mae_inside": 27.6,
+       "mae_outside": 21.5
+      },
+      "vendor_rh_temp": {
+       "n": 255,
+       "mae": 26.8,
+       "rmse": 29.7,
+       "bias": 23.4,
+       "r2": -0.225,
+       "interval80_coverage": 0.271,
+       "outside_validated_range_share": 0.114,
+       "mae_inside": 27.6,
+       "mae_outside": 21.0
+      }
+     },
+     {
+      "held_out_station": "nehru_nagar_kanpur_uppcb",
+      "train_n": 796,
+      "test_n": 266,
+      "raw": {
+       "n": 266,
+       "mae": 25.6,
+       "rmse": 39.5,
+       "bias": 2.0,
+       "r2": -0.232
+      },
+      "vendor_gain": {
+       "n": 266,
+       "mae": 32.7,
+       "rmse": 41.3,
+       "bias": -30.2,
+       "r2": -0.349,
+       "interval80_coverage": 0.508,
+       "outside_validated_range_share": 0.211,
+       "mae_inside": 35.2,
+       "mae_outside": 23.3
+      },
+      "vendor_linear": {
+       "n": 266,
+       "mae": 23.1,
+       "rmse": 34.1,
+       "bias": -18.8,
+       "r2": 0.08,
+       "interval80_coverage": 0.617,
+       "outside_validated_range_share": 0.211,
+       "mae_inside": 26.7,
+       "mae_outside": 9.6
+      },
+      "vendor_rh": {
+       "n": 266,
+       "mae": 23.0,
+       "rmse": 33.9,
+       "bias": -19.1,
+       "r2": 0.092,
+       "interval80_coverage": 0.602,
+       "outside_validated_range_share": 0.211,
+       "mae_inside": 26.5,
+       "mae_outside": 9.8
+      },
+      "vendor_rh_temp": {
+       "n": 266,
+       "mae": 23.2,
+       "rmse": 34.1,
+       "bias": -19.5,
+       "r2": 0.08,
+       "interval80_coverage": 0.617,
+       "outside_validated_range_share": 0.211,
+       "mae_inside": 26.7,
+       "mae_outside": 10.0
+      }
+     },
+     {
+      "held_out_station": "nsi_kalyanpur_kanpur_uppcb",
+      "train_n": 521,
+      "test_n": 541,
+      "raw": {
+       "n": 541,
+       "mae": 35.1,
+       "rmse": 45.2,
+       "bias": 33.6,
+       "r2": -3.867
+      },
+      "vendor_gain": {
+       "n": 541,
+       "mae": 16.4,
+       "rmse": 19.8,
+       "bias": -13.1,
+       "r2": 0.066,
+       "interval80_coverage": 0.974,
+       "outside_validated_range_share": 0.037,
+       "mae_inside": 16.2,
+       "mae_outside": 22.4
+      },
+      "vendor_linear": {
+       "n": 541,
+       "mae": 11.9,
+       "rmse": 14.9,
+       "bias": -6.0,
+       "r2": 0.468,
+       "interval80_coverage": 0.983,
+       "outside_validated_range_share": 0.037,
+       "mae_inside": 12.0,
+       "mae_outside": 9.8
+      },
+      "vendor_rh": {
+       "n": 541,
+       "mae": 10.9,
+       "rmse": 13.9,
+       "bias": -4.0,
+       "r2": 0.541,
+       "interval80_coverage": 0.978,
+       "outside_validated_range_share": 0.037,
+       "mae_inside": 11.0,
+       "mae_outside": 9.1
+      },
+      "vendor_rh_temp": {
+       "n": 541,
+       "mae": 11.0,
+       "rmse": 13.9,
+       "bias": -3.9,
+       "r2": 0.54,
+       "interval80_coverage": 0.978,
+       "outside_validated_range_share": 0.037,
+       "mae_inside": 11.1,
+       "mae_outside": 9.2
+      }
+     }
+    ],
+    "chronological": {
+     "cut": "2026-10-18 03:00:00+00:00",
+     "train_n": 636,
+     "test_n": 426,
+     "raw": {
+      "n": 426,
+      "mae": 52.8,
+      "rmse": 70.0,
+      "bias": 46.0,
+      "r2": -6.754
+     },
+     "vendor_rh": {
+      "n": 426,
+      "mae": 17.3,
+      "rmse": 25.4,
+      "bias": -5.5,
+      "r2": -0.023,
+      "interval80_coverage": 0.793,
+      "outside_validated_range_share": 0.216,
+      "mae_inside": 17.2,
+      "mae_outside": 17.8
+     },
+     "individual_rh": {
+      "n": 426,
+      "mae": 18.2,
+      "rmse": 28.0,
+      "bias": -8.3,
+      "r2": -0.236
+     },
+     "hierarchical_rh": {
+      "n": 426,
+      "mae": 17.2,
+      "rmse": 25.7,
+      "bias": -7.6,
+      "r2": -0.048
+     }
+    }
+   },
+   "aurassure": {
+    "leave_station_out": [
+     {
+      "held_out_station": "fti_kidwai_nagar_kanpur_uppcb",
+      "train_n": 3478,
+      "test_n": 902,
+      "raw": {
+       "n": 902,
+       "mae": 136.8,
+       "rmse": 185.5,
+       "bias": 136.6,
+       "r2": -16.942
+      },
+      "vendor_gain": {
+       "n": 902,
+       "mae": 21.3,
+       "rmse": 33.1,
+       "bias": -5.7,
+       "r2": 0.428,
+       "interval80_coverage": 0.873,
+       "outside_validated_range_share": 0.073,
+       "mae_inside": 19.9,
+       "mae_outside": 39.0
+      },
+      "vendor_linear": {
+       "n": 902,
+       "mae": 25.3,
+       "rmse": 36.4,
+       "bias": 9.5,
+       "r2": 0.308,
+       "interval80_coverage": 0.753,
+       "outside_validated_range_share": 0.073,
+       "mae_inside": 22.7,
+       "mae_outside": 57.6
+      },
+      "vendor_rh": {
+       "n": 902,
+       "mae": 25.3,
+       "rmse": 36.4,
+       "bias": 9.6,
+       "r2": 0.309,
+       "interval80_coverage": 0.751,
+       "outside_validated_range_share": 0.073,
+       "mae_inside": 22.7,
+       "mae_outside": 57.6
+      },
+      "vendor_rh_temp": {
+       "n": 902,
+       "mae": 25.0,
+       "rmse": 35.8,
+       "bias": 10.2,
+       "r2": 0.332,
+       "interval80_coverage": 0.742,
+       "outside_validated_range_share": 0.073,
+       "mae_inside": 22.6,
+       "mae_outside": 55.9
+      }
+     },
+     {
+      "held_out_station": "nehru_nagar_kanpur_uppcb",
+      "train_n": 3701,
+      "test_n": 679,
+      "raw": {
+       "n": 679,
+       "mae": 44.8,
+       "rmse": 59.5,
+       "bias": -43.3,
+       "r2": -0.786
+      },
+      "vendor_gain": {
+       "n": 679,
+       "mae": 66.7,
+       "rmse": 79.3,
+       "bias": -66.7,
+       "r2": -2.175,
+       "interval80_coverage": 0.351,
+       "outside_validated_range_share": 0.162,
+       "mae_inside": 72.1,
+       "mae_outside": 38.9
+      },
+      "vendor_linear": {
+       "n": 679,
+       "mae": 45.6,
+       "rmse": 61.6,
+       "bias": -43.8,
+       "r2": -0.916,
+       "interval80_coverage": 0.485,
+       "outside_validated_range_share": 0.162,
+       "mae_inside": 50.5,
+       "mae_outside": 20.6
+      },
+      "vendor_rh": {
+       "n": 679,
+       "mae": 45.6,
+       "rmse": 61.6,
+       "bias": -43.7,
+       "r2": -0.915,
+       "interval80_coverage": 0.487,
+       "outside_validated_range_share": 0.162,
+       "mae_inside": 50.5,
+       "mae_outside": 20.6
+      },
+      "vendor_rh_temp": {
+       "n": 679,
+       "mae": 48.7,
+       "rmse": 64.4,
+       "bias": -47.8,
+       "r2": -1.094,
+       "interval80_coverage": 0.423,
+       "outside_validated_range_share": 0.162,
+       "mae_inside": 53.7,
+       "mae_outside": 22.4
+      }
+     },
+     {
+      "held_out_station": "nsi_kalyanpur_kanpur_uppcb",
+      "train_n": 1581,
+      "test_n": 2799,
+      "raw": {
+       "n": 2799,
+       "mae": 142.1,
+       "rmse": 186.4,
+       "bias": 141.7,
+       "r2": -26.061
+      },
+      "vendor_gain": {
+       "n": 2799,
+       "mae": 25.9,
+       "rmse": 34.7,
+       "bias": -2.5,
+       "r2": 0.06,
+       "interval80_coverage": 0.778,
+       "outside_validated_range_share": 0.06,
+       "mae_inside": 25.6,
+       "mae_outside": 30.5
+      },
+      "vendor_linear": {
+       "n": 2799,
+       "mae": 24.4,
+       "rmse": 32.4,
+       "bias": 12.2,
+       "r2": 0.181,
+       "interval80_coverage": 0.883,
+       "outside_validated_range_share": 0.06,
+       "mae_inside": 24.1,
+       "mae_outside": 28.6
+      },
+      "vendor_rh": {
+       "n": 2799,
+       "mae": 24.1,
+       "rmse": 32.3,
+       "bias": 11.2,
+       "r2": 0.187,
+       "interval80_coverage": 0.885,
+       "outside_validated_range_share": 0.06,
+       "mae_inside": 23.8,
+       "mae_outside": 28.4
+      },
+      "vendor_rh_temp": {
+       "n": 2799,
+       "mae": 23.6,
+       "rmse": 32.0,
+       "bias": 11.1,
+       "r2": 0.202,
+       "interval80_coverage": 0.888,
+       "outside_validated_range_share": 0.06,
+       "mae_inside": 23.2,
+       "mae_outside": 30.1
+      }
+     }
+    ],
+    "chronological": {
+     "cut": "2026-11-09 13:00:00+00:00",
+     "train_n": 2624,
+     "test_n": 1756,
+     "raw": {
+      "n": 1756,
+      "mae": 191.8,
+      "rmse": 222.8,
+      "bias": 184.5,
+      "r2": -48.586
+     },
+     "vendor_rh": {
+      "n": 1756,
+      "mae": 37.0,
+      "rmse": 42.2,
+      "bias": 28.4,
+      "r2": -0.778,
+      "interval80_coverage": 0.421,
+      "outside_validated_range_share": 0.019,
+      "mae_inside": 36.8,
+      "mae_outside": 49.6
+     },
+     "individual_rh": {
+      "n": 1756,
+      "mae": 37.3,
+      "rmse": 43.3,
+      "bias": 33.4,
+      "r2": -0.868
+     },
+     "hierarchical_rh": {
+      "n": 1756,
+      "mae": 36.9,
+      "rmse": 42.5,
+      "bias": 32.6,
+      "r2": -0.807
+     }
+    }
+   }
+  },
+  "vendor_models_R": {
+   "pairs": {
+    "idss-1203260023\u2192idss-caaqms_nehru_nagar_kanpur_uppcb": 1143,
+    "idss-1203260031\u2192idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": 729,
+    "idss-1204260036\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 1051,
+    "idss-1205260005\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 1049,
+    "idss-1205260017\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 1051,
+    "idss-3c59flib\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 877,
+    "idss-8udaxf4b\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 866,
+    "idss-ehaej1m3\u2192idss-caaqms_nehru_nagar_kanpur_uppcb": 784,
+    "idss-orolhdyz\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 412,
+    "idss-u0qnqbmy\u2192idss-caaqms_nsi_kalyanpur_kanpur_uppcb": 873,
+    "idss-zqqzb912\u2192idss-caaqms_fti_kidwai_nagar_kanpur_uppcb": 1058
+   },
+   "airveda": {
+    "leave_station_out": [
+     {
+      "held_out_station": "fti_kidwai_nagar_kanpur_uppcb",
+      "train_n": 4294,
+      "test_n": 729,
+      "raw": {
+       "n": 729,
+       "mae": 174.1,
+       "rmse": 246.0,
+       "bias": 173.3,
+       "r2": -28.705
+      },
+      "vendor_gain": {
+       "n": 729,
+       "mae": 30.7,
+       "rmse": 46.8,
+       "bias": 14.8,
+       "r2": -0.074,
+       "interval80_coverage": 0.695,
+       "outside_validated_range_share": 0.058,
+       "mae_inside": 26.8,
+       "mae_outside": 95.8
+      },
+      "vendor_linear": {
+       "n": 729,
+       "mae": 29.3,
+       "rmse": 38.0,
+       "bias": 20.9,
+       "r2": 0.293,
+       "interval80_coverage": 0.641,
+       "outside_validated_range_share": 0.058,
+       "mae_inside": 26.7,
+       "mae_outside": 72.2
+      },
+      "vendor_rh": {
+       "n": 729,
+       "mae": 29.2,
+       "rmse": 37.9,
+       "bias": 20.9,
+       "r2": 0.294,
+       "interval80_coverage": 0.642,
+       "outside_validated_range_share": 0.058,
+       "mae_inside": 26.6,
+       "mae_outside": 72.1
+      },
+      "vendor_rh_temp": {
+       "n": 729,
+       "mae": 28.7,
+       "rmse": 36.0,
+       "bias": 21.1,
+       "r2": 0.364,
+       "interval80_coverage": 0.562,
+       "outside_validated_range_share": 0.058,
+       "mae_inside": 26.3,
+       "mae_outside": 68.0
+      }
+     },
+     {
+      "held_out_station": "nehru_nagar_kanpur_uppcb",
+      "train_n": 3880,
+      "test_n": 1143,
+      "raw": {
+       "n": 1143,
+       "mae": 105.3,
+       "rmse": 165.0,
+       "bias": 95.1,
+       "r2": -6.267
+      },
+      "vendor_gain": {
+       "n": 1143,
+       "mae": 40.4,
+       "rmse": 58.6,
+       "bias": -36.1,
+       "r2": 0.083,
+       "interval80_coverage": 0.734,
+       "outside_validated_range_share": 0.094,
+       "mae_inside": 41.0,
+       "mae_outside": 35.2
+      },
+      "vendor_linear": {
+       "n": 1143,
+       "mae": 30.1,
+       "rmse": 52.8,
+       "bias": -23.9,
+       "r2": 0.255,
+       "interval80_coverage": 0.707,
+       "outside_validated_range_share": 0.094,
+       "mae_inside": 30.3,
+       "mae_outside": 27.5
+      },
+      "vendor_rh": {
+       "n": 1143,
+       "mae": 30.0,
+       "rmse": 52.8,
+       "bias": -23.9,
+       "r2": 0.256,
+       "interval80_coverage": 0.71,
+       "outside_validated_range_share": 0.094,
+       "mae_inside": 30.3,
+       "mae_outside": 27.3
+      },
+      "vendor_rh_temp": {
+       "n": 1143,
+       "mae": 31.2,
+       "rmse": 53.5,
+       "bias": -24.1,
+       "r2": 0.235,
+       "interval80_coverage": 0.682,
+       "outside_validated_range_share": 0.094,
+       "mae_inside": 31.6,
+       "mae_outside": 27.6
+      }
+     },
+     {
+      "held_out_station": "nsi_kalyanpur_kanpur_uppcb",
+      "train_n": 1872,
+      "test_n": 3151,
+      "raw": {
+       "n": 3151,
+       "mae": 108.0,
+       "rmse": 153.5,
+       "bias": 107.4,
+       "r2": -16.114
+      },
+      "vendor_gain": {
+       "n": 3151,
+       "mae": 24.4,
+       "rmse": 32.6,
+       "bias": -12.8,
+       "r2": 0.23,
+       "interval80_coverage": 0.909,
+       "outside_validated_range_share": 0.016,
+       "mae_inside": 24.5,
+       "mae_outside": 15.5
+      },
+      "vendor_linear": {
+       "n": 3151,
+       "mae": 21.5,
+       "rmse": 28.0,
+       "bias": 7.6,
+       "r2": 0.429,
+       "interval80_coverage": 0.924,
+       "outside_validated_range_share": 0.016,
+       "mae_inside": 21.4,
+       "mae_outside": 23.0
+      },
+      "vendor_rh": {
+       "n": 3151,
+       "mae": 21.5,
+       "rmse": 28.5,
+       "bias": 8.0,
+       "r2": 0.408,
+       "interval80_coverage": 0.895,
+       "outside_validated_range_share": 0.016,
+       "mae_inside": 21.5,
+       "mae_outside": 24.5
+      },
+      "vendor_rh_temp": {
+       "n": 3151,
+       "mae": 20.8,
+       "rmse": 27.9,
+       "bias": 8.0,
+       "r2": 0.436,
+       "interval80_coverage": 0.903,
+       "outside_validated_range_share": 0.016,
+       "mae_inside": 20.6,
+       "mae_outside": 30.8
+      }
+     }
+    ],
+    "chronological": {
+     "cut": "2026-11-12 05:30:00+00:00",
+     "train_n": 3012,
+     "test_n": 2011,
+     "raw": {
+      "n": 2011,
+      "mae": 149.2,
+      "rmse": 188.1,
+      "bias": 149.2,
+      "r2": -31.401
+     },
+     "vendor_rh": {
+      "n": 2011,
+      "mae": 28.4,
+      "rmse": 34.8,
+      "bias": 23.5,
+      "r2": -0.107,
+      "interval80_coverage": 0.615,
+      "outside_validated_range_share": 0.04,
+      "mae_inside": 28.1,
+      "mae_outside": 36.7
+     },
+     "individual_rh": {
+      "n": 2011,
+      "mae": 27.3,
+      "rmse": 32.0,
+      "bias": 23.9,
+      "r2": 0.059
+     },
+     "hierarchical_rh": {
+      "n": 2011,
+      "mae": 27.5,
+      "rmse": 32.2,
+      "bias": 24.0,
+      "r2": 0.048
+     }
+    }
+   },
+   "aurassure": {
+    "leave_station_out": [
+     {
+      "held_out_station": "fti_kidwai_nagar_kanpur_uppcb",
+      "train_n": 3812,
+      "test_n": 1058,
+      "raw": {
+       "n": 1058,
+       "mae": 153.6,
+       "rmse": 197.9,
+       "bias": 153.0,
+       "r2": -18.7
+      },
+      "vendor_gain": {
+       "n": 1058,
+       "mae": 22.0,
+       "rmse": 34.6,
+       "bias": -6.9,
+       "r2": 0.397,
+       "interval80_coverage": 0.885,
+       "outside_validated_range_share": 0.027,
+       "mae_inside": 22.4,
+       "mae_outside": 6.7
+      },
+      "vendor_linear": {
+       "n": 1058,
+       "mae": 26.0,
+       "rmse": 37.4,
+       "bias": 8.5,
+       "r2": 0.296,
+       "interval80_coverage": 0.794,
+       "outside_validated_range_share": 0.027,
+       "mae_inside": 25.7,
+       "mae_outside": 36.7
+      },
+      "vendor_rh": {
+       "n": 1058,
+       "mae": 26.2,
+       "rmse": 37.6,
+       "bias": 8.5,
+       "r2": 0.288,
+       "interval80_coverage": 0.8,
+       "outside_validated_range_share": 0.027,
+       "mae_inside": 25.9,
+       "mae_outside": 38.4
+      },
+      "vendor_rh_temp": {
+       "n": 1058,
+       "mae": 26.0,
+       "rmse": 37.3,
+       "bias": 8.7,
+       "r2": 0.301,
+       "interval80_coverage": 0.79,
+       "outside_validated_range_share": 0.027,
+       "mae_inside": 25.6,
+       "mae_outside": 39.8
+      }
+     },
+     {
+      "held_out_station": "nehru_nagar_kanpur_uppcb",
+      "train_n": 4086,
+      "test_n": 784,
+      "raw": {
+       "n": 784,
+       "mae": 50.0,
+       "rmse": 66.2,
+       "bias": -48.2,
+       "r2": -0.912
+      },
+      "vendor_gain": {
+       "n": 784,
+       "mae": 73.8,
+       "rmse": 87.3,
+       "bias": -73.8,
+       "r2": -2.32,
+       "interval80_coverage": 0.274,
+       "outside_validated_range_share": 0.115,
+       "mae_inside": 78.1,
+       "mae_outside": 40.5
+      },
+      "vendor_linear": {
+       "n": 784,
+       "mae": 56.4,
+       "rmse": 72.4,
+       "bias": -55.1,
+       "r2": -1.282,
+       "interval80_coverage": 0.385,
+       "outside_validated_range_share": 0.115,
+       "mae_inside": 60.3,
+       "mae_outside": 25.7
+      },
+      "vendor_rh": {
+       "n": 784,
+       "mae": 56.6,
+       "rmse": 72.6,
+       "bias": -55.3,
+       "r2": -1.295,
+       "interval80_coverage": 0.383,
+       "outside_validated_range_share": 0.115,
+       "mae_inside": 60.5,
+       "mae_outside": 25.9
+      },
+      "vendor_rh_temp": {
+       "n": 784,
+       "mae": 59.3,
+       "rmse": 75.2,
+       "bias": -58.6,
+       "r2": -1.466,
+       "interval80_coverage": 0.324,
+       "outside_validated_range_share": 0.115,
+       "mae_inside": 63.4,
+       "mae_outside": 27.6
+      }
+     },
+     {
+      "held_out_station": "nsi_kalyanpur_kanpur_uppcb",
+      "train_n": 1842,
+      "test_n": 3028,
+      "raw": {
+       "n": 3028,
+       "mae": 171.1,
+       "rmse": 212.2,
+       "bias": 170.9,
+       "r2": -28.19
+      },
+      "vendor_gain": {
+       "n": 3028,
+       "mae": 24.9,
+       "rmse": 34.7,
+       "bias": 3.6,
+       "r2": 0.219,
+       "interval80_coverage": 0.773,
+       "outside_validated_range_share": 0.036,
+       "mae_inside": 23.9,
+       "mae_outside": 51.8
+      },
+      "vendor_linear": {
+       "n": 3028,
+       "mae": 28.1,
+       "rmse": 36.3,
+       "bias": 15.2,
+       "r2": 0.145,
+       "interval80_coverage": 0.866,
+       "outside_validated_range_share": 0.036,
+       "mae_inside": 27.5,
+       "mae_outside": 44.2
+      },
+      "vendor_rh": {
+       "n": 3028,
+       "mae": 28.1,
+       "rmse": 36.3,
+       "bias": 15.1,
+       "r2": 0.148,
+       "interval80_coverage": 0.862,
+       "outside_validated_range_share": 0.036,
+       "mae_inside": 27.5,
+       "mae_outside": 44.7
+      },
+      "vendor_rh_temp": {
+       "n": 3028,
+       "mae": 28.1,
+       "rmse": 36.2,
+       "bias": 15.1,
+       "r2": 0.149,
+       "interval80_coverage": 0.863,
+       "outside_validated_range_share": 0.036,
+       "mae_inside": 27.4,
+       "mae_outside": 44.7
+      }
+     }
+    ],
+    "chronological": {
+     "cut": "2026-11-13 02:30:00+00:00",
+     "train_n": 2919,
+     "test_n": 1951,
+     "raw": {
+      "n": 1951,
+      "mae": 194.9,
+      "rmse": 225.4,
+      "bias": 187.3,
+      "r2": -64.229
+     },
+     "vendor_rh": {
+      "n": 1951,
+      "mae": 37.2,
+      "rmse": 41.0,
+      "bias": 30.0,
+      "r2": -1.157,
+      "interval80_coverage": 0.468,
+      "outside_validated_range_share": 0.047,
+      "mae_inside": 37.0,
+      "mae_outside": 39.5
+     },
+     "individual_rh": {
+      "n": 1951,
+      "mae": 33.6,
+      "rmse": 37.3,
+      "bias": 30.7,
+      "r2": -0.785
+     },
+     "hierarchical_rh": {
+      "n": 1951,
+      "mae": 33.8,
+      "rmse": 37.3,
+      "bias": 30.6,
+      "r2": -0.788
+     }
+    }
+   }
+  }
+ },
+ "regional": {
+  "chronological_oct_to_nov": {
+   "label": "train 7\u201331 Oct, evaluate Nov, all 3 stations",
+   "eval_rows": 1996,
+   "common_rows": 1366,
+   "coverage": {
+    "persist_1h": 0.987,
+    "persist_24h": 0.918,
+    "climatology": 1.0,
+    "cams_raw": 1.0,
+    "cams_cal": 1.0,
+    "cams_era5": 1.0,
+    "cams_era5_fire": 1.0,
+    "lc_cohort_raw": 0.968,
+    "lc_cohort_cal": 0.749
+   },
+   "common": {
+    "persist_1h": {
+     "n": 1366,
+     "mae": 11.5,
+     "rmse": 22.4,
+     "bias": 0.2,
+     "r2": 0.802,
+     "availability": "operational (needs live CPCB)"
+    },
+    "persist_24h": {
+     "n": 1366,
+     "mae": 26.6,
+     "rmse": 43.2,
+     "bias": 2.7,
+     "r2": 0.265,
+     "availability": "operational"
+    },
+    "climatology": {
+     "n": 1366,
+     "mae": 29.3,
+     "rmse": 48.9,
+     "bias": -19.4,
+     "r2": 0.06,
+     "availability": "operational"
+    },
+    "cams_raw": {
+     "n": 1366,
+     "mae": 48.2,
+     "rmse": 65.6,
+     "bias": 33.6,
+     "r2": -0.695,
+     "availability": "retrospective (archived CAMS reanalysis; operational = forecast)"
+    },
+    "cams_cal": {
+     "n": 1366,
+     "mae": 38.7,
+     "rmse": 54.6,
+     "bias": 20.3,
+     "r2": -0.171,
+     "availability": "retrospective"
+    },
+    "cams_era5": {
+     "n": 1366,
+     "mae": 26.7,
+     "rmse": 46.1,
+     "bias": -16.4,
+     "r2": 0.164,
+     "availability": "retrospective (ERA5 \u2248 5 days late)"
+    },
+    "cams_era5_fire": {
+     "n": 1366,
+     "mae": 26.7,
+     "rmse": 45.9,
+     "bias": -16.0,
+     "r2": 0.171,
+     "availability": "retrospective"
+    },
+    "lc_cohort_raw": {
+     "n": 1366,
+     "mae": 198.1,
+     "rmse": 220.7,
+     "bias": 197.8,
+     "r2": -18.168,
+     "availability": "operational"
+    },
+    "lc_cohort_cal": {
+     "n": 1366,
+     "mae": 37.2,
+     "rmse": 47.5,
+     "bias": 24.4,
+     "r2": 0.114,
+     "availability": "operational (calibration fitted on Oct)"
+    }
+   },
+   "by_station_mae": {
+    "fti_kidwai_nagar_kanpur_uppcb": {
+     "persist_1h": 11.8,
+     "persist_24h": 22.7,
+     "climatology": 29.7,
+     "cams_raw": 52.0,
+     "cams_cal": 41.8,
+     "cams_era5": 23.9,
+     "cams_era5_fire": 24.0,
+     "lc_cohort_raw": 203.0,
+     "lc_cohort_cal": 42.8
+    },
+    "nehru_nagar_kanpur_uppcb": {
+     "persist_1h": 14.9,
+     "persist_24h": 34.4,
+     "climatology": 34.6,
+     "cams_raw": 38.1,
+     "cams_cal": 31.4,
+     "cams_era5": 35.9,
+     "cams_era5_fire": 35.9,
+     "lc_cohort_raw": 177.0,
+     "lc_cohort_cal": 27.7
+    },
+    "nsi_kalyanpur_kanpur_uppcb": {
+     "persist_1h": 7.7,
+     "persist_24h": 22.2,
+     "climatology": 23.2,
+     "cams_raw": 55.0,
+     "cams_cal": 43.5,
+     "cams_era5": 19.8,
+     "cams_era5_fire": 19.7,
+     "lc_cohort_raw": 215.5,
+     "lc_cohort_cal": 41.8
+    }
+   }
+  },
+  "leave_station_out_oct_to_nov": {
+   "label": "train other 2 stations 7\u201331 Oct, evaluate held-out station Nov",
+   "eval_rows": 1996,
+   "common_rows": 1366,
+   "coverage": {
+    "persist_1h": 0.987,
+    "persist_24h": 0.918,
+    "climatology": 1.0,
+    "cams_raw": 1.0,
+    "cams_cal": 1.0,
+    "cams_era5": 1.0,
+    "cams_era5_fire": 1.0,
+    "lc_cohort_raw": 0.968,
+    "lc_cohort_cal": 0.749
+   },
+   "common": {
+    "persist_1h": {
+     "n": 1366,
+     "mae": 11.5,
+     "rmse": 22.4,
+     "bias": 0.2,
+     "r2": 0.802,
+     "availability": "operational (needs live CPCB)"
+    },
+    "persist_24h": {
+     "n": 1366,
+     "mae": 26.6,
+     "rmse": 43.2,
+     "bias": 2.7,
+     "r2": 0.265,
+     "availability": "operational"
+    },
+    "climatology": {
+     "n": 1366,
+     "mae": 31.8,
+     "rmse": 51.5,
+     "bias": -19.7,
+     "r2": -0.045,
+     "availability": "operational"
+    },
+    "cams_raw": {
+     "n": 1366,
+     "mae": 48.2,
+     "rmse": 65.6,
+     "bias": 33.6,
+     "r2": -0.695,
+     "availability": "retrospective (archived CAMS reanalysis; operational = forecast)"
+    },
+    "cams_cal": {
+     "n": 1366,
+     "mae": 40.4,
+     "rmse": 56.4,
+     "bias": 20.1,
+     "r2": -0.252,
+     "availability": "retrospective"
+    },
+    "cams_era5": {
+     "n": 1366,
+     "mae": 27.7,
+     "rmse": 46.8,
+     "bias": -16.1,
+     "r2": 0.137,
+     "availability": "retrospective (ERA5 \u2248 5 days late)"
+    },
+    "cams_era5_fire": {
+     "n": 1366,
+     "mae": 27.7,
+     "rmse": 46.6,
+     "bias": -15.8,
+     "r2": 0.144,
+     "availability": "retrospective"
+    },
+    "lc_cohort_raw": {
+     "n": 1366,
+     "mae": 198.1,
+     "rmse": 220.7,
+     "bias": 197.8,
+     "r2": -18.168,
+     "availability": "operational"
+    },
+    "lc_cohort_cal": {
+     "n": 1366,
+     "mae": 37.2,
+     "rmse": 47.5,
+     "bias": 24.4,
+     "r2": 0.114,
+     "availability": "operational (calibration fitted on Oct)"
+    }
+   },
+   "by_station_mae": {
+    "fti_kidwai_nagar_kanpur_uppcb": {
+     "persist_1h": 11.8,
+     "persist_24h": 22.7,
+     "climatology": 27.1,
+     "cams_raw": 52.0,
+     "cams_cal": 46.1,
+     "cams_era5": 24.6,
+     "cams_era5_fire": 24.7,
+     "lc_cohort_raw": 203.0,
+     "lc_cohort_cal": 42.8
+    },
+    "nehru_nagar_kanpur_uppcb": {
+     "persist_1h": 14.9,
+     "persist_24h": 34.4,
+     "climatology": 44.2,
+     "cams_raw": 38.1,
+     "cams_cal": 29.7,
+     "cams_era5": 36.9,
+     "cams_era5_fire": 36.9,
+     "lc_cohort_raw": 177.0,
+     "lc_cohort_cal": 27.7
+    },
+    "nsi_kalyanpur_kanpur_uppcb": {
+     "persist_1h": 7.7,
+     "persist_24h": 22.2,
+     "climatology": 23.3,
+     "cams_raw": 55.0,
+     "cams_cal": 45.9,
+     "cams_era5": 21.1,
+     "cams_era5_fire": 21.0,
+     "lc_cohort_raw": 215.5,
+     "lc_cohort_cal": 41.8
+    }
+   }
+  }
+ },
+ "vendor_calibration_used_for_lc_cohort_cal": {
+  "airveda": {
+   "coef": [
+    26.6555,
+    0.3958,
+    -0.0075
+   ],
+   "n": 1062,
+   "x_range": [
+    14.0,
+    249.1200000000008
+   ],
+   "rh_range": [
+    28.0,
+    97.0
+   ]
+  },
+  "aurassure": {
+   "coef": [
+    35.4001,
+    0.2394,
+    -0.0042
+   ],
+   "n": 1920,
+   "x_range": [
+    3.357,
+    264.743
+   ],
+   "rh_range": [
+    32.7,
+    96.08099999999999
+   ]
+  }
+ }
+}

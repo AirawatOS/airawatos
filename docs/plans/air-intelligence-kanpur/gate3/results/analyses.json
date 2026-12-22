@@ -1,0 +1,716 @@
+{
+ "A_regional": {
+  "cpcb_vs": {
+   "cams": {
+    "n": 1234,
+    "r": 0.535,
+    "median_ratio_b_over_a": 1.25,
+    "mae": 31.8,
+    "bias_b_minus_a": 16.3
+   },
+   "airveda": {
+    "n": 318,
+    "r": 0.825,
+    "median_ratio_b_over_a": 1.48,
+    "mae": 24.9,
+    "bias_b_minus_a": 23.5
+   },
+   "aurassure": {
+    "n": 1193,
+    "r": 0.665,
+    "median_ratio_b_over_a": 2.77,
+    "mae": 134.9,
+    "bias_b_minus_a": 134.6
+   },
+   "atmos": {
+    "n": 1209,
+    "r": 0.368,
+    "median_ratio_b_over_a": 1.35,
+    "mae": 45.1,
+    "bias_b_minus_a": 25.6
+   },
+   "lowcost_all": {
+    "n": 1212,
+    "r": 0.649,
+    "median_ratio_b_over_a": 2.6,
+    "mae": 128.5,
+    "bias_b_minus_a": 127.8
+   }
+  },
+  "cams_vs_lowcost": {
+   "airveda": {
+    "n": 1804,
+    "r": 0.75,
+    "median_ratio_b_over_a": 1.3,
+    "mae": 15.0,
+    "bias_b_minus_a": 9.8
+   },
+   "aurassure": {
+    "n": 2731,
+    "r": 0.858,
+    "median_ratio_b_over_a": 1.62,
+    "mae": 61.0,
+    "bias_b_minus_a": 56.8
+   },
+   "lowcost_all": {
+    "n": 2753,
+    "r": 0.848,
+    "median_ratio_b_over_a": 1.57,
+    "mae": 58.1,
+    "bias_b_minus_a": 54.0
+   }
+  },
+  "daily_cpcb_vs": {
+   "cams": {
+    "n": 54,
+    "r": 0.613,
+    "median_ratio_b_over_a": 1.15,
+    "mae": 24.8,
+    "bias_b_minus_a": 16.7
+   },
+   "airveda": {
+    "n": 16
+   },
+   "aurassure": {
+    "n": 54,
+    "r": 0.72,
+    "median_ratio_b_over_a": 2.6,
+    "mae": 138.7,
+    "bias_b_minus_a": 138.7
+   },
+   "lowcost_all": {
+    "n": 54,
+    "r": 0.719,
+    "median_ratio_b_over_a": 2.58,
+    "mae": 130.6,
+    "bias_b_minus_a": 130.6
+   }
+  },
+  "pm_vs_pblh_all": {
+   "slope_log_pm_per_log_pblh": -0.385,
+   "r": -0.453,
+   "n": 2631
+  },
+  "cpcb_vs_pblh": {
+   "slope_log_pm_per_log_pblh": -0.251,
+   "r": -0.541,
+   "n": 1115
+  },
+  "cams_vs_pblh": {
+   "slope_log_pm_per_log_pblh": -0.286,
+   "r": -0.478,
+   "n": 2631
+  },
+  "pm_vs_pblh_by_period": {
+   "night 0-5": {
+    "slope_log_pm_per_log_pblh": -0.904,
+    "r": -0.706,
+    "n": 618
+   },
+   "morning 6-11": {
+    "slope_log_pm_per_log_pblh": -0.456,
+    "r": -0.451,
+    "n": 676
+   },
+   "afternoon 12-17": {
+    "slope_log_pm_per_log_pblh": -0.141,
+    "r": -0.136,
+    "n": 686
+   },
+   "evening 18-23": {
+    "slope_log_pm_per_log_pblh": -0.819,
+    "r": -0.7,
+    "n": 651
+   }
+  },
+  "fire_incremental_daily": {
+   "days": 116,
+   "r2_met": 0.808,
+   "r2_met_plus_fire": 0.823,
+   "r2_met_plus_fire_upwind": 0.826,
+   "r2_met_plus_cams": 0.883,
+   "r2_met_plus_cams_plus_fire_upwind": 0.888,
+   "note": "daily means, days with fire observation status 'observed'; low-cost citywide median as response; association, not causation"
+  },
+  "baseline_excluding_network": {
+   "airveda": {
+    "hours": 2751,
+    "median_change_pct": 0.0,
+    "p90_abs_change_pct": 18.2
+   },
+   "aurassure": {
+    "hours": 2748,
+    "median_change_pct": -3.9,
+    "p90_abs_change_pct": 67.0
+   },
+   "atmos": {
+    "hours": 2735,
+    "median_change_pct": 0.2,
+    "p90_abs_change_pct": 1.8
+   }
+  },
+  "monthly_means": {
+   "2026-08": {
+    "cams": 29.4,
+    "airveda": 36.1,
+    "aurassure": 34.0,
+    "lowcost_all": 35.1,
+    "pblh": 387.7
+   },
+   "2026-09": {
+    "cams": 25.2,
+    "airveda": 34.3,
+    "aurassure": 33.5,
+    "lowcost_all": 33.5,
+    "pblh": 488.0
+   },
+   "2026-10": {
+    "cpcb": 52.0,
+    "cams": 51.8,
+    "airveda": 68.1,
+    "aurassure": 89.6,
+    "lowcost_all": 81.8,
+    "pblh": 449.1
+   },
+   "2026-11": {
+    "cpcb": 75.9,
+    "cams": 104.6,
+    "aurassure": 286.3,
+    "lowcost_all": 280.0,
+    "pblh": 362.4
+   }
+  },
+  "fire_monthly": {
+   "2026-08": 2.3,
+   "2026-09": 7.0,
+   "2026-10": 86.7,
+   "2026-11": 675.5
+  }
+ },
+ "B_sensor_response": {
+  "coloc-260036": {
+   "sensors": {
+    "idss-1204260036": "airveda",
+    "idss-1205260005": "airveda",
+    "idss-1205260017": "airveda",
+    "idss-3c59flib": "aurassure",
+    "idss-8udaxf4b": "aurassure",
+    "idss-u0qnqbmy": "aurassure"
+   },
+   "location": [
+    26.51575,
+    80.23409
+   ],
+   "nearest_cpcb": "idss-caaqms_nsi_kalyanpur_kanpur_uppcb",
+   "nearest_cpcb_km": 1.674,
+   "within_network": {
+    "airveda": {
+     "sensors": 3,
+     "hours_all_reporting": 223,
+     "median_cv_pct": 10.6,
+     "pairwise_r": 0.98
+    },
+    "aurassure": {
+     "sensors": 3,
+     "hours_all_reporting": 1092,
+     "median_cv_pct": 22.9,
+     "pairwise_r": 0.997
+    }
+   },
+   "between_networks": {
+    "pair": "aurassure/airveda",
+    "hours": 239,
+    "median_ratio": 1.29,
+    "r": 0.966
+   },
+   "ratio_by_level": {
+    "(32.249, 63.65]": 1.05,
+    "(63.65, 106.5]": 1.21,
+    "(106.5, 142.925]": 1.46,
+    "(142.925, 230.05]": 1.41
+   },
+   "ratio_by_rh": {
+    "(0, 60]": 1.12,
+    "(60, 75]": 1.31,
+    "(75, 90]": 1.39,
+    "(90, 101]": 1.46
+   },
+   "ratio_by_t2m": {
+    "(20, 25]": 1.42,
+    "(25, 30]": 1.23,
+    "(30, 40]": 1.1
+   },
+   "ratio_by_week": {
+    "2026-10-18": 1.23,
+    "2026-10-25": 1.35,
+    "2026-11-01": 1.39
+   }
+  },
+  "reference_colocated_lowcost": {
+   "idss-1203260031": {
+    "network": "airveda",
+    "cpcb": "idss-caaqms_fti_kidwai_nagar_kanpur_uppcb",
+    "distance_km": 0.016,
+    "overlap_hours": 269,
+    "period": [
+     "2026-10-07 11:00:00+00:00",
+     "2026-10-26 02:00:00+00:00"
+    ],
+    "median_ratio": 2.42,
+    "r": 0.741,
+    "ratio_by_rh": {
+     "(0, 60]": 2.1,
+     "(60, 75]": 2.35,
+     "(75, 90]": 2.41,
+     "(90, 101]": 3.08
+    },
+    "ratio_by_level": {
+     "(8.199, 20.8]": 3.62,
+     "(20.8, 38.0]": 2.23,
+     "(38.0, 61.3]": 2.17,
+     "(61.3, 176.7]": 2.28
+    },
+    "fit_linear": {
+     "intercept": 24.8,
+     "slope": 1.78,
+     "r2": 0.549
+    },
+    "fit_linear_plus_rh_growth": {
+     "coef": [
+      33.789,
+      1.102,
+      0.064
+     ],
+     "r2": 0.731
+    }
+   }
+  },
+  "network_response_vs_cpcb_within_3km": {
+   "airveda": {
+    "sensors": 7,
+    "ratio_median": 1.49,
+    "ratio_p10_p90": [
+     1.07,
+     2.01
+    ],
+    "r_median": 0.74
+   },
+   "atmos": {
+    "sensors": 1,
+    "ratio_median": 1.14,
+    "ratio_p10_p90": [
+     1.14,
+     1.14
+    ],
+    "r_median": 0.3
+   },
+   "aurassure": {
+    "sensors": 9,
+    "ratio_median": 3.09,
+    "ratio_p10_p90": [
+     2.08,
+     3.9
+    ],
+    "r_median": 0.66
+   }
+  }
+ },
+ "C_baselines": {
+  "T1_lowcost_agreement_nov": {
+   "truth": "other low-cost sensors (network consistency, NOT physical accuracy); train Aug\u2013Sep, evaluate Nov",
+   "eval_rows": 26052,
+   "common_population_rows": 11259,
+   "coverage": {
+    "m0_cams_raw": 1.0,
+    "m7_cams_calibrated": 1.0,
+    "m1_static3km": 0.546,
+    "m2_city_median": 0.999,
+    "m3_fixed_cohort": 0.999,
+    "m4_idw": 0.999,
+    "m5_regional_plus_nbr": 0.999,
+    "m6_sensor_ratio_x_cohort": 0.885
+   },
+   "common": {
+    "m0_cams_raw": {
+     "n": 11259,
+     "mae": 177.3,
+     "rmse": 223.7,
+     "bias": -171.0,
+     "median_abs_pct": 61.6
+    },
+    "m7_cams_calibrated": {
+     "n": 11259,
+     "mae": 191.3,
+     "rmse": 239.2,
+     "bias": -187.2,
+     "median_abs_pct": 66.2
+    },
+    "m1_static3km": {
+     "n": 11259,
+     "mae": 87.3,
+     "rmse": 132.7,
+     "bias": 6.2,
+     "median_abs_pct": 20.3
+    },
+    "m2_city_median": {
+     "n": 11259,
+     "mae": 76.5,
+     "rmse": 113.0,
+     "bias": 1.9,
+     "median_abs_pct": 19.2
+    },
+    "m3_fixed_cohort": {
+     "n": 11259,
+     "mae": 76.6,
+     "rmse": 113.1,
+     "bias": -1.1,
+     "median_abs_pct": 19.3
+    },
+    "m4_idw": {
+     "n": 11259,
+     "mae": 80.8,
+     "rmse": 118.0,
+     "bias": 2.8,
+     "median_abs_pct": 20.8
+    },
+    "m5_regional_plus_nbr": {
+     "n": 11259,
+     "mae": 80.8,
+     "rmse": 118.4,
+     "bias": -0.2,
+     "median_abs_pct": 20.6
+    },
+    "m6_sensor_ratio_x_cohort": {
+     "n": 11259,
+     "mae": 59.4,
+     "rmse": 87.5,
+     "bias": -13.0,
+     "median_abs_pct": 16.8
+    }
+   },
+   "by_network_mae": {
+    "atmos": {
+     "m0_cams_raw": 51.8,
+     "m7_cams_calibrated": 51.8,
+     "m1_static3km": 165.0,
+     "m2_city_median": 164.2,
+     "m3_fixed_cohort": 161.7,
+     "m4_idw": 159.1,
+     "m5_regional_plus_nbr": 156.4,
+     "m6_sensor_ratio_x_cohort": 78.5
+    },
+    "aurassure": {
+     "m0_cams_raw": 184.8,
+     "m7_cams_calibrated": 199.6,
+     "m1_static3km": 82.7,
+     "m2_city_median": 71.3,
+     "m3_fixed_cohort": 71.5,
+     "m4_idw": 76.1,
+     "m5_regional_plus_nbr": 76.3,
+     "m6_sensor_ratio_x_cohort": 58.2
+    }
+   },
+   "by_regime_mae": {
+    "<60": {
+     "m2_city_median": 16.1,
+     "m4_idw": 14.6,
+     "m5_regional_plus_nbr": 14.8,
+     "m6_sensor_ratio_x_cohort": 13.8,
+     "n": 334
+    },
+    "60-90": {
+     "m2_city_median": 24.4,
+     "m4_idw": 26.2,
+     "m5_regional_plus_nbr": 26.0,
+     "m6_sensor_ratio_x_cohort": 23.5,
+     "n": 580
+    },
+    "90-120": {
+     "m2_city_median": 29.5,
+     "m4_idw": 34.2,
+     "m5_regional_plus_nbr": 33.8,
+     "m6_sensor_ratio_x_cohort": 30.0,
+     "n": 626
+    },
+    "120-250": {
+     "m2_city_median": 47.3,
+     "m4_idw": 56.7,
+     "m5_regional_plus_nbr": 56.2,
+     "m6_sensor_ratio_x_cohort": 41.0,
+     "n": 3179
+    },
+    ">250": {
+     "m2_city_median": 103.0,
+     "m4_idw": 105.1,
+     "m5_regional_plus_nbr": 105.5,
+     "m6_sensor_ratio_x_cohort": 76.6,
+     "n": 6540
+    }
+   }
+  },
+  "T1b_lowcost_agreement_oct": {
+   "truth": "low-cost agreement; train Aug\u2013Sep, evaluate Oct (Airveda present)",
+   "eval_rows": 48789,
+   "common_population_rows": 33449,
+   "coverage": {
+    "m0_cams_raw": 1.0,
+    "m7_cams_calibrated": 1.0,
+    "m1_static3km": 0.781,
+    "m2_city_median": 1.0,
+    "m3_fixed_cohort": 1.0,
+    "m4_idw": 1.0,
+    "m5_regional_plus_nbr": 1.0,
+    "m6_sensor_ratio_x_cohort": 0.904
+   },
+   "common": {
+    "m0_cams_raw": {
+     "n": 33449,
+     "mae": 42.1,
+     "rmse": 68.1,
+     "bias": -33.0,
+     "median_abs_pct": 41.6
+    },
+    "m7_cams_calibrated": {
+     "n": 33449,
+     "mae": 40.9,
+     "rmse": 68.9,
+     "bias": -31.4,
+     "median_abs_pct": 35.7
+    },
+    "m1_static3km": {
+     "n": 33449,
+     "mae": 31.6,
+     "rmse": 60.4,
+     "bias": -2.2,
+     "median_abs_pct": 21.0
+    },
+    "m2_city_median": {
+     "n": 33449,
+     "mae": 25.0,
+     "rmse": 49.0,
+     "bias": -7.3,
+     "median_abs_pct": 16.5
+    },
+    "m3_fixed_cohort": {
+     "n": 33449,
+     "mae": 25.6,
+     "rmse": 48.5,
+     "bias": -1.0,
+     "median_abs_pct": 17.8
+    },
+    "m4_idw": {
+     "n": 33449,
+     "mae": 26.7,
+     "rmse": 51.3,
+     "bias": -1.8,
+     "median_abs_pct": 18.1
+    },
+    "m5_regional_plus_nbr": {
+     "n": 33449,
+     "mae": 28.1,
+     "rmse": 52.0,
+     "bias": 4.5,
+     "median_abs_pct": 20.1
+    },
+    "m6_sensor_ratio_x_cohort": {
+     "n": 33449,
+     "mae": 22.6,
+     "rmse": 43.6,
+     "bias": -1.8,
+     "median_abs_pct": 17.6
+    }
+   },
+   "by_network_mae": {
+    "airveda": {
+     "m0_cams_raw": 28.6,
+     "m7_cams_calibrated": 26.9,
+     "m1_static3km": 25.8,
+     "m2_city_median": 17.1,
+     "m3_fixed_cohort": 20.4,
+     "m4_idw": 20.3,
+     "m5_regional_plus_nbr": 24.9,
+     "m6_sensor_ratio_x_cohort": 18.6
+    },
+    "atmos": {
+     "m0_cams_raw": 20.5,
+     "m7_cams_calibrated": 18.4,
+     "m1_static3km": 44.1,
+     "m2_city_median": 39.1,
+     "m3_fixed_cohort": 43.8,
+     "m4_idw": 47.1,
+     "m5_regional_plus_nbr": 52.2,
+     "m6_sensor_ratio_x_cohort": 23.7
+    },
+    "aurassure": {
+     "m0_cams_raw": 55.8,
+     "m7_cams_calibrated": 55.2,
+     "m1_static3km": 36.5,
+     "m2_city_median": 31.9,
+     "m3_fixed_cohort": 29.7,
+     "m4_idw": 31.8,
+     "m5_regional_plus_nbr": 30.2,
+     "m6_sensor_ratio_x_cohort": 26.4
+    }
+   },
+   "by_regime_mae": {
+    "<60": {
+     "m2_city_median": 10.2,
+     "m4_idw": 11.6,
+     "m5_regional_plus_nbr": 11.9,
+     "m6_sensor_ratio_x_cohort": 9.8,
+     "n": 13815
+    },
+    "60-90": {
+     "m2_city_median": 19.7,
+     "m4_idw": 21.4,
+     "m5_regional_plus_nbr": 22.6,
+     "m6_sensor_ratio_x_cohort": 18.3,
+     "n": 8149
+    },
+    "90-120": {
+     "m2_city_median": 30.9,
+     "m4_idw": 32.5,
+     "m5_regional_plus_nbr": 34.4,
+     "m6_sensor_ratio_x_cohort": 28.9,
+     "n": 4535
+    },
+    "120-250": {
+     "m2_city_median": 56.7,
+     "m4_idw": 59.1,
+     "m5_regional_plus_nbr": 62.8,
+     "m6_sensor_ratio_x_cohort": 49.1,
+     "n": 6942
+    },
+    ">250": {
+     "m2_city_median": 82.5,
+     "m4_idw": 76.4,
+     "m5_regional_plus_nbr": 75.9,
+     "m6_sensor_ratio_x_cohort": 62.9,
+     "n": 8
+    }
+   }
+  },
+  "T2_cpcb_reference_nov": {
+   "truth": "CPCB reference (physical accuracy proxy); calibrate Oct 7\u201331, evaluate Nov; low-cost-derived models are NOT calibrated to reference except m6/m7",
+   "eval_rows": 1996,
+   "common_population_rows": 1895,
+   "coverage": {
+    "m0_cams_raw": 1.0,
+    "m7_cams_calibrated": 1.0,
+    "m1_static3km": 0.956,
+    "m2_city_median": 0.97,
+    "m3_fixed_cohort": 0.95,
+    "m4_idw": 0.97,
+    "m5_regional_plus_nbr": 0.95,
+    "m6_sensor_ratio_x_cohort": 0.95
+   },
+   "common": {
+    "m0_cams_raw": {
+     "n": 1895,
+     "mae": 46.5,
+     "rmse": 63.3,
+     "bias": 29.0,
+     "median_abs_pct": 53.5
+    },
+    "m7_cams_calibrated": {
+     "n": 1895,
+     "mae": 38.1,
+     "rmse": 54.1,
+     "bias": 15.9,
+     "median_abs_pct": 45.2
+    },
+    "m1_static3km": {
+     "n": 1895,
+     "mae": 166.6,
+     "rmse": 206.0,
+     "bias": 150.0,
+     "median_abs_pct": 254.3
+    },
+    "m2_city_median": {
+     "n": 1895,
+     "mae": 208.2,
+     "rmse": 233.3,
+     "bias": 207.5,
+     "median_abs_pct": 300.7
+    },
+    "m3_fixed_cohort": {
+     "n": 1895,
+     "mae": 205.0,
+     "rmse": 230.0,
+     "bias": 204.2,
+     "median_abs_pct": 298.5
+    },
+    "m4_idw": {
+     "n": 1895,
+     "mae": 192.4,
+     "rmse": 217.8,
+     "bias": 191.4,
+     "median_abs_pct": 286.9
+    },
+    "m5_regional_plus_nbr": {
+     "n": 1895,
+     "mae": 189.1,
+     "rmse": 214.6,
+     "bias": 188.2,
+     "median_abs_pct": 283.6
+    },
+    "m6_sensor_ratio_x_cohort": {
+     "n": 1895,
+     "mae": 77.3,
+     "rmse": 91.9,
+     "bias": 71.0,
+     "median_abs_pct": 113.1
+    }
+   },
+   "by_network_mae": {
+    "caaqms": {
+     "m0_cams_raw": 46.5,
+     "m7_cams_calibrated": 38.1,
+     "m1_static3km": 166.6,
+     "m2_city_median": 208.2,
+     "m3_fixed_cohort": 205.0,
+     "m4_idw": 192.4,
+     "m5_regional_plus_nbr": 189.1,
+     "m6_sensor_ratio_x_cohort": 77.3
+    }
+   },
+   "by_regime_mae": {
+    "<60": {
+     "m2_city_median": 16.3,
+     "m4_idw": 16.0,
+     "m5_regional_plus_nbr": 16.7,
+     "m6_sensor_ratio_x_cohort": 10.2,
+     "n": 50
+    },
+    "60-90": {
+     "m2_city_median": 40.7,
+     "m4_idw": 50.1,
+     "m5_regional_plus_nbr": 49.6,
+     "m6_sensor_ratio_x_cohort": 19.7,
+     "n": 73
+    },
+    "90-120": {
+     "m2_city_median": 79.3,
+     "m4_idw": 84.0,
+     "m5_regional_plus_nbr": 83.0,
+     "m6_sensor_ratio_x_cohort": 28.3,
+     "n": 100
+    },
+    "120-250": {
+     "m2_city_median": 137.1,
+     "m4_idw": 133.7,
+     "m5_regional_plus_nbr": 130.7,
+     "m6_sensor_ratio_x_cohort": 49.2,
+     "n": 522
+    },
+    ">250": {
+     "m2_city_median": 270.7,
+     "m4_idw": 245.1,
+     "m5_regional_plus_nbr": 241.3,
+     "m6_sensor_ratio_x_cohort": 100.8,
+     "n": 1150
+    }
+   }
+  }
+ }
+}
