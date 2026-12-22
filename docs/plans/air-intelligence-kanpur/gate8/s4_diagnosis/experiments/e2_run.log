@@ -1,0 +1,300 @@
+{
+ "rules_version": "b",
+ "seed": 20261221,
+ "frozen_coefficients": {
+  "beta_cams_on_vent": -0.25628347508435234,
+  "beta_city_on_vent": -0.23831375820478132,
+  "beta_city_on_cams_adj": 0.5958745672389928,
+  "n_fit_hours": 2672
+ },
+ "base": {
+  "city_elevated_hours": 974,
+  "city_hours_with_dC": 2672,
+  "city_primary_share": {
+   "regional_transport": 0.3645,
+   "meteorological_accumulation": 0.3337,
+   "city_scale_unexplained": 0.1571,
+   "network_measurement": 0.0893,
+   "mixed_unknown": 0.0554
+  },
+  "sensor_hours_diagnosed": 11674,
+  "sensor_primary_share": {
+   "unknown": 0.5912,
+   "neighbourhood_emission": 0.1766,
+   "local_source": 0.1723,
+   "sensor_artefact": 0.0598
+  },
+  "city_support_moderate_or_strong": {
+   "regional_transport": 0.499,
+   "meteorological_accumulation": 0.4908,
+   "fire_qualifier": 0.1982,
+   "city_scale_unexplained": 0.1756,
+   "measurement_mismatch": 0.3162
+  },
+  "city_contradicted": {
+   "regional": 0.2156,
+   "accumulation": 0.3172,
+   "fire": 0.153
+  },
+  "city_amplitude_mismatch_share": 0.2269,
+  "city_measurement_testable_share": 0.9897,
+  "city_elevated_share_of_hours": 0.3645,
+  "city_mean_explained_fraction": {
+   "regional": 0.352,
+   "accumulation": 0.305,
+   "unexplained": 0.175
+  },
+  "sensor_unknown_reasons": {
+   "fewer_than_2_neighbours": 0.528,
+   "intermediate_share": 0.109,
+   "isolated_single_hour": 0.202
+  },
+  "sensor_artefact_evidence_counts": {
+   "isolated_single_hour": 1677,
+   "spike_vs_adjacent_hours": 730,
+   "qa_suspect": 425,
+   "step_like_constant_excess_48h": 205,
+   "humidity_response_sensor_at_high_rh": 201,
+   "repeated_value_3h": 125,
+   "pm25_gt_pm10": 105,
+   "colocated_siblings_not_elevated": 27
+  },
+  "persistent_labels": {
+   "no_persistent_offset": 68,
+   "unknown": 10
+  },
+  "sensor_hours_with_excess_defined": 143052,
+  "sensor_diagnosed_rate": 0.0816,
+  "sensor_day_episodes": {
+   "n": 3735,
+   "share": {
+    "unknown": 0.6388,
+    "neighbourhood_emission": 0.1797,
+    "local_source": 0.1344,
+    "sensor_artefact": 0.0471
+   }
+  },
+  "neighbourhood_cross_vendor_share": 0.738
+ },
+ "bootstrap_by_day": {
+  "city_primary_ci90": {
+   "regional_transport": [
+    0.3014,
+    0.4415
+   ],
+   "meteorological_accumulation": [
+    0.2766,
+    0.3868
+   ],
+   "city_scale_unexplained": [
+    0.1137,
+    0.2034
+   ],
+   "network_measurement": [
+    0.0531,
+    0.1296
+   ],
+   "mixed_unknown": [
+    0.0407,
+    0.0716
+   ]
+  },
+  "sensor_primary_ci90": {
+   "neighbourhood_emission": [
+    0.1573,
+    0.1967
+   ],
+   "local_source": [
+    0.1605,
+    0.1854
+   ],
+   "sensor_artefact": [
+    0.0519,
+    0.0682
+   ],
+   "unknown": [
+    0.5736,
+    0.6078
+   ]
+  },
+  "days": 116
+ },
+ "coefficients_fit_aug_sep_only": {
+  "beta_cams_on_vent": -0.22222610212822877,
+  "beta_city_on_vent": -0.19844292893322152,
+  "beta_city_on_cams_adj": 0.5293522864552811,
+  "n_fit_hours": 1227
+ },
+ "split_network_city": {
+  "hours_elevated_airveda": 769,
+  "hours_elevated_aurassure": 1054,
+  "both": 739,
+  "elevated_jaccard": 0.682,
+  "primary_agreement": 0.865,
+  "kappa": 0.812,
+  "note": "network_measurement cannot be assigned from vendor disagreement in a single-network run, only from CPCB."
+ },
+ "cpcb_signal_city": {
+  "hours_elevated_lowcost_in_cpcb_period": 534,
+  "hours_elevated_cpcb": 415,
+  "both": 370,
+  "primary_agreement": 0.741,
+  "kappa": 0.62,
+  "cpcb_primary_share": {
+   "meteorological_accumulation": 0.3904,
+   "regional_transport": 0.3663,
+   "city_scale_unexplained": 0.1398,
+   "mixed_unknown": 0.1012,
+   "network_measurement": 0.0024
+  }
+ },
+ "expected_diwali_night": {
+  "hours": 8,
+  "elevated_hours": 8,
+  "dC_lowcost_max": 1.13,
+  "dC_cpcb_max": 1.73,
+  "cams_adj_max": 0.2,
+  "cpcb_peak_ug": 455.0,
+  "breadth_median": 0.99,
+  "primary_by_hour": {
+   "08 19:30": "meteorological_accumulation",
+   "08 20:30": "meteorological_accumulation",
+   "08 21:30": "meteorological_accumulation",
+   "08 22:30": "meteorological_accumulation",
+   "08 23:30": "city_scale_unexplained",
+   "09 00:30": "city_scale_unexplained",
+   "09 01:30": "city_scale_unexplained",
+   "09 02:30": "city_scale_unexplained"
+  },
+  "unexplained_support_hours": 4,
+  "amplitude_mismatch_hours": 3,
+  "sensor_hours_diagnosed": 69,
+  "sensor_primary_share": {
+   "unknown": 0.551,
+   "neighbourhood_emission": 0.319,
+   "local_source": 0.101,
+   "sensor_artefact": 0.029
+  },
+  "expectation": "city-wide (breadth high), not in CAMS, not explained by ventilation alone -> city_scale_unexplained; sensor excesses mostly shared or unknown, few local"
+ },
+ "expected_crop_fire": {
+  "elevated_hours_high_fire": 222,
+  "elevated_hours_low_fire": 222,
+  "regional_support_high_vs_low_fire": [
+   0.491,
+   0.477
+  ],
+  "fire_qualifier_high_fire": 0.689,
+  "city_elevated_rate_high_vs_low_fire_hours": [
+   0.485,
+   0.246
+  ],
+  "background_fraction_high_vs_low_fire": [
+   0.658,
+   0.761
+  ],
+  "expectation": "more regional (and fire-qualified) support during high upwind FRP periods; season confounded with mixing height and Diwali"
+ },
+ "expected_3nov_step": {
+  "elevated_hours_3_8_nov": 124,
+  "network_measurement_share_3_8_nov": 0.073,
+  "measurement_support_share_3_8_nov": 0.919,
+  "network_measurement_share_other_cpcb_days": 0.183,
+  "mean_lowcost_minus_cpcb_anomaly_3_8_nov": 0.517,
+  "expectation": "known common low-cost response step on 3 Nov (C6): low-cost anomaly exceeds CPCB anomaly for ~1-2 weeks"
+ },
+ "expected_season_time": {
+  "elevated_rate_by_month": {
+   "8": 0.265,
+   "9": 0.268,
+   "10": 0.479,
+   "11": 0.411
+  },
+  "accumulation_primary_share_night_vs_day": [
+   0.372,
+   0.252
+  ]
+ },
+ "colocation_internal_check": {
+  "devices": [
+   {
+    "sensor": "idss-1204260036",
+    "network": "airveda",
+    "hours_excess": 24,
+    "siblings_share": 15,
+    "siblings_flat": 2
+   },
+   {
+    "sensor": "idss-1205260005",
+    "network": "airveda",
+    "hours_excess": 56,
+    "siblings_share": 22,
+    "siblings_flat": 10
+   },
+   {
+    "sensor": "idss-1205260017",
+    "network": "airveda",
+    "hours_excess": 25,
+    "siblings_share": 14,
+    "siblings_flat": 4
+   },
+   {
+    "sensor": "idss-3c59flib",
+    "network": "aurassure",
+    "hours_excess": 27,
+    "siblings_share": 25,
+    "siblings_flat": 0
+   },
+   {
+    "sensor": "idss-8udaxf4b",
+    "network": "aurassure",
+    "hours_excess": 28,
+    "siblings_share": 27,
+    "siblings_flat": 0
+   },
+   {
+    "sensor": "idss-u0qnqbmy",
+    "network": "aurassure",
+    "hours_excess": 18,
+    "siblings_share": 6,
+    "siblings_flat": 11
+   }
+  ],
+  "total_excess_hours": 178,
+  "share_confirmed_by_twins": 0.612,
+  "share_not_seen_by_twins": 0.152,
+  "note": "At the 6-device site, an excess not seen by co-located twins cannot be air; this bounds how often single-sensor excesses are measurement artefacts (one site only)."
+ }
+}
+                                   variant  city_elevated_hours  city_agreement  city_kappa  city_day_majority_agreement  city_day_kappa  sensor_hours_diagnosed  sensor_agreement  sensor_kappa
+0      rules v0.2-a (pre-injection design)                  974          0.8337       0.776                       0.8118           0.737                   11674            0.8249         0.717
+1   upper elasticities vent 0.5 / cams 0.7                  974          0.9168       0.886                       0.8824           0.830                   11674            1.0000         1.000
+2   upper elasticities vent 1.0 / cams 1.5                  974          0.9322       0.905                       0.9294           0.893                   11674            1.0000         1.000
+3                     all thresholds x0.75                 1114          0.9569       0.940                       0.8588           0.786                   17068            0.9338         0.888
+4                     theta_elevated x0.75                 1114          0.9887       0.984                       0.8824           0.821                   11674            1.0000         1.000
+5                     theta_regional x0.75                  974          0.9959       0.994                       1.0000           1.000                   11674            1.0000         1.000
+6                  theta_ventilation x0.75                  974          0.9979       0.997                       1.0000           1.000                   11674            1.0000         1.000
+7                  theta_unexplained x0.75                  974          0.9795       0.971                       0.9529           0.930                   11674            1.0000         1.000
+8                  theta_measurement x0.75                  974          0.9918       0.989                       0.9882           0.982                   11674            1.0000         1.000
+9                        theta_local x0.75                  974          1.0000       1.000                       1.0000           1.000                   17068            0.9338         0.888
+10                    all thresholds x1.25                  828          0.9348       0.910                       0.8462           0.766                    8260            0.9438         0.905
+11                    theta_elevated x1.25                  828          0.9903       0.987                       0.9359           0.902                   11674            1.0000         1.000
+12                    theta_regional x1.25                  974          0.9825       0.976                       0.9294           0.896                   11674            1.0000         1.000
+13                 theta_ventilation x1.25                  974          0.9959       0.994                       1.0000           1.000                   11674            1.0000         1.000
+14                 theta_unexplained x1.25                  974          0.9661       0.953                       0.9412           0.910                   11674            1.0000         1.000
+15                 theta_measurement x1.25                  974          0.9795       0.971                       0.9529           0.928                   11674            1.0000         1.000
+16                       theta_local x1.25                  974          1.0000       1.000                       1.0000           1.000                    8260            0.9438         0.905
+17                 neighbour radius 2.0 km                  974          1.0000       1.000                       1.0000           1.000                   11674            0.6830         0.328
+18                 neighbour radius 4.0 km                  974          1.0000       1.000                       1.0000           1.000                   11674            0.7088         0.558
+19     coefficients fitted on Aug-Sep only                  974          0.9651       0.952                       0.9294           0.895                   11674            1.0000         1.000
+20                         baseline 7 days                  797          0.6986       0.568                       0.7887           0.693                   11674            1.0000         1.000
+21                        baseline 28 days                 1175          0.7932       0.713                       0.8025           0.702                   12177            0.9497         0.915
+22               wind: per_sensor_assigned                  974          1.0000       1.000                       1.0000           1.000                   11674            0.9942         0.990
+23                         wind: rotate_30                  974          1.0000       1.000                       1.0000           1.000                   11674            0.9960         0.993
+24                            wind: lag_3h                  974          0.8039       0.727                       0.8353           0.757                   11674            0.9959         0.993
+25                           wind: no_wind                  974          0.7279       0.625                       0.6588           0.499                   11674            0.9910         0.985
+26   CPCB alignment lag 0 (instead of t+1)                  974          0.9456       0.924                       0.9529           0.929                   11674            1.0000         1.000
+27         context shifted -1 h vs sensors                  974          0.7659       0.674                       0.8941           0.842                   11674            0.9986         0.998
+28             CPCB shifted a further -1 h                  974          0.9507       0.931                       0.9647           0.946                   11674            1.0000         1.000
+29         context shifted +1 h vs sensors                  974          0.7844       0.700                       0.8706           0.805                   11674            0.9982         0.997
+30             CPCB shifted a further +1 h                  974          0.9456       0.924                       0.9529           0.929                   11674            1.0000         1.000

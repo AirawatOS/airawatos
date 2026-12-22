@@ -1,0 +1,727 @@
+{
+ "validation": [
+  {
+   "id": "ds:kmc:air/diagnosis/city-2026-11-08",
+   "valid_against_air.diagnosis_0.1.0": true,
+   "errors": []
+  },
+  {
+   "id": "ds:kmc:air/diagnosis/city-2026-11-08-episode-1900",
+   "valid_against_air.diagnosis_0.1.0": true,
+   "errors": []
+  },
+  {
+   "id": "ds:kmc:air/diagnosis/city-2026-10-24",
+   "valid_against_air.diagnosis_0.1.0": true,
+   "errors": []
+  },
+  {
+   "id": "ds:kmc:air/diagnosis/sensor-1202260194-2026-11-27",
+   "valid_against_air.diagnosis_0.1.0": true,
+   "errors": []
+  },
+  {
+   "id": "ds:kmc:air/diagnosis/sensor-uxzo74li-2026-11-23",
+   "valid_against_air.diagnosis_0.1.0": true,
+   "errors": []
+  }
+ ],
+ "records": [
+  {
+   "id": "ds:kmc:air/diagnosis/city-2026-11-08",
+   "schema": "air.diagnosis",
+   "tenant": "kmc",
+   "subject": {
+    "kind": "city",
+    "ref": "ds:kmc:space/aoi/kanpur-core"
+   },
+   "window_start": "2026-11-07T18:30:00+00:00",
+   "window_end": "2026-11-08T18:30:00+00:00",
+   "hypotheses": [
+    {
+     "category": "sensor_artefact",
+     "strength": "strong",
+     "scale": "network",
+     "supporting": [
+      {
+       "evidence": "lowcost_minus_cpcb_anomaly_max",
+       "value": 1.115,
+       "unit": "log anomaly vs trailing 14-day same-hour median"
+      },
+      {
+       "evidence": "amplitude_mismatch_hours",
+       "value": 11.0,
+       "unit": "hours"
+      }
+     ],
+     "contradicting": [
+      {
+       "evidence": "hours_cpcb_confirms_elevation",
+       "value": 14.0,
+       "unit": "hours"
+      }
+     ],
+     "evidence_gaps": [
+      "iDSS processing change log (request 1.3)"
+     ]
+    },
+    {
+     "category": "regional_transport",
+     "strength": "moderate",
+     "scale": "regional",
+     "supporting": [
+      {
+       "evidence": "cams_anomaly_ventilation_adjusted_max",
+       "value": 0.725,
+       "unit": "log anomaly vs trailing 14-day same-hour median"
+      },
+      {
+       "evidence": "background_p10_anomaly_median",
+       "value": 0.959,
+       "unit": "log anomaly vs trailing 14-day same-hour median"
+      }
+     ],
+     "contradicting": [
+      {
+       "evidence": "hours_cams_not_raised_or_background_flat",
+       "value": 2.0,
+       "unit": "hours"
+      }
+     ],
+     "evidence_gaps": [
+      "upwind reference stations (Lucknow, Unnao) not available; CAMS ~40 km includes Kanpur's own emissions"
+     ]
+    },
+    {
+     "category": "meteorological_accumulation",
+     "strength": "moderate",
+     "scale": "city",
+     "supporting": [
+      {
+       "evidence": "ventilation_anomaly_min",
+       "value": -2.332,
+       "unit": "log anomaly of ERA5 PBLH x interpolated wind"
+      }
+     ],
+     "contradicting": [
+      {
+       "evidence": "hours_ventilation_normal_or_better",
+       "value": 1.0,
+       "unit": "hours"
+      }
+     ],
+     "evidence_gaps": [
+      "ERA5 PBLH is 31 km and ~5 days late; wind is an iDSS interpolation"
+     ]
+    },
+    {
+     "category": "fire",
+     "strength": "moderate",
+     "scale": "regional",
+     "qualifier_of": "regional_transport",
+     "supporting": [
+      {
+       "evidence": "upwind_fire_index_max",
+       "value": 441.747,
+       "unit": "FIRMS upwind FRP index"
+      }
+     ],
+     "contradicting": [],
+     "evidence_gaps": [
+      "no smoke tracer (speciation, levoglucosan / K+)"
+     ]
+    },
+    {
+     "category": "unknown",
+     "strength": "moderate",
+     "scale": "city",
+     "subcategory": "city_scale_unexplained",
+     "supporting": [
+      {
+       "evidence": "unexplained_after_upper_responses_max",
+       "value": 0.843,
+       "unit": "log anomaly vs trailing 14-day same-hour median"
+      },
+      {
+       "evidence": "breadth_median",
+       "value": 0.979,
+       "unit": "share of sensors above own baseline"
+      }
+     ],
+     "contradicting": [],
+     "evidence_gaps": [
+      "traffic counts",
+      "industrial consents / stack emissions",
+      "construction permits",
+      "waste-burning reports",
+      "emission inventory",
+      "measured wind / mixing height",
+      "traffic, industry, construction_or_road_dust and waste_burning are not emitted: no activity data exist for Kanpur"
+     ]
+    }
+   ],
+   "method_version": "evidence-rules 0.2-b",
+   "evidence_class": "inferred",
+   "observed_at": "2026-12-21T00:00:00+00:00",
+   "prov": {
+    "component": "air-diagnosis@0.2.0-rc (research)",
+    "method_version": "evidence-rules 0.2-b",
+    "code_sha256_12": "f2bd12da074a",
+    "inputs": [
+     {
+      "file": "G2_sensor_hour.parquet",
+      "sha256": "e0ab8349956d8d2546e3c0f15de5edee8eb5d30572ffd774c73fcb473870e0ca"
+     },
+     {
+      "file": "G1_context.parquet",
+      "sha256": "0d2135d17c292f31ed06926a735a74c546a6b9e0c5858eb2c19ef4fc06c503f6"
+     },
+     {
+      "file": "sensors.parquet",
+      "sha256": "aaefc0f0eb5c642b0618894670bfa9cbcbec9210f3fa04ab28ce171655cb937d"
+     }
+    ],
+    "config": "s4_config.json",
+    "frozen_coefficients": "e2_results.json#frozen_coefficients",
+    "elevated_hours": 20,
+    "hours": 24
+   }
+  },
+  {
+   "id": "ds:kmc:air/diagnosis/city-2026-11-08-episode-1900",
+   "schema": "air.diagnosis",
+   "tenant": "kmc",
+   "subject": {
+    "kind": "city",
+    "ref": "ds:kmc:space/aoi/kanpur-core"
+   },
+   "window_start": "2026-11-08T13:30:00+00:00",
+   "window_end": "2026-11-08T21:30:00+00:00",
+   "hypotheses": [
+    {
+     "category": "meteorological_accumulation",
+     "strength": "moderate",
+     "scale": "city",
+     "supporting": [
+      {
+       "evidence": "ventilation_anomaly_min",
+       "value": -1.61,
+       "unit": "log anomaly of ERA5 PBLH x interpolated wind"
+      }
+     ],
+     "contradicting": [
+      {
+       "evidence": "hours_ventilation_normal_or_better",
+       "value": 0.0,
+       "unit": "hours"
+      }
+     ],
+     "evidence_gaps": [
+      "ERA5 PBLH is 31 km and ~5 days late; wind is an iDSS interpolation"
+     ]
+    },
+    {
+     "category": "unknown",
+     "strength": "moderate",
+     "scale": "city",
+     "subcategory": "city_scale_unexplained",
+     "supporting": [
+      {
+       "evidence": "unexplained_after_upper_responses_max",
+       "value": 0.622,
+       "unit": "log anomaly vs trailing 14-day same-hour median"
+      },
+      {
+       "evidence": "breadth_median",
+       "value": 0.99,
+       "unit": "share of sensors above own baseline"
+      }
+     ],
+     "contradicting": [],
+     "evidence_gaps": [
+      "traffic counts",
+      "industrial consents / stack emissions",
+      "construction permits",
+      "waste-burning reports",
+      "emission inventory",
+      "measured wind / mixing height",
+      "traffic, industry, construction_or_road_dust and waste_burning are not emitted: no activity data exist for Kanpur"
+     ]
+    },
+    {
+     "category": "regional_transport",
+     "strength": "weak",
+     "scale": "regional",
+     "supporting": [
+      {
+       "evidence": "cams_anomaly_ventilation_adjusted_max",
+       "value": 0.201,
+       "unit": "log anomaly vs trailing 14-day same-hour median"
+      },
+      {
+       "evidence": "background_p10_anomaly_median",
+       "value": 0.774,
+       "unit": "log anomaly vs trailing 14-day same-hour median"
+      }
+     ],
+     "contradicting": [
+      {
+       "evidence": "hours_cams_not_raised_or_background_flat",
+       "value": 2.0,
+       "unit": "hours"
+      }
+     ],
+     "evidence_gaps": [
+      "upwind reference stations (Lucknow, Unnao) not available; CAMS ~40 km includes Kanpur's own emissions"
+     ]
+    },
+    {
+     "category": "fire",
+     "strength": "weak",
+     "scale": "regional",
+     "qualifier_of": "regional_transport",
+     "supporting": [
+      {
+       "evidence": "upwind_fire_index_max",
+       "value": 80.884,
+       "unit": "FIRMS upwind FRP index"
+      }
+     ],
+     "contradicting": [],
+     "evidence_gaps": [
+      "no smoke tracer (speciation, levoglucosan / K+)"
+     ]
+    },
+    {
+     "category": "sensor_artefact",
+     "strength": "not_supported",
+     "scale": "network",
+     "supporting": [
+      {
+       "evidence": "lowcost_minus_cpcb_anomaly_max",
+       "value": 0.775,
+       "unit": "log anomaly vs trailing 14-day same-hour median"
+      },
+      {
+       "evidence": "amplitude_mismatch_hours",
+       "value": 3.0,
+       "unit": "hours"
+      }
+     ],
+     "contradicting": [
+      {
+       "evidence": "hours_cpcb_confirms_elevation",
+       "value": 8.0,
+       "unit": "hours"
+      }
+     ],
+     "evidence_gaps": [
+      "iDSS processing change log (request 1.3)"
+     ]
+    }
+   ],
+   "method_version": "evidence-rules 0.2-b",
+   "evidence_class": "inferred",
+   "observed_at": "2026-12-21T00:00:00+00:00",
+   "prov": {
+    "component": "air-diagnosis@0.2.0-rc (research)",
+    "method_version": "evidence-rules 0.2-b",
+    "code_sha256_12": "f2bd12da074a",
+    "inputs": [
+     {
+      "file": "G2_sensor_hour.parquet",
+      "sha256": "e0ab8349956d8d2546e3c0f15de5edee8eb5d30572ffd774c73fcb473870e0ca"
+     },
+     {
+      "file": "G1_context.parquet",
+      "sha256": "0d2135d17c292f31ed06926a735a74c546a6b9e0c5858eb2c19ef4fc06c503f6"
+     },
+     {
+      "file": "sensors.parquet",
+      "sha256": "aaefc0f0eb5c642b0618894670bfa9cbcbec9210f3fa04ab28ce171655cb937d"
+     }
+    ],
+    "config": "s4_config.json",
+    "frozen_coefficients": "e2_results.json#frozen_coefficients",
+    "elevated_hours": 8,
+    "hours": 8
+   }
+  },
+  {
+   "id": "ds:kmc:air/diagnosis/city-2026-10-24",
+   "schema": "air.diagnosis",
+   "tenant": "kmc",
+   "subject": {
+    "kind": "city",
+    "ref": "ds:kmc:space/aoi/kanpur-core"
+   },
+   "window_start": "2026-10-23T18:30:00+00:00",
+   "window_end": "2026-10-24T18:30:00+00:00",
+   "hypotheses": [
+    {
+     "category": "regional_transport",
+     "strength": "moderate",
+     "scale": "regional",
+     "supporting": [
+      {
+       "evidence": "cams_anomaly_ventilation_adjusted_max",
+       "value": 0.702,
+       "unit": "log anomaly vs trailing 14-day same-hour median"
+      },
+      {
+       "evidence": "background_p10_anomaly_median",
+       "value": 0.476,
+       "unit": "log anomaly vs trailing 14-day same-hour median"
+      }
+     ],
+     "contradicting": [
+      {
+       "evidence": "hours_cams_not_raised_or_background_flat",
+       "value": 0.0,
+       "unit": "hours"
+      }
+     ],
+     "evidence_gaps": [
+      "upwind reference stations (Lucknow, Unnao) not available; CAMS ~40 km includes Kanpur's own emissions"
+     ]
+    },
+    {
+     "category": "meteorological_accumulation",
+     "strength": "moderate",
+     "scale": "city",
+     "supporting": [
+      {
+       "evidence": "ventilation_anomaly_min",
+       "value": -1.66,
+       "unit": "log anomaly of ERA5 PBLH x interpolated wind"
+      }
+     ],
+     "contradicting": [
+      {
+       "evidence": "hours_ventilation_normal_or_better",
+       "value": 8.0,
+       "unit": "hours"
+      }
+     ],
+     "evidence_gaps": [
+      "ERA5 PBLH is 31 km and ~5 days late; wind is an iDSS interpolation"
+     ]
+    },
+    {
+     "category": "fire",
+     "strength": "moderate",
+     "scale": "regional",
+     "qualifier_of": "regional_transport",
+     "supporting": [
+      {
+       "evidence": "upwind_fire_index_max",
+       "value": 263.828,
+       "unit": "FIRMS upwind FRP index"
+      }
+     ],
+     "contradicting": [],
+     "evidence_gaps": [
+      "no smoke tracer (speciation, levoglucosan / K+)"
+     ]
+    },
+    {
+     "category": "sensor_artefact",
+     "strength": "moderate",
+     "scale": "network",
+     "supporting": [
+      {
+       "evidence": "lowcost_minus_cpcb_anomaly_max",
+       "value": 0.536,
+       "unit": "log anomaly vs trailing 14-day same-hour median"
+      },
+      {
+       "evidence": "amplitude_mismatch_hours",
+       "value": 6.0,
+       "unit": "hours"
+      }
+     ],
+     "contradicting": [
+      {
+       "evidence": "hours_cpcb_confirms_elevation",
+       "value": 16.0,
+       "unit": "hours"
+      }
+     ],
+     "evidence_gaps": [
+      "iDSS processing change log (request 1.3)"
+     ]
+    },
+    {
+     "category": "unknown",
+     "strength": "weak",
+     "scale": "city",
+     "subcategory": "city_scale_unexplained",
+     "supporting": [
+      {
+       "evidence": "unexplained_after_upper_responses_max",
+       "value": 0.263,
+       "unit": "log anomaly vs trailing 14-day same-hour median"
+      },
+      {
+       "evidence": "breadth_median",
+       "value": 0.961,
+       "unit": "share of sensors above own baseline"
+      }
+     ],
+     "contradicting": [],
+     "evidence_gaps": [
+      "traffic counts",
+      "industrial consents / stack emissions",
+      "construction permits",
+      "waste-burning reports",
+      "emission inventory",
+      "measured wind / mixing height",
+      "traffic, industry, construction_or_road_dust and waste_burning are not emitted: no activity data exist for Kanpur"
+     ]
+    }
+   ],
+   "method_version": "evidence-rules 0.2-b",
+   "evidence_class": "inferred",
+   "observed_at": "2026-12-21T00:00:00+00:00",
+   "prov": {
+    "component": "air-diagnosis@0.2.0-rc (research)",
+    "method_version": "evidence-rules 0.2-b",
+    "code_sha256_12": "f2bd12da074a",
+    "inputs": [
+     {
+      "file": "G2_sensor_hour.parquet",
+      "sha256": "e0ab8349956d8d2546e3c0f15de5edee8eb5d30572ffd774c73fcb473870e0ca"
+     },
+     {
+      "file": "G1_context.parquet",
+      "sha256": "0d2135d17c292f31ed06926a735a74c546a6b9e0c5858eb2c19ef4fc06c503f6"
+     },
+     {
+      "file": "sensors.parquet",
+      "sha256": "aaefc0f0eb5c642b0618894670bfa9cbcbec9210f3fa04ab28ce171655cb937d"
+     }
+    ],
+    "config": "s4_config.json",
+    "frozen_coefficients": "e2_results.json#frozen_coefficients",
+    "elevated_hours": 24,
+    "hours": 24
+   }
+  },
+  {
+   "id": "ds:kmc:air/diagnosis/sensor-1202260194-2026-11-27",
+   "schema": "air.diagnosis",
+   "tenant": "kmc",
+   "subject": {
+    "kind": "sensor",
+    "ref": "ds:kmc:air/sensor/idss-1202260194"
+   },
+   "window_start": "2026-11-26T18:30:00+00:00",
+   "window_end": "2026-11-27T18:30:00+00:00",
+   "hypotheses": [
+    {
+     "category": "unknown",
+     "subcategory": "neighbourhood_emission",
+     "scale": "neighbourhood",
+     "strength": "strong",
+     "supporting": [
+      {
+       "evidence": "hours_shared_by_>=2_neighbours_within_3km",
+       "value": 11,
+       "unit": "hours"
+      },
+      {
+       "evidence": "cross_vendor_confirmed_hours",
+       "value": 11,
+       "unit": "hours"
+      }
+     ],
+     "contradicting": [],
+     "evidence_gaps": [
+      "traffic, industry, construction_or_road_dust and waste_burning are not emitted: no activity data exist for Kanpur"
+     ]
+    },
+    {
+     "category": "unknown",
+     "scale": "unresolved",
+     "strength": "weak",
+     "supporting": [
+      {
+       "evidence": "hours_with_fewer_than_2_neighbours",
+       "value": 1,
+       "unit": "hours"
+      }
+     ],
+     "contradicting": [],
+     "evidence_gaps": [
+      "traffic counts",
+      "industrial consents / stack emissions",
+      "construction permits",
+      "waste-burning reports",
+      "emission inventory",
+      "measured wind / mixing height"
+     ]
+    },
+    {
+     "category": "unknown",
+     "subcategory": "local_source",
+     "scale": "local",
+     "strength": "not_supported",
+     "supporting": [
+      {
+       "evidence": "hours_not_seen_by_neighbours",
+       "value": 0,
+       "unit": "hours"
+      },
+      {
+       "evidence": "wind_sector_cpf_ratio_max",
+       "value": 1.09,
+       "unit": "ratio (interpolated wind)"
+      }
+     ],
+     "contradicting": [],
+     "evidence_gaps": [
+      "persistent offset vs local source needs co-location (F1/F2)",
+      "traffic, industry, construction_or_road_dust and waste_burning are not emitted: no activity data exist for Kanpur"
+     ]
+    },
+    {
+     "category": "sensor_artefact",
+     "scale": "instrument",
+     "strength": "not_supported",
+     "supporting": [],
+     "contradicting": [],
+     "evidence_gaps": []
+    }
+   ],
+   "method_version": "evidence-rules 0.2-b",
+   "evidence_class": "inferred",
+   "observed_at": "2026-12-21T00:00:00+00:00",
+   "prov": {
+    "component": "air-diagnosis@0.2.0-rc (research)",
+    "method_version": "evidence-rules 0.2-b",
+    "code_sha256_12": "f2bd12da074a",
+    "inputs": [
+     {
+      "file": "G2_sensor_hour.parquet",
+      "sha256": "e0ab8349956d8d2546e3c0f15de5edee8eb5d30572ffd774c73fcb473870e0ca"
+     },
+     {
+      "file": "sensors.parquet",
+      "sha256": "aaefc0f0eb5c642b0618894670bfa9cbcbec9210f3fa04ab28ce171655cb937d"
+     }
+    ],
+    "config": "s4_config.json",
+    "frozen_coefficients": "e2_results.json#frozen_coefficients",
+    "diagnosed_hours": 12
+   }
+  },
+  {
+   "id": "ds:kmc:air/diagnosis/sensor-uxzo74li-2026-11-23",
+   "schema": "air.diagnosis",
+   "tenant": "kmc",
+   "subject": {
+    "kind": "sensor",
+    "ref": "ds:kmc:air/sensor/idss-uxzo74li"
+   },
+   "window_start": "2026-11-22T18:30:00+00:00",
+   "window_end": "2026-11-23T18:30:00+00:00",
+   "hypotheses": [
+    {
+     "category": "unknown",
+     "subcategory": "local_source",
+     "scale": "local",
+     "strength": "strong",
+     "supporting": [
+      {
+       "evidence": "hours_not_seen_by_neighbours",
+       "value": 16,
+       "unit": "hours"
+      },
+      {
+       "evidence": "wind_sector_cpf_ratio_max",
+       "value": 1.17,
+       "unit": "ratio (interpolated wind)"
+      }
+     ],
+     "contradicting": [],
+     "evidence_gaps": [
+      "persistent offset vs local source needs co-location (F1/F2)",
+      "traffic, industry, construction_or_road_dust and waste_burning are not emitted: no activity data exist for Kanpur"
+     ]
+    },
+    {
+     "category": "unknown",
+     "subcategory": "neighbourhood_emission",
+     "scale": "neighbourhood",
+     "strength": "weak",
+     "supporting": [
+      {
+       "evidence": "hours_shared_by_>=2_neighbours_within_3km",
+       "value": 1,
+       "unit": "hours"
+      },
+      {
+       "evidence": "cross_vendor_confirmed_hours",
+       "value": 1,
+       "unit": "hours"
+      }
+     ],
+     "contradicting": [],
+     "evidence_gaps": [
+      "traffic, industry, construction_or_road_dust and waste_burning are not emitted: no activity data exist for Kanpur"
+     ]
+    },
+    {
+     "category": "unknown",
+     "scale": "unresolved",
+     "strength": "weak",
+     "supporting": [
+      {
+       "evidence": "hours_with_fewer_than_2_neighbours",
+       "value": 0,
+       "unit": "hours"
+      }
+     ],
+     "contradicting": [],
+     "evidence_gaps": [
+      "traffic counts",
+      "industrial consents / stack emissions",
+      "construction permits",
+      "waste-burning reports",
+      "emission inventory",
+      "measured wind / mixing height"
+     ]
+    },
+    {
+     "category": "sensor_artefact",
+     "scale": "instrument",
+     "strength": "not_supported",
+     "supporting": [],
+     "contradicting": [],
+     "evidence_gaps": []
+    }
+   ],
+   "method_version": "evidence-rules 0.2-b",
+   "evidence_class": "inferred",
+   "observed_at": "2026-12-21T00:00:00+00:00",
+   "prov": {
+    "component": "air-diagnosis@0.2.0-rc (research)",
+    "method_version": "evidence-rules 0.2-b",
+    "code_sha256_12": "f2bd12da074a",
+    "inputs": [
+     {
+      "file": "G2_sensor_hour.parquet",
+      "sha256": "e0ab8349956d8d2546e3c0f15de5edee8eb5d30572ffd774c73fcb473870e0ca"
+     },
+     {
+      "file": "sensors.parquet",
+      "sha256": "aaefc0f0eb5c642b0618894670bfa9cbcbec9210f3fa04ab28ce171655cb937d"
+     }
+    ],
+    "config": "s4_config.json",
+    "frozen_coefficients": "e2_results.json#frozen_coefficients",
+    "diagnosed_hours": 23
+   }
+  }
+ ]
+}

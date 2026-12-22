@@ -1,0 +1,1178 @@
+{
+ "rules_version": "b",
+ "seed": 20261221,
+ "sha256": {
+  "G1_context.parquet": "0d2135d17c292f31ed06926a735a74c546a6b9e0c5858eb2c19ef4fc06c503f6",
+  "G2_sensor_hour.parquet": "e0ab8349956d8d2546e3c0f15de5edee8eb5d30572ffd774c73fcb473870e0ca",
+  "G3_cell_hour_res8.parquet": "205569fed50041a7cd7934991ea1ad66165fb0330b3687ebc02dc3c974aa23f9",
+  "qa_readings.parquet": "74075b87c5a1d6fec2f0b207ba5d03200a7ec6a44e38aa19ff8ef190945605fc",
+  "research_readings_ist.parquet": "1bf9493d7331221acd85528b44efcd068a57f8c7ac61ecd1c9e2a8edec0e11f4",
+  "sensors.parquet": "aaefc0f0eb5c642b0618894670bfa9cbcbec9210f3fa04ab28ce171655cb937d",
+  "manifest.json": "23a7c2c86c3662c242271728a8c0ebd19403570ef40e9afda0d90d17713a9788"
+ },
+ "frozen_coefficients": {
+  "beta_cams_on_vent": -0.25628347508435234,
+  "beta_city_on_vent": -0.23831375820478132,
+  "beta_city_on_cams_adj": 0.5958745672389928,
+  "n_fit_hours": 2672
+ },
+ "base": {
+  "city_elevated_hours": 974,
+  "city_hours_with_dC": 2672,
+  "city_primary_share": {
+   "regional_transport": 0.3645,
+   "meteorological_accumulation": 0.3337,
+   "city_scale_unexplained": 0.1571,
+   "network_measurement": 0.0893,
+   "mixed_unknown": 0.0554
+  },
+  "sensor_hours_diagnosed": 11674,
+  "sensor_primary_share": {
+   "unknown": 0.5912,
+   "neighbourhood_emission": 0.1766,
+   "local_source": 0.1723,
+   "sensor_artefact": 0.0598
+  },
+  "city_support_moderate_or_strong": {
+   "regional_transport": 0.499,
+   "meteorological_accumulation": 0.4908,
+   "fire_qualifier": 0.1982,
+   "city_scale_unexplained": 0.1756,
+   "measurement_mismatch": 0.3162
+  },
+  "city_contradicted": {
+   "regional": 0.2156,
+   "accumulation": 0.3172,
+   "fire": 0.153
+  },
+  "city_amplitude_mismatch_share": 0.2269,
+  "city_measurement_testable_share": 0.9897,
+  "city_elevated_share_of_hours": 0.3645,
+  "city_mean_explained_fraction": {
+   "regional": 0.352,
+   "accumulation": 0.305,
+   "unexplained": 0.175
+  },
+  "sensor_unknown_reasons": {
+   "fewer_than_2_neighbours": 0.528,
+   "intermediate_share": 0.109,
+   "isolated_single_hour": 0.202
+  },
+  "sensor_artefact_evidence_counts": {
+   "isolated_single_hour": 1677,
+   "spike_vs_adjacent_hours": 730,
+   "qa_suspect": 425,
+   "step_like_constant_excess_48h": 205,
+   "humidity_response_sensor_at_high_rh": 201,
+   "repeated_value_3h": 125,
+   "pm25_gt_pm10": 105,
+   "colocated_siblings_not_elevated": 27
+  },
+  "persistent_labels": {
+   "no_persistent_offset": 68,
+   "unknown": 10
+  },
+  "sensor_hours_with_excess_defined": 143052,
+  "sensor_diagnosed_rate": 0.0816,
+  "sensor_day_episodes": {
+   "n": 3735,
+   "share": {
+    "unknown": 0.6388,
+    "neighbourhood_emission": 0.1797,
+    "local_source": 0.1344,
+    "sensor_artefact": 0.0471
+   }
+  },
+  "neighbourhood_cross_vendor_share": 0.738
+ },
+ "bootstrap_by_day": {
+  "city_primary_ci90": {
+   "regional_transport": [
+    0.3014,
+    0.4415
+   ],
+   "meteorological_accumulation": [
+    0.2766,
+    0.3868
+   ],
+   "city_scale_unexplained": [
+    0.1137,
+    0.2034
+   ],
+   "network_measurement": [
+    0.0531,
+    0.1296
+   ],
+   "mixed_unknown": [
+    0.0407,
+    0.0716
+   ]
+  },
+  "sensor_primary_ci90": {
+   "neighbourhood_emission": [
+    0.1573,
+    0.1967
+   ],
+   "local_source": [
+    0.1605,
+    0.1854
+   ],
+   "sensor_artefact": [
+    0.0519,
+    0.0682
+   ],
+   "unknown": [
+    0.5736,
+    0.6078
+   ]
+  },
+  "days": 116
+ },
+ "coefficients_fit_aug_sep_only": {
+  "beta_cams_on_vent": -0.22222610212822877,
+  "beta_city_on_vent": -0.19844292893322152,
+  "beta_city_on_cams_adj": 0.5293522864552811,
+  "n_fit_hours": 1227
+ },
+ "sensitivity": [
+  {
+   "variant": "rules v0.2-a (pre-injection design)",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "city_scale_unexplained": 0.3183,
+    "regional_transport": 0.2988,
+    "meteorological_accumulation": 0.271,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0226
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5139,
+    "local_source": 0.3042,
+    "neighbourhood_emission": 0.1298,
+    "sensor_artefact": 0.0522
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.8337,
+   "city_kappa": 0.776,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.8118,
+   "city_day_kappa": 0.737,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 0.8249,
+   "sensor_kappa": 0.717,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "upper elasticities vent 0.5 / cams 0.7",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3368,
+    "meteorological_accumulation": 0.3029,
+    "city_scale_unexplained": 0.2207,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0503
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9168,
+   "city_kappa": 0.886,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.8824,
+   "city_day_kappa": 0.83,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "upper elasticities vent 1.0 / cams 1.5",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.4025,
+    "meteorological_accumulation": 0.345,
+    "city_scale_unexplained": 0.1057,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0575
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9322,
+   "city_kappa": 0.905,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.9294,
+   "city_day_kappa": 0.893,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "all thresholds x0.75",
+   "city_elevated_hours": 1114,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3788,
+    "meteorological_accumulation": 0.3312,
+    "city_scale_unexplained": 0.1652,
+    "network_measurement": 0.0907,
+    "mixed_unknown": 0.0341
+   },
+   "sensor_hours_diagnosed": 17068,
+   "sensor_primary_share": {
+    "unknown": 0.5844,
+    "neighbourhood_emission": 0.2096,
+    "local_source": 0.1509,
+    "sensor_artefact": 0.0551
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9569,
+   "city_kappa": 0.94,
+   "city_elevated_jaccard": 0.8743,
+   "city_day_majority_agreement": 0.8588,
+   "city_day_kappa": 0.786,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 0.9338,
+   "sensor_kappa": 0.888,
+   "sensor_diagnosed_jaccard": 0.684
+  },
+  {
+   "variant": "theta_elevated x0.75",
+   "city_elevated_hours": 1114,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3788,
+    "meteorological_accumulation": 0.3285,
+    "city_scale_unexplained": 0.1382,
+    "network_measurement": 0.0835,
+    "mixed_unknown": 0.0709
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9887,
+   "city_kappa": 0.984,
+   "city_elevated_jaccard": 0.8743,
+   "city_day_majority_agreement": 0.8824,
+   "city_day_kappa": 0.821,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "theta_regional x0.75",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3686,
+    "meteorological_accumulation": 0.3337,
+    "city_scale_unexplained": 0.1571,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0513
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9959,
+   "city_kappa": 0.994,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 1.0,
+   "city_day_kappa": 1.0,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "theta_ventilation x0.75",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3645,
+    "meteorological_accumulation": 0.3357,
+    "city_scale_unexplained": 0.1571,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0534
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9979,
+   "city_kappa": 0.997,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 1.0,
+   "city_day_kappa": 1.0,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "theta_unexplained x0.75",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3624,
+    "meteorological_accumulation": 0.3337,
+    "city_scale_unexplained": 0.1776,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.037
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9795,
+   "city_kappa": 0.971,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.9529,
+   "city_day_kappa": 0.93,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "theta_measurement x0.75",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3614,
+    "meteorological_accumulation": 0.3337,
+    "city_scale_unexplained": 0.154,
+    "network_measurement": 0.0975,
+    "mixed_unknown": 0.0534
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9918,
+   "city_kappa": 0.989,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.9882,
+   "city_day_kappa": 0.982,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "theta_local x0.75",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3645,
+    "meteorological_accumulation": 0.3337,
+    "city_scale_unexplained": 0.1571,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0554
+   },
+   "sensor_hours_diagnosed": 17068,
+   "sensor_primary_share": {
+    "unknown": 0.5844,
+    "neighbourhood_emission": 0.2096,
+    "local_source": 0.1509,
+    "sensor_artefact": 0.0551
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 1.0,
+   "city_kappa": 1.0,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 1.0,
+   "city_day_kappa": 1.0,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 0.9338,
+   "sensor_kappa": 0.888,
+   "sensor_diagnosed_jaccard": 0.684
+  },
+  {
+   "variant": "all thresholds x1.25",
+   "city_elevated_hours": 828,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3587,
+    "meteorological_accumulation": 0.3406,
+    "city_scale_unexplained": 0.1449,
+    "network_measurement": 0.0785,
+    "mixed_unknown": 0.0773
+   },
+   "sensor_hours_diagnosed": 8260,
+   "sensor_primary_share": {
+    "unknown": 0.5878,
+    "local_source": 0.2006,
+    "neighbourhood_emission": 0.1425,
+    "sensor_artefact": 0.0691
+   },
+   "city_common_elevated_hours": 828,
+   "city_agreement": 0.9348,
+   "city_kappa": 0.91,
+   "city_elevated_jaccard": 0.8501,
+   "city_day_majority_agreement": 0.8462,
+   "city_day_kappa": 0.766,
+   "sensor_common_hours": 8260,
+   "sensor_agreement": 0.9438,
+   "sensor_kappa": 0.905,
+   "sensor_diagnosed_jaccard": 0.7076
+  },
+  {
+   "variant": "theta_elevated x1.25",
+   "city_elevated_hours": 828,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3514,
+    "meteorological_accumulation": 0.3321,
+    "city_scale_unexplained": 0.1679,
+    "network_measurement": 0.1014,
+    "mixed_unknown": 0.0471
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 828,
+   "city_agreement": 0.9903,
+   "city_kappa": 0.987,
+   "city_elevated_jaccard": 0.8501,
+   "city_day_majority_agreement": 0.9359,
+   "city_day_kappa": 0.902,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "theta_regional x1.25",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.347,
+    "meteorological_accumulation": 0.3368,
+    "city_scale_unexplained": 0.1571,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0698
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9825,
+   "city_kappa": 0.976,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.9294,
+   "city_day_kappa": 0.896,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "theta_ventilation x1.25",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3645,
+    "meteorological_accumulation": 0.3296,
+    "city_scale_unexplained": 0.1571,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0595
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9959,
+   "city_kappa": 0.994,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 1.0,
+   "city_day_kappa": 1.0,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "theta_unexplained x1.25",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3737,
+    "meteorological_accumulation": 0.3337,
+    "city_scale_unexplained": 0.1232,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0801
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9661,
+   "city_kappa": 0.953,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.9412,
+   "city_day_kappa": 0.91,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "theta_measurement x1.25",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3717,
+    "meteorological_accumulation": 0.3439,
+    "city_scale_unexplained": 0.1581,
+    "network_measurement": 0.0688,
+    "mixed_unknown": 0.0575
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9795,
+   "city_kappa": 0.971,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.9529,
+   "city_day_kappa": 0.928,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "theta_local x1.25",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3645,
+    "meteorological_accumulation": 0.3337,
+    "city_scale_unexplained": 0.1571,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0554
+   },
+   "sensor_hours_diagnosed": 8260,
+   "sensor_primary_share": {
+    "unknown": 0.5878,
+    "local_source": 0.2006,
+    "neighbourhood_emission": 0.1425,
+    "sensor_artefact": 0.0691
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 1.0,
+   "city_kappa": 1.0,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 1.0,
+   "city_day_kappa": 1.0,
+   "sensor_common_hours": 8260,
+   "sensor_agreement": 0.9438,
+   "sensor_kappa": 0.905,
+   "sensor_diagnosed_jaccard": 0.7076
+  },
+  {
+   "variant": "neighbour radius 2.0 km",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3645,
+    "meteorological_accumulation": 0.3337,
+    "city_scale_unexplained": 0.1571,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0554
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.8682,
+    "sensor_artefact": 0.071,
+    "local_source": 0.0399,
+    "neighbourhood_emission": 0.0209
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 1.0,
+   "city_kappa": 1.0,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 1.0,
+   "city_day_kappa": 1.0,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 0.683,
+   "sensor_kappa": 0.328,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "neighbour radius 4.0 km",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3645,
+    "meteorological_accumulation": 0.3337,
+    "city_scale_unexplained": 0.1571,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0554
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.4119,
+    "neighbourhood_emission": 0.3572,
+    "local_source": 0.1808,
+    "sensor_artefact": 0.05
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 1.0,
+   "city_kappa": 1.0,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 1.0,
+   "city_day_kappa": 1.0,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 0.7088,
+   "sensor_kappa": 0.558,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "coefficients fitted on Aug-Sep only",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3696,
+    "meteorological_accumulation": 0.3162,
+    "city_scale_unexplained": 0.1612,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0637
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9651,
+   "city_kappa": 0.952,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.9294,
+   "city_day_kappa": 0.895,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "baseline 7 days",
+   "city_elevated_hours": 797,
+   "city_hours_with_dC": 2568,
+   "city_primary_share": {
+    "regional_transport": 0.4341,
+    "meteorological_accumulation": 0.3036,
+    "city_scale_unexplained": 0.1217,
+    "mixed_unknown": 0.0803,
+    "network_measurement": 0.0602
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 690,
+   "city_agreement": 0.6986,
+   "city_kappa": 0.568,
+   "city_elevated_jaccard": 0.6383,
+   "city_day_majority_agreement": 0.7887,
+   "city_day_kappa": 0.693,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "baseline 28 days",
+   "city_elevated_hours": 1175,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "meteorological_accumulation": 0.3285,
+    "regional_transport": 0.2936,
+    "city_scale_unexplained": 0.1634,
+    "network_measurement": 0.1591,
+    "mixed_unknown": 0.0553
+   },
+   "sensor_hours_diagnosed": 12177,
+   "sensor_primary_share": {
+    "unknown": 0.5707,
+    "neighbourhood_emission": 0.1825,
+    "local_source": 0.1777,
+    "sensor_artefact": 0.0691
+   },
+   "city_common_elevated_hours": 938,
+   "city_agreement": 0.7932,
+   "city_kappa": 0.713,
+   "city_elevated_jaccard": 0.7746,
+   "city_day_majority_agreement": 0.8025,
+   "city_day_kappa": 0.702,
+   "sensor_common_hours": 10960,
+   "sensor_agreement": 0.9497,
+   "sensor_kappa": 0.915,
+   "sensor_diagnosed_jaccard": 0.8502
+  },
+  {
+   "variant": "wind: per_sensor_assigned",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3645,
+    "meteorological_accumulation": 0.3337,
+    "city_scale_unexplained": 0.1571,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0554
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5866,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0644
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 1.0,
+   "city_kappa": 1.0,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 1.0,
+   "city_day_kappa": 1.0,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 0.9942,
+   "sensor_kappa": 0.99,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "wind: rotate_30",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3645,
+    "meteorological_accumulation": 0.3337,
+    "city_scale_unexplained": 0.1571,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0554
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5906,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0604
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 1.0,
+   "city_kappa": 1.0,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 1.0,
+   "city_day_kappa": 1.0,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 0.996,
+   "sensor_kappa": 0.993,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "wind: lag_3h",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3819,
+    "meteorological_accumulation": 0.3214,
+    "city_scale_unexplained": 0.154,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0534
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5893,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0617
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.8039,
+   "city_kappa": 0.727,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.8353,
+   "city_day_kappa": 0.757,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 0.9959,
+   "sensor_kappa": 0.993,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "wind: no_wind",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.4723,
+    "city_scale_unexplained": 0.2002,
+    "meteorological_accumulation": 0.1786,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0595
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5822,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0688
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.7279,
+   "city_kappa": 0.625,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.6588,
+   "city_day_kappa": 0.499,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 0.991,
+   "sensor_kappa": 0.985,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "CPCB alignment lag 0 (instead of t+1)",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3727,
+    "meteorological_accumulation": 0.3296,
+    "city_scale_unexplained": 0.154,
+    "network_measurement": 0.0883,
+    "mixed_unknown": 0.0554
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9456,
+   "city_kappa": 0.924,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.9529,
+   "city_day_kappa": 0.929,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "context shifted -1 h vs sensors",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3778,
+    "meteorological_accumulation": 0.3234,
+    "city_scale_unexplained": 0.1612,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0483
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5911,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.06
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.7659,
+   "city_kappa": 0.674,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.8941,
+   "city_day_kappa": 0.842,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 0.9986,
+   "sensor_kappa": 0.998,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "CPCB shifted a further -1 h",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3665,
+    "meteorological_accumulation": 0.3378,
+    "city_scale_unexplained": 0.1509,
+    "network_measurement": 0.0914,
+    "mixed_unknown": 0.0534
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9507,
+   "city_kappa": 0.931,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.9647,
+   "city_day_kappa": 0.946,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "context shifted +1 h vs sensors",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3665,
+    "meteorological_accumulation": 0.3378,
+    "city_scale_unexplained": 0.1509,
+    "network_measurement": 0.0893,
+    "mixed_unknown": 0.0554
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5908,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0602
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.7844,
+   "city_kappa": 0.7,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.8706,
+   "city_day_kappa": 0.805,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 0.9982,
+   "sensor_kappa": 0.997,
+   "sensor_diagnosed_jaccard": 1.0
+  },
+  {
+   "variant": "CPCB shifted a further +1 h",
+   "city_elevated_hours": 974,
+   "city_hours_with_dC": 2672,
+   "city_primary_share": {
+    "regional_transport": 0.3727,
+    "meteorological_accumulation": 0.3296,
+    "city_scale_unexplained": 0.154,
+    "network_measurement": 0.0883,
+    "mixed_unknown": 0.0554
+   },
+   "sensor_hours_diagnosed": 11674,
+   "sensor_primary_share": {
+    "unknown": 0.5912,
+    "neighbourhood_emission": 0.1766,
+    "local_source": 0.1723,
+    "sensor_artefact": 0.0598
+   },
+   "city_common_elevated_hours": 974,
+   "city_agreement": 0.9456,
+   "city_kappa": 0.924,
+   "city_elevated_jaccard": 1.0,
+   "city_day_majority_agreement": 0.9529,
+   "city_day_kappa": 0.929,
+   "sensor_common_hours": 11674,
+   "sensor_agreement": 1.0,
+   "sensor_kappa": 1.0,
+   "sensor_diagnosed_jaccard": 1.0
+  }
+ ],
+ "split_network_city": {
+  "hours_elevated_airveda": 769,
+  "hours_elevated_aurassure": 1054,
+  "both": 739,
+  "elevated_jaccard": 0.682,
+  "primary_agreement": 0.865,
+  "kappa": 0.812,
+  "note": "network_measurement cannot be assigned from vendor disagreement in a single-network run, only from CPCB."
+ },
+ "cpcb_signal_city": {
+  "hours_elevated_lowcost_in_cpcb_period": 534,
+  "hours_elevated_cpcb": 415,
+  "both": 370,
+  "primary_agreement": 0.741,
+  "kappa": 0.62,
+  "cpcb_primary_share": {
+   "meteorological_accumulation": 0.3904,
+   "regional_transport": 0.3663,
+   "city_scale_unexplained": 0.1398,
+   "mixed_unknown": 0.1012,
+   "network_measurement": 0.0024
+  }
+ },
+ "expected_diwali_night": {
+  "hours": 8,
+  "elevated_hours": 8,
+  "dC_lowcost_max": 1.13,
+  "dC_cpcb_max": 1.73,
+  "cams_adj_max": 0.2,
+  "cpcb_peak_ug": 455.0,
+  "breadth_median": 0.99,
+  "primary_by_hour": {
+   "08 19:30": "meteorological_accumulation",
+   "08 20:30": "meteorological_accumulation",
+   "08 21:30": "meteorological_accumulation",
+   "08 22:30": "meteorological_accumulation",
+   "08 23:30": "city_scale_unexplained",
+   "09 00:30": "city_scale_unexplained",
+   "09 01:30": "city_scale_unexplained",
+   "09 02:30": "city_scale_unexplained"
+  },
+  "unexplained_support_hours": 4,
+  "amplitude_mismatch_hours": 3,
+  "sensor_hours_diagnosed": 69,
+  "sensor_primary_share": {
+   "unknown": 0.551,
+   "neighbourhood_emission": 0.319,
+   "local_source": 0.101,
+   "sensor_artefact": 0.029
+  },
+  "expectation": "city-wide (breadth high), not in CAMS, not explained by ventilation alone -> city_scale_unexplained; sensor excesses mostly shared or unknown, few local"
+ },
+ "expected_crop_fire": {
+  "elevated_hours_high_fire": 222,
+  "elevated_hours_low_fire": 222,
+  "regional_support_high_vs_low_fire": [
+   0.491,
+   0.477
+  ],
+  "fire_qualifier_high_fire": 0.689,
+  "city_elevated_rate_high_vs_low_fire_hours": [
+   0.485,
+   0.246
+  ],
+  "background_fraction_high_vs_low_fire": [
+   0.658,
+   0.761
+  ],
+  "expectation": "more regional (and fire-qualified) support during high upwind FRP periods; season confounded with mixing height and Diwali"
+ },
+ "expected_3nov_step": {
+  "elevated_hours_3_8_nov": 124,
+  "network_measurement_share_3_8_nov": 0.073,
+  "measurement_support_share_3_8_nov": 0.919,
+  "network_measurement_share_other_cpcb_days": 0.183,
+  "mean_lowcost_minus_cpcb_anomaly_3_8_nov": 0.517,
+  "expectation": "known common low-cost response step on 3 Nov (C6): low-cost anomaly exceeds CPCB anomaly for ~1-2 weeks"
+ },
+ "expected_season_time": {
+  "elevated_rate_by_month": {
+   "8": 0.265,
+   "9": 0.268,
+   "10": 0.479,
+   "11": 0.411
+  },
+  "accumulation_primary_share_night_vs_day": [
+   0.372,
+   0.252
+  ]
+ },
+ "colocation_internal_check": {
+  "devices": [
+   {
+    "sensor": "idss-1204260036",
+    "network": "airveda",
+    "hours_excess": 24,
+    "siblings_share": 15,
+    "siblings_flat": 2
+   },
+   {
+    "sensor": "idss-1205260005",
+    "network": "airveda",
+    "hours_excess": 56,
+    "siblings_share": 22,
+    "siblings_flat": 10
+   },
+   {
+    "sensor": "idss-1205260017",
+    "network": "airveda",
+    "hours_excess": 25,
+    "siblings_share": 14,
+    "siblings_flat": 4
+   },
+   {
+    "sensor": "idss-3c59flib",
+    "network": "aurassure",
+    "hours_excess": 27,
+    "siblings_share": 25,
+    "siblings_flat": 0
+   },
+   {
+    "sensor": "idss-8udaxf4b",
+    "network": "aurassure",
+    "hours_excess": 28,
+    "siblings_share": 27,
+    "siblings_flat": 0
+   },
+   {
+    "sensor": "idss-u0qnqbmy",
+    "network": "aurassure",
+    "hours_excess": 18,
+    "siblings_share": 6,
+    "siblings_flat": 11
+   }
+  ],
+  "total_excess_hours": 178,
+  "share_confirmed_by_twins": 0.612,
+  "share_not_seen_by_twins": 0.152,
+  "note": "At the 6-device site, an excess not seen by co-located twins cannot be air; this bounds how often single-sensor excesses are measurement artefacts (one site only)."
+ }
+}

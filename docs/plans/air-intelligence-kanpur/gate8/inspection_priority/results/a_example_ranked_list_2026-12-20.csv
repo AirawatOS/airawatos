@@ -1,0 +1,26 @@
+rank,sensor_id,network,priority_score,learned_fault_score,evidence,reasons,queue
+1,idss-gk7ygs5g,aurassure,0.6,0.074,low,no usable data in last 3 d (last usable 4 d ago); remote feed check first,field_list
+2,idss-1203260075,airveda,0.6,0.074,low,no usable data in last 3 d (last usable 61 d ago); remote feed check first,remote_ticket_queue
+3,idss-1203260068,airveda,0.6,0.074,low,no usable data in last 3 d (last usable 11 d ago); remote feed check first,remote_ticket_queue
+4,idss-1203260144,airveda,0.6,0.074,low,no usable data in last 3 d (last usable 35 d ago); remote feed check first,remote_ticket_queue
+5,idss-d5xz0q42,aurassure,0.6,0.074,low,no usable data in last 3 d (last usable 4 d ago); remote feed check first,field_list
+6,idss-1203260154,airveda,0.6,0.074,low,no usable data in last 3 d (last usable 33 d ago); remote feed check first,remote_ticket_queue
+7,idss-1203260125,airveda,0.6,0.074,low,no usable data in last 3 d (last usable 10 d ago); remote feed check first,remote_ticket_queue
+8,idss-dnyu7sew,aurassure,0.6,0.074,low,no usable data in last 3 d (last usable 63 d ago); remote feed check first,remote_ticket_queue
+9,idss-efjmps9m,aurassure,0.6,0.074,low,no usable data in last 3 d (last usable 23 d ago); remote feed check first,remote_ticket_queue
+10,idss-wfmsg5i6,aurassure,0.6,0.074,low,no usable data in last 3 d (last usable 26 d ago); remote feed check first,remote_ticket_queue
+11,idss-bla8yw00,aurassure,0.6,0.074,low,no usable data in last 3 d (last usable 9 d ago); remote feed check first,remote_ticket_queue
+12,idss-1204260039,airveda,0.6,0.074,low,no usable data in last 3 d (last usable 41 d ago); remote feed check first,remote_ticket_queue
+13,idss-1204260056,airveda,0.6,0.074,low,no usable data in last 3 d (last usable 72 d ago); remote feed check first,remote_ticket_queue
+14,idss-1204260027,airveda,0.6,0.074,low,no usable data in last 3 d (last usable 46 d ago); remote feed check first,remote_ticket_queue
+15,idss-9ogerb2p,aurassure,0.5,0.093,ok,68% of expected hours missing (3 d); level vs peers shifted +104% against own 30-8 d baseline; day-to-day jumps 0.36 log,field_list
+16,idss-1203260143,airveda,0.5,0.056,ok,90% of expected hours missing (3 d); level vs peers shifted -48% against own 30-8 d baseline; day-to-day jumps 0.83 log,field_list
+17,idss-cossst8q,aurassure,0.446,0.056,low,51% of expected hours missing (3 d); day-to-day jumps 0.57 log; peer correlation higher at a shifted hour (+0.12); decoupled from peers (corr down 0.14),field_list
+18,idss-uxzo74li,aurassure,0.333,0.12,ok,level vs peers shifted +23% against own 30-8 d baseline; day-to-day jumps 0.12 log; peer correlation higher at a shifted hour (+0.19); decoupled from peers (corr down 0.95),field_list
+19,idss-1204260014,airveda,0.255,0.049,ok,65% of expected hours missing (3 d); level vs peers shifted -22% against own 30-8 d baseline,field_list
+20,idss-0xpuendt,aurassure,0.254,0.086,ok,65% of expected hours missing (3 d); day-to-day jumps 0.07 log; peer correlation higher at a shifted hour (+0.06),field_list
+21,idss-1204260012,airveda,0.233,0.047,ok,76% of expected hours missing (3 d); day-to-day jumps 0.11 log,field_list
+22,idss-1203260145,airveda,0.233,0.042,ok,53% of expected hours missing (3 d); day-to-day jumps 0.15 log,field_list
+23,idss-c7x23c3j,aurassure,0.23,0.056,ok,82% of expected hours missing (3 d); level vs peers shifted -16% against own 30-8 d baseline; day-to-day jumps 0.06 log,field_list
+24,idss-6w8a8at0,aurassure,0.227,0.05,ok,74% of expected hours missing (3 d); day-to-day jumps 0.10 log,field_list
+25,idss-rzgvbsnc,aurassure,0.225,0.066,ok,40% of expected hours missing (3 d); day-to-day jumps 0.18 log; hour-to-hour noise up +41%,field_list
