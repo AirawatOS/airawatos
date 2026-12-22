@@ -1,0 +1,17 @@
+/Users/manishsv/.claude/jobs/8ad4875a/tmp/aq-venv/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+model {'n': 29568, 'pos': 3343, 'train_auc': 0.7272871589454453} 1.7671260833740234
+disc {'learned_p': 0.669, 'mcda_ext': 0.682, 'mcda_c8': 0.653, 'rule': 0.675, 'n': 12096, 'pos': 1034}
+random {"found_share": 0.8210900473933649, "median_ttd_days_found": 11.083333333333329, "mean_fault_days": 15.292950236966824, "visits_per_injected_find": 24.242424242424242, "km_per_day": 82.79188271964952} 12
+round_robin {"found_share": 0.840047393364929, "median_ttd_days_found": 10.958333333333329, "mean_fault_days": 14.480154028436019, "visits_per_injected_find": 23.695345557122707, "km_per_day": 83.31401091442467} 23
+rule {"found_share": 0.8862559241706162, "median_ttd_days_found": 4.958333333333329, "mean_fault_days": 10.151954976303317, "visits_per_injected_find": 22.459893048128343, "km_per_day": 85.8244901342288} 35
+mcda_c8 {"found_share": 0.8554502369668247, "median_ttd_days_found": 4.958333333333329, "mean_fault_days": 11.109300947867299, "visits_per_injected_find": 23.26869806094183, "km_per_day": 80.84381474141185} 45
+mcda_ext {"found_share": 0.8850710900473934, "median_ttd_days_found": 4.958333333333329, "mean_fault_days": 10.231338862559241, "visits_per_injected_find": 22.48995983935743, "km_per_day": 86.28854997160802} 56
+learned_p {"found_share": 0.764218009478673, "median_ttd_days_found": 8.083333333333329, "mean_fault_days": 15.548874407582938, "visits_per_injected_find": 26.046511627906977, "km_per_day": 80.31183492258695} 71
+eig_entropy {"found_share": 0.6658767772511849, "median_ttd_days_found": 9.1875, "mean_fault_days": 19.24674170616114, "visits_per_injected_find": 29.893238434163703, "km_per_day": 79.98216045425177} 86
+route_budget {"found_share": 0.735781990521327, "median_ttd_days_found": 5.458333333333329, "mean_fault_days": 14.933945497630331, "visits_per_injected_find": 19.96135265700483, "km_per_day": 34.670173807537935} 99
+blind_mix {"found_share": 0.8625592417061612, "median_ttd_days_found": 8.583333333333329, "mean_fault_days": 12.989632701421801, "visits_per_injected_find": 23.076923076923077, "km_per_day": 83.79982906190223} 113
+k sens done 178
+weights done 288
+feedback done 296
+done 296

@@ -1,0 +1,90 @@
+{
+  "experiment": "gate8-inspection-priority",
+  "status": "offline research; experimental; nothing officer-facing; nothing routed",
+  "snapshot": "aq-snap-v3-airveda-restored-20261220",
+  "snapshot_files_sha256_from_manifest": true,
+  "seed": 20261221,
+  "conventions": {
+    "alignment": "low-cost hour t <-> CPCB label t+1",
+    "time": "UTC as stored; no IST->UTC re-binning",
+    "excluded_networks": ["atmos"],
+    "lowcost_networks": ["airveda", "aurassure"],
+    "idss_labels": "iDSS QA/QC/Event labels are unverified and not used as truth"
+  },
+  "periods": {
+    "baseline_start": "2026-08-01",
+    "test_start": "2026-10-01",
+    "test_end": "2026-12-20",
+    "calibration_injections": ["2026-08-15", "2026-09-30"],
+    "test_injections": ["2026-10-08", "2026-12-06"]
+  },
+  "residual": {
+    "definition": "log(sensor) - log(hourly network median of QA-ok sensors)",
+    "min_sensors_per_hour": 10
+  },
+  "covariance_C8": {
+    "comment": "log units, Aurassure Oct-Nov fit (gate4/c8_reference_network); L from S3/M8",
+    "structured_sill": 0.078,
+    "L_km": 9.0,
+    "L_ci_km": [6.2, 13.5],
+    "lowcost_nugget": 0.045,
+    "micro_scale": 0.071,
+    "reference_error_var": 0.01
+  },
+  "M8": {"decorrelation_km": 9.0, "shared_fraction": 0.35, "k_neighbours": 8},
+  "eligibility_proxy": {
+    "comment": "simplified re-implementation for this study, NOT eligibility-rules-1.1.0",
+    "min_ok_hours_7d": 72,
+    "max_abs_peer_log_ratio_7d": 0.693,
+    "max_frozen_hours_7d": 12
+  },
+  "a_maintenance": {
+    "k_visits_per_day": 5,
+    "cooldown_days": 14,
+    "n_replicates": 60,
+    "faults_per_replicate": 4,
+    "fault_types": {
+      "offline": {"weight": 1},
+      "frozen": {"weight": 1},
+      "gain_step": {"weight": 1, "factors": [0.5, 0.7, 1.4, 2.0]},
+      "gain_drift": {"weight": 1, "pct_per_day": [1, 2, 4]},
+      "timing": {"weight": 1, "shift_h": [1, 2]},
+      "noise": {"weight": 1, "extra_log_sd": [0.3, 0.5]},
+      "offset_siting": {"weight": 1, "factors": [0.6, 1.6]}
+    },
+    "field_detection": {
+      "comment": "assumption: what a site visit (checklist + 1 h handheld comparison) can reveal",
+      "physical_always": ["offline", "frozen"],
+      "multiplicative_threshold_log": 0.15,
+      "timing_detect_prob": 0.5,
+      "noise_detect_prob": 0.6
+    },
+    "horizon_days": 21,
+    "mcda_weights_C8": {"missing": 0.30, "frozen": 0.25, "offset": 0.25, "instability": 0.20},
+    "weight_sensitivity_draws": 200,
+    "dirichlet_concentration": 4.0,
+    "route": {"max_km_per_day": 40.0, "depot": "network centroid (placeholder; real depot needed)"},
+    "control_share_blind": 0.4
+  },
+  "b_map": {
+    "hidden_fraction": 0.4,
+    "k_added": 3,
+    "n_replicates": 150,
+    "test_weeks": "ISO weeks fully inside test period"
+  },
+  "c_source": {
+    "n_replicates": 300,
+    "plume_radius_km": [1.0, 2.0],
+    "plume_amplitude_log": [0.3, 0.6],
+    "plume_hours_utc_labels": [13, 18], "plume_hours_note": "UTC labels 13-17 ~ 18:30-23:30 IST; plume active on a random 70% of days",
+    "distractor_faults": 3
+  },
+  "e_intervention": {
+    "effects": [0.1, 0.2, 0.3],
+    "post_weeks": [1, 2, 4, 8],
+    "pre_weeks": 4,
+    "n_placebo": 300,
+    "alpha": 0.05,
+    "n_controls": 5
+  }
+}

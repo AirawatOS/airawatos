@@ -1,0 +1,373 @@
+{
+ "rules_version": "b",
+ "seed": 20261224,
+ "replicates_per_type": 25,
+ "frozen_coefficients": {
+  "beta_cams_on_vent": -0.25628347508435234,
+  "beta_city_on_vent": -0.23831375820478132,
+  "beta_city_on_cams_adj": 0.5958745672389928,
+  "n_fit_hours": 2672
+ },
+ "summary": {
+  "regional_step_with_cams": {
+   "target": "regional_transport",
+   "events": 25,
+   "recovered": 22,
+   "recovery_rate": 0.88,
+   "ci90": [
+    0.735,
+    0.951
+   ],
+   "mean_detected_share": 0.718,
+   "mean_target_share_of_diagnosed": 0.706,
+   "mean_baseline_target_share": 0.172,
+   "mean_label_distribution": {
+    "regional_transport": 0.706,
+    "meteorological_accumulation": 0.121,
+    "city_scale_unexplained": 0.087,
+    "mixed_unknown": 0.041,
+    "network_measurement": 0.006
+   },
+   "majority_counts": {
+    "regional_transport": 23,
+    "not_elevated": 1,
+    "mixed_unknown": 1
+   },
+   "mean_spurious_sensor_hours": 8.0
+  },
+  "regional_step_cams_blind": {
+   "target": "city_scale_unexplained",
+   "events": 25,
+   "recovered": 12,
+   "recovery_rate": 0.48,
+   "ci90": [
+    0.326,
+    0.638
+   ],
+   "mean_detected_share": 0.737,
+   "mean_target_share_of_diagnosed": 0.359,
+   "mean_baseline_target_share": 0.079,
+   "mean_label_distribution": {
+    "city_scale_unexplained": 0.359,
+    "regional_transport": 0.247,
+    "meteorological_accumulation": 0.194,
+    "mixed_unknown": 0.093,
+    "network_measurement": 0.027
+   },
+   "majority_counts": {
+    "city_scale_unexplained": 13,
+    "regional_transport": 6,
+    "meteorological_accumulation": 4,
+    "not_elevated": 2
+   },
+   "mean_spurious_sensor_hours": 8.5
+  },
+  "accumulation_empirical_cams_fixed": {
+   "target": "meteorological_accumulation",
+   "events": 25,
+   "recovered": 18,
+   "recovery_rate": 0.72,
+   "ci90": [
+    0.557,
+    0.84
+   ],
+   "mean_detected_share": 0.748,
+   "mean_target_share_of_diagnosed": 0.712,
+   "mean_baseline_target_share": 0.115,
+   "mean_label_distribution": {
+    "meteorological_accumulation": 0.711,
+    "city_scale_unexplained": 0.131,
+    "regional_transport": 0.064,
+    "network_measurement": 0.028,
+    "mixed_unknown": 0.025
+   },
+   "majority_counts": {
+    "meteorological_accumulation": 21,
+    "city_scale_unexplained": 2,
+    "not_elevated": 1,
+    "regional_transport": 1
+   },
+   "mean_spurious_sensor_hours": 5.2
+  },
+  "accumulation_empirical_cams_responds": {
+   "target": "meteorological_accumulation",
+   "events": 25,
+   "recovered": 13,
+   "recovery_rate": 0.52,
+   "ci90": [
+    0.362,
+    0.674
+   ],
+   "mean_detected_share": 0.668,
+   "mean_target_share_of_diagnosed": 0.504,
+   "mean_baseline_target_share": 0.073,
+   "mean_label_distribution": {
+    "meteorological_accumulation": 0.504,
+    "regional_transport": 0.17,
+    "network_measurement": 0.138,
+    "city_scale_unexplained": 0.128,
+    "mixed_unknown": 0.061
+   },
+   "majority_counts": {
+    "meteorological_accumulation": 15,
+    "regional_transport": 5,
+    "network_measurement": 3,
+    "city_scale_unexplained": 2
+   },
+   "mean_spurious_sensor_hours": 4.2
+  },
+  "accumulation_strong_cams_fixed": {
+   "target": "meteorological_accumulation",
+   "events": 25,
+   "recovered": 18,
+   "recovery_rate": 0.72,
+   "ci90": [
+    0.557,
+    0.84
+   ],
+   "mean_detected_share": 0.798,
+   "mean_target_share_of_diagnosed": 0.569,
+   "mean_baseline_target_share": 0.092,
+   "mean_label_distribution": {
+    "meteorological_accumulation": 0.57,
+    "city_scale_unexplained": 0.212,
+    "mixed_unknown": 0.05,
+    "regional_transport": 0.046,
+    "network_measurement": 0.003
+   },
+   "majority_counts": {
+    "meteorological_accumulation": 18,
+    "city_scale_unexplained": 4,
+    "not_elevated": 3
+   },
+   "mean_spurious_sensor_hours": 23.3
+  },
+  "local_plume_wind_gated": {
+   "target": "local_source",
+   "events": 25,
+   "recovered": 17,
+   "recovery_rate": 0.68,
+   "ci90": [
+    0.516,
+    0.809
+   ],
+   "mean_detected_share": 0.945,
+   "mean_target_share_of_diagnosed": 0.513,
+   "mean_baseline_target_share": 0.006,
+   "mean_label_distribution": {
+    "local_source": 0.513,
+    "unknown": 0.318,
+    "sensor_artefact": 0.104,
+    "neighbourhood_emission": 0.065
+   },
+   "majority_counts": {
+    "local_source": 17,
+    "unknown": 6,
+    "sensor_artefact": 2
+   },
+   "cpf_top_sector_matches_rate": 0.76
+  },
+  "neighbourhood_plume": {
+   "target": "neighbourhood_emission",
+   "events": 25,
+   "recovered": 10,
+   "recovery_rate": 0.4,
+   "ci90": [
+    0.256,
+    0.563
+   ],
+   "mean_detected_share": 0.794,
+   "mean_target_share_of_diagnosed": 0.43,
+   "mean_baseline_target_share": 0.02,
+   "mean_label_distribution": {
+    "unknown": 0.472,
+    "neighbourhood_emission": 0.43,
+    "local_source": 0.051,
+    "sensor_artefact": 0.007
+   },
+   "majority_counts": {
+    "unknown": 13,
+    "neighbourhood_emission": 11,
+    "not_diagnosed": 1
+   }
+  },
+  "fault_gain_step": {
+   "target": "sensor_artefact",
+   "events": 25,
+   "recovered": 10,
+   "recovery_rate": 0.4,
+   "ci90": [
+    0.256,
+    0.563
+   ],
+   "mean_detected_share": 0.502,
+   "mean_target_share_of_diagnosed": 0.33,
+   "mean_baseline_target_share": 0.003,
+   "mean_label_distribution": {
+    "sensor_artefact": 0.33,
+    "local_source": 0.272,
+    "unknown": 0.252,
+    "neighbourhood_emission": 0.147
+   },
+   "majority_counts": {
+    "sensor_artefact": 10,
+    "local_source": 8,
+    "unknown": 7
+   },
+   "recovered_lenient_artefact_or_unknown": 15,
+   "lenient_rate": 0.6,
+   "lenient_ci90": [
+    0.437,
+    0.744
+   ]
+  },
+  "fault_spikes": {
+   "target": "sensor_artefact",
+   "events": 25,
+   "recovered": 3,
+   "recovery_rate": 0.12,
+   "ci90": [
+    0.049,
+    0.265
+   ],
+   "mean_detected_share": 0.966,
+   "mean_target_share_of_diagnosed": 0.137,
+   "mean_baseline_target_share": 0.015,
+   "mean_label_distribution": {
+    "unknown": 0.781,
+    "sensor_artefact": 0.137,
+    "neighbourhood_emission": 0.062,
+    "local_source": 0.02
+   },
+   "majority_counts": {
+    "unknown": 22,
+    "sensor_artefact": 3
+   },
+   "recovered_lenient_artefact_or_unknown": 24,
+   "lenient_rate": 0.96,
+   "lenient_ci90": [
+    0.839,
+    0.991
+   ]
+  },
+  "fault_frozen": {
+   "target": "sensor_artefact",
+   "events": 23,
+   "recovered": 18,
+   "recovery_rate": 0.783,
+   "ci90": [
+    0.616,
+    0.89
+   ],
+   "mean_detected_share": 0.608,
+   "mean_target_share_of_diagnosed": 0.913,
+   "mean_baseline_target_share": 0.0,
+   "mean_label_distribution": {
+    "sensor_artefact": 0.913
+   },
+   "majority_counts": {
+    "sensor_artefact": 21,
+    "not_diagnosed": 2
+   },
+   "recovered_lenient_artefact_or_unknown": 18,
+   "lenient_rate": 0.783,
+   "lenient_ci90": [
+    0.616,
+    0.89
+   ]
+  },
+  "fault_rh_artefact": {
+   "target": "sensor_artefact",
+   "events": 18,
+   "recovered": 10,
+   "recovery_rate": 0.556,
+   "ci90": [
+    0.369,
+    0.728
+   ],
+   "mean_detected_share": 0.672,
+   "mean_target_share_of_diagnosed": 0.447,
+   "mean_baseline_target_share": 0.034,
+   "mean_label_distribution": {
+    "sensor_artefact": 0.447,
+    "local_source": 0.259,
+    "unknown": 0.19,
+    "neighbourhood_emission": 0.104
+   },
+   "majority_counts": {
+    "sensor_artefact": 10,
+    "local_source": 6,
+    "unknown": 1,
+    "neighbourhood_emission": 1
+   },
+   "recovered_lenient_artefact_or_unknown": 11,
+   "lenient_rate": 0.611,
+   "lenient_ci90": [
+    0.42,
+    0.773
+   ]
+  },
+  "fault_colocated_gain": {
+   "target": "sensor_artefact",
+   "events": 10,
+   "recovered": 8,
+   "recovery_rate": 0.8,
+   "ci90": [
+    0.541,
+    0.931
+   ],
+   "mean_detected_share": 0.449,
+   "mean_target_share_of_diagnosed": 0.692,
+   "mean_baseline_target_share": 0.001,
+   "mean_label_distribution": {
+    "sensor_artefact": 0.691,
+    "neighbourhood_emission": 0.099,
+    "unknown": 0.071,
+    "local_source": 0.038
+   },
+   "majority_counts": {
+    "sensor_artefact": 8,
+    "unknown": 1,
+    "not_diagnosed": 1
+   },
+   "recovered_lenient_artefact_or_unknown": 8,
+   "lenient_rate": 0.8,
+   "lenient_ci90": [
+    0.541,
+    0.931
+   ]
+  },
+  "accumulation_boxmodel_cams_fixed": {
+   "target": "meteorological_accumulation",
+   "events": 25,
+   "recovered": 7,
+   "recovery_rate": 0.28,
+   "ci90": [
+    0.16,
+    0.443
+   ],
+   "mean_detected_share": 0.834,
+   "mean_target_share_of_diagnosed": 0.311,
+   "mean_baseline_target_share": 0.06,
+   "mean_label_distribution": {
+    "city_scale_unexplained": 0.569,
+    "meteorological_accumulation": 0.311,
+    "mixed_unknown": 0.038,
+    "network_measurement": 0.001,
+    "regional_transport": 0.001
+   },
+   "majority_counts": {
+    "city_scale_unexplained": 16,
+    "meteorological_accumulation": 7,
+    "not_elevated": 2
+   },
+   "mean_spurious_sensor_hours": 30.2
+  }
+ },
+ "definitions": {
+  "detected_share": "share of injected units that the rules diagnose at all (city: elevated; sensor: excess >= theta_local)",
+  "recovered": "majority primary label over the diagnosed injected units equals the target AND detected_share >= 0.3",
+  "lenient (faults)": "majority is sensor_artefact OR unknown, i.e. the fault is not misattributed to an emission category",
+  "baseline_target_share": "share of the same units carrying the target label in the unmodified slice (chance / pre-existing)"
+ }
+}

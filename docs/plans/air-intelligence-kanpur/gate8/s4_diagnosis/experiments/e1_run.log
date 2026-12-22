@@ -1,0 +1,407 @@
+{
+ "question": "Which simple physical signatures separate regional, accumulation, neighbourhood, local and measurement effects in Kanpur Aug-Nov 2026?",
+ "seed": 20261221,
+ "sensors": {
+  "airveda": 49,
+  "aurassure": 33
+ },
+ "hours": 2928,
+ "1_decomposition": {
+  "cpcb_over_cams_daily": {
+   "days": 55,
+   "median_ratio": 0.87,
+   "iqr": [
+    0.64,
+    1.02
+   ],
+   "r_log": 0.792
+  },
+  "background_fraction_P10_over_median": {
+   "airveda": {
+    "8": 0.801,
+    "9": 0.827,
+    "10": 0.749,
+    "11": 0.58
+   },
+   "aurassure": {
+    "8": 0.707,
+    "9": 0.732,
+    "10": 0.733,
+    "11": 0.715
+   }
+  },
+  "background_fraction_by_ist_hour": {
+   "airveda": {
+    "0": 0.741,
+    "1": 0.697,
+    "2": 0.708,
+    "3": 0.733,
+    "4": 0.712,
+    "5": 0.737,
+    "6": 0.747,
+    "7": 0.753,
+    "8": 0.722,
+    "9": 0.725,
+    "10": 0.724,
+    "11": 0.718,
+    "12": 0.727,
+    "13": 0.723,
+    "14": 0.719,
+    "15": 0.73,
+    "16": 0.723,
+    "17": 0.711,
+    "18": 0.691,
+    "19": 0.715,
+    "20": 0.726,
+    "21": 0.733,
+    "22": 0.71,
+    "23": 0.696
+   },
+   "aurassure": {
+    "0": 0.719,
+    "1": 0.707,
+    "2": 0.706,
+    "3": 0.706,
+    "4": 0.706,
+    "5": 0.694,
+    "6": 0.681,
+    "7": 0.697,
+    "8": 0.712,
+    "9": 0.74,
+    "10": 0.764,
+    "11": 0.785,
+    "12": 0.779,
+    "13": 0.793,
+    "14": 0.781,
+    "15": 0.775,
+    "16": 0.75,
+    "17": 0.686,
+    "18": 0.675,
+    "19": 0.692,
+    "20": 0.692,
+    "21": 0.691,
+    "22": 0.705,
+    "23": 0.726
+   }
+  },
+  "daily_anomaly_corr_with_cams": {
+   "background_dB": 0.802,
+   "city_dC": 0.783,
+   "urban_increment": -0.406,
+   "days": 114
+  },
+  "note": "Background fraction is gain-free within a network (P10/median). CAMS (~40 km) contains Kanpur's own emissions at coarse resolution, so 'tracks CAMS' means 'regional-scale', not 'imported'."
+ },
+ "2_ventilation": {
+  "elasticity_dC_on_dV_hourly": -0.238,
+  "ci90_dayboot": [
+   -0.299,
+   -0.166
+  ],
+  "by_month": {
+   "8": -0.057,
+   "9": -0.253,
+   "10": -0.319,
+   "11": -0.164
+  },
+  "frozen_coefficients": {
+   "beta_cams_on_vent": -0.25628347508435234,
+   "beta_city_on_vent": -0.23831375820478132,
+   "beta_city_on_cams_adj": 0.5958745672389928,
+   "n_fit_hours": 2672
+  },
+  "r_dC_dV": -0.445,
+  "box_model_expectation": -1.0,
+  "note": "anomalies vs trailing 14-day same-hour medians; ventilation = ERA5 PBLH x iDSS-interpolated wind speed (floor 0.5 m/s). The snapshot's atm_ventilation_proxy equals PBLH exactly, so it was not used."
+ },
+ "3_wind_sector": {
+  "wind_coverage": 0.848,
+  "calm_share_lt_1ms": 0.167,
+  "city_anomaly_cpf_top_quartile": {
+   "N": {
+    "cpf": 0.136,
+    "n": 228
+   },
+   "NE": {
+    "cpf": 0.131,
+    "n": 306
+   },
+   "E": {
+    "cpf": 0.151,
+    "n": 281
+   },
+   "SE": {
+    "cpf": 0.135,
+    "n": 95
+   },
+   "S": {
+    "cpf": 0.075,
+    "n": 43
+   },
+   "SW": {
+    "cpf": 0.117,
+    "n": 119
+   },
+   "W": {
+    "cpf": 0.273,
+    "n": 473
+   },
+   "NW": {
+    "cpf": 0.336,
+    "n": 338
+   }
+  },
+  "sensor_cpf_ratio_range": {
+   "median": 1.05,
+   "p90": 1.57,
+   "n_sensors": 80
+  },
+  "sensors_with_a_sector_ratio_ge_1.5": 42,
+  "limitation": "One interpolated wind per hour for the whole city (per-sensor assigned winds differ from it by a median 7-10 deg); no measured wind at sensors; sector of a source within a few hundred metres is not resolvable.",
+  "sensor_cpf_range_null_day_shuffled_median": [
+   0.63,
+   0.75
+  ]
+ },
+ "4_upwind_downwind": {
+  "pairs_2_10km": 885,
+  "median_downwind_minus_upwind_log": 0.0173,
+  "ci90_pair_boot": [
+   0.0133,
+   0.0222
+  ],
+  "share_pairs_positive": 0.626,
+  "corr_with_distance": 0.062,
+  "along_wind_gradient_median_log_per_km": 0.0022,
+  "along_wind_gradient_ci90_dayboot": [
+   0.001,
+   0.003
+  ],
+  "gradient_by_wind_speed": {
+   "(1.0, 1.5]": 0.0022,
+   "(1.5, 2.5]": 0.0023,
+   "(2.5, 10.0]": 0.0022
+  },
+  "note": "Residuals are vs the network median with each sensor's period median removed. Pair differences are halved (i-up minus j-up). Wind is interpolated, so a wrong direction dilutes the contrast towards zero."
+ },
+ "5_fire_ring_lag": {
+  "daily_partial_corr": {
+   "0_50km|0_24h": {
+    "n_days": 114,
+    "pcorr_city_given_vent": 0.311,
+    "ci90": [
+     0.196,
+     0.405
+    ],
+    "pcorr_cams_given_vent": 0.109
+   },
+   "0_50km|24_48h": {
+    "n_days": 114,
+    "pcorr_city_given_vent": 0.282,
+    "ci90": [
+     0.167,
+     0.398
+    ],
+    "pcorr_cams_given_vent": 0.087
+   },
+   "0_50km|48_72h": {
+    "n_days": 114,
+    "pcorr_city_given_vent": 0.206,
+    "ci90": [
+     0.062,
+     0.363
+    ],
+    "pcorr_cams_given_vent": 0.065
+   },
+   "50_150km|0_24h": {
+    "n_days": 114,
+    "pcorr_city_given_vent": 0.417,
+    "ci90": [
+     0.253,
+     0.536
+    ],
+    "pcorr_cams_given_vent": 0.329
+   },
+   "50_150km|24_48h": {
+    "n_days": 114,
+    "pcorr_city_given_vent": 0.283,
+    "ci90": [
+     0.115,
+     0.442
+    ],
+    "pcorr_cams_given_vent": 0.185
+   },
+   "50_150km|48_72h": {
+    "n_days": 114,
+    "pcorr_city_given_vent": 0.104,
+    "ci90": [
+     -0.121,
+     0.278
+    ],
+    "pcorr_cams_given_vent": 0.082
+   },
+   "150_400km|0_24h": {
+    "n_days": 114,
+    "pcorr_city_given_vent": 0.336,
+    "ci90": [
+     0.198,
+     0.441
+    ],
+    "pcorr_cams_given_vent": 0.173
+   },
+   "150_400km|24_48h": {
+    "n_days": 114,
+    "pcorr_city_given_vent": 0.264,
+    "ci90": [
+     0.104,
+     0.418
+    ],
+    "pcorr_cams_given_vent": 0.106
+   },
+   "150_400km|48_72h": {
+    "n_days": 114,
+    "pcorr_city_given_vent": 0.1,
+    "ci90": [
+     -0.052,
+     0.292
+    ],
+    "pcorr_cams_given_vent": 0.022
+   },
+   "400_900km|0_24h": {
+    "n_days": 114,
+    "pcorr_city_given_vent": 0.024,
+    "ci90": [
+     -0.087,
+     0.145
+    ],
+    "pcorr_cams_given_vent": 0.179
+   },
+   "400_900km|24_48h": {
+    "n_days": 114,
+    "pcorr_city_given_vent": 0.072,
+    "ci90": [
+     -0.063,
+     0.199
+    ],
+    "pcorr_cams_given_vent": 0.194
+   },
+   "400_900km|48_72h": {
+    "n_days": 114,
+    "pcorr_city_given_vent": 0.042,
+    "ci90": [
+     -0.078,
+     0.146
+    ],
+    "pcorr_cams_given_vent": 0.09
+   }
+  },
+  "note": "FRP anomaly (log1p, vs trailing 14 d) vs city / CAMS anomaly, partialled on ventilation anomaly. Fire season coincides with falling mixing height, Diwali and the 3 Nov low-cost step: association only."
+ },
+ "6_diurnal_weekday": {
+  "urban_increment_log_by_ist_hour": {
+   "0": 0.31,
+   "1": 0.318,
+   "2": 0.328,
+   "3": 0.28,
+   "4": 0.305,
+   "5": 0.311,
+   "6": 0.336,
+   "7": 0.331,
+   "8": 0.329,
+   "9": 0.285,
+   "10": 0.262,
+   "11": 0.254,
+   "12": 0.245,
+   "13": 0.252,
+   "14": 0.256,
+   "15": 0.261,
+   "16": 0.273,
+   "17": 0.315,
+   "18": 0.385,
+   "19": 0.357,
+   "20": 0.331,
+   "21": 0.325,
+   "22": 0.337,
+   "23": 0.31
+  },
+  "city_over_cams_log_by_ist_hour": {
+   "0": 0.514,
+   "1": 0.505,
+   "2": 0.496,
+   "3": 0.508,
+   "4": 0.541,
+   "5": 0.561,
+   "6": 0.665,
+   "7": 0.653,
+   "8": 0.599,
+   "9": 0.626,
+   "10": 0.581,
+   "11": 0.562,
+   "12": 0.525,
+   "13": 0.48,
+   "14": 0.501,
+   "15": 0.493,
+   "16": 0.553,
+   "17": 0.565,
+   "18": 0.604,
+   "19": 0.608,
+   "20": 0.558,
+   "21": 0.545,
+   "22": 0.517,
+   "23": 0.51
+  },
+  "urban_increment_weekday_vs_sunday": {
+   "weekday_minus_sunday": 0.0211,
+   "ci90_dayboot": [
+    -0.038,
+    0.077
+   ]
+  },
+  "city_over_cams_weekday_vs_sunday": {
+   "weekday_minus_sunday": -0.0091,
+   "ci90_dayboot": [
+    -0.236,
+    0.222
+   ]
+  },
+  "sensor_rush_signature_of_excess": {
+   "median": 0.004,
+   "share_gt_0.05": 0.21,
+   "n": 81
+  },
+  "note": "Diwali window 6-10 Nov IST excluded from weekday tests; 17 Sundays only."
+ },
+ "7_persistence": {
+  "acf_residual_r": {
+   "lag_1h": 0.575,
+   "lag_3h": 0.347,
+   "lag_24h": 0.255,
+   "lag_168h": 0.136
+  },
+  "acf_episodic_e": {
+   "lag_1h": 0.541,
+   "lag_3h": 0.297,
+   "lag_24h": 0.22,
+   "lag_168h": 0.067
+  },
+  "weekly_rank_spearman_median": 0.797,
+  "weekly_rank_spearman_range": [
+   0.585,
+   0.949
+  ],
+  "persistent_offset_abs_median": 0.049,
+  "persistent_labels": {
+   "no_persistent_offset": 68,
+   "unknown": 10
+  },
+  "note": "r = log sensor - log network median; e = r minus its trailing 14-day median. High weekly rank stability means most spatial contrast is persistent: local source or calibration, not separable without co-location."
+ },
+ "8_consistency": {
+  "corr_hourly_anomaly": {
+   "airveda_vs_aurassure": 0.947,
+   "airveda_vs_cpcb": 0.853,
+   "aurassure_vs_cpcb": 0.887
+  },
+  "n_hours_all_three": 964
+ }
+}

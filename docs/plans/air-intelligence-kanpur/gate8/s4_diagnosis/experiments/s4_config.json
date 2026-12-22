@@ -1,0 +1,163 @@
+{
+ "experiment": "S4 pollution diagnosis (air-diagnosis 0.2 research)",
+ "task_type": "diagnosis",
+ "objective": "pollution_diagnosis",
+ "estimand": "evidence categories per city-hour and per sensor-hour (multi-label, strengths, unknown allowed); no source shares",
+ "truth_set": "none (no verified source attributions); evaluated by internal consistency, synthetic injection recovery and physically expected patterns",
+ "availability": "retrospective (ERA5 ~5 d late, CAMS analysis)",
+ "snapshot": "/Users/manishsv/.claude/jobs/8ad4875a/tmp/aq-snap-v3-airveda-restored-20261220",
+ "period_utc": [
+  "2026-08-01 00:00",
+  "2026-11-30 23:00"
+ ],
+ "networks": [
+  "airveda",
+  "aurassure"
+ ],
+ "excluded": {
+  "atmos": "timestamp offset unresolved",
+  "december": "no CAMS/ERA5/wind context in snapshot",
+  "outside_aoi": "sensors with in_aoi = False",
+  "idss_labels": "iDSS QA/QC and Event labels unverified; not used as truth or evidence"
+ },
+ "alignment": {
+  "lowcost_to_cpcb_shift_h": 1,
+  "note": "low-cost hour t is compared with CPCB label t+1; context (CAMS/ERA5/wind/FIRMS) is on the UTC hour label of the snapshot"
+ },
+ "seed": 20261221,
+ "params": {
+  "offset_ug": 5.0,
+  "baseline_days": 14,
+  "baseline_min": 5,
+  "persist_window_h": 336,
+  "persist_min_h": 72,
+  "min_network_sensors": 8,
+  "background_pct": 10,
+  "theta_elevated": 0.25,
+  "theta_regional": 0.2,
+  "theta_ventilation": 0.3,
+  "theta_unexplained": 0.25,
+  "theta_measurement": 0.3,
+  "breadth_citywide": 0.6,
+  "theta_local": 0.35,
+  "neighbour_km": 3.0,
+  "min_neighbours": 2,
+  "share_neighbourhood": 0.5,
+  "share_local": 0.25,
+  "cpf_ratio_local": 1.5,
+  "cpf_min_ws": 1.0,
+  "cpf_min_n": 30,
+  "rh_onset": 80.0,
+  "rh_flag_slope": 0.15,
+  "rh_flag_t": 5.0,
+  "rh_artefact_hour": 90.0,
+  "step_duty": 0.85,
+  "step_sd": 0.15,
+  "step_window_h": 48,
+  "fire_quantile": 0.75,
+  "ws_floor": 0.5,
+  "persistent_offset": 0.2,
+  "rules_version": "b",
+  "beta_vent_hi": 0.7,
+  "beta_cams_hi": 1.0,
+  "step_sd_rel": 1.25,
+  "spike_ratio": 3.0,
+  "nb_frac_neighbourhood": 0.4
+ },
+ "sensitivity": {
+  "threshold_scale": [
+   0.75,
+   1.25
+  ],
+  "alignment_shift_h": [
+   -1,
+   1
+  ],
+  "wind_variants": [
+   "per_sensor_assigned",
+   "rotate_30",
+   "lag_3h",
+   "no_wind"
+  ],
+  "bootstrap_days_reps": 500
+ },
+ "injections": {
+  "replicates": 25,
+  "window_days_before": 16,
+  "window_days_after": 12,
+  "types": {
+   "regional_step_with_cams": {
+    "factor": 1.5,
+    "hours": 48
+   },
+   "regional_step_cams_blind": {
+    "factor": 1.5,
+    "hours": 48
+   },
+   "accumulation_empirical_cams_fixed": {
+    "pblh_factor": 0.25,
+    "beta_inj": "empirical",
+    "hours": 48
+   },
+   "accumulation_empirical_cams_responds": {
+    "pblh_factor": 0.25,
+    "beta_inj": "empirical",
+    "hours": 48
+   },
+   "accumulation_strong_cams_fixed": {
+    "pblh_factor": 0.25,
+    "beta_inj": 0.7,
+    "hours": 48
+   },
+   "local_plume_wind_gated": {
+    "amplitude": 1.0,
+    "sector_halfwidth_deg": 45,
+    "days": 5
+   },
+   "neighbourhood_plume": {
+    "amplitude": 1.0,
+    "sigma_km": 1.5,
+    "radius_km": 3.0,
+    "ist_hours": [
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "days": 5
+   },
+   "fault_gain_step": {
+    "factor": 1.6,
+    "days": 7
+   },
+   "fault_spikes": {
+    "factor": 5.0,
+    "n_hours": 8,
+    "days": 5
+   },
+   "fault_frozen": {
+    "hours": 24
+   },
+   "fault_rh_artefact": {
+    "gain_per_15pct_above_85": 1.5,
+    "days": 10
+   },
+   "fault_colocated_gain": {
+    "factor": 1.6,
+    "days": 7
+   },
+   "accumulation_boxmodel_cams_fixed": {
+    "pblh_factor": 0.25,
+    "beta_inj": 1.0,
+    "hours": 48
+   }
+  },
+  "note": "beta_inj 'empirical' = minus the frozen city-on-ventilation coefficient (about 0.24); 0.7 = a stronger, closer-to-box-model response. 'cams_responds' also raises CAMS by its own empirical ventilation response."
+ },
+ "rules_versions": {
+  "a": "as designed before any injection (evidence-rules 0.2-a)",
+  "b": "revised after injection round 1 (seed+2): upper-bound elasticities for the unexplained residual (beta_vent_hi 0.7, beta_cams_hi 1.0); step = high duty without added variance; spike vs adjacent hours -> unknown; neighbourhood by count of elevated neighbours (>=2 and >=40%); local requires no elevated neighbour. Evaluated on a fresh injection seed (seed+3)."
+ }
+}
