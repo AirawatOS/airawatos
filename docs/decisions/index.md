@@ -61,6 +61,7 @@ This is the **go-forward decision record**. It lives alongside the reference imp
 | 0179 | [Mobile-ready apps: every AirawatOS app works on a phone](ADR-0179-mobile-ready-apps.md) | Accepted |
 | 0180 | [Voice and a proactive personal assistant](ADR-0180-voice-and-proactive-assistant.md) | Accepted |
 | 0181 | [From what you want to a running solution: requirements → specification → build → test → release](ADR-0181-solution-development-chain.md) | Accepted |
+| 0185 | [Studio works on published components: edit, persistent drafts, add to project, solution bundles](ADR-0185-studio-works-on-published-components.md) | Proposed |
 
 ## Migration backlog — legacy AirOS ADRs to rewrite for AirawatOS
 
