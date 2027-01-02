@@ -62,6 +62,7 @@ This is the **go-forward decision record**. It lives alongside the reference imp
 | 0180 | [Voice and a proactive personal assistant](ADR-0180-voice-and-proactive-assistant.md) | Accepted |
 | 0181 | [From what you want to a running solution: requirements → specification → build → test → release](ADR-0181-solution-development-chain.md) | Accepted |
 | 0189 | [Field visitors: staff, partner organisations and verified volunteers](ADR-0189-field-visitors.md) | Accepted |
+| 0191 | [Air Intelligence decision levels: where, why, what next, what to do, and did it work](ADR-0191-air-intelligence-decision-levels.md) | Proposed |
 
 ## Migration backlog — legacy AirOS ADRs to rewrite for AirawatOS
 
