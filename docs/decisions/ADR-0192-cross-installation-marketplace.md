@@ -1,6 +1,7 @@
 # ADR-0192 — Cross-installation Marketplace: each organisation chooses its catalogue sources; many marketplaces
 
-**Status:** Proposed (2027-01-02). This is the owner's direction; the design needs approval before any build.
+**Status:** Accepted (owner, 2027-01-02): "I agree with your recommendations". Open questions 1, 2, 3, 5 and 6 are settled
+below; 4 and 7 stay open. Build starts with S0.
 **Related:**
 - ADR-0150 (listings, certificates, marketplace providers).
 - ADR-0163 (each organisation keeps its own copy).
@@ -218,7 +219,18 @@ Sources and marketplaces are different things, and there can be many of each.
 - **Approving a remote organisation's membership is an authority change on the network.** So is trusting its issuer. Both
   are approved by the network's owner.
 
-## Open questions
+## Owner decisions (2027-01-02)
+
+1. **Adding a source needs the operator's approval as well as the organisation's on a shared installation** (staging).
+   On an organisation's own installation, the organisation's approval is enough.
+2. **The default policy is the standards minimum** (decision 0) and nothing more; operators may add to it.
+3. **Sources are pulled, with incremental reads.** Push (signed webhooks) may come later, for faster revocations.
+4. **Keys are rotated by the network signing its new key with the old one** (ADR-0144 key snapshots), and each
+   organisation confirms the change in its Task Inbox.
+5. **A marketplace must remove a revoked component within one polling period** (at most 24 hours), or it fails its
+   accreditation.
+
+## Open questions (numbers as first proposed; 1, 2, 3, 5 and 6 settled above)
 
 1. **Should adding a source need the operator's approval by default,** as well as the organisation's? Proposed: yes on
    shared installations (staging), no on an organisation's own installation.
