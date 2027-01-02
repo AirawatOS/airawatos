@@ -1,6 +1,6 @@
 # ADR-0189 — Field visitors: staff, partner organisations and verified volunteers
 
-**Status:** Proposed
+**Status:** Accepted (owner, 2027-01-02: D1, D2 and D3 accepted; decisions below).
 **Date:** 2027-01-01
 **Related:**
 - ADR-0138 (network roles and capabilities) and ADR-0144 (participation credentials and local verification): the
@@ -107,10 +107,15 @@ Nothing would say which parts of a checklist a volunteer may do, how their repor
 - **The Task Inbox** still renders the same params as a flat form. It does not hide a section by visitor type; the
   server refuses values from the wrong visitor type. Volunteers should use the Field Visit app.
 
-## Owner decisions
+## Owner decisions (2027-01-02)
 
-| # | Decision |
-|---|---|
-| D1 | Accept the three visitor types and the section split of the first checklist. |
-| D2 | The support rule of the first checklist: one staff visit, one partner visit, or two independent volunteer visits. |
-| D3 | Enabling partner or volunteer visitors in any organisation: a separate approval each time. |
+All three accepted by the owner on 2027-01-02.
+
+| # | Decision | Outcome |
+|---|---|---|
+| D1 | The three visitor types (staff, partner organisations, verified volunteers) and the section split of the first checklist (§2). | **Accepted** |
+| D2 | The support rule of the first checklist: one staff visit, one partner visit, or two independent volunteer visits (§5). | **Accepted** |
+| D3 | Partner and volunteer visitors are off by default. Enabling them in any organisation needs a separate owner approval each time (§6). | **Accepted** |
+
+First use stays in the development organisation (`airawatdeveloper`) with staff visitors only; nothing officer-facing in
+any other organisation without a separate approval.
