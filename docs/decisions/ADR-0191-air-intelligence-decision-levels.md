@@ -57,6 +57,7 @@ We do **not** do that, and we never show source shares. Level 2 is low-cost, con
   - The current anomaly decays with lead time.
   - The band comes from empirical quantiles of past errors at each lead time and hour of day, learned over a rolling window.
   - When CAMS forecasts are present, they are added as a predictor and corrected for local bias in the same lead- and hour-aware way. Otherwise the engine uses ERA5-based features only.
+  - Two bias corrections are offered: the rolling linear/quantile correction and a Kalman-filter correction (see "Sensor fusion"). The default is whichever scores better in the backtest.
 - **Honest evaluation.** Every method version is scored against two baselines:
   - persistence ("tomorrow = today");
   - raw CAMS, where available.
@@ -85,6 +86,20 @@ We do **not** do that, and we never show source shares. Level 2 is low-cost, con
   - Nothing is scraped from any portal.
   - They are linked to `air.intervention`, so improvement per rupee uses recorded spend.
   - `finance.fund_flow` remains the ledger-bound stage tracker. The allocation record is the light, importable view for organisations without a full ledger.
+
+### Sensor fusion
+
+How model output and sensors are combined, in order of readiness:
+
+- **Level 3, now: Kalman-filter forecast correction.** Classic adaptive Kalman-filter post-processing of model forecasts.
+  - The state is the bias (optionally bias + slope) per sensor or cell and per lead-time group.
+  - It is updated daily from the error between the forecast and the calibrated observation.
+  - Process and observation noise are settings.
+  - The filter's variance feeds the uncertainty band.
+  - `air-forecast` 0.1.0 compares it against persistence, raw CAMS and the rolling linear/quantile correction, and picks its default by backtest skill. The numbers are in the airawat-stack PR.
+- **Dynamic sensor calibration: shadow only during P1.** A Kalman-tracked drift model for sensor calibration. Calibration is frozen for P1, so it runs beside the frozen calibration and changes nothing. Switching to it is a decision after P1, by the owner.
+- **Later: model-plus-sensor data assimilation for maps.** Optimal interpolation or an ensemble Kalman filter. This is a later step.
+- **Research only, not planned work:** EKF/UKF, particle filters (source localisation), factor graphs and learned estimators. These are Model Lab benchmarks.
 
 ### 4. Generic platform rules (unchanged)
 
@@ -121,3 +136,4 @@ The manifests go under `operator/legacy-staging/tenant-bootstrap/manifests/`, in
 5. **File `finance.programme_allocation` 0.1.0** (finance domain owner) as an import-only fund tracker, alongside `finance.fund_flow`.
 6. **Routing configuration:** which source kinds map to which responsible-agency roles in Kanpur, and the default due dates per step. This is configuration for the development organisation first.
 7. **Skill bar:** the threshold a forecast must meet against persistence and raw CAMS before the "experimental" label can be dropped. Nothing goes to kmc officers without a further, separate approval.
+8. **Kalman-tracked drift calibration:** approve running it as a shadow beside the frozen P1 calibration, with any switch decided only after P1.
