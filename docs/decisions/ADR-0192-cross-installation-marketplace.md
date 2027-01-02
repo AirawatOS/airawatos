@@ -16,6 +16,10 @@
 
 Both answers are **yes**. This ADR says how, and what has to be built.
 
+> (Owner, 2027-01-02, follow-up) But all marketplaces must ensure components adhere to the standards.
+
+That is decision 0: a standards minimum that holds in every marketplace and every installation, and that nobody can lower.
+
 ## What happens today
 
 - **One installation (staging) has one commons network.** Its listings of type `network.certified_component` are the
@@ -44,6 +48,38 @@ Sources and marketplaces are different things, and there can be many of each.
 
 ## Decision
 
+0. **A standards minimum holds everywhere, and nobody can lower it.**
+   - **What every component must carry.** No component reaches any organisation through any source or marketplace unless
+     it has a **valid platform-conformance certificate** for that exact version and package digest. The certificate is
+     issued by a certifier accredited by the platform's standards owner, **airawatstandards** (ADR-0164 §6: the platform
+     is a domain with an owner). It is checked against the platform specifications the component claims (manifest,
+     permissions, isolation, signing, SDK interfaces).
+   - **Domain record types.** A component that reads or writes a domain's governed record types must also carry
+     **domain conformance** from a certifier mandated by that domain's owner (ADR-0150 §3).
+   - **Regulated domains.** The regulator's certificate is added on top where a regulator has set one.
+   - **Who is bound by this minimum:**
+     - every marketplace;
+     - every operator's catalogue policy;
+     - every organisation's own policy.
+   - Policies can **add** requirements, never remove them.
+   - **How it reaches new installations.** The minimum itself is a governed record owned by airawatstandards
+     (`platform.conformance_floor`: the required certificate kinds and the specification versions accepted). It
+     travels in the feed of every source, and each installation applies the newest version signed by the standards
+     owner.
+   - **Marketplaces must enforce it and are accredited to run.**
+     - A marketplace is a **marketplace-provider** participant. It may present listings only while it holds an
+       **accreditation** from airawatstandards: a mandate (ADR-0147) to present components.
+     - To be accredited it must pass the **marketplace conformance suite** (FED4). The suite proves that the
+       marketplace checks certificates and status lists, hides or marks anything below the minimum, and removes a
+       revoked component within the set time.
+     - Its accreditation has its own status list. A marketplace that shows non-conformant components is suspended,
+       and installations stop showing its view.
+   - **The installation checks again at install time** (decision 4), whatever the marketplace says. A marketplace's
+     checks are a service to its users, never a replacement for the installation's own.
+   - **Anything below the minimum stays in development.** A component that has not yet met the minimum (a draft, or one
+     under test) can exist only in a development organisation: the developer sandbox and its own builds (ADR-0163). It
+     is never offered through a marketplace.
+
 1. **An organisation chooses its catalogue sources.**
    - Each source is a governed record `platform.catalogue_source` in that organisation. It holds:
      - the network's address and **pinned trust anchor** (the network's key fingerprint, checked when the source is added);
@@ -59,8 +95,8 @@ Sources and marketplaces are different things, and there can be many of each.
 2. **The operator sets the outer limit; an organisation can only narrow it.**
    - Each installation has one policy record, `platform.catalogue_policy`. It sets:
      - which sources organisations may add: a named list, "any, with operator approval", or "any";
-     - the certificates every component must carry (platform conformance always), plus those for each regulated domain
-       (for example the regulator's certificate for health data);
+     - certificates it requires **beyond the minimum in decision 0** (for example a security audit for anything that
+       holds personal data);
      - how long a source's status list may go unchecked before its installs are flagged.
    - An organisation's own policy can add requirements and remove sources, but never widen the operator's. Authority never
      widens when it crosses an installation boundary (FED6).
@@ -104,15 +140,17 @@ Sources and marketplaces are different things, and there can be many of each.
    - **Same id from a different publisher**: it is a different component, shown with its publisher's name.
 
 7. **Many marketplaces, chosen by the organisation.**
-   - Any member whose role uses the listing type may run a marketplace (ADR-0150 §8). Examples:
+   - Any member whose role uses the listing type, **and who holds a marketplace accreditation** (decision 0), may run a
+     marketplace (ADR-0150 §8). Examples:
      - a curated "urban air quality" store;
      - a state's approved list;
      - a vendor's shop.
    - A marketplace can combine listings from several sources. Its reviews and ratings are its own signed records, kept
      separate from the listings.
    - A marketplace can **present, never change,** a listing or a certificate.
-   - The organisation chooses which marketplaces appear in its Marketplace app. Whichever view it uses, installing still
-     follows decisions 4–5 and the policies in decision 2.
+   - The organisation chooses which **accredited** marketplaces appear in its Marketplace app. An unaccredited or
+     suspended marketplace cannot be added. Whichever view it uses, installing still follows decision 0, decisions 4–5
+     and the policies in decision 2.
 
 8. **Reads fail closed; installed copies keep running** (FED7).
    - **If a source can't be reached,** nothing new can be installed or updated from it. Installed copies keep running.
@@ -141,6 +179,7 @@ Sources and marketplaces are different things, and there can be many of each.
 
 | Slice | What | Where |
 |---|---|---|
+| S0 | Standards minimum: record type `platform.conformance_floor` (owned by airawatstandards); the marketplace-provider accreditation mandate; the first marketplace conformance suite; the default Marketplace tab accredited as the first marketplace; install refuses anything below the minimum. | platform-spec, conformance, network, app-host |
 | S1 | Record types `platform.catalogue_source` and `platform.catalogue_policy`, filed by the platform domain owner (airawatstandards). Settings → Marketplace → Sources, with add and remove going through the Task Inbox. The local commons is seeded as the first source. | platform-spec, components (Settings) |
 | S2 | Network: a catalogue-reader member from another installation (FED3); signed requests (FED5); the read-only catalogue feed, paged and fetched incrementally with `since` (listings, certificates, status lists, key directory), each item signed (FED7). | network |
 | S3 | Marketplace app and app-host: read every active source, merge by publisher and id, label each listing with its source, show failed checks with their reason. Install: fetch, check the digest, copy into the file store, record the source. | components (Storefront), app-host |
@@ -164,6 +203,13 @@ Sources and marketplaces are different things, and there can be many of each.
    digest is refused and flagged.
 7. **Removing a source stops new installs and updates from it.** Installed copies stay, and are marked "source removed".
 8. **A catalogue reader can do nothing else on the network.** Every non-catalogue call it makes is refused.
+9. **Nobody can go below the standards minimum.**
+   - A component without a valid platform-conformance certificate from an accredited certifier is shown by no accredited
+     marketplace, and installing it is refused. Neither the operator nor the organisation can turn this off.
+   - A marketplace that fails the marketplace conformance suite, or whose accreditation is suspended, cannot be added,
+     and its view disappears from organisations that had it.
+   - A new version of the minimum signed by airawatstandards is applied by every installation within one polling
+     period.
 
 ## Safety notes
 
@@ -176,9 +222,15 @@ Sources and marketplaces are different things, and there can be many of each.
 
 1. **Should adding a source need the operator's approval by default,** as well as the organisation's? Proposed: yes on
    shared installations (staging), no on an organisation's own installation.
-2. **What is the default certificate policy for a new installation?** Proposed: platform conformance only.
+2. **Settled by decision 0.** The default policy for a new installation is the standards minimum and nothing more;
+   operators may add to it.
 3. **Should sources pull, or also push?** Pulling, with incremental reads, is simpler. Push (signed webhooks) would make
    revocations arrive faster.
 4. **How do mirrors work, and who pays for bandwidth** when a source hosts packages for many installations?
 5. **How are a source's keys rotated?** They are pinned when the source is added. Proposed: the network signs its new key
    with the old one (ADR-0144 key snapshots), and the organisation confirms the change in the Task Inbox.
+6. **How long may a marketplace take to remove a revoked component** before it fails its accreditation? Proposed: one
+   polling period (at most 24 hours).
+7. **Who accredits certifiers outside the platform level?** Domain owners accredit the certifiers for their own domain.
+   For regulated domains, is the regulator always the one who mandates certifiers, or may it delegate that to a domain
+   owner?
