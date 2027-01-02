@@ -1,0 +1,184 @@
+# ADR-0192 — Cross-installation Marketplace: each organisation chooses its catalogue sources; many marketplaces
+
+**Status:** Proposed (2027-01-02). This is the owner's direction; the design needs approval before any build.
+**Related:**
+- ADR-0150 (listings, certificates, marketplace providers).
+- ADR-0163 (each organisation keeps its own copy).
+- ADR-0144 (participation credentials, status lists, local verification).
+- ADR-0164 §6 (the network root never decides vocabulary).
+- FEDERATION-v0.1, rules FED1–FED8, and the two-install trust recipe (`deploy/local/FEDERATION.md`).
+- ADR-0176 (delegated authority, proposed).
+
+## Owner direction (2027-01-02)
+
+> How can someone install AirawatOS on their machine and connect to the same Marketplace… can a tenant decide which
+> marketplace (or places) it can connect to… can there be multiple marketplaces?
+
+Both answers are **yes**. This ADR says how, and what has to be built.
+
+## What happens today
+
+- **One installation (staging) has one commons network.** Its listings of type `network.certified_component` are the
+  only catalogue. Every organisation on staging sees it through the Marketplace tab (Storefront app).
+- **Installing copies the package into the organisation's own file store** (ADR-0163), with its certificate checked
+  (ADR-0150 §5–6).
+- **Only one installation has been tried.** Two installations trusting each other's sign-ins after "add network by
+  URL" and an approval has been proven on one machine (`deploy/local/FEDERATION.md`). Nothing else works across
+  installations:
+  - a remote member registered in a network (FED3) is planned;
+  - signed requests between installations (FED5) are planned;
+  - reading the host's directory (FED7) is planned;
+  - discovering networks on other installations (FED8) is deferred.
+- **A new installation therefore starts with an empty Marketplace** and cannot reach staging's.
+
+## Terms
+
+| Term | Meaning |
+|---|---|
+| **Catalogue source** | A network that carries listings of `network.certified_component`. It also carries their certificates, the certificate status lists and the directory of publisher and certifier keys. Examples: the Airawat commons, a state government's network, a ministry's domain network, a vendor's own network. |
+| **Marketplace (provider)** | Something that *presents* listings from one or more sources: search, curation, bundles and its own signed reviews (ADR-0150 §8). The Marketplace tab is the default one. |
+| **Installation** | One AirawatOS deployment: one operator, one home issuer, one registry and one Vault. |
+| **Organisation** | A tenant on an installation. It installs, holds its own copies, and decides when to upgrade. |
+
+Sources and marketplaces are different things, and there can be many of each.
+
+## Decision
+
+1. **An organisation chooses its catalogue sources.**
+   - Each source is a governed record `platform.catalogue_source` in that organisation. It holds:
+     - the network's address and **pinned trust anchor** (the network's key fingerprint, checked when the source is added);
+     - what the source may supply (apps, engines, drivers, solutions);
+     - its status (active, paused, removed);
+     - who added it and who approved it.
+   - Adding or removing a source is an **authority change for that organisation**. It goes through the service workflow
+     and is approved in the Task Inbox. The approver must be a different person from whoever proposed it, if the
+     organisation's separation-of-duties setting says so.
+   - Sources are managed in **Settings → Marketplace → Sources**.
+   - Every organisation starts with one source: **its own installation's commons network**.
+
+2. **The operator sets the outer limit; an organisation can only narrow it.**
+   - Each installation has one policy record, `platform.catalogue_policy`. It sets:
+     - which sources organisations may add: a named list, "any, with operator approval", or "any";
+     - the certificates every component must carry (platform conformance always), plus those for each regulated domain
+       (for example the regulator's certificate for health data);
+     - how long a source's status list may go unchecked before its installs are flagged.
+   - An organisation's own policy can add requirements and remove sources, but never widen the operator's. Authority never
+     widens when it crosses an installation boundary (FED6).
+
+3. **Connecting to a source on another installation means joining that network as a catalogue reader.**
+   - The organisation's administrator adds the network's address.
+   - The organisation applies to join with the role that **uses** `network.certified_component` (the catalogue-reader
+     role). It sends its issuer and key set (FED3).
+   - The network's administrator approves in their own Task Inbox, as for any membership today.
+   - The two sides then exchange trust: the network records the organisation's issuer, and the organisation pins the
+     network's key.
+   - Every request between them is signed with registered keys (FED5).
+   - **Membership gives only read access to the catalogue:**
+     - listings;
+     - certificates;
+     - status lists;
+     - the key directory;
+     - package downloads when the network hosts them.
+   - It grants nothing else.
+
+4. **Nothing is trusted because of where it came from.** Before showing an install button, and again at install time, the
+   organisation's installation checks locally (ADR-0150 §6):
+   - the package digest against the publisher's signed listing;
+   - the publisher's key in the source's directory;
+   - each certificate's signature, the certifier's mandate for that kind of certificate, and the certificate's status;
+   - that the certificates meet the operator's policy and the organisation's own.
+
+   If any check fails, the listing is shown with the reason and cannot be installed.
+
+5. **Packages are fetched, checked, then copied into the organisation's file store.**
+   - The listing says where the package is: the publisher, a mirror, or the source network.
+   - The fetched copy is verified by its digest.
+   - It is then stored in the organisation's own file store (ADR-0163), and the install record names the source it came
+     from.
+   - **Runs never reach back to the source**: an installed component keeps working if the source disappears.
+   - The organisation's administrator accepts the licence and terms at install time.
+
+6. **A component's identity is its publisher and id, not its source.**
+   - **Same listing on two sources** (same publisher, id, version and digest): it is one entry, labelled with both sources.
+   - **Same version with a different digest**: the installation **refuses it and flags it** as possible tampering.
+   - **Same id from a different publisher**: it is a different component, shown with its publisher's name.
+
+7. **Many marketplaces, chosen by the organisation.**
+   - Any member whose role uses the listing type may run a marketplace (ADR-0150 §8). Examples:
+     - a curated "urban air quality" store;
+     - a state's approved list;
+     - a vendor's shop.
+   - A marketplace can combine listings from several sources. Its reviews and ratings are its own signed records, kept
+     separate from the listings.
+   - A marketplace can **present, never change,** a listing or a certificate.
+   - The organisation chooses which marketplaces appear in its Marketplace app. Whichever view it uses, installing still
+     follows decisions 4–5 and the policies in decision 2.
+
+8. **Reads fail closed; installed copies keep running** (FED7).
+   - **If a source can't be reached,** nothing new can be installed or updated from it. Installed copies keep running.
+   - **If a source's status list is older than the policy allows,** its installed components are flagged in
+     Settings → Components and in the Operations app.
+   - **If a revocation arrives from a certifier,** the installation acts on it according to the policy: warn, suspend, or
+     uninstall after approval.
+
+9. **Upgrades stay each organisation's own choice** (ADR-0163).
+   - Updates from every source appear in the same Updates tab, with the same hold list.
+   - Components from a remote source are **always pinned** to the installed version. The interim rule that an engine
+     resolves the newest listing everywhere never applies across installations.
+
+10. **Publishing.**
+    - A publisher lists on its own source.
+    - Appearing on another network is that network's decision, through its listing review.
+    - Nobody can copy a listing onto a network in someone else's name: the publisher's signature travels with it.
+    - Sharing with named organisations (D3c) is unchanged.
+
+11. **Finding sources is by address for now** (FED8 stays deferred).
+    - A source is added by its address, and its key fingerprint is confirmed through another channel, as with SSH host
+      keys.
+    - A directory of networks, and a root of trust above the networks, are a later ADR.
+
+## What is built, in slices
+
+| Slice | What | Where |
+|---|---|---|
+| S1 | Record types `platform.catalogue_source` and `platform.catalogue_policy`, filed by the platform domain owner (airawatstandards). Settings → Marketplace → Sources, with add and remove going through the Task Inbox. The local commons is seeded as the first source. | platform-spec, components (Settings) |
+| S2 | Network: a catalogue-reader member from another installation (FED3); signed requests (FED5); the read-only catalogue feed, paged and fetched incrementally with `since` (listings, certificates, status lists, key directory), each item signed (FED7). | network |
+| S3 | Marketplace app and app-host: read every active source, merge by publisher and id, label each listing with its source, show failed checks with their reason. Install: fetch, check the digest, copy into the file store, record the source. | components (Storefront), app-host |
+| S4 | Status-list polling for each source, acting on the policy; Operations view for stale and unreachable sources. | app-host, scheduler |
+| S5 | End-to-end test: a fresh installation on a new machine joins staging's commons and installs a simple app (Field Report). | ops |
+
+## Acceptance tests
+
+1. **A fresh installation can join staging's commons as a catalogue reader.**
+   - It adds the source by address, with its fingerprint confirmed.
+   - Staging's administrator approves the membership.
+   - The Marketplace then shows staging's listings, labelled "Airawat commons (staging)".
+2. **It can install a listed app.** The package is fetched, its digest and certificate are checked, and it lands in the
+   organisation's file store. It still runs after staging is made unreachable.
+3. **A listing whose digest was altered in transit is refused,** with the reason shown.
+4. **A certificate revoked on staging is acted on** by the new installation within one polling period, according to its
+   policy.
+5. **An organisation cannot add a source the operator's policy forbids,** and cannot relax a certificate requirement the
+   operator sets.
+6. **Two sources listing the same publisher, id, version and digest show one entry.** The same version with a different
+   digest is refused and flagged.
+7. **Removing a source stops new installs and updates from it.** Installed copies stay, and are marked "source removed".
+8. **A catalogue reader can do nothing else on the network.** Every non-catalogue call it makes is refused.
+
+## Safety notes
+
+- **Exposing staging's network to another installation** means publishing only these paths, behind nginx, rate-limited:
+  the membership application, signed catalogue reads and package downloads. Nothing else of staging becomes reachable.
+- **Approving a remote organisation's membership is an authority change on the network.** So is trusting its issuer. Both
+  are approved by the network's owner.
+
+## Open questions
+
+1. **Should adding a source need the operator's approval by default,** as well as the organisation's? Proposed: yes on
+   shared installations (staging), no on an organisation's own installation.
+2. **What is the default certificate policy for a new installation?** Proposed: platform conformance only.
+3. **Should sources pull, or also push?** Pulling, with incremental reads, is simpler. Push (signed webhooks) would make
+   revocations arrive faster.
+4. **How do mirrors work, and who pays for bandwidth** when a source hosts packages for many installations?
+5. **How are a source's keys rotated?** They are pinned when the source is added. Proposed: the network signs its new key
+   with the old one (ADR-0144 key snapshots), and the organisation confirms the change in the Task Inbox.
