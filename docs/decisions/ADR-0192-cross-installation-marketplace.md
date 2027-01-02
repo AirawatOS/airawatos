@@ -9,6 +9,7 @@ below; 4 and 7 stay open. Build starts with S0.
 - ADR-0164 §6 (the network root never decides vocabulary).
 - FEDERATION-v0.1, rules FED1–FED8, and the two-install trust recipe (`deploy/local/FEDERATION.md`).
 - ADR-0176 (delegated authority, proposed).
+- **ADR-0193 (the Trust Authority `airawat-trust` and its directory).** This ADR depends on it: registration, accreditation and the directory of keys come from there.
 
 ## Owner direction (2027-01-02)
 
@@ -69,7 +70,8 @@ Sources and marketplaces are different things, and there can be many of each.
      owner.
    - **Marketplaces must enforce it and are accredited to run.**
      - A marketplace is a **marketplace-provider** participant. It may present listings only while it holds an
-       **accreditation** from airawatstandards: a mandate (ADR-0147) to present components.
+       **accreditation** issued by the Trust Authority (`airawat-trust`, ADR-0193) after it passes the suite that
+       airawatstandards defines.
      - To be accredited it must pass the **marketplace conformance suite** (FED4). The suite proves that the
        marketplace checks certificates and status lists, hides or marks anything below the minimum, and removes a
        revoked component within the set time.
@@ -104,8 +106,10 @@ Sources and marketplaces are different things, and there can be many of each.
 
 3. **Connecting to a source on another installation means joining that network as a catalogue reader.**
    - The organisation's administrator adds the network's address.
+   - **The organisation must first be a registered participant,** vouched for by its registered operator (ADR-0193
+     decisions 4–5). An organisation on an unregistered installation cannot connect; it can still build locally.
    - The organisation applies to join with the role that **uses** `network.certified_component` (the catalogue-reader
-     role). It sends its issuer and key set (FED3).
+     role). Its identity and keys come from the directory entry (FED3).
    - The network's administrator approves in their own Task Inbox, as for any membership today.
    - The two sides then exchange trust: the network records the organisation's issuer, and the organisation pins the
      network's key.
@@ -121,7 +125,7 @@ Sources and marketplaces are different things, and there can be many of each.
 4. **Nothing is trusted because of where it came from.** Before showing an install button, and again at install time, the
    organisation's installation checks locally (ADR-0150 §6):
    - the package digest against the publisher's signed listing;
-   - the publisher's key in the source's directory;
+   - the publisher's key in the Trust Authority's directory (ADR-0193);
    - each certificate's signature, the certifier's mandate for that kind of certificate, and the certificate's status;
    - that the certificates meet the operator's policy and the organisation's own.
 
@@ -171,7 +175,8 @@ Sources and marketplaces are different things, and there can be many of each.
     - Nobody can copy a listing onto a network in someone else's name: the publisher's signature travels with it.
     - Sharing with named organisations (D3c) is unchanged.
 
-11. **Finding sources is by address for now** (FED8 stays deferred).
+11. **Finding sources is by address for now** (FED8 stays deferred; ADR-0193 ships the Trust Authority's address and key
+    with AirawatOS).
     - A source is added by its address, and its key fingerprint is confirmed through another channel, as with SSH host
       keys.
     - A directory of networks, and a root of trust above the networks, are a later ADR.
